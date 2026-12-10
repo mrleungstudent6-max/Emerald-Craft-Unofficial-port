@@ -1,0 +1,146 @@
+package com.hexagram2021.emeraldcraft.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.gametest.GameTestHolder;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+
+/**
+ * Smoke tests, only run by the gameTestServer run configuration: every block, item, entity and placed feature of
+ * the mod is exercised once in a live world.
+ */
+@GameTestHolder(MODID)
+public final class ECSmokeTests {
+	private static final BlockPos POS = new BlockPos(1, 1, 1);
+
+	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	public static void blocks(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		for(Map.Entry<net.minecraft.resources.ResourceKey<Block>, Block> entry : BuiltInRegistries.BLOCK.entrySet()) {
+			ResourceLocation id = entry.getKey().location();
+			if(!id.getNamespace().equals(MODID)) {
+				continue;
+			}
+			try {
+				for(BlockState state : entry.getValue().getStateDefinition().getPossibleStates()) {
+					helper.setBlock(POS, state);
+					ServerLevel level = helper.getLevel();
+					BlockPos abs = helper.absolutePos(POS);
+					state.randomTick(level, abs, level.random);
+					state.tick(level, abs, level.random);
+					state.getShape(level, abs);
+					Block.getDrops(state, level, abs, level.getBlockEntity(abs));
+				}
+				new ItemStack(entry.getValue()).getHoverName();
+			} catch(Throwable t) {
+				failures.add(id + ": " + t);
+			}
+			helper.setBlock(POS, Blocks.AIR);
+		}
+		finish(helper, failures);
+	}
+
+	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	public static void items(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		for(Map.Entry<net.minecraft.resources.ResourceKey<Item>, Item> entry : BuiltInRegistries.ITEM.entrySet()) {
+			ResourceLocation id = entry.getKey().location();
+			if(!id.getNamespace().equals(MODID)) {
+				continue;
+			}
+			try {
+				ItemStack stack = new ItemStack(entry.getValue());
+				stack.getHoverName();
+				stack.getTooltipLines(Item.TooltipContext.of(helper.getLevel()), null, net.minecraft.world.item.TooltipFlag.NORMAL);
+				ItemStack.parse(helper.getLevel().registryAccess(), stack.save(helper.getLevel().registryAccess())).orElseThrow();
+			} catch(Throwable t) {
+				failures.add(id + ": " + t);
+			}
+		}
+		finish(helper, failures);
+	}
+
+	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	public static void entities(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		List<Entity> spawned = new ArrayList<>();
+		for(Map.Entry<net.minecraft.resources.ResourceKey<EntityType<?>>, EntityType<?>> entry : BuiltInRegistries.ENTITY_TYPE.entrySet()) {
+			ResourceLocation id = entry.getKey().location();
+			if(!id.getNamespace().equals(MODID)) {
+				continue;
+			}
+			try {
+				Entity entity = entry.getValue().spawn(helper.getLevel(), helper.absolutePos(POS), MobSpawnType.COMMAND);
+				if(entity == null) {
+					failures.add(id + ": could not be spawned");
+				} else {
+					spawned.add(entity);
+				}
+			} catch(Throwable t) {
+				failures.add(id + ": " + t);
+			}
+		}
+		// Let the entities live (AI, brains, saving) for a while before checking the result.
+		helper.runAfterDelay(100, () -> {
+			for(Entity entity : spawned) {
+				try {
+					entity.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+				} catch(Throwable t) {
+					failures.add(entity.getType() + ": " + t);
+				}
+				entity.discard();
+			}
+			finish(helper, failures);
+		});
+	}
+
+	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	public static void features(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		BlockPos origin = helper.absolutePos(POS).offset(64, 0, 64);
+		level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).holders().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> holder) -> {
+			ResourceLocation id = holder.key().location();
+			if(!id.getNamespace().equals(MODID)) {
+				return;
+			}
+			try {
+				holder.value().place(level, level.getChunkSource().getGenerator(), level.random, origin);
+			} catch(Throwable t) {
+				failures.add(id + ": " + t);
+			}
+		});
+		finish(helper, failures);
+	}
+
+	private static void finish(GameTestHelper helper, List<String> failures) {
+		if(failures.isEmpty()) {
+			helper.succeed();
+		} else {
+			failures.forEach(f -> com.hexagram2021.emeraldcraft.common.util.ECLogger.error("[smoke] " + f));
+			helper.fail(failures.size() + " failures, first: " + failures.get(0));
+		}
+	}
+
+	private ECSmokeTests() {
+	}
+}
