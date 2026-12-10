@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "emeraldcraft:palm",
+  "features": [
+    {
+      "chance": 0.25,
+      "feature": "emeraldcraft:palm_tall"
+    }
+  ]
+}

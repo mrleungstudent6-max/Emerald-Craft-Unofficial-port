@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:noise_threshold",
+    "default_state": "minecraft:allium",
+    "high_chance": 0.75,
+    "high_states": [
+      "minecraft:poppy",
+      "minecraft:dandelion"
+    ],
+    "low_states": [
+      "emeraldcraft:cyan_petunia",
+      "emeraldcraft:magenta_petunia"
+    ],
+    "noise": {
+      "base_amplitude": 0.955388882960065,
+      "base_octave": 0
+    },
+    "scale": 0.005,
+    "seed": 2345,
+    "threshold": 0.625
+  }
+}

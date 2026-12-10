@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "emeraldcraft:ginkgo",
+  "features": [
+    {
+      "chance": 0.375,
+      "feature": "emeraldcraft:ginkgo_tall"
+    }
+  ]
+}

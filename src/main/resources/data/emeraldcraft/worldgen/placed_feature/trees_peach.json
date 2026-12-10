@@ -36,8 +36,8 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "emeraldcraft:peach_sapling",
-          "Properties": {
+          "id": "emeraldcraft:peach_sapling",
+          "properties": {
             "stage": "0"
           }
         }

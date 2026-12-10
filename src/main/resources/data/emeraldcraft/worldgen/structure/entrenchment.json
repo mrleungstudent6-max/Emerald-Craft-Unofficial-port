@@ -7,8 +7,7 @@
       "spawns": [
         {
           "type": "emeraldcraft:wraith",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": 1,
           "weight": 1
         }
       ]

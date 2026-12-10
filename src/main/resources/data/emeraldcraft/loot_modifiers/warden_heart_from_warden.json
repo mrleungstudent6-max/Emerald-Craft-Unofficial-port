@@ -2,14 +2,14 @@
   "type": "emeraldcraft:warden_drop_heart",
   "conditions": [
     {
-      "condition": "minecraft:entity_properties",
+      "type": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
         "minecraft:entity_type": "minecraft:warden"
       }
     },
     {
-      "condition": "minecraft:killed_by_player"
+      "type": "minecraft:killed_by_player"
     }
   ]
 }

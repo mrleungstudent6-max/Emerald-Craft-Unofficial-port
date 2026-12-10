@@ -22,17 +22,15 @@
     "entrenchment": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:location": {
-                "structures": "emeraldcraft:entrenchment"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "emeraldcraft:entrenchment"
             }
           }
-        ]
+        }
       }
     }
   },
