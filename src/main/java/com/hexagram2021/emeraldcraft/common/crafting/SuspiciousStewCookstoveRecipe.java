@@ -16,6 +16,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.minecraftforge.fluids.FluidStack;
 
-public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingredient> container, ItemStack result,
+public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingredient> container, ItemStackTemplate result,
 											ICookstoveDisplay cookstoveDisplay, int cookTime) implements ICookstoveRecipe {
 	public static final int COOK_TIME = 100;
 
@@ -109,7 +110,7 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	@Override
 	public ItemStack assemble(ContainerRecipeInput input) {
 		Container container = input.container();
-		ItemStack result = this.result.copy();
+		ItemStack result = this.result.create();
 
 		for(int i = 0; i < container.getContainerSize(); ++i) {
 			ItemStack ingredient = container.getItem(i);

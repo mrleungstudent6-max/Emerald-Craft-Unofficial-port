@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#forge:crops/carrot",
-    "#forge:crops/carrot",
+    "#c:crops/carrot",
+    "#c:crops/carrot",
     "minecraft:sugar",
     "minecraft:glass_bottle",
     "minecraft:glass_bottle",

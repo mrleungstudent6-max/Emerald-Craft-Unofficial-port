@@ -1,10 +1,10 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    "#forge:crops/potato",
+    "#c:crops/potato",
     "minecraft:rabbit",
-    "#forge:crops/carrot",
-    "#forge:mushrooms"
+    "#c:crops/carrot",
+    "#c:mushrooms"
   ],
   "container": "minecraft:bowl",
   "result": {

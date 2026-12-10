@@ -11,12 +11,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@OnlyIn(Dist.CLIENT)
 @SuppressWarnings("unused")
 public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implements ArmedModel<HumanoidRenderState>, HeadedModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "piglin_cutey"), "main");

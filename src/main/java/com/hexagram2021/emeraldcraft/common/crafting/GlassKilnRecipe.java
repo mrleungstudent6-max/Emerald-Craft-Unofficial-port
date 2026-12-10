@@ -24,8 +24,8 @@ public class GlassKilnRecipe extends AbstractCookingRecipe {
 	);
 
 	public GlassKilnRecipe(String group, String category, Ingredient ingredient,
-						   ItemStack result, float experience, int cookingTime) {
-		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, ItemStackTemplate.fromNonEmptyStack(result), experience, cookingTime);
+						   ItemStackTemplate result, float experience, int cookingTime) {
+		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, result, experience, cookingTime);
 		this.category = category;
 	}
 
@@ -57,6 +57,10 @@ public class GlassKilnRecipe extends AbstractCookingRecipe {
 
 	public Ingredient getIngredient() {
 		return this.input();
+	}
+
+	public ItemStackTemplate getResultTemplate() {
+		return this.result();
 	}
 
 	public ItemStack getResult() {

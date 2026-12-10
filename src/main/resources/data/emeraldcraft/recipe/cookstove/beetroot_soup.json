@@ -1,12 +1,12 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    "#forge:crops/beetroot",
-    "#forge:crops/beetroot",
-    "#forge:crops/beetroot",
-    "#forge:crops/beetroot",
-    "#forge:crops/beetroot",
-    "#forge:crops/beetroot"
+    "#c:crops/beetroot",
+    "#c:crops/beetroot",
+    "#c:crops/beetroot",
+    "#c:crops/beetroot",
+    "#c:crops/beetroot",
+    "#c:crops/beetroot"
   ],
   "container": "minecraft:bowl",
   "result": {

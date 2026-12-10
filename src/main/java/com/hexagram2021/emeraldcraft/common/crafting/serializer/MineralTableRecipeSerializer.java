@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -23,14 +24,14 @@ public class MineralTableRecipeSerializer<T extends MineralTableRecipe> {
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
 				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::getIngredient),
-				ItemStack.CODEC.fieldOf("result").forGetter(T::getResult),
+				ItemStackTemplate.CODEC.fieldOf("result").forGetter(T::getResultTemplate),
 				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::getExperience),
 				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::getCookingTime)
 		).apply(instance, creator::create));
 		this.streamCodec = StreamCodec.composite(
 				ByteBufCodecs.STRING_UTF8, T::getGroup,
 				Ingredient.CONTENTS_STREAM_CODEC, T::getIngredient,
-				ItemStack.STREAM_CODEC, T::getResult,
+				ItemStackTemplate.STREAM_CODEC, T::getResultTemplate,
 				ByteBufCodecs.FLOAT, T::getExperience,
 				ByteBufCodecs.VAR_INT, T::getCookingTime,
 				creator::create
@@ -50,6 +51,6 @@ public class MineralTableRecipeSerializer<T extends MineralTableRecipe> {
 	}
 
 	public interface Creator<T extends MineralTableRecipe> {
-		T create(String group, Ingredient ingredient, ItemStack result, float experience, int cookingtime);
+		T create(String group, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingtime);
 	}
 }

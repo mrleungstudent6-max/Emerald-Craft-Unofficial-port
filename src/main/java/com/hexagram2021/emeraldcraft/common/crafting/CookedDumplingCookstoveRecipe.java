@@ -27,7 +27,6 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	public static final int COOK_TIME = 100;
 
 	private static final Ingredient RAW_DUMPLING = Ingredient.of(ECItems.RAW_DUMPLING);
-	private static final ItemStack RESULT = new ItemStack(ECItems.COOKED_DUMPLING);
 
 	@Override
 	public boolean matches(ContainerRecipeInput input, Level level) {
@@ -77,7 +76,7 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	@Override
 	public ItemStack assemble(ContainerRecipeInput input) {
 		Container container = input.container();
-		ItemStack result = RESULT.copy();
+		ItemStack result = new ItemStack(ECItems.COOKED_DUMPLING);
 		boolean tag = false;
 		int cnt = 0;
 

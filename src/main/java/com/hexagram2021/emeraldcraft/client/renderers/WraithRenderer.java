@@ -7,12 +7,9 @@ import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@OnlyIn(Dist.CLIENT)
 public class WraithRenderer extends MobRenderer<WraithEntity, HumanoidRenderState, WraithModel> {
 	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/wraith/wraith.png");
 

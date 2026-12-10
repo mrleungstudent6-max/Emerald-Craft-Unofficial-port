@@ -22,8 +22,8 @@ public class MeatGrinderRecipe extends AbstractCookingRecipe {
 
 	public static final int GRIND_TIME = 120;
 
-	public MeatGrinderRecipe(String group, Ingredient ingredient, ItemStack result, float experience, int cookingTime, float bonusChance) {
-		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, ItemStackTemplate.fromNonEmptyStack(result), experience, cookingTime);
+	public MeatGrinderRecipe(String group, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingTime, float bonusChance) {
+		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, result, experience, cookingTime);
 		this.bonusChance = bonusChance;
 	}
 
@@ -49,6 +49,10 @@ public class MeatGrinderRecipe extends AbstractCookingRecipe {
 
 	public Ingredient getIngredient() {
 		return this.input();
+	}
+
+	public ItemStackTemplate getResultTemplate() {
+		return this.result();
 	}
 
 	public ItemStack getResult() {

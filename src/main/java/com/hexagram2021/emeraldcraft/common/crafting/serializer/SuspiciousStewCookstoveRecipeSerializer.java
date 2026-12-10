@@ -11,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
@@ -27,14 +28,14 @@ public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCoo
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				FluidStack.CODEC.optionalFieldOf("fluid", FluidStack.EMPTY).forGetter(T::fluidStack),
 				Ingredient.CODEC.optionalFieldOf("container").forGetter(T::container),
-				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
+				ItemStackTemplate.CODEC.fieldOf("result").forGetter(T::result),
 				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::cookstoveDisplay),
 				Codec.INT.optionalFieldOf("cookTime", cookingTime).forGetter(T::cookTime)
 		).apply(instance, factory::create));
 		this.streamCodec = StreamCodec.composite(
 				FluidUtil.FLUID_STACK_STREAM_CODEC, T::fluidStack,
 				ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC), T::container,
-				ItemStack.STREAM_CODEC, T::result,
+				ItemStackTemplate.STREAM_CODEC, T::result,
 				ICookstoveDisplay.STREAM_CODEC, T::cookstoveDisplay,
 				ByteBufCodecs.VAR_INT, T::cookTime,
 				factory::create
@@ -54,6 +55,6 @@ public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCoo
 	}
 
 	public interface Creator<T extends SuspiciousStewCookstoveRecipe> {
-		T create(FluidStack fluidStack, Optional<Ingredient> container, ItemStack result, ICookstoveDisplay display, int cookTime);
+		T create(FluidStack fluidStack, Optional<Ingredient> container, ItemStackTemplate result, ICookstoveDisplay display, int cookTime);
 	}
 }

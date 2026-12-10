@@ -26,8 +26,8 @@ public class CarpentryTableRecipe extends SingleItemRecipe {
 			CarpentryTableRecipe.class
 	);
 
-	public CarpentryTableRecipe(String group, Ingredient ingredient, ItemStack result) {
-		super(new Recipe.CommonInfo(true), ingredient, ItemStackTemplate.fromNonEmptyStack(result));
+	public CarpentryTableRecipe(String group, Ingredient ingredient, ItemStackTemplate result) {
+		super(new Recipe.CommonInfo(true), ingredient, result);
 		this.group = group;
 	}
 
@@ -62,6 +62,10 @@ public class CarpentryTableRecipe extends SingleItemRecipe {
 
 	public Ingredient getIngredient() {
 		return this.input();
+	}
+
+	public ItemStackTemplate getResultTemplate() {
+		return this.result();
 	}
 
 	public ItemStack getResult() {

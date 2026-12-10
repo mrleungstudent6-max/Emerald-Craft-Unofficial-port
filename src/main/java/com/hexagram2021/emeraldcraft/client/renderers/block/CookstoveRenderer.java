@@ -77,7 +77,7 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 				state.fluidAmount = fluidStack.getAmount();
 			}
 		} else {
-			state.display.extractRenderState(this, blockEntity, state);
+			CookstoveDisplayRenderer.extractRenderState(state.display, this, blockEntity, state);
 		}
 	}
 
@@ -117,7 +117,7 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 			}
 		} else {
 			// render display
-			display.submit(this, state, transform, collector);
+			CookstoveDisplayRenderer.submit(display, this, state, transform, collector);
 		}
 	}
 

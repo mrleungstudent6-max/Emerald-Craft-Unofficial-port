@@ -12,6 +12,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
@@ -29,7 +30,7 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> {
 				Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(recipe -> recipe.ingredients()),
 				FluidStack.CODEC.optionalFieldOf("fluid", FluidStack.EMPTY).forGetter(T::fluidStack),
 				Ingredient.CODEC.optionalFieldOf("container").forGetter(T::container),
-				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
+				ItemStackTemplate.CODEC.fieldOf("result").forGetter(T::result),
 				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::cookstoveDisplay),
 				Codec.INT.optionalFieldOf("cookTime", cookingTime).forGetter(T::cookTime)
 		).apply(instance, (ingredients, fluidStack, container, result, display, cookTime) -> {
@@ -48,7 +49,7 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> {
 		}
 		FluidStack fluidStack = FluidUtil.FLUID_STACK_STREAM_CODEC.decode(buf);
 		Optional<Ingredient> container = ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).decode(buf);
-		ItemStack result = ItemStack.STREAM_CODEC.decode(buf);
+		ItemStackTemplate result = ItemStackTemplate.STREAM_CODEC.decode(buf);
 		ICookstoveDisplay display = ICookstoveDisplay.STREAM_CODEC.decode(buf);
 		int cookTime = buf.readVarInt();
 		return this.factory.create(ingredients, fluidStack, container, result, display, cookTime);
@@ -61,7 +62,7 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> {
 		}
 		FluidUtil.FLUID_STACK_STREAM_CODEC.encode(buf, recipe.fluidStack());
 		ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).encode(buf, recipe.container());
-		ItemStack.STREAM_CODEC.encode(buf, recipe.result());
+		ItemStackTemplate.STREAM_CODEC.encode(buf, recipe.result());
 		ICookstoveDisplay.STREAM_CODEC.encode(buf, recipe.cookstoveDisplay());
 		buf.writeVarInt(recipe.cookTime());
 	}
@@ -79,6 +80,6 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> {
 	}
 
 	public interface Creator<T extends CookstoveRecipe> {
-		T create(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Optional<Ingredient> container, ItemStack result, ICookstoveDisplay display, int cookTime);
+		T create(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Optional<Ingredient> container, ItemStackTemplate result, ICookstoveDisplay display, int cookTime);
 	}
 }

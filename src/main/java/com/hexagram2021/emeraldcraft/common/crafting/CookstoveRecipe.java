@@ -15,6 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -25,7 +26,7 @@ import net.minecraftforge.fluids.FluidStack;
 import java.util.List;
 
 public record CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fluidStack,
-							  Optional<Ingredient> container, ItemStack result, ICookstoveDisplay cookstoveDisplay,
+							  Optional<Ingredient> container, ItemStackTemplate result, ICookstoveDisplay cookstoveDisplay,
 							  int cookTime, boolean isSimple) implements ICookstoveRecipe {
 	public static final CachedRecipeList<CookstoveRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.COOKSTOVE_TYPE,
@@ -34,7 +35,7 @@ public record CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fl
 
 	public static final int COOK_TIME = 100;
 
-	public CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Optional<Ingredient> container, ItemStack result, ICookstoveDisplay cookstoveDisplay, int cookTime) {
+	public CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Optional<Ingredient> container, ItemStackTemplate result, ICookstoveDisplay cookstoveDisplay, int cookTime) {
 		this(ingredients, fluidStack, container, result, cookstoveDisplay, cookTime, ingredients.stream().allMatch(Ingredient::isSimple));
 	}
 
@@ -77,7 +78,7 @@ public record CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fl
 
 	@Override
 	public ItemStack assemble(ContainerRecipeInput input) {
-		return this.result.copy();
+		return this.result.create();
 	}
 
 	@Override

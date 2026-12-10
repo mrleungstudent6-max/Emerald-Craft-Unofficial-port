@@ -9,12 +9,9 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@OnlyIn(Dist.CLIENT)
 public class PurpleSpottedBigeyeRenderer extends MobRenderer<PurpleSpottedBigeyeEntity, LivingEntityRenderState, PurpleSpottedBigeyeModel> {
 	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/fishes/purple_spotted_bigeye.png");
 

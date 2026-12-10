@@ -23,8 +23,8 @@ public class MineralTableRecipe extends AbstractCookingRecipe {
 
 	public static final int BURN_TIME = 500;
 
-	public MineralTableRecipe(String group, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
-		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, ItemStackTemplate.fromNonEmptyStack(result), experience, cookingTime);
+	public MineralTableRecipe(String group, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingTime) {
+		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, result, experience, cookingTime);
 	}
 
 	@Override
@@ -49,6 +49,10 @@ public class MineralTableRecipe extends AbstractCookingRecipe {
 
 	public Ingredient getIngredient() {
 		return this.input();
+	}
+
+	public ItemStackTemplate getResultTemplate() {
+		return this.result();
 	}
 
 	public ItemStack getResult() {

@@ -46,8 +46,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.commons.lang3.tuple.Pair;
@@ -311,7 +309,6 @@ public interface RegistryChecker {
 		);
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	static void i18nCheck() {
 		ForgeRegistries.BLOCKS.forEach(block -> {
 			Identifier id = getRegistryName(block);

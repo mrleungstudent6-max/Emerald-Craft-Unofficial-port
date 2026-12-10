@@ -67,22 +67,22 @@ public class ECTrades {
 
 	public static final Int2ObjectMap<ItemListing[]> PIGLIN_CUTEY_TRADES =  new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
-					new ItemsForGolds(new ItemStack(Items.FIRE_CHARGE), 3, 1, DEFAULT_SUPPLY, XP_LEVEL_1_SELL),
-					new ItemsForGolds(new ItemStack(Items.BLAZE_ROD), 8, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_1_SELL),
+					new ItemsForGolds(Items.FIRE_CHARGE, 3, 1, DEFAULT_SUPPLY, XP_LEVEL_1_SELL),
+					new ItemsForGolds(Items.BLAZE_ROD, 8, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_1_SELL),
 					new GoldForItems(Items.NETHER_BRICK, 6, DEFAULT_SUPPLY, XP_LEVEL_1_BUY)
 			},
 			2, new ItemListing[] {
-					new ItemsForGolds(new ItemStack(Items.CHARCOAL), 1, 4, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
-					new ItemsForGolds(new ItemStack(Items.SPECTRAL_ARROW), 1, 12, DEFAULT_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForGolds(Items.CHARCOAL, 1, 4, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForGolds(Items.SPECTRAL_ARROW, 1, 12, DEFAULT_SUPPLY, XP_LEVEL_2_SELL),
 					new GoldForItems(Items.IRON_NUGGET, 10, DEFAULT_SUPPLY, XP_LEVEL_2_BUY)
 			},
 			3, new ItemListing[] {
-					new ItemsForGolds(new ItemStack(Items.STRING), 1, 8, DEFAULT_SUPPLY, XP_LEVEL_3_SELL),
-					new ItemsForGolds(new ItemStack(Items.SADDLE), 7, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_3_SELL),
-					new ItemsForEmeralds(new ItemStack(Items.GOLD_INGOT), 1, 3, CURRENCY_EXCHANGE_SUPPLY, XP_LEVEL_3_BUY)
+					new ItemsForGolds(Items.STRING, 1, 8, DEFAULT_SUPPLY, XP_LEVEL_3_SELL),
+					new ItemsForGolds(Items.SADDLE, 7, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_3_SELL),
+					new ItemsForEmeralds(Items.GOLD_INGOT, 1, 3, CURRENCY_EXCHANGE_SUPPLY, XP_LEVEL_3_BUY)
 			},
 			4, new ItemListing[] {
-					new ItemsForEmeralds(new ItemStack(ECItems.WARPED_WART.asItem()), 1, 10, DEFAULT_SUPPLY, XP_LEVEL_4_SELL),
+					new ItemsForEmeralds(ECItems.WARPED_WART, 1, 10, DEFAULT_SUPPLY, XP_LEVEL_4_SELL),
 					new EmeraldForItems(Items.ENDER_PEARL, 1, 4, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_4_SELL),
 					new ItemsAndGoldsToItems(Items.ANCIENT_DEBRIS, 1, 9, Items.NETHERITE_INGOT, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_4_BUY)
 			},
@@ -94,22 +94,22 @@ public class ECTrades {
 							ONLY_SUPPLY_ONCE,
 							XP_LEVEL_5_TRADE
 					),
-					new ItemsForEmeralds(new ItemStack(Items.PIGLIN_BANNER_PATTERN), 5, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_5_TRADE),
+					new ItemsForEmeralds(Items.PIGLIN_BANNER_PATTERN, 5, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_5_TRADE),
 					new EmeraldForItems(Items.QUARTZ, 12, 1, DEFAULT_SUPPLY, XP_LEVEL_5_TRADE)
 			}
 	));
 
 	public static final Int2ObjectMap<ItemListing[]> NETHER_PIGMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
-					new ItemsForDebris(new ItemStack(Items.MUSIC_DISC_PIGSTEP), 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
-					new ItemsForDebris(new ItemStack(Items.PIGLIN_BANNER_PATTERN), 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.MUSIC_DISC_PIGSTEP, 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.PIGLIN_BANNER_PATTERN, 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
 					new DebrisForItems(Items.PORKCHOP, 47, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.PORKCHOP, 47, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.PORKCHOP, 47, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY)
 			},
 			2, new ItemListing[] {
-					new ItemsForDebris(new ItemStack(Items.COOKED_PORKCHOP), 1, 19, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
-					new ItemsForDebris(new ItemStack(Items.COOKED_PORKCHOP), 1, 19, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForDebris(Items.COOKED_PORKCHOP, 1, 19, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForDebris(Items.COOKED_PORKCHOP, 1, 19, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
 					new DebrisForItems(Items.NETHER_WART_BLOCK, 49, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_2_BUY)
 			},
 			3, new ItemListing[] {
@@ -120,15 +120,15 @@ public class ECTrades {
 
 	public static final Int2ObjectMap<ItemListing[]> NETHER_LAMBMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
-					new ItemsForDebris(new ItemStack(Items.WHITE_WOOL), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
-					new ItemsForDebris(new ItemStack(Items.BLACK_WOOL), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.WHITE_WOOL, 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.BLACK_WOOL, 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY)
 			},
 			2, new ItemListing[] {
-					new ItemsForDebris(new ItemStack(Items.COOKED_MUTTON), 1, 12, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
-					new ItemsForDebris(new ItemStack(Items.COOKED_MUTTON), 1, 12, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForDebris(Items.COOKED_MUTTON, 1, 12, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
+					new ItemsForDebris(Items.COOKED_MUTTON, 1, 12, COMMON_ITEMS_SUPPLY, XP_LEVEL_2_SELL),
 					new DebrisForItems(Items.WARPED_WART_BLOCK, 43, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_2_BUY)
 			},
 			3, new ItemListing[] {
@@ -231,7 +231,7 @@ public class ECTrades {
 	}
 
 	static class ItemsForEmeralds implements ItemListing {
-		private final ItemStack itemStack;
+		private final Item itemStack;
 		private final int emeraldCost;
 		private final int numberOfItems;
 		private final int maxUses;
@@ -239,11 +239,7 @@ public class ECTrades {
 		private final float priceMultiplier;
 
 		public ItemsForEmeralds(ItemLike item, int emeraldCost, int numberOfItems, int maxUses, int Xp) {
-			this(new ItemStack(item), emeraldCost, numberOfItems, maxUses, Xp);
-		}
-
-		public ItemsForEmeralds(ItemStack itemStack, int emeraldCost, int numberOfItems, int maxUses, int Xp) {
-			this.itemStack = itemStack;
+			this.itemStack = item.asItem();
 			this.emeraldCost = emeraldCost;
 			this.numberOfItems = numberOfItems;
 			this.maxUses = maxUses;
@@ -251,16 +247,17 @@ public class ECTrades {
 			this.priceMultiplier = LOW_TIER_PRICE_MULTIPLIER;
 		}
 
+
 		@Override @Nullable
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
-			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.itemStack.getItem(), this.numberOfItems), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.itemStack, this.numberOfItems), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 	static class DumplingsForEmeralds implements ItemListing {
 		private final Optional<List<Item>> fillings;
-		private final ItemStack itemStack;
+		private final Item itemStack;
 		private final int possibilityVegetarianDumplingsEgg;
 		private final int possibilitySecondaryVegetable;
 		private final int possibilityMeatyDumplingsVegetable;
@@ -276,19 +273,19 @@ public class ECTrades {
 									int possibilityMeatyDumplingsVegetable, int possibilityMeatyDumplingsEgg,
 									int emeraldCost, int numberOfItems, int maxUses, int Xp) {
 			this(
-					Optional.empty(), new ItemStack(item),
+					Optional.empty(), item,
 					possibilityVegetarianDumplingsEgg, possibilitySecondaryVegetable,
 					possibilityMeatyDumplingsVegetable, possibilityMeatyDumplingsEgg,
 					emeraldCost, numberOfItems, maxUses, Xp
 			);
 		}
 
-		public DumplingsForEmeralds(Optional<List<Item>> fillings, ItemStack itemStack,
+		public DumplingsForEmeralds(Optional<List<Item>> fillings, ItemLike itemStack,
 									int possibilityVegetarianDumplingsEgg, int possibilitySecondaryVegetable,
 									int possibilityMeatyDumplingsVegetable, int possibilityMeatyDumplingsEgg,
 									int emeraldCost, int numberOfItems, int maxUses, int Xp) {
 			this.fillings = fillings;
-			this.itemStack = itemStack;
+			this.itemStack = itemStack.asItem();
 			this.possibilityVegetarianDumplingsEgg = possibilityVegetarianDumplingsEgg;
 			this.possibilitySecondaryVegetable = possibilitySecondaryVegetable;
 			this.possibilityMeatyDumplingsVegetable = possibilityMeatyDumplingsVegetable;
@@ -302,7 +299,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
-			ItemStack itemStack = new ItemStack(this.itemStack.getItem(), this.numberOfItems);
+			ItemStack itemStack = new ItemStack(this.itemStack, this.numberOfItems);
 			return offer(
 					new ItemStack(Items.EMERALD, this.emeraldCost),
 					DumplingsRandomFillingFunction.buildFillings(
@@ -341,14 +338,14 @@ public class ECTrades {
 	}
 
 	static class EnchantedItemForEmeralds implements ItemListing {
-		private final ItemStack itemStack;
+		private final Item itemStack;
 		private final int baseEmeraldCost;
 		private final int maxUses;
 		private final int Xp;
 		private final float priceMultiplier;
 
 		public EnchantedItemForEmeralds(Item item, int baseEmeraldCost, int maxUses, int Xp) {
-			this.itemStack = new ItemStack(item);
+			this.itemStack = item;
 			this.baseEmeraldCost = baseEmeraldCost;
 			this.maxUses = maxUses;
 			this.Xp = Xp;
@@ -359,27 +356,27 @@ public class ECTrades {
 			int i = 5 + rand.nextInt(15);
 			RegistryAccess registryAccess = trader.level().registryAccess();
 			Optional<HolderSet.Named<Enchantment>> enchantments = registryAccess.lookupOrThrow(Registries.ENCHANTMENT).get(EnchantmentTags.ON_TRADED_EQUIPMENT);
-			ItemStack itemstack = EnchantmentHelper.enchantItem(rand, new ItemStack(this.itemStack.getItem()), i, registryAccess, enchantments);
+			ItemStack itemstack = EnchantmentHelper.enchantItem(rand, new ItemStack(this.itemStack), i, registryAccess, enchantments);
 			int j = Math.min(this.baseEmeraldCost + i, 64);
 			return offer(new ItemStack(Items.EMERALD, j), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
 	static class ItemsAndEmeraldsToItems implements ItemListing {
-		private final ItemStack fromItem;
+		private final Item fromItem;
 		private final int fromCount;
 		private final int emeraldCost;
-		private final ItemStack toItem;
+		private final Item toItem;
 		private final int toCount;
 		private final int maxUses;
 		private final int Xp;
 		private final float priceMultiplier;
 
 		public ItemsAndEmeraldsToItems(ItemLike forItem, int fromCount, int emeraldCost, Item toItem, int toCount, int maxUses, int Xp) {
-			this.fromItem = new ItemStack(forItem);
+			this.fromItem = forItem.asItem();
 			this.fromCount = fromCount;
 			this.emeraldCost = emeraldCost;
-			this.toItem = new ItemStack(toItem);
+			this.toItem = toItem;
 			this.toCount = toCount;
 			this.maxUses = maxUses;
 			this.Xp = Xp;
@@ -388,7 +385,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
-			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.fromItem, this.fromCount), new ItemStack(this.toItem, this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -511,7 +508,7 @@ public class ECTrades {
 	}
 
 	static class ItemsForGolds implements ItemListing {
-		private final ItemStack itemStack;
+		private final Item itemStack;
 		private final int goldCost;
 		private final int numberOfItems;
 		private final int maxUses;
@@ -519,8 +516,8 @@ public class ECTrades {
 		private final float priceMultiplier;
 
 
-		public ItemsForGolds(ItemStack itemStack, int goldCost, int numberOfItems, int maxUses, int Xp) {
-			this.itemStack = itemStack;
+		public ItemsForGolds(ItemLike itemStack, int goldCost, int numberOfItems, int maxUses, int Xp) {
+			this.itemStack = itemStack.asItem();
 			this.goldCost = goldCost;
 			this.numberOfItems = numberOfItems;
 			this.maxUses = maxUses;
@@ -533,27 +530,27 @@ public class ECTrades {
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(
 					new ItemStack(Items.GOLD_INGOT, this.goldCost),
-					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
+					new ItemStack(this.itemStack, this.numberOfItems),
 					this.maxUses, this.Xp, this.priceMultiplier
 			);
 		}
 	}
 
 	static class ItemsAndGoldsToItems implements ItemListing {
-		private final ItemStack fromItem;
+		private final Item fromItem;
 		private final int fromCount;
 		private final int goldCost;
-		private final ItemStack toItem;
+		private final Item toItem;
 		private final int toCount;
 		private final int maxUses;
 		private final int Xp;
 		private final float priceMultiplier;
 
 		public ItemsAndGoldsToItems(ItemLike forItem, int fromCount, int goldCost, Item toItem, int toCount, int maxUses, int Xp) {
-			this.fromItem = new ItemStack(forItem);
+			this.fromItem = forItem.asItem();
 			this.fromCount = fromCount;
 			this.goldCost = goldCost;
-			this.toItem = new ItemStack(toItem);
+			this.toItem = toItem;
 			this.toCount = toCount;
 			this.maxUses = maxUses;
 			this.Xp = Xp;
@@ -562,7 +559,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
-			return offer(new ItemStack(Items.GOLD_INGOT, this.goldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.GOLD_INGOT, this.goldCost), new ItemStack(this.fromItem, this.fromCount), new ItemStack(this.toItem, this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -613,7 +610,7 @@ public class ECTrades {
 	}
 
 	static class ItemsForDebris implements ItemListing {
-		private final ItemStack itemStack;
+		private final Item itemStack;
 		private final int debrisCost;
 		private final int numberOfItems;
 		private final int maxUses;
@@ -621,8 +618,8 @@ public class ECTrades {
 		private final float priceMultiplier;
 
 
-		public ItemsForDebris(ItemStack itemStack, int debrisCost, int numberOfItems, int maxUses, int Xp) {
-			this.itemStack = itemStack;
+		public ItemsForDebris(ItemLike itemStack, int debrisCost, int numberOfItems, int maxUses, int Xp) {
+			this.itemStack = itemStack.asItem();
 			this.debrisCost = debrisCost;
 			this.numberOfItems = numberOfItems;
 			this.maxUses = maxUses;
@@ -635,7 +632,7 @@ public class ECTrades {
 		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(
 					new ItemStack(Items.ANCIENT_DEBRIS, this.debrisCost),
-					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
+					new ItemStack(this.itemStack, this.numberOfItems),
 					this.maxUses, this.Xp, this.priceMultiplier
 			);
 		}

@@ -6,12 +6,9 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@OnlyIn(Dist.CLIENT)
 public class WombatRenderer extends AgeableMobRenderer<WombatEntity, LivingEntityRenderState, WombatModel> {
 	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/wombat/wombat.png");
 

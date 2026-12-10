@@ -8,13 +8,14 @@ import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-public record IceMakerRecipe(String group, FluidStack inputFluid, ItemStack result, int freezingTime) implements Recipe<ContainerRecipeInput> {
+public record IceMakerRecipe(String group, FluidStack inputFluid, ItemStackTemplate result, int freezingTime) implements Recipe<ContainerRecipeInput> {
 	public static final CachedRecipeList<IceMakerRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.ICE_MAKER_TYPE,
 			IceMakerRecipe.class
@@ -34,7 +35,7 @@ public record IceMakerRecipe(String group, FluidStack inputFluid, ItemStack resu
 
 	@Override
 	public ItemStack assemble(ContainerRecipeInput input) {
-		return this.result.copy();
+		return this.result.create();
 	}
 
 	@Override

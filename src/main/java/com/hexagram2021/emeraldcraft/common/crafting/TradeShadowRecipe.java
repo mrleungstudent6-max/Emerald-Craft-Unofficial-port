@@ -21,7 +21,6 @@ import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.common.util.TradeUtil;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
@@ -35,8 +34,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
@@ -144,13 +141,14 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 	}
 
 
-	@OnlyIn(Dist.CLIENT)
-	public LivingEntity getRenderVillager() {
-		assert Minecraft.getInstance().level != null;
+	/**
+	 * @param level	the client level (passed in so that this common class never links client-only classes).
+	 */
+	public LivingEntity getRenderVillager(Level level) {
 		if (this.entityType != EntityType.VILLAGER || this.profession == null) {
 			return LAZY_RENDER_TRADERS.computeIfAbsent(this.entityType, entityType1 -> new Int2ObjectOpenHashMap<>())
 					.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
-						Entity trader = this.entityType.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
+						Entity trader = this.entityType.create(level, EntitySpawnReason.LOAD);
 						assert trader != null;
 
 						ITradableDataFactory.setTradableMobData(trader, this.profession, this.villagerLevel);
@@ -159,7 +157,7 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		}
 		return LAZY_RENDER_VILLAGERS.computeIfAbsent(this.profession, profession1 -> new Int2ObjectOpenHashMap<>())
 				.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
-					Villager villager = EntityType.VILLAGER.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
+					Villager villager = EntityType.VILLAGER.create(level, EntitySpawnReason.LOAD);
 					assert villager != null;
 					villager.setNoAi(true);
 					villager.setVillagerData(new VillagerData(

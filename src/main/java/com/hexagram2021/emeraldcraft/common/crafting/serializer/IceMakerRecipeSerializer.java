@@ -9,6 +9,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -24,13 +25,13 @@ public class IceMakerRecipeSerializer<T extends IceMakerRecipe> {
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::group),
 				FluidStack.CODEC.fieldOf("ingredient").forGetter(T::inputFluid),
-				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
+				ItemStackTemplate.CODEC.fieldOf("result").forGetter(T::result),
 				Codec.INT.optionalFieldOf("freezingtime", freezingTime).forGetter(T::freezingTime)
 		).apply(instance, creator::create));
 		this.streamCodec = StreamCodec.composite(
 				ByteBufCodecs.STRING_UTF8, T::group,
 				FluidUtil.FLUID_STACK_STREAM_CODEC, T::inputFluid,
-				ItemStack.STREAM_CODEC, T::result,
+				ItemStackTemplate.STREAM_CODEC, T::result,
 				ByteBufCodecs.VAR_INT, T::freezingTime,
 				creator::create
 		);
@@ -49,6 +50,6 @@ public class IceMakerRecipeSerializer<T extends IceMakerRecipe> {
 	}
 
 	public interface Creator<T extends IceMakerRecipe> {
-		T create(String group, FluidStack inputFluid, ItemStack result, int freezingTime);
+		T create(String group, FluidStack inputFluid, ItemStackTemplate result, int freezingTime);
 	}
 }

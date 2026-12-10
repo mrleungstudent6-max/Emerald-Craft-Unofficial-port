@@ -1,7 +1,7 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    "#forge:crops/potato",
+    "#c:crops/potato",
     "#forge:crops/chili",
     "minecraft:chicken"
   ],

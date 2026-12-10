@@ -7,12 +7,9 @@ import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@OnlyIn(Dist.CLIENT)
 public class NetherPigmanRenderer extends AgeableMobRenderer<NetherPigmanEntity, AvatarRenderState, NetherPigmanModel> {
 	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/nether_pigman/nether_pigman.png");
 

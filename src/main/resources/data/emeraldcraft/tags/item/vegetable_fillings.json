@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "#forge:mushrooms",
-    "#forge:crops/beetroot",
+    "#c:mushrooms",
+    "#c:crops/beetroot",
     "#forge:crops/cabbage",
-    "#forge:crops/carrot",
+    "#c:crops/carrot",
     "#forge:crops/chili",
-    "#forge:crops/potato",
-    "#forge:crops/wheat",
-    "#forge:eggs",
+    "#c:crops/potato",
+    "#c:crops/wheat",
+    "#c:eggs",
     "minecraft:poisonous_potato"
   ]
 }

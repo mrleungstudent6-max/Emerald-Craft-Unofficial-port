@@ -6,14 +6,11 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-@OnlyIn(Dist.CLIENT)
 public class CookstoveRenderState extends BlockEntityRenderState {
 	public final net.minecraft.client.renderer.block.BlockModelRenderState displayBlockModel = new net.minecraft.client.renderer.block.BlockModelRenderState();
 	public final ItemStackRenderState[] ingredients = new ItemStackRenderState[CookstoveBlockEntity.COUNT_SLOTS];

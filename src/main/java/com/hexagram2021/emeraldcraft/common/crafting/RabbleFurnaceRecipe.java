@@ -15,6 +15,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public record RabbleFurnaceRecipe(String group, String category, Ingredient ingredient, Optional<Ingredient> mix1, Optional<Ingredient> mix2,
-								  ItemStack result, float experience, int rabblingTime) implements Recipe<ContainerRecipeInput>, IPartialMatchRecipe<Container> {
+								  ItemStackTemplate result, float experience, int rabblingTime) implements Recipe<ContainerRecipeInput>, IPartialMatchRecipe<Container> {
 	public static final CachedRecipeList<RabbleFurnaceRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.RABBLE_FURNACE_TYPE,
 			RabbleFurnaceRecipe.class
@@ -54,7 +55,7 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 
 	@Override
 	public ItemStack assemble(ContainerRecipeInput input) {
-		return this.result.copy();
+		return this.result.create();
 	}
 
 	@Override
@@ -89,7 +90,7 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 				Ingredient.optionalIngredientToDisplay(this.mix1),
 				Ingredient.optionalIngredientToDisplay(this.mix2),
 				SlotDisplay.AnyFuel.INSTANCE,
-				(this.result.isEmpty() ? SlotDisplay.Empty.INSTANCE : new SlotDisplay.ItemStackSlotDisplay(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(this.result))),
+				new SlotDisplay.ItemStackSlotDisplay(this.result),
 				new SlotDisplay.ItemSlotDisplay(ECBlocks.WorkStation.RABBLE_FURNACE.asItem()),
 				this.rabblingTime,
 				this.experience

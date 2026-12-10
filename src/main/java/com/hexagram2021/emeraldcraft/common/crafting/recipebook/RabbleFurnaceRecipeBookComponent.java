@@ -15,13 +15,10 @@ import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 import java.lang.reflect.Method;
 
-@OnlyIn(Dist.CLIENT)
 public class RabbleFurnaceRecipeBookComponent extends RecipeBookComponent<RabbleFurnaceMenu> {
 	private static final WidgetSprites FILTER_SPRITES = new WidgetSprites(
 			Identifier.withDefaultNamespace("recipe_book/furnace_filter_enabled"),
