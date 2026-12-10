@@ -40,7 +40,7 @@ public class ECRecipeBookTypes {
 				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), GLASS_KILN_SEARCH),
 				new RecipeBookComponent.TabInfo(Items.SAND, ECRecipes.GLASS_KILN_SAND.get()),
 				new RecipeBookComponent.TabInfo(Items.CLAY, ECRecipes.GLASS_KILN_CLAY.get()),
-				new RecipeBookComponent.TabInfo(Items.CYAN_GLAZED_TERRACOTTA, Items.MAGENTA_GLAZED_TERRACOTTA, ECRecipes.GLASS_KILN_TERRACOTTA.get())
+				new RecipeBookComponent.TabInfo(Items.GLAZED_TERRACOTTA.cyan(), Items.GLAZED_TERRACOTTA.magenta(), ECRecipes.GLASS_KILN_TERRACOTTA.get())
 		);
 	}
 

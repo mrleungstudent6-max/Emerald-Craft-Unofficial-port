@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraftforge.gametest.GameTest;
 import net.minecraftforge.gametest.GameTestNamespace;
 import java.util.function.BiConsumer;
@@ -162,7 +163,7 @@ public final class ECSmokeTests {
 				continue;
 			}
 			try {
-				net.minecraft.world.entity.npc.villager.Villager villager = EntityType.VILLAGER.spawn(level, helper.absolutePos(POS), EntitySpawnReason.COMMAND);
+				net.minecraft.world.entity.npc.villager.Villager villager = EntityTypes.VILLAGER.spawn(level, helper.absolutePos(POS), EntitySpawnReason.COMMAND);
 				if(villager == null) {
 					failures.add(id + ": villager could not be spawned");
 					continue;
@@ -179,7 +180,7 @@ public final class ECSmokeTests {
 			}
 		}
 		for(EntityType<? extends net.minecraft.world.entity.npc.villager.AbstractVillager> type : List.of(
-				EntityType.WANDERING_TRADER,
+				EntityTypes.WANDERING_TRADER,
 				com.hexagram2021.emeraldcraft.common.register.ECEntities.PIGLIN_CUTEY,
 				com.hexagram2021.emeraldcraft.common.register.ECEntities.NETHER_PIGMAN,
 				com.hexagram2021.emeraldcraft.common.register.ECEntities.NETHER_LAMBMAN

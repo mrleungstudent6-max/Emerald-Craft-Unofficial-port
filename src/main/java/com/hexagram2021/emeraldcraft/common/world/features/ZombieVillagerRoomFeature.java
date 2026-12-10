@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.world.features;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.util.ECLogger;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -122,7 +123,7 @@ public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration>
 			this.safeSetBlock(worldgenlevel, origin, Blocks.SPAWNER.defaultBlockState(), predicate);
 			BlockEntity blockentity = worldgenlevel.getBlockEntity(origin);
 			if (blockentity instanceof SpawnerBlockEntity) {
-				((SpawnerBlockEntity)blockentity).setEntityId(EntityType.ZOMBIE_VILLAGER, random);
+				((SpawnerBlockEntity)blockentity).setEntityId(EntityTypes.ZOMBIE_VILLAGER, random);
 			} else {
 				ECLogger.error("Failed to fetch mob spawner entity at ({}, {}, {})", origin.getX(), origin.getY(), origin.getZ());
 			}

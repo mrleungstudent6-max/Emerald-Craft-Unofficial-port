@@ -1,5 +1,7 @@
 package com.hexagram2021.emeraldcraft;
 
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.entity.EntityTypes;
 import com.google.common.collect.ImmutableMap;
 import com.hexagram2021.emeraldcraft.api.tradable.TradeListingUtils;
 import com.hexagram2021.emeraldcraft.client.ClientProxy;
@@ -23,7 +25,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Tuple;
+import com.hexagram2021.emeraldcraft.common.util.Tuple;
 import net.minecraft.world.entity.EntityType;
 import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.npc.villager.VillagerType;
@@ -157,7 +159,7 @@ public class EmeraldCraft {
 		it.unimi.dsi.fastutil.ints.Int2ObjectMap<ItemListing[]> wanderingTraderTrades = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
 		wanderingTraderTrades.put(1, Villages.Trades.WANDERER_GENERIC.toArray(ItemListing[]::new));
 		wanderingTraderTrades.put(2, Villages.Trades.WANDERER_RARE.toArray(ItemListing[]::new));
-		TradeListingUtils.registerTradeListing(wanderingTraderTrades, EntityType.WANDERING_TRADER, null);
+		TradeListingUtils.registerTradeListing(wanderingTraderTrades, EntityTypes.WANDERING_TRADER, null);
 		TradeListingUtils.registerTradeListing(ECTrades.PIGLIN_CUTEY_TRADES, ECEntities.PIGLIN_CUTEY, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_LAMBMAN_TRADES, ECEntities.NETHER_LAMBMAN, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_PIGMAN_TRADES, ECEntities.NETHER_PIGMAN, null);
@@ -239,7 +241,7 @@ public class EmeraldCraft {
 	}
 
 	private static void appendBlocksToBlockEntities() {
-		BlockEntityTypeAccess signBuilderAccess = (BlockEntityTypeAccess)BlockEntityType.SIGN;
+		BlockEntityTypeAccess signBuilderAccess = (BlockEntityTypeAccess)BlockEntityTypes.SIGN;
 		Set<Block> signValidBlocks = new ObjectOpenHashSet<>(signBuilderAccess.ec_getValidBlocks());
 
 		Tuple<ECBlocks.BlockEntry<StandingSignBlock>, ECBlocks.BlockEntry<WallSignBlock>> tuple_ginkgo = ECBlocks.TO_SIGN.get(ECBlocks.Plant.GINKGO_PLANKS.getId());

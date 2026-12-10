@@ -61,7 +61,7 @@ public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
 		}
 
 		boat.setInitialPos(x, y + deltaY, z);
-		EntityType.<AbstractBoat>createDefaultStackConfig(level, itemStack, null).accept(boat);
+		EntityType.<AbstractBoat>createDefaultStackConfig(level, itemStack, null).apply(boat);
 		boat.setYRot(direction.toYRot());
 		level.addFreshEntity(boat);
 		itemStack.shrink(1);

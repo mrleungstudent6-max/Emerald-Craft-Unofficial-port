@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -86,7 +87,7 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 				if(profession != null) {
 					it.unimi.dsi.fastutil.ints.Int2ObjectMap<ItemListing[]> arrays = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
 					trades.forEach((level, list) -> arrays.put(level, list.toArray(ItemListing[]::new)));
-					TradeUtil.addTradeShadowRecipesFromListingMap(arrays, EntityType.VILLAGER, profession, world, names, shadows);
+					TradeUtil.addTradeShadowRecipesFromListingMap(arrays, EntityTypes.VILLAGER, profession, world, names, shadows);
 				}
 			});
 			TradeListingUtils.ADDITIONAL_TRADE_LISTINGS.forEach(tradeListing ->
@@ -145,7 +146,7 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 	 * @param level	the client level (passed in so that this common class never links client-only classes).
 	 */
 	public LivingEntity getRenderVillager(Level level) {
-		if (this.entityType != EntityType.VILLAGER || this.profession == null) {
+		if (this.entityType != EntityTypes.VILLAGER || this.profession == null) {
 			return LAZY_RENDER_TRADERS.computeIfAbsent(this.entityType, entityType1 -> new Int2ObjectOpenHashMap<>())
 					.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
 						Entity trader = this.entityType.create(level, EntitySpawnReason.LOAD);
@@ -157,7 +158,7 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		}
 		return LAZY_RENDER_VILLAGERS.computeIfAbsent(this.profession, profession1 -> new Int2ObjectOpenHashMap<>())
 				.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
-					Villager villager = EntityType.VILLAGER.create(level, EntitySpawnReason.LOAD);
+					Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.LOAD);
 					assert villager != null;
 					villager.setNoAi(true);
 					villager.setVillagerData(new VillagerData(

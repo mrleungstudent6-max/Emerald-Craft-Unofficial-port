@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.crafting.Recipe;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.api.continuous_miner.ContinuousMinerCustomLoot;
@@ -171,27 +172,27 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 			return List.of(new ItemStack(Items.STRUCTURE_VOID));
 		}
 		Identifier rl;
-		if (blockState.is(BlockTags.OAK_LOGS)) {
+		if (blockState.is(BlockItemTags.OAK_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/oak_logs");
-		} else if (blockState.is(BlockTags.SPRUCE_LOGS)) {
+		} else if (blockState.is(BlockItemTags.SPRUCE_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/spruce_logs");
-		} else if (blockState.is(BlockTags.BIRCH_LOGS)) {
+		} else if (blockState.is(BlockItemTags.BIRCH_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/birch_logs");
 		} else if (blockState.is(BlockTags.JUNGLE_LOGS)) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/jungle_logs");
-		} else if (blockState.is(BlockTags.ACACIA_LOGS)) {
+		} else if (blockState.is(BlockItemTags.ACACIA_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/acacia_logs");
-		} else if (blockState.is(BlockTags.DARK_OAK_LOGS)) {
+		} else if (blockState.is(BlockItemTags.DARK_OAK_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/dark_oak_logs");
-		} else if (blockState.is(BlockTags.MANGROVE_LOGS)) {
+		} else if (blockState.is(BlockItemTags.MANGROVE_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/mangrove_logs");
 		} else if (blockState.is(BlockTags.BAMBOO_BLOCKS)) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/bamboo_blocks");
-		} else if (blockState.is(BlockTags.CHERRY_LOGS)) {
+		} else if (blockState.is(BlockItemTags.CHERRY_LOGS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/cherry_logs");
-		} else if (blockState.is(BlockTags.CRIMSON_STEMS)) {
+		} else if (blockState.is(BlockItemTags.CRIMSON_STEMS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/crimson_stems");
-		} else if (blockState.is(BlockTags.WARPED_STEMS)) {
+		} else if (blockState.is(BlockItemTags.WARPED_STEMS.block())) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/warped_stems");
 		} else if (blockState.is(Blocks.CRIMSON_NYLIUM)) {
 			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/nylium/crimson_nylium");

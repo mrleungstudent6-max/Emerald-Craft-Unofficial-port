@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "emeraldcraft:block/purpuraceus_sign"
+    "facing=east": {
+      "model": "emeraldcraft:block/purpuraceus_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "emeraldcraft:block/purpuraceus_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "emeraldcraft:block/purpuraceus_wall_sign"
+    },
+    "facing=west": {
+      "model": "emeraldcraft:block/purpuraceus_wall_sign",
+      "y": 90
     }
   }
 }

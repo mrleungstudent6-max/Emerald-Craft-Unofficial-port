@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.world.structures.entrenchment;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
@@ -1183,7 +1184,7 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(2, 1, 6);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedZombifiedPiglin = true;
-					ZombifiedPiglin mob = Objects.requireNonNull(EntityType.ZOMBIFIED_PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
+					ZombifiedPiglin mob = Objects.requireNonNull(EntityTypes.ZOMBIFIED_PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
@@ -1198,7 +1199,7 @@ public class EntrenchmentPieces {
 					if(level.getRandom().nextInt(64) == 0) {
 						mob = Objects.requireNonNull(ECEntities.PIGLIN_CUTEY.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					} else {
-						mob = Objects.requireNonNull(EntityType.PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
+						mob = Objects.requireNonNull(EntityTypes.PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					}
 					mob.setPersistenceRequired();
 					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
@@ -1210,7 +1211,7 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(9, 1, 3);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedPiglinBrute = true;
-					PiglinBrute mob = Objects.requireNonNull(EntityType.PIGLIN_BRUTE.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
+					PiglinBrute mob = Objects.requireNonNull(EntityTypes.PIGLIN_BRUTE.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
@@ -1221,7 +1222,7 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(9, 1, 2);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedPig = true;
-					Pig mob = Objects.requireNonNull(EntityType.PIG.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
+					Pig mob = Objects.requireNonNull(EntityTypes.PIG.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);

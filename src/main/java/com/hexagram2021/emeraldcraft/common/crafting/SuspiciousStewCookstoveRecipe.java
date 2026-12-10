@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import java.util.List;
@@ -33,7 +34,7 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	private static final Ingredient BROWN_MUSHROOM = Ingredient.of(Items.BROWN_MUSHROOM);
 	private static final Ingredient RED_MUSHROOM = Ingredient.of(Items.RED_MUSHROOM);
 	// Ingredients hold tags as holder sets since 1.21.2, which do not exist yet when this class is initialized.
-	private static final Predicate<ItemStack> SMALL_FLOWERS = itemStack -> itemStack.is(ItemTags.SMALL_FLOWERS);
+	private static final Predicate<ItemStack> SMALL_FLOWERS = itemStack -> itemStack.is(BlockItemTags.SMALL_FLOWERS.item());
 
 	@Override
 	public boolean matches(ContainerRecipeInput input, Level level) {
@@ -138,7 +139,7 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 
 	@Override
 	public PlacementInfo placementInfo() {
-		return BuiltInRegistries.ITEM.get(ItemTags.SMALL_FLOWERS)
+		return BuiltInRegistries.ITEM.get(BlockItemTags.SMALL_FLOWERS.item())
 				.map(flowers -> PlacementInfo.create(List.of(BROWN_MUSHROOM, RED_MUSHROOM, Ingredient.of(flowers))))
 				.orElse(PlacementInfo.NOT_PLACEABLE);
 	}

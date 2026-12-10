@@ -95,7 +95,7 @@ public class ECBoatItem extends Item {
 			Vec3 vec3 = hitResult.getLocation();
 			boat.setInitialPos(vec3.x, vec3.y, vec3.z);
 			if (level instanceof ServerLevel serverLevel) {
-				EntityType.<AbstractBoat>createDefaultStackConfig(serverLevel, itemStack, player).accept(boat);
+				EntityType.<AbstractBoat>createDefaultStackConfig(serverLevel, itemStack, player).apply(boat);
 			}
 		}
 

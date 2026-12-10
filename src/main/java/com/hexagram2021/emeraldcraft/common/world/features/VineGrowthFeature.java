@@ -71,7 +71,7 @@ public class VineGrowthFeature extends Feature<VineGrowthConfiguration> {
 				}
 
 				level.setBlock(pos, placement, Block.UPDATE_ALL);
-				level.getChunk(pos).markPosForPostprocessing(pos);
+				level.getChunk(pos).markPosForPostProcessing(pos);
 
 				return true;
 			}

@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity.behavior;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.world.village.Villages;
@@ -32,7 +33,7 @@ public class WorkAtPoiMixin {
 		if(Villages.ASTROLOGIST.equals(professionID)) {
 			if(villagerWithProfession.getRandom().nextInt(4) == 0) {
 				List<ServerPlayer> players = level.getPlayers(player -> villagerWithProfession.distanceToSqr(player) < 1024.0D && player.hasEffect(MobEffects.HERO_OF_THE_VILLAGE));
-				List<? extends Villager> villagers = level.getEntities(EntityType.VILLAGER, entity -> villagerWithProfession.distanceToSqr(entity) < 1024.0D);
+				List<? extends Villager> villagers = level.getEntities(EntityTypes.VILLAGER, entity -> villagerWithProfession.distanceToSqr(entity) < 1024.0D);
 				for (ServerPlayer player : players) {
 					player.heal(1.0F);
 				}

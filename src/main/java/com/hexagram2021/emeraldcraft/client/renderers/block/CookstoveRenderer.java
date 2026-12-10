@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.renderers.block;
 
+import net.minecraft.util.LightCoordsUtil;
 import com.hexagram2021.emeraldcraft.client.models.CookstoveDisplayModel;
 import com.hexagram2021.emeraldcraft.client.renderers.state.CookstoveRenderState;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
@@ -9,7 +10,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -56,7 +56,7 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 		BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTick, cameraPos, crumblingOverlay);
 		Level level = blockEntity.getLevel();
 		state.animateTick = blockEntity.animateTick;
-		state.lightAbove = level == null ? state.lightCoords : LevelRenderer.getLightCoords(level, blockEntity.getBlockPos().above());
+		state.lightAbove = level == null ? state.lightCoords : LightCoordsUtil.getLightCoords(level, blockEntity.getBlockPos().above());
 		state.display = blockEntity.getDisplay();
 		state.displayItems.clear();
 		state.displayBlock = null;

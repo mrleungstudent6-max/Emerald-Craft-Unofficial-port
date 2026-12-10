@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "emeraldcraft:block/ginkgo_sign",
+    "particle": "emeraldcraft:block/ginkgo_planks"
+  }
+}

@@ -120,8 +120,8 @@ public class ECTrades {
 
 	public static final Int2ObjectMap<ItemListing[]> NETHER_LAMBMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
-					new ItemsForDebris(Items.WHITE_WOOL, 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
-					new ItemsForDebris(Items.BLACK_WOOL, 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.WOOL.white(), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
+					new ItemsForDebris(Items.WOOL.black(), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY),
 					new DebrisForItems(Items.MUTTON, 33, COMMON_ITEMS_SUPPLY, XP_LEVEL_1_BUY)

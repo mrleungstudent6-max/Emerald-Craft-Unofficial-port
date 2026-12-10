@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.api.tradable.ITradableDataFactory;
 import com.hexagram2021.emeraldcraft.client.screens.*;
 import com.hexagram2021.emeraldcraft.common.CommonProxy;
@@ -8,7 +9,6 @@ import com.hexagram2021.emeraldcraft.common.register.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.villager.VillagerData;
@@ -41,7 +41,6 @@ public class ClientProxy extends CommonProxy {
 	public static void setup(final FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			registerContainersAndScreens();
-			registerWoodTypes();
 			registerTradableMobDataFactories();
 		});
 	}
@@ -57,22 +56,16 @@ public class ClientProxy extends CommonProxy {
 		MenuScreens.register(ECContainerTypes.PIGLIN_CUTEY_MERCHANT_MENU.get(), PiglinCuteyMerchantScreen::new);
 	}
 
-	private static void registerWoodTypes() {
-		Sheets.addWoodType(ECWoodType.GINKGO);
-		Sheets.addWoodType(ECWoodType.PALM);
-		Sheets.addWoodType(ECWoodType.PEACH);
-		Sheets.addWoodType(ECWoodType.PURPURACEUS);
-	}
 
 	private static void registerTradableMobDataFactories() {
 		ITradableDataFactory.registerDataFactory(
-				EntityType.VILLAGER, (villager, profession, level) -> {
+				EntityTypes.VILLAGER, (villager, profession, level) -> {
 					villager.setNoAi(true);
 					villager.setVillagerData(new VillagerData(villager.registryAccess().getOrThrow(VillagerType.PLAINS), net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.wrapAsHolder(Objects.requireNonNull(profession)), level));
 				}
 		);
 		ITradableDataFactory.registerDataFactory(
-				EntityType.WANDERING_TRADER, (wanderingTrader, profession, level) -> wanderingTrader.setNoAi(true)
+				EntityTypes.WANDERING_TRADER, (wanderingTrader, profession, level) -> wanderingTrader.setNoAi(true)
 		);
 		ITradableDataFactory.registerDataFactory(
 				ECEntities.PIGLIN_CUTEY, (piglinCutey, profession, level) -> {

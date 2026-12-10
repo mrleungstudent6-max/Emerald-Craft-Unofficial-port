@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.Convertible;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +33,7 @@ public class ZombieEntityMixin {
 				int i = convertible.emeraldcraft$getConversionProgress();
 				convertible.emeraldcraft$decreaseConversionRemainTime(i);
 				if (convertible.emeraldcraft$getConversionRemainTime() <= 0 &&
-						ForgeEventFactory.canLivingConvert(zombifiedPiglin, EntityType.PIGLIN, convertible::emeraldcraft$setConversionRemainTime)) {
+						ForgeEventFactory.canLivingConvert(zombifiedPiglin, EntityTypes.PIGLIN, convertible::emeraldcraft$setConversionRemainTime)) {
 					convertible.emeraldcraft$finishConversion((ServerLevel) zombifiedPiglin.level());
 				}
 			}

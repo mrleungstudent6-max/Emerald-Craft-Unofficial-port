@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.blocks.nylium.PurpuraceusNyliumBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.CabbageBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.ChiliBlock;
@@ -20,7 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ColorRGBA;
-import net.minecraft.util.Tuple;
+import com.hexagram2021.emeraldcraft.common.util.Tuple;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
@@ -994,7 +995,7 @@ public final class ECBlocks {
 
 		public static final Supplier<BlockBehaviour.Properties> LEAVES_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()
-						.isValidSpawn((blockState, level, pos, entityType) -> entityType == EntityType.OCELOT || entityType == EntityType.PARROT)
+						.isValidSpawn((blockState, level, pos, entityType) -> entityType == EntityTypes.OCELOT || entityType == EntityTypes.PARROT)
 						.isSuffocating((blockState, level, pos) -> false)
 						.isViewBlocking((blockState, level, pos) -> false)
 						.isRedstoneConductor((blockState, level, pos) -> false)

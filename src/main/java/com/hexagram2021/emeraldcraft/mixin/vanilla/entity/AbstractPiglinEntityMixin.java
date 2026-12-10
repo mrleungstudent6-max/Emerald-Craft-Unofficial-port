@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.UUIDUtil;
@@ -57,7 +58,7 @@ public class AbstractPiglinEntityMixin extends Monster implements PlayerHealable
 
 	@Override
 	public boolean canAttack(LivingEntity livingEntity) {
-		if(this.emeraldcraft$isPlayerHealed() && livingEntity.getType() == EntityType.PLAYER && this.emeraldcraft$getHealedPlayer().equals(livingEntity.getUUID())) {
+		if(this.emeraldcraft$isPlayerHealed() && livingEntity.getType() == EntityTypes.PLAYER && this.emeraldcraft$getHealedPlayer().equals(livingEntity.getUUID())) {
 			return false;
 		}
 		return super.canAttack(livingEntity);

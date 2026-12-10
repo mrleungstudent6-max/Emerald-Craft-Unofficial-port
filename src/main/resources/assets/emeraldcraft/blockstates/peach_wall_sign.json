@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "emeraldcraft:block/peach_sign"
+    "facing=east": {
+      "model": "emeraldcraft:block/peach_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "emeraldcraft:block/peach_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "emeraldcraft:block/peach_wall_sign"
+    },
+    "facing=west": {
+      "model": "emeraldcraft:block/peach_wall_sign",
+      "y": 90
     }
   }
 }

@@ -1,12 +1,13 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
+import net.minecraft.locale.Language;
+import net.minecraft.tags.BlockItemTags;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
@@ -86,14 +87,14 @@ public interface RegistryChecker {
 				ECLogger.warn("[Registry Check] No BlockItem registered for block %s.".formatted(id));
 			}
 			//vanilla tags
-			tagCheckSuffix(id, block, blockItem, "_slab", BlockTags.SLABS, ItemTags.SLABS);
-			tagCheckSuffix(id, block, blockItem, "_stairs", BlockTags.STAIRS, ItemTags.STAIRS);
+			tagCheckSuffix(id, block, blockItem, "_slab", BlockTags.SLABS, BlockItemTags.SLABS.item());
+			tagCheckSuffix(id, block, blockItem, "_stairs", BlockTags.STAIRS, BlockItemTags.STAIRS.item());
 			tagCheckSuffix(id, block, blockItem, "_wall", BlockTags.WALLS, ItemTags.WALLS);
 			tagCheckSuffix(id, block, blockItem, "_planks", BlockTags.PLANKS, ItemTags.PLANKS);
-			tagCheckSuffix(id, block, blockItem, "_button", BlockTags.BUTTONS, ItemTags.BUTTONS);
-			tagCheckSuffix(id, block, blockItem, "_door", BlockTags.DOORS, ItemTags.DOORS);
-			tagCheckSuffix(id, block, blockItem, "_trapdoor", BlockTags.TRAPDOORS, ItemTags.TRAPDOORS);
-			tagCheckSuffix(id, block, blockItem, "_fence", BlockTags.FENCES, ItemTags.FENCES);
+			tagCheckSuffix(id, block, blockItem, "_button", BlockTags.BUTTONS, BlockItemTags.BUTTONS.item());
+			tagCheckSuffix(id, block, blockItem, "_door", BlockTags.DOORS, BlockItemTags.DOORS.item());
+			tagCheckSuffix(id, block, blockItem, "_trapdoor", BlockTags.TRAPDOORS, BlockItemTags.TRAPDOORS.item());
+			tagCheckSuffix(id, block, blockItem, "_fence", BlockTags.FENCES, BlockItemTags.FENCES.item());
 			tagCheckSuffix(id, block, blockItem, "_fence_gate", BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
 			tagCheckSuffix(id, block, "_pressure_plates", BlockTags.PRESSURE_PLATES);
 			tagCheckSuffix(id, block, blockItem, "_leaves", BlockTags.LEAVES, ItemTags.LEAVES);
@@ -106,7 +107,7 @@ public interface RegistryChecker {
 			);
 			tagCheckSuffix(id, block, blockItem, "_bed", BlockTags.BEDS, ItemTags.BEDS);
 			tagCheckPrefix(id, block, "potted_", BlockTags.FLOWER_POTS).ifFailed(
-					() -> tagCheckSuffix(id, block, blockItem, "_sapling", BlockTags.SAPLINGS, ItemTags.SAPLINGS)
+					() -> tagCheckSuffix(id, block, blockItem, "_sapling", BlockItemTags.SAPLINGS.block(), ItemTags.SAPLINGS)
 			);
 			tagCheckSuffix(id, block, blockItem, "_rail", BlockTags.RAILS, ItemTags.RAILS);
 			tagCheckSuffix(id, block, "_cauldron", BlockTags.CAULDRONS);
@@ -168,9 +169,9 @@ public interface RegistryChecker {
 	}
 
 	List<Pair<Item, Item>> EXTRA_RELATIONS = Util.make(Lists.newArrayList(), list -> list.addAll(ImmutableList.of(
-			Pair.of(Items.COPPER_BLOCK, Items.EXPOSED_COPPER),
-			Pair.of(Items.EXPOSED_COPPER, Items.WEATHERED_COPPER),
-			Pair.of(Items.WEATHERED_COPPER, Items.OXIDIZED_COPPER)
+			Pair.of(Items.COPPER_BLOCK.weathering().unaffected(), Items.COPPER_BLOCK.weathering().exposed()),
+			Pair.of(Items.COPPER_BLOCK.weathering().exposed(), Items.COPPER_BLOCK.weathering().weathered()),
+			Pair.of(Items.COPPER_BLOCK.weathering().weathered(), Items.COPPER_BLOCK.weathering().oxidized())
 	)));
 
 	/**
@@ -312,19 +313,19 @@ public interface RegistryChecker {
 	static void i18nCheck() {
 		ForgeRegistries.BLOCKS.forEach(block -> {
 			Identifier id = getRegistryName(block);
-			if(!I18n.exists(block.getDescriptionId())) {
+			if(!Language.getInstance().has(block.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for block %s.".formatted(id));
 			}
 		});
 		ForgeRegistries.ITEMS.forEach(item -> {
 			Identifier id = getRegistryName(item);
-			if(!I18n.exists(item.getDescriptionId())) {
+			if(!Language.getInstance().has(item.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for item %s.".formatted(id));
 			}
 		});
 		ForgeRegistries.ENTITY_TYPES.forEach(entityType -> {
 			Identifier id = getRegistryName(entityType);
-			if(!I18n.exists(entityType.getDescriptionId())) {
+			if(!Language.getInstance().has(entityType.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for entity type %s.".formatted(id));
 			}
 		});
@@ -334,7 +335,7 @@ public interface RegistryChecker {
 			if(weighedSoundEvents != null &&
 					weighedSoundEvents.getSubtitle() instanceof MutableComponent translatableComponent &&
 					translatableComponent.getContents() instanceof TranslatableContents translatableContents &&
-					!I18n.exists(translatableContents.getKey())) {
+					!Language.getInstance().has(translatableContents.getKey())) {
 				ECLogger.warn("[I18n Check] Missing I18n for subtitle of sound %s.".formatted(id));
 			}
 		});

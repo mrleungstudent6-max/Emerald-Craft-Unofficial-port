@@ -111,10 +111,10 @@ public class CookstoveBlock extends BaseEntityBlock {
 				return InteractionResult.SUCCESS;
 			}
 
-			Vec3 diff = blockHitResult.getLocation().subtract(blockPos.getCenter()).multiply(1.0D, 0.0D, 1.0D);
+			Vec3 diff = blockHitResult.getLocation().subtract(Vec3.atCenterOf(blockPos)).multiply(1.0D, 0.0D, 1.0D);
 			int index;
 
-			if(blockHitResult.getLocation().y() < blockPos.getCenter().y() - 0.2D) {
+			if(blockHitResult.getLocation().y() < Vec3.atCenterOf(blockPos).y() - 0.2D) {
 				if(blockHitResult.getDirection().equals(blockState.getValue(FACING))) {
 					index = CookstoveBlockEntity.ADD_FUEL_INDEX;
 				} else {

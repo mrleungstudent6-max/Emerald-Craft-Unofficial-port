@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "emeraldcraft:block/peach_sign",
+    "particle": "emeraldcraft:block/peach_planks"
+  }
+}

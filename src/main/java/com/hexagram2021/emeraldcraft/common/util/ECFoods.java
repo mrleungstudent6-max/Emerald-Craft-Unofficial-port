@@ -1,6 +1,5 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
-import net.minecraft.util.Tuple;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;

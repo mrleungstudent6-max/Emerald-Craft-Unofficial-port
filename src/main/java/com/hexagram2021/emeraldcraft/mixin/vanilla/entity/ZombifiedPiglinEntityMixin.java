@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.UUIDUtil;
@@ -105,9 +106,9 @@ public class ZombifiedPiglinEntityMixin implements Convertible {
 		ZombifiedPiglin current = (ZombifiedPiglin)(Object)this;
 		AbstractPiglin piglin;
 		if(current.getRandom().nextInt(ECCommonConfig.ZOMBIFIED_PIGLIN_CONVERT_TO_PIGLIN_BRUTE_POSSIBILITY_INV.get()) == 0) {
-			piglin = current.convertTo(EntityType.PIGLIN_BRUTE, ConversionParams.single(current, true, true), converted -> { });
+			piglin = current.convertTo(EntityTypes.PIGLIN_BRUTE, ConversionParams.single(current, true, true), converted -> { });
 		} else {
-			piglin = current.convertTo(EntityType.PIGLIN, ConversionParams.single(current, true, true), converted -> { });
+			piglin = current.convertTo(EntityTypes.PIGLIN, ConversionParams.single(current, true, true), converted -> { });
 		}
 		if(piglin == null) {
 			return;

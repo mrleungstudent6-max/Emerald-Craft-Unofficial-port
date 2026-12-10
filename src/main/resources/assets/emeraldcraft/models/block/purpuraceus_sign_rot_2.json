@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_2",
+  "textures": {
+    "all": "emeraldcraft:block/purpuraceus_sign",
+    "particle": "emeraldcraft:block/purpuraceus_planks"
+  }
+}
