@@ -128,3 +128,8 @@ tasks.register('printCompileClasspath') {
         file("$buildDir/ap-classpath.txt").text = configurations.annotationProcessor.files.join(':')
     }
 }
+
+// The jar that bundles MixinExtras (jar-in-jar) is the one to distribute; the plain jar gets the "slim" classifier.
+tasks.named('jar', Jar).configure { archiveClassifier = 'slim' }
+tasks.named('jarJar').configure { archiveClassifier = '' }
+tasks.named('assemble').configure { dependsOn 'jarJar' }
