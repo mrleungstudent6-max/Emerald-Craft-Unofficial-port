@@ -41,6 +41,7 @@ public final class ECSmokeTests {
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_items"), ECSmokeTests::items);
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_entities"), ECSmokeTests::entities);
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_features"), ECSmokeTests::features);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_trades"), ECSmokeTests::trades);
 	}
 
 	private static final BlockPos POS = new BlockPos(1, 1, 1);
@@ -145,6 +146,58 @@ public final class ECSmokeTests {
 				failures.add(id + ": " + t);
 			}
 		});
+		finish(helper, failures);
+	}
+
+	/**
+	 * Villager and wandering trader offers are data-driven since 26.1, the mod's code-driven offers are appended by mixins.
+	 */
+	@GameTest(maxTicks = 400)
+	public static void trades(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		for(net.minecraft.world.entity.npc.villager.VillagerProfession profession : net.minecraftforge.registries.ForgeRegistries.VILLAGER_PROFESSIONS) {
+			Identifier id = net.minecraftforge.registries.ForgeRegistries.VILLAGER_PROFESSIONS.getKey(profession);
+			if(id == null || !id.getNamespace().equals(MODID)) {
+				continue;
+			}
+			try {
+				net.minecraft.world.entity.npc.villager.Villager villager = EntityType.VILLAGER.spawn(level, helper.absolutePos(POS), EntitySpawnReason.COMMAND);
+				if(villager == null) {
+					failures.add(id + ": villager could not be spawned");
+					continue;
+				}
+				villager.setVillagerData(villager.getVillagerData().withProfession(
+						net.minecraftforge.registries.ForgeRegistries.VILLAGER_PROFESSIONS.getHolder(profession).orElseThrow()
+				).withLevel(1));
+				if(villager.getOffers().isEmpty()) {
+					failures.add(id + ": no offers");
+				}
+				villager.discard();
+			} catch(Throwable t) {
+				failures.add(id + ": " + t);
+			}
+		}
+		for(EntityType<? extends net.minecraft.world.entity.npc.villager.AbstractVillager> type : List.of(
+				EntityType.WANDERING_TRADER,
+				com.hexagram2021.emeraldcraft.common.register.ECEntities.PIGLIN_CUTEY,
+				com.hexagram2021.emeraldcraft.common.register.ECEntities.NETHER_PIGMAN,
+				com.hexagram2021.emeraldcraft.common.register.ECEntities.NETHER_LAMBMAN
+		)) {
+			try {
+				net.minecraft.world.entity.npc.villager.AbstractVillager trader = type.spawn(level, helper.absolutePos(POS), EntitySpawnReason.COMMAND);
+				if(trader == null) {
+					failures.add(type + ": could not be spawned");
+				} else {
+					if(trader.getOffers().isEmpty()) {
+						failures.add(type + ": no offers");
+					}
+					trader.discard();
+				}
+			} catch(Throwable t) {
+				failures.add(type + ": " + t);
+			}
+		}
 		finish(helper, failures);
 	}
 
