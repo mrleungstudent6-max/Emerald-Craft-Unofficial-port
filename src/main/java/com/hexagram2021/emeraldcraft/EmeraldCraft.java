@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.OnDatapackSyncEvent;
-import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.*;
@@ -117,7 +117,7 @@ public class EmeraldCraft {
 	public EmeraldCraft(FMLJavaModLoadingContext context) {
 		ForgeMod.enableMilkFluid();
 		BusGroup bus = context.getModBusGroup();
-		TagsUpdatedEvent.BUS.addListener(this::tagsUpdated);
+		ServerAboutToStartEvent.BUS.addListener(this::serverAboutToStart);
 		ServerStartedEvent.BUS.addListener(this::serverStarted);
 		OnDatapackSyncEvent.BUS.addListener(this::datapackSync);
 		DeferredWorkQueue queue = DeferredWorkQueue.lookup(Optional.of(ModLoadingStage.CONSTRUCT)).orElseThrow();
@@ -205,13 +205,12 @@ public class EmeraldCraft {
 		}
 	}
 
-	public void tagsUpdated(TagsUpdatedEvent event) {
-		if(event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
-			return;
-		}
-
-		ECStructures.init(event.getRegistryAccess());
-		Villages.addAllStructuresToPool(event.getRegistryAccess());
+	// Forge no longer fires TagsUpdatedEvent for server data loads (the hook in RecipeManager is commented out),
+	// so append our structures here: this runs after the server registries are loaded but before the levels
+	// (and their ChunkGeneratorStructureState, which caches the structure sets) are created.
+	public void serverAboutToStart(ServerAboutToStartEvent event) {
+		ECStructures.init(event.getServer().registryAccess());
+		Villages.addAllStructuresToPool(event.getServer().registryAccess());
 	}
 
 	public void serverStarted(ServerStartedEvent event) {
