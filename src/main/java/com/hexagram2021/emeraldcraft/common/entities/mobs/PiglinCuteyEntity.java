@@ -181,10 +181,11 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 		ItemStack itemstack = player.getItemInHand(hand);
 		if (!itemstack.is(ECItems.PIGLIN_CUTEY_SPAWN_EGG.asItem()) && this.isAlive() && !this.isTrading() && !this.isBaby()) {
 			//TODO: player.awardStat
-			if (this.getOffers().isEmpty()) {
-				return InteractionResult.SUCCESS;
-			}
+			// Offers can only be read on the server.
 			if (!this.level().isClientSide()) {
+				if (this.getOffers().isEmpty()) {
+					return InteractionResult.SUCCESS;
+				}
 				this.startTrading(player);
 			}
 			return InteractionResult.SUCCESS;
@@ -313,8 +314,11 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	private void resetSpecialPrices() {
-		for(MerchantOffer merchantoffer : this.getOffers()) {
-			merchantoffer.resetSpecialPriceDiff();
+		// Offers only exist on the server (26.4 also calls die/stopTrading on the client).
+		if(!this.level().isClientSide()) {
+			for(MerchantOffer merchantoffer : this.getOffers()) {
+				merchantoffer.resetSpecialPriceDiff();
+			}
 		}
 	}
 

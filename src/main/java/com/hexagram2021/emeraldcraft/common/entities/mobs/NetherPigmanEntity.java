@@ -100,10 +100,11 @@ public class NetherPigmanEntity extends AbstractVillager {
 			//	player.awardStat(Stats.TALKED_TO_VILLAGER);
 			//}
 
-			if (this.getOffers().isEmpty()) {
-				return InteractionResult.SUCCESS;
-			}
+			// Offers can only be read on the server.
 			if (!this.level().isClientSide()) {
+				if (this.getOffers().isEmpty()) {
+					return InteractionResult.SUCCESS;
+				}
 				this.setTradingPlayer(player);
 				this.openTradingScreen(player, this.getDisplayName(), 1);
 			}

@@ -31,6 +31,7 @@
   "minVersion": "0.8",
   "client": [
     "vanilla.client.BlockEntityRenderersMixin",
+    "vanilla.client.EntityRenderDispatcherMixin",
     "vanilla.client.EntityRenderersMixin",
     "vanilla.client.MenuScreensMixin",
     "vanilla.entity.LocalPlayerMixin",

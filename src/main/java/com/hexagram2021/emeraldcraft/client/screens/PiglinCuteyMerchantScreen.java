@@ -94,14 +94,14 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			Component component = this.title.copy().append(LEVEL_SEPARATOR).append(Component.translatable("merchant.level." + level));
 			int fontWidth = this.font.width(component);
 			int k = 49 + this.imageWidth / 2 - fontWidth / 2;
-			transform.text(this.font, component, k, 6, 0x404040, false);
+			transform.text(this.font, component, k, 6, 0xFF404040, false);
 		} else {
-			transform.text(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 0x404040, false);
+			transform.text(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 0xFF404040, false);
 		}
 
-		transform.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+		transform.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
 		int l = this.font.width(TRADES_LABEL);
-		transform.text(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 0x404040, false);
+		transform.text(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 0xFF404040, false);
 	}
 
 	@Override
