@@ -19,7 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -168,46 +168,46 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 		if(random.nextDouble() > p) {
 			return List.of(new ItemStack(Items.STRUCTURE_VOID));
 		}
-		ResourceLocation rl;
+		Identifier rl;
 		if (blockState.is(BlockTags.OAK_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/oak_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/oak_logs");
 		} else if (blockState.is(BlockTags.SPRUCE_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/spruce_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/spruce_logs");
 		} else if (blockState.is(BlockTags.BIRCH_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/birch_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/birch_logs");
 		} else if (blockState.is(BlockTags.JUNGLE_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/jungle_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/jungle_logs");
 		} else if (blockState.is(BlockTags.ACACIA_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/acacia_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/acacia_logs");
 		} else if (blockState.is(BlockTags.DARK_OAK_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/dark_oak_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/dark_oak_logs");
 		} else if (blockState.is(BlockTags.MANGROVE_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/mangrove_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/mangrove_logs");
 		} else if (blockState.is(BlockTags.BAMBOO_BLOCKS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/bamboo_blocks");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/bamboo_blocks");
 		} else if (blockState.is(BlockTags.CHERRY_LOGS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/cherry_logs");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/cherry_logs");
 		} else if (blockState.is(BlockTags.CRIMSON_STEMS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/crimson_stems");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/crimson_stems");
 		} else if (blockState.is(BlockTags.WARPED_STEMS)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/wood/warped_stems");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/wood/warped_stems");
 		} else if (blockState.is(Blocks.CRIMSON_NYLIUM)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/nylium/crimson_nylium");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/nylium/crimson_nylium");
 		} else if (blockState.is(Blocks.WARPED_NYLIUM)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/nylium/warped_nylium");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/nylium/warped_nylium");
 		} else if (blockState.is(BlockTags.BASE_STONE_NETHER) || blockState.is(Blocks.SOUL_SAND) || blockState.is(Blocks.SOUL_SOIL)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/ores/nether");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/ores/nether");
 		} else if (blockState.is(BlockTags.BASE_STONE_OVERWORLD) || blockState.is(Blocks.COBBLESTONE) || blockState.is(Blocks.COBBLED_DEEPSLATE)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/ores/overworld");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/ores/overworld");
 		} else if (blockState.is(Blocks.GRAVEL) || blockState.is(Blocks.MAGMA_BLOCK)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/ores/flint");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/ores/flint");
 		} else if (blockState.is(Blocks.OBSIDIAN) || blockState.is(Blocks.CRYING_OBSIDIAN) || blockState.is(Blocks.BEDROCK)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/ores/obsidian");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/ores/obsidian");
 		} else if (blockState.is(BlockTags.DIRT)) {
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/ores/dirt");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/ores/dirt");
 		} else if (blockState.is(Blocks.WATER) || blockState.is(Blocks.WATER_CAULDRON) || (blockState.hasProperty(BlockStateProperties.WATERLOGGED) && blockState.getValue(BlockStateProperties.WATERLOGGED))) {
 			//TODO: Different biomes product different fishes.
-			rl = ResourceLocation.fromNamespaceAndPath(MODID, "continuous_miner/fishing");
+			rl = Identifier.fromNamespaceAndPath(MODID, "continuous_miner/fishing");
 		} else {
 			rl = ContinuousMinerCustomLoot.getBlockLoot(blockState);
 			if(rl == null) {

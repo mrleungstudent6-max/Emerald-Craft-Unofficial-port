@@ -1,18 +1,18 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.MineralTableMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class MineralTableScreen extends AbstractContainerScreen<MineralTableMenu> {
-	private static final ResourceLocation BG_LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/container/mineral_table.png");
+	private static final Identifier BG_LOCATION = Identifier.fromNamespaceAndPath(MODID, "textures/gui/container/mineral_table.png");
 	private static final int[] BUBBLELENGTHS = new int[]{29, 24, 20, 16, 11, 6, 0};
 
 	public MineralTableScreen(MineralTableMenu menu, Inventory inventory, Component component) {

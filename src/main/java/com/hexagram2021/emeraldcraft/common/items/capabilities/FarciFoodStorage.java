@@ -10,7 +10,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -116,7 +116,7 @@ public class FarciFoodStorage implements IFoodStorage {
 	public static List<Item> readFillings(ListTag listTag) {
 		List<Item> fillingFoods = Lists.newArrayList();
 		for(Tag tag: listTag) {
-			ResourceLocation id = ResourceLocation.tryParse(tag.getAsString());
+			Identifier id = Identifier.tryParse(tag.getAsString());
 			Item item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
 			if(item != null && item != Items.AIR) {
 				fillingFoods.add(item);

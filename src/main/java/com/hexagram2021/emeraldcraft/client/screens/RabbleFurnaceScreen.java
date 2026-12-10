@@ -5,9 +5,9 @@ import com.hexagram2021.emeraldcraft.common.crafting.recipebook.RabbleFurnaceRec
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -16,7 +16,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 public class RabbleFurnaceScreen extends AbstractRecipeBookScreen<RabbleFurnaceMenu> {
-	private static final ResourceLocation BG_LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/container/rabble_furnace.png");
+	private static final Identifier BG_LOCATION = Identifier.fromNamespaceAndPath(MODID, "textures/gui/container/rabble_furnace.png");
 
 	public RabbleFurnaceScreen(RabbleFurnaceMenu menu, Inventory inventory, Component component) {
 		super(menu, new RabbleFurnaceRecipeBookComponent(menu), inventory, component);

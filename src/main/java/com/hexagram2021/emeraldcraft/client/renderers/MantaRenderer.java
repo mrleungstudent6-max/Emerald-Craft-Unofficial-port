@@ -6,7 +6,7 @@ import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -14,14 +14,14 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 public class MantaRenderer extends MobRenderer<MantaEntity, MantaRenderState, MantaModel> {
-	public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/manta/manta.png");
+	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/manta/manta.png");
 
 	public MantaRenderer(EntityRendererProvider.Context manager) {
 		super(manager, new MantaModel(manager.bakeLayer(MantaModel.LAYER_LOCATION)), 0.8F);
 	}
 
 	@Override
-	public ResourceLocation getTextureLocation(MantaRenderState state) { return TEXTURE; }
+	public Identifier getTextureLocation(MantaRenderState state) { return TEXTURE; }
 
 	@Override
 	public MantaRenderState createRenderState() {

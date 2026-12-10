@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.crafting.cache;
 
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TagsUpdatedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
@@ -37,7 +37,7 @@ public class CachedRecipeList<R extends Recipe<?>> {
 
 	private final Supplier<RecipeType<R>> type;
 	private final Class<R> recipeClass;
-	private Map<ResourceLocation, RecipeHolder<R>> recipes = Map.of();
+	private Map<Identifier, RecipeHolder<R>> recipes = Map.of();
 	private WeakReference<RecipeManager> cachedFrom = new WeakReference<>(null);
 	private int cachedAtReloadCount = INVALID_RELOAD_COUNT;
 
@@ -63,22 +63,22 @@ public class CachedRecipeList<R extends Recipe<?>> {
 		return this.getCache(level).values();
 	}
 
-	public Collection<ResourceLocation> getRecipeNames(Level level) {
+	public Collection<Identifier> getRecipeNames(Level level) {
 		return this.getCache(level).keySet();
 	}
 
 	@Nullable
-	public R getById(Level level, ResourceLocation name) {
+	public R getById(Level level, Identifier name) {
 		RecipeHolder<R> holder = this.getHolderById(level, name);
 		return holder == null ? null : holder.value();
 	}
 
 	@Nullable
-	public RecipeHolder<R> getHolderById(Level level, ResourceLocation name) {
+	public RecipeHolder<R> getHolderById(Level level, Identifier name) {
 		return this.getCache(level).get(name);
 	}
 
-	private synchronized Map<ResourceLocation, RecipeHolder<R>> getCache(Level level) {
+	private synchronized Map<Identifier, RecipeHolder<R>> getCache(Level level) {
 		if(!(level instanceof ServerLevel serverLevel)) {
 			return Map.of();
 		}
@@ -86,7 +86,7 @@ public class CachedRecipeList<R extends Recipe<?>> {
 		if(this.cachedAtReloadCount == reloadCount && this.cachedFrom.get() == manager) {
 			return this.recipes;
 		}
-		Map<ResourceLocation, RecipeHolder<R>> recipes = new LinkedHashMap<>();
+		Map<Identifier, RecipeHolder<R>> recipes = new LinkedHashMap<>();
 		for(RecipeHolder<?> holder: manager.getRecipes()) {
 			if(holder.value().getType() != this.type.get()) {
 				continue;

@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.Item;
@@ -29,7 +29,7 @@ public class ECBannerPatterns {
 
 	@SuppressWarnings("unused")
 	private static BannerEntry addBanner(String name, String hashName) {
-		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath(MODID, name));
 		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.location());
 		ECItems.ItemEntry<BannerPatternItem> item = ECItems.ItemEntry.register(name + "_banner_pattern", props -> new BannerPatternItem(
 				tag, props.stacksTo(1)

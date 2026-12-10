@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 
@@ -13,6 +13,6 @@ public class ECEntityTypeTags {
 	public static final TagKey<EntityType<?>> MAMMALS = create("mammals");
 
 	private static TagKey<EntityType<?>> create(String name) {
-		return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, name));
 	}
 }

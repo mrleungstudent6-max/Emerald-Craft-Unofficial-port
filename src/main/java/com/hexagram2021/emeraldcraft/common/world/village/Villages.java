@@ -12,12 +12,12 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,7 +27,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.event.village.WandererTradesEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -45,54 +45,54 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 import static com.hexagram2021.emeraldcraft.common.world.village.TradingConstants.*;
 
 public class Villages {
-	public static final ResourceLocation CARPENTER = ResourceLocation.fromNamespaceAndPath(MODID, "carpenter");
-	public static final ResourceLocation GLAZIER = ResourceLocation.fromNamespaceAndPath(MODID, "glazier");
-	public static final ResourceLocation MINER = ResourceLocation.fromNamespaceAndPath(MODID, "miner");
-	public static final ResourceLocation ASTROLOGIST = ResourceLocation.fromNamespaceAndPath(MODID, "astrologist");
-	public static final ResourceLocation GROWER = ResourceLocation.fromNamespaceAndPath(MODID, "grower");
-	public static final ResourceLocation BEEKEEPER = ResourceLocation.fromNamespaceAndPath(MODID, "beekeeper");
-	public static final ResourceLocation GEOLOGIST = ResourceLocation.fromNamespaceAndPath(MODID, "geologist");
-	public static final ResourceLocation ICER = ResourceLocation.fromNamespaceAndPath(MODID, "icer");
-	public static final ResourceLocation CHEMICAL_ENGINEER = ResourceLocation.fromNamespaceAndPath(MODID, "chemical_engineer");
-	public static final ResourceLocation PAPERHANGER = ResourceLocation.fromNamespaceAndPath(MODID, "paperhanger");
-	public static final ResourceLocation HUNTER = ResourceLocation.fromNamespaceAndPath(MODID, "hunter");
-	public static final ResourceLocation CHEF = ResourceLocation.fromNamespaceAndPath(MODID, "chef");
+	public static final Identifier CARPENTER = Identifier.fromNamespaceAndPath(MODID, "carpenter");
+	public static final Identifier GLAZIER = Identifier.fromNamespaceAndPath(MODID, "glazier");
+	public static final Identifier MINER = Identifier.fromNamespaceAndPath(MODID, "miner");
+	public static final Identifier ASTROLOGIST = Identifier.fromNamespaceAndPath(MODID, "astrologist");
+	public static final Identifier GROWER = Identifier.fromNamespaceAndPath(MODID, "grower");
+	public static final Identifier BEEKEEPER = Identifier.fromNamespaceAndPath(MODID, "beekeeper");
+	public static final Identifier GEOLOGIST = Identifier.fromNamespaceAndPath(MODID, "geologist");
+	public static final Identifier ICER = Identifier.fromNamespaceAndPath(MODID, "icer");
+	public static final Identifier CHEMICAL_ENGINEER = Identifier.fromNamespaceAndPath(MODID, "chemical_engineer");
+	public static final Identifier PAPERHANGER = Identifier.fromNamespaceAndPath(MODID, "paperhanger");
+	public static final Identifier HUNTER = Identifier.fromNamespaceAndPath(MODID, "hunter");
+	public static final Identifier CHEF = Identifier.fromNamespaceAndPath(MODID, "chef");
 
 	public static void setup() {
 		if(!(HeroGiftsTaskAccess.emeraldcraft$getGifts() instanceof HashMap)) {
 			HeroGiftsTaskAccess.emeraldcraft$setGifts(new HashMap<>(HeroGiftsTaskAccess.emeraldcraft$getGifts()));
 		}
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift")));
 	}
 
 	public static void addAllStructuresToPool(RegistryAccess registryAccess) {
-		addToPool(ResourceLocation.parse("village/plains/houses"), registryAccess, builder -> {
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/plains/houses/plains_beekeeper_1"), 4);
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/plains/houses/plains_carpenter_1"), 4);
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/plains/houses/plains_paperhanger_1"), 2);
+		addToPool(Identifier.parse("village/plains/houses"), registryAccess, builder -> {
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/plains/houses/plains_beekeeper_1"), 4);
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/plains/houses/plains_carpenter_1"), 4);
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/plains/houses/plains_paperhanger_1"), 2);
 		});
-		addToPool(ResourceLocation.parse("village/snowy/houses"), registryAccess, builder -> {
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/snowy/houses/snowy_astrologist_1"), 3);
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/snowy/houses/snowy_icer_1"), 4);
+		addToPool(Identifier.parse("village/snowy/houses"), registryAccess, builder -> {
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/snowy/houses/snowy_astrologist_1"), 3);
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/snowy/houses/snowy_icer_1"), 4);
 		});
-		addToPool(ResourceLocation.parse("village/savanna/houses"), registryAccess, builder -> {
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/savanna/houses/savanna_glazier_1"), 4);
-			builder.add(ResourceLocation.fromNamespaceAndPath(MODID, "village/savanna/houses/savanna_miner_1"), 3);
+		addToPool(Identifier.parse("village/savanna/houses"), registryAccess, builder -> {
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/savanna/houses/savanna_glazier_1"), 4);
+			builder.add(Identifier.fromNamespaceAndPath(MODID, "village/savanna/houses/savanna_miner_1"), 3);
 		});
 	}
 
-	private static void addToPool(ResourceLocation poolName, RegistryAccess registryAccess, Consumer<PoolBuilder> consumer) {
+	private static void addToPool(Identifier poolName, RegistryAccess registryAccess, Consumer<PoolBuilder> consumer) {
 		Registry<StructureTemplatePool> registry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
 		StructureTemplatePool structureTemplatePool = registry.getValue(poolName);
 		if(structureTemplatePool == null) {
@@ -118,7 +118,7 @@ public class Villages {
 			this.rawTemplates = rawTemplates;
 		}
 
-		public void add(ResourceLocation toAdd, int weight) {
+		public void add(Identifier toAdd, int weight) {
 			SinglePoolElement addedElement = SinglePoolElement.single(toAdd.toString()).apply(StructureTemplatePool.Projection.RIGID);
 			this.rawTemplates.add(Pair.of(addedElement, weight));
 			this.pool.emeraldcraft$getTemplates().add(addedElement);
@@ -212,7 +212,7 @@ public class Villages {
 			return new PoiType(ImmutableSet.copyOf(block), 1, 1);
 		}
 
-		private static VillagerProfession createProf(ResourceLocation name, Supplier<ResourceKey<PoiType>> poi, SoundEvent sound) {
+		private static VillagerProfession createProf(Identifier name, Supplier<ResourceKey<PoiType>> poi, SoundEvent sound) {
 			ResourceKey<PoiType> poiName = poi.get();
 			return new VillagerProfession(
 					name.toString(),
@@ -231,7 +231,7 @@ public class Villages {
 		public static void registerTrades(VillagerTradesEvent event) {
 			Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
-			ResourceLocation currentVillagerProfession = getRegistryName(event.getType());
+			Identifier currentVillagerProfession = getRegistryName(event.getType());
 			if(CARPENTER.equals(currentVillagerProfession)) {
 				trades.get(1).add(new ECTrades.EmeraldForItems(Items.STICK, 32, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_BUY));
 				trades.get(1).add(new ECTrades.EmeraldsForVillagerTypeItem(8, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_SELL,
@@ -424,10 +424,10 @@ public class Villages {
 				trades.get(5).add(new ECTrades.EmeraldForRandomItems(CHEF_LEVEL_5_MINCES.build(), 15, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.DumplingsForEmeralds(ECItems.COOKED_DUMPLING, 20, 30, 45, 15, 1, 9, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.DumplingsForEmeralds(ECItems.COOKED_DUMPLING, 45, 45, 15, 30, 1, 9, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
-			} else if(ResourceLocation.parse(VillagerProfession.FARMER.name()).equals(currentVillagerProfession)) {
+			} else if(Identifier.parse(VillagerProfession.FARMER.name()).equals(currentVillagerProfession)) {
 				trades.get(1).add(new ECTrades.ItemsForEmeralds(ECItems.CHILI_SEED, 1, 2, ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_1_SELL));
 				trades.get(2).add(new ECTrades.ItemsForEmeralds(ECItems.PEACH, 3, 1, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_2_SELL));
-			} else if(ResourceLocation.parse(VillagerProfession.CARTOGRAPHER.name()).equals(currentVillagerProfession)) {
+			} else if(Identifier.parse(VillagerProfession.CARTOGRAPHER.name()).equals(currentVillagerProfession)) {
 				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(12, 2, ECStructureTags.ON_SAR_EXPLORER_MAPS, "filled_map.shelter", ECMapDecorationTypes.holder(ECMapDecorationTypes.SHELTER), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(14, 2, ECStructureTags.ON_GEOCENTER_EXPLORER_MAPS, "filled_map.entrenchment", ECMapDecorationTypes.holder(ECMapDecorationTypes.ENTRENCHMENT), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 			}

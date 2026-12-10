@@ -2,9 +2,9 @@ package com.hexagram2021.emeraldcraft.api.camp;
 
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.register.ECStructures;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import javax.annotation.Nullable;
@@ -33,7 +33,7 @@ public enum CampTypes implements CampType {
 		}
 	});
 
-	private static final Map<String, ResourceLocation> CUSTOM_CAMP = new HashMap<>();
+	private static final Map<String, Identifier> CUSTOM_CAMP = new HashMap<>();
 
 	/**
 	 * API for custom camp.
@@ -45,7 +45,7 @@ public enum CampTypes implements CampType {
 	 * @param holder - The resource key of your camp structure.
 	*/
 	@SuppressWarnings("unused")
-	public static void addCustomCamp(CampType type, ResourceLocation structure, ResourceKey<Structure> holder) {
+	public static void addCustomCamp(CampType type, Identifier structure, ResourceKey<Structure> holder) {
 		CUSTOM_CAMP.put(type.toString(), structure);
 		ALL_CAMP_IDS.put(type.toString(), ALL_CAMPS.size());
 		ALL_CAMPS.add(type);
@@ -53,7 +53,7 @@ public enum CampTypes implements CampType {
 	}
 
 	@Nullable
-	public static ResourceLocation getCampWithType(CampType type) {
+	public static Identifier getCampWithType(CampType type) {
 		return CUSTOM_CAMP.get(type.toString());
 	}
 

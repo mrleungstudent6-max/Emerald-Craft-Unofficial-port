@@ -7,7 +7,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -16,14 +16,14 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 public class PurpleSpottedBigeyeRenderer extends MobRenderer<PurpleSpottedBigeyeEntity, LivingEntityRenderState, PurpleSpottedBigeyeModel> {
-	public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/fishes/purple_spotted_bigeye.png");
+	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/fishes/purple_spotted_bigeye.png");
 
 	public PurpleSpottedBigeyeRenderer(EntityRendererProvider.Context manager) {
 		super(manager, new PurpleSpottedBigeyeModel(manager.bakeLayer(PurpleSpottedBigeyeModel.LAYER_LOCATION)), 0.7F);
 	}
 
 	@Override
-	public ResourceLocation getTextureLocation(LivingEntityRenderState state) { return TEXTURE; }
+	public Identifier getTextureLocation(LivingEntityRenderState state) { return TEXTURE; }
 
 	@Override
 	public LivingEntityRenderState createRenderState() {

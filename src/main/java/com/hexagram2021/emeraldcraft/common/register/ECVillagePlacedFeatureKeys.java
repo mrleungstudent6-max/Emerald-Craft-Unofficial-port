@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -17,6 +17,6 @@ public class ECVillagePlacedFeatureKeys {
 	public static void init() {}
 
 	public static ResourceKey<PlacedFeature> createKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(MODID, name));
 	}
 }

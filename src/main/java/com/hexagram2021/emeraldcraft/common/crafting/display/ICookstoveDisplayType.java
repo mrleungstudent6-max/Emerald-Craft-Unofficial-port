@@ -8,15 +8,15 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Map;
 
 public interface ICookstoveDisplayType {
-	Map<ResourceLocation, ICookstoveDisplayType> COOKSTOVE_DISPLAY_TYPES = Maps.newHashMap();
-	Map<ICookstoveDisplayType, ResourceLocation> COOKSTOVE_DISPLAY_IDS = Maps.newIdentityHashMap();
+	Map<Identifier, ICookstoveDisplayType> COOKSTOVE_DISPLAY_TYPES = Maps.newHashMap();
+	Map<ICookstoveDisplayType, Identifier> COOKSTOVE_DISPLAY_IDS = Maps.newIdentityHashMap();
 
-	static void registerCookstoveDisplayType(ResourceLocation id, ICookstoveDisplayType cookstoveDisplayType) {
+	static void registerCookstoveDisplayType(Identifier id, ICookstoveDisplayType cookstoveDisplayType) {
 		COOKSTOVE_DISPLAY_TYPES.put(id, cookstoveDisplayType);
 		COOKSTOVE_DISPLAY_IDS.put(cookstoveDisplayType, id);
 	}
@@ -24,7 +24,7 @@ public interface ICookstoveDisplayType {
 	Codec<ICookstoveDisplayType> REGISTRY_CODEC = new Codec<>() {
 		@Override
 		public <R> DataResult<Pair<ICookstoveDisplayType, R>> decode(DynamicOps<R> ops, R input) {
-			return ResourceLocation.CODEC.decode(ops, input).flatMap(pair -> {
+			return Identifier.CODEC.decode(ops, input).flatMap(pair -> {
 				if (!COOKSTOVE_DISPLAY_TYPES.containsKey(pair.getFirst())) {
 					return DataResult.error(() -> "Unexpected cookstove display type: %s".formatted(pair.getFirst()));
 				}
@@ -33,7 +33,7 @@ public interface ICookstoveDisplayType {
 		}
 		@Override
 		public <R> DataResult<R> encode(ICookstoveDisplayType input, DynamicOps<R> ops, R prefix) {
-			ResourceLocation id = COOKSTOVE_DISPLAY_IDS.get(input);
+			Identifier id = COOKSTOVE_DISPLAY_IDS.get(input);
 			if (id == null) {
 				return DataResult.error(() -> "Unknown cookstove display type: %s".formatted(input));
 			}
@@ -45,10 +45,10 @@ public interface ICookstoveDisplayType {
 	MapCodec<? extends ICookstoveDisplay> codec();
 	StreamCodec<RegistryFriendlyByteBuf, ? extends ICookstoveDisplay> streamCodec();
 
-	static ResourceLocation getId(ICookstoveDisplayType type) {
+	static Identifier getId(ICookstoveDisplayType type) {
 		return COOKSTOVE_DISPLAY_IDS.get(type);
 	}
-	static ICookstoveDisplayType getType(ResourceLocation id) {
+	static ICookstoveDisplayType getType(Identifier id) {
 		return COOKSTOVE_DISPLAY_TYPES.get(id);
 	}
 }

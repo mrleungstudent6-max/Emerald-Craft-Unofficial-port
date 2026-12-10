@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,7 +19,7 @@ public class ECMapDecorationTypes {
 
 	@SuppressWarnings("SameParameterValue")
 	private static RegistryObject<MapDecorationType> register(String name, boolean showOnItemFrame, int mapColor, boolean explorationMapElement, boolean trackCount) {
-		return REGISTER.register(name, () -> new MapDecorationType(ResourceLocation.fromNamespaceAndPath(MODID, name), showOnItemFrame, mapColor, explorationMapElement, trackCount));
+		return REGISTER.register(name, () -> new MapDecorationType(Identifier.fromNamespaceAndPath(MODID, name), showOnItemFrame, mapColor, explorationMapElement, trackCount));
 	}
 
 	public static Holder<MapDecorationType> holder(RegistryObject<MapDecorationType> type) {

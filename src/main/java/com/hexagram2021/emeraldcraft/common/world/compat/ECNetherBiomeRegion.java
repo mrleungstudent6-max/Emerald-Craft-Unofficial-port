@@ -5,7 +5,7 @@ import com.hexagram2021.emeraldcraft.common.util.BiomeUtil;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class ECNetherBiomeRegion extends Region {
-	public static final ResourceLocation LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "nether_biome_provider");
+	public static final Identifier LOCATION = Identifier.fromNamespaceAndPath(MODID, "nether_biome_provider");
 
 	public ECNetherBiomeRegion(int weight) {
 		super(LOCATION, RegionType.NETHER, weight);

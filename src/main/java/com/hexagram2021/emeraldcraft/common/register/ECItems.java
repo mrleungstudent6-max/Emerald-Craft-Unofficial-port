@@ -11,7 +11,7 @@ import com.hexagram2021.emeraldcraft.common.items.armors.WoodenArmorItem;
 import com.hexagram2021.emeraldcraft.common.util.ECFoods;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -450,7 +450,7 @@ public class ECItems {
 		 * @return	Item properties with the id of the item set.
 		 */
 		public static Item.Properties props(String name) {
-			return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MODID, name)));
+			return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name)));
 		}
 
 		private static ItemEntry<Item> simple(String name, ItemGroupType type) {
@@ -508,7 +508,7 @@ public class ECItems {
 			return regObject.get();
 		}
 
-		public ResourceLocation getId() {
+		public Identifier getId() {
 			return regObject.getId();
 		}
 	}

@@ -12,12 +12,12 @@ import com.hexagram2021.emeraldcraft.common.world.grower.GinkgoTreeGrower;
 import com.hexagram2021.emeraldcraft.common.world.grower.PalmTreeGrower;
 import com.hexagram2021.emeraldcraft.common.world.grower.PeachTreeGrower;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.Tuple;
@@ -56,7 +56,7 @@ public final class ECBlocks {
 	private ECBlocks() {}
 
 	public static Item.Properties blockItemProps(Block block) {
-		ResourceLocation id = Objects.requireNonNull(getRegistryName(block));
+		Identifier id = Objects.requireNonNull(getRegistryName(block));
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix();
 	}
 
@@ -89,7 +89,7 @@ public final class ECBlocks {
 				p -> new StairBlock(fullBlock.defaultBlockState(), p)
 		));
 	}
-	private static void registerStairs(ResourceLocation fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props,
+	private static void registerStairs(Identifier fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props,
 									   Supplier<BlockState> defaultBlockState, Supplier<Boolean> addToTab) {
 		String name = changeNameTo(fullBlockName, "_stairs");
 		BlockEntry<StairBlock> blockEntry = new BlockEntry<>(
@@ -131,7 +131,7 @@ public final class ECBlocks {
 		));
 	}
 	@SuppressWarnings("SameParameterValue")
-	private static void registerSlab(ResourceLocation fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props,
+	private static void registerSlab(Identifier fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props,
 									 Supplier<BlockState> defaultBlockState, Supplier<Boolean> addToTab) {
 		String name = changeNameTo(fullBlockName, "_slab");
 		BlockEntry<SlabBlock> blockEntry = new BlockEntry<>(
@@ -167,7 +167,7 @@ public final class ECBlocks {
 				WallBlock::new
 		));
 	}
-	private static void registerWall(ResourceLocation fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props, Supplier<Boolean> addToTab) {
+	private static void registerWall(Identifier fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props, Supplier<Boolean> addToTab) {
 		String name = changeNameTo(fullBlockName, "_wall");
 		BlockEntry<WallBlock> blockEntry = new BlockEntry<>(
 				name,
@@ -290,50 +290,50 @@ public final class ECBlocks {
 		Decoration.init();
 		Plant.init();
 
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<SlabBlock>> blockSlab : ECBlocks.TO_SLAB.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<SlabBlock>> blockSlab : ECBlocks.TO_SLAB.entrySet()) {
 			ECItems.ItemEntry.register(blockSlab.getValue().getId().getPath(), () ->
 					new BlockItem(blockSlab.getValue().get(), blockItemProps(blockSlab.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<StairBlock>> blockStairs : ECBlocks.TO_STAIRS.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<StairBlock>> blockStairs : ECBlocks.TO_STAIRS.entrySet()) {
 			ECItems.ItemEntry.register(blockStairs.getValue().getId().getPath(), () ->
 					new BlockItem(blockStairs.getValue().get(), blockItemProps(blockStairs.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<WallBlock>> blockWall : ECBlocks.TO_WALL.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<WallBlock>> blockWall : ECBlocks.TO_WALL.entrySet()) {
 			ECItems.ItemEntry.register(blockWall.getValue().getId().getPath(), () ->
 					new BlockItem(blockWall.getValue().get(), blockItemProps(blockWall.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<FenceBlock>> blockFence : ECBlocks.TO_FENCE.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<FenceBlock>> blockFence : ECBlocks.TO_FENCE.entrySet()) {
 			ECItems.ItemEntry.register(blockFence.getValue().getId().getPath(), () ->
 					new BlockItem(blockFence.getValue().get(), blockItemProps(blockFence.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<FenceGateBlock>> blockFenceGate : ECBlocks.TO_FENCE_GATE.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<FenceGateBlock>> blockFenceGate : ECBlocks.TO_FENCE_GATE.entrySet()) {
 			ECItems.ItemEntry.register(blockFenceGate.getValue().getId().getPath(), () ->
 					new BlockItem(blockFenceGate.getValue().get(), blockItemProps(blockFenceGate.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<DoorBlock>> blockDoor : ECBlocks.TO_DOOR.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<DoorBlock>> blockDoor : ECBlocks.TO_DOOR.entrySet()) {
 			ECItems.ItemEntry.register(blockDoor.getValue().getId().getPath(), () ->
 					new BlockItem(blockDoor.getValue().get(), blockItemProps(blockDoor.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<TrapDoorBlock>> blockTrapDoor : ECBlocks.TO_TRAPDOOR.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<TrapDoorBlock>> blockTrapDoor : ECBlocks.TO_TRAPDOOR.entrySet()) {
 			ECItems.ItemEntry.register(blockTrapDoor.getValue().getId().getPath(), () ->
 					new BlockItem(blockTrapDoor.getValue().get(), blockItemProps(blockTrapDoor.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<PressurePlateBlock>> blockPressurePlate : ECBlocks.TO_PRESSURE_PLATE.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<PressurePlateBlock>> blockPressurePlate : ECBlocks.TO_PRESSURE_PLATE.entrySet()) {
 			ECItems.ItemEntry.register(blockPressurePlate.getValue().getId().getPath(), () ->
 					new BlockItem(blockPressurePlate.getValue().get(), blockItemProps(blockPressurePlate.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<ButtonBlock>> blockButton : ECBlocks.TO_BUTTON.entrySet()) {
+		for(Map.Entry<Identifier, ECBlocks.BlockEntry<ButtonBlock>> blockButton : ECBlocks.TO_BUTTON.entrySet()) {
 			ECItems.ItemEntry.register(blockButton.getValue().getId().getPath(), () ->
 					new BlockItem(blockButton.getValue().get(), blockItemProps(blockButton.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> blockSign :
+		for(Map.Entry<Identifier, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> blockSign :
 				ECBlocks.TO_SIGN.entrySet()) {
 			ECItems.ItemEntry.register(blockSign.getValue().getA().getId().getPath(), () ->
 					new SignItem(blockSign.getValue().getA().get(),
 							blockSign.getValue().getB().get(),
 							blockItemProps(blockSign.getValue().getA().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
-		for(Map.Entry<ResourceLocation, List<BlockEntry<?>>> colorBlock: ECBlocks.TO_COLORS.entrySet()) {
+		for(Map.Entry<Identifier, List<BlockEntry<?>>> colorBlock: ECBlocks.TO_COLORS.entrySet()) {
 			for(BlockEntry<?> blockEntry: colorBlock.getValue()) {
 				ECItems.ItemEntry.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), blockItemProps(blockEntry.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 			}
@@ -367,21 +367,21 @@ public final class ECBlocks {
 			Supplier<Boolean> createCompatPredicate = () -> ModsLoadedEventSubscriber.CREATE;
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
+					Identifier.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
 					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					Blocks.AIR::defaultBlockState,
 					createCompatPredicate
 			);
 			registerSlab(
-					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
+					Identifier.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
 					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					Blocks.AIR::defaultBlockState,
 					createCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
+					Identifier.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
 					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					createCompatPredicate
@@ -391,112 +391,112 @@ public final class ECBlocks {
 			Supplier<Boolean> ieCompatPredicate = () -> ModsLoadedEventSubscriber.IE;
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
 					"aluminum_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
 					"aluminum_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
 					"lead_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
 					"lead_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
 					"silver_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
 					"silver_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
 					"nickel_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
 					"nickel_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
 					"uranium_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
 					"uranium_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
 					"constantan_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
 					"constantan_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
 					"electrum_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
 					"electrum_block",
 					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
 					"steel_block",
 					BlockBehaviour.Properties.of().sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
-					ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
+					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
 					"steel_block",
 					BlockBehaviour.Properties.of().sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
@@ -1251,17 +1251,17 @@ public final class ECBlocks {
 		}
 	}
 
-	public static final Map<ResourceLocation, BlockEntry<SlabBlock>> TO_SLAB = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<StairBlock>> TO_STAIRS = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<WallBlock>> TO_WALL = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<FenceBlock>> TO_FENCE = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<FenceGateBlock>> TO_FENCE_GATE = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<DoorBlock>> TO_DOOR = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<TrapDoorBlock>> TO_TRAPDOOR = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<PressurePlateBlock>> TO_PRESSURE_PLATE = new HashMap<>();
-	public static final Map<ResourceLocation, BlockEntry<ButtonBlock>> TO_BUTTON = new HashMap<>();
-	public static final Map<ResourceLocation, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> TO_SIGN = new HashMap<>();
-	public static final Map<ResourceLocation, List<BlockEntry<?>>> TO_COLORS = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<SlabBlock>> TO_SLAB = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<StairBlock>> TO_STAIRS = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<WallBlock>> TO_WALL = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<FenceBlock>> TO_FENCE = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<FenceGateBlock>> TO_FENCE_GATE = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<DoorBlock>> TO_DOOR = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<TrapDoorBlock>> TO_TRAPDOOR = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<PressurePlateBlock>> TO_PRESSURE_PLATE = new HashMap<>();
+	public static final Map<Identifier, BlockEntry<ButtonBlock>> TO_BUTTON = new HashMap<>();
+	public static final Map<Identifier, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> TO_SIGN = new HashMap<>();
+	public static final Map<Identifier, List<BlockEntry<?>>> TO_COLORS = new HashMap<>();
 
 	public static final class BlockEntry<T extends Block> implements Supplier<T>, ItemLike {
 		private final RegistryObject<T> regObject;
@@ -1273,7 +1273,7 @@ public final class ECBlocks {
 
 		public BlockEntry(String name, Supplier<BlockBehaviour.Properties> properties, Function<BlockBehaviour.Properties, T> make) {
 			this.properties = properties;
-			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MODID, name));
+			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, name));
 			this.regObject = REGISTER.register(name, () -> make.apply(properties.get().setId(key)));
 		}
 
@@ -1287,7 +1287,7 @@ public final class ECBlocks {
 			return get().defaultBlockState();
 		}
 
-		public ResourceLocation getId() {
+		public Identifier getId() {
 			return regObject.getId();
 		}
 

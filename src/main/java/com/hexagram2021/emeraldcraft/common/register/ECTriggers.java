@@ -2,8 +2,8 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import com.hexagram2021.emeraldcraft.common.util.triggers.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.resources.Identifier;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
@@ -21,9 +21,9 @@ public class ECTriggers {
 	@SubscribeEvent
 	public static void onRegister(RegisterEvent event) {
 		event.register(Registries.TRIGGER_TYPE, helper -> {
-			helper.register(ResourceLocation.fromNamespaceAndPath(MODID, "saved_piglin_cutey"), PIGLIN_CUTEY);
-			helper.register(ResourceLocation.fromNamespaceAndPath(MODID, "cured_zombified_piglin"), CURED_ZOMBIFIED_PIGLIN);
-			helper.register(ResourceLocation.fromNamespaceAndPath(MODID, "cured_phantom"), CURED_PHANTOM);
+			helper.register(Identifier.fromNamespaceAndPath(MODID, "saved_piglin_cutey"), PIGLIN_CUTEY);
+			helper.register(Identifier.fromNamespaceAndPath(MODID, "cured_zombified_piglin"), CURED_ZOMBIFIED_PIGLIN);
+			helper.register(Identifier.fromNamespaceAndPath(MODID, "cured_phantom"), CURED_PHANTOM);
 		});
 	}
 

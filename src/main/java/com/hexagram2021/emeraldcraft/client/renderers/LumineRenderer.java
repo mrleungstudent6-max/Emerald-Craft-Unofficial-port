@@ -8,12 +8,12 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class LumineRenderer extends MobRenderer<LumineEntity, LumineRenderState, LumineModel> {
-	private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/lumine/lumine.png");
+	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/lumine/lumine.png");
 
 	public LumineRenderer(EntityRendererProvider.Context context) {
 		super(context, new LumineModel(context.bakeLayer(LumineModel.LAYER_LOCATION)), 0.4F);
@@ -21,7 +21,7 @@ public class LumineRenderer extends MobRenderer<LumineEntity, LumineRenderState,
 	}
 
 	@Override
-	public ResourceLocation getTextureLocation(LumineRenderState lumine) {
+	public Identifier getTextureLocation(LumineRenderState lumine) {
 		return TEXTURE;
 	}
 

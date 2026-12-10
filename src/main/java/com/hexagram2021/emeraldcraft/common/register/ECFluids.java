@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import com.hexagram2021.emeraldcraft.common.fluids.ECFluid;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BucketItem;
@@ -32,57 +32,57 @@ public final class ECFluids {
 
 	public static final FluidEntry<ECFluid> RESIN = FluidEntry.register(
 			"resin",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/resin_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/resin_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/resin_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/resin_flowing"),
 			ECFluidTags.RESIN, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_EMERALD = FluidEntry.register(
 			"melted_emerald",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_emerald_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_emerald_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_emerald_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_emerald_flowing"),
 			ECFluidTags.MELTED_EMERALD, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_IRON = FluidEntry.register(
 			"melted_iron",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_iron_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_iron_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_iron_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_iron_flowing"),
 			ECFluidTags.MELTED_IRON, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_GOLD = FluidEntry.register(
 			"melted_gold",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_gold_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_gold_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_gold_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_gold_flowing"),
 			ECFluidTags.MELTED_GOLD, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_COPPER = FluidEntry.register(
 			"melted_copper",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_copper_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_copper_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_copper_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_copper_flowing"),
 			ECFluidTags.MELTED_COPPER, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_ZINC = FluidEntry.register(
 			"melted_zinc",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_zinc_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_zinc_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_zinc_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_zinc_flowing"),
 			ECFluidTags.MELTED_ZINC, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_ALUMINUM = FluidEntry.register(
 			"melted_aluminum",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_aluminum_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_aluminum_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_aluminum_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_aluminum_flowing"),
 			ECFluidTags.MELTED_ALUMINUM, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_LEAD = FluidEntry.register(
 			"melted_lead",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_lead_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_lead_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_lead_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_lead_flowing"),
 			ECFluidTags.MELTED_LEAD, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_SILVER = FluidEntry.register(
 			"melted_silver",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_silver_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_silver_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_silver_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_silver_flowing"),
 			ECFluidTags.MELTED_SILVER, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_NICKEL = FluidEntry.register(
 			"melted_nickel",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_nickel_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_nickel_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_nickel_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_nickel_flowing"),
 			ECFluidTags.MELTED_NICKEL, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 	public static final FluidEntry<ECFluid> MELTED_URANIUM = FluidEntry.register(
 			"melted_uranium",
-			ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_uranium_still"), ResourceLocation.fromNamespaceAndPath(MODID, "block/fluid/melted_uranium_flowing"),
+			Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_uranium_still"), Identifier.fromNamespaceAndPath(MODID, "block/fluid/melted_uranium_flowing"),
 			ECFluidTags.MELTED_URANIUM, ECFluid.Source::new, ECFluid.Flowing::new
 	);
 
@@ -100,7 +100,7 @@ public final class ECFluids {
 			return this.bucket.get();
 		}
 
-		public static <T extends Fluid> FluidEntry<T> register(String name, ResourceLocation stillTex, ResourceLocation flowingTex,
+		public static <T extends Fluid> FluidEntry<T> register(String name, Identifier stillTex, Identifier flowingTex,
 															   TagKey<Fluid> fluidTag, BiFunction<FluidEntry<T>, TagKey<Fluid>, T> stillMaker, BiFunction<FluidEntry<T>, TagKey<Fluid>, T> flowingMaker) {
 			FluidType.Properties builder = FluidType.Properties.create()
 					.descriptionId("fluid.%s.%s".formatted(MODID, name))
@@ -124,17 +124,17 @@ public final class ECFluids {
 			return entry;
 		}
 
-		private static FluidType buildFluidTypeWithTextures(FluidType.Properties builder, ResourceLocation stillTex, ResourceLocation flowingTex) {
+		private static FluidType buildFluidTypeWithTextures(FluidType.Properties builder, Identifier stillTex, Identifier flowingTex) {
 			return new FluidType(builder) {
 				@Override
 				public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
 					consumer.accept(new IClientFluidTypeExtensions() {
 						@Override
-						public ResourceLocation getStillTexture() {
+						public Identifier getStillTexture() {
 							return stillTex;
 						}
 						@Override
-						public ResourceLocation getFlowingTexture() {
+						public Identifier getFlowingTexture() {
 							return flowingTex;
 						}
 					});
@@ -147,7 +147,7 @@ public final class ECFluids {
 		}
 
 		private static <T extends Fluid> BucketItem makeBucket(String name, RegistryObject<T> still) {
-			return new BucketItem(still.get(), new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MODID, name + "_bucket"))).stacksTo(16).craftRemainder(Items.BUCKET)) {
+			return new BucketItem(still.get(), new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name + "_bucket"))).stacksTo(16).craftRemainder(Items.BUCKET)) {
 				@Override
 				public ICapabilityProvider getCapabilityProvider(ItemStack stack) {
 					return new FluidBucketWrapper(stack);

@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 import java.util.Set;
@@ -15,8 +15,8 @@ import java.util.Set;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class WombatModel extends QuadrupedModel<LivingEntityRenderState> {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "wombat"), "main");
-	public static final ModelLayerLocation BABY_LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "wombat"), "baby");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "wombat"), "main");
+	public static final ModelLayerLocation BABY_LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "wombat"), "baby");
 	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 10.0F, 3.0F, 2.0F, 2.0F, 24.0F, Set.of("head"));
 
 	public WombatModel(ModelPart root) {

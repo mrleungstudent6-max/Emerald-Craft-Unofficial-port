@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.crafting.display;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
@@ -40,7 +40,7 @@ public final class CookstoveDisplayTypes {
 	}
 
 	private static ICookstoveDisplayType register(String name, ICookstoveDisplayType type) {
-		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MODID, name);
+		Identifier id = Identifier.fromNamespaceAndPath(MODID, name);
 		ICookstoveDisplayType.registerCookstoveDisplayType(id, type);
 		return type;
 	}

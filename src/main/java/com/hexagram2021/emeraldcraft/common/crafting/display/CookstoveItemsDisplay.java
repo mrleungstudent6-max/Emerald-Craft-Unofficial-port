@@ -9,14 +9,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.Material;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ARGB;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ public record CookstoveItemsDisplay(Background background, Ingredient ingredient
 			CodecUtil.INGREDIENT_CODEC.fieldOf("ingredient").forGetter(CookstoveItemsDisplay::ingredient)
 	).apply(instance, CookstoveItemsDisplay::new));
 
-	public static final ResourceLocation COOKSTOVE_ATLAS = ResourceLocation.fromNamespaceAndPath(MODID, "textures/atlas/cookstove_shapes.png");
+	public static final Identifier COOKSTOVE_ATLAS = Identifier.fromNamespaceAndPath(MODID, "textures/atlas/cookstove_shapes.png");
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, CookstoveItemsDisplay> STREAM_CODEC = StreamCodec.composite(
 			Background.STREAM_CODEC, CookstoveItemsDisplay::background,
@@ -72,15 +72,15 @@ public record CookstoveItemsDisplay(Background background, Ingredient ingredient
 		transform.popPose();
 	}
 
-	public record Background(int color, ResourceLocation shape) {
+	public record Background(int color, Identifier shape) {
 		public static final Codec<Background> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Codec.INT.fieldOf("color").forGetter(Background::color),
-				ResourceLocation.CODEC.fieldOf("shape").forGetter(Background::shape)
+				Identifier.CODEC.fieldOf("shape").forGetter(Background::shape)
 		).apply(instance, Background::new));
 
 		public static final StreamCodec<ByteBuf, Background> STREAM_CODEC = StreamCodec.composite(
 				ByteBufCodecs.VAR_INT, Background::color,
-				ResourceLocation.STREAM_CODEC, Background::shape,
+				Identifier.STREAM_CODEC, Background::shape,
 				Background::new
 		);
 	}

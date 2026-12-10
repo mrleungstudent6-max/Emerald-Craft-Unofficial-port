@@ -20,13 +20,13 @@ import com.hexagram2021.emeraldcraft.network.ClientboundTradeSyncPacket;
 import com.hexagram2021.emeraldcraft.network.IECPacket;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.VillagerTrades;
-import net.minecraft.world.entity.npc.VillagerType;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StandingSignBlock;
@@ -72,7 +72,7 @@ public class EmeraldCraft {
 	);
 
 	public static final SimpleChannel packetHandler = ChannelBuilder
-			.named(ResourceLocation.fromNamespaceAndPath(MODID, "main"))
+			.named(Identifier.fromNamespaceAndPath(MODID, "main"))
 			.networkProtocolVersion(CHANNEL_VERSION)
 			.acceptedVersions(Channel.VersionTest.exact(CHANNEL_VERSION))
 			.simpleChannel();

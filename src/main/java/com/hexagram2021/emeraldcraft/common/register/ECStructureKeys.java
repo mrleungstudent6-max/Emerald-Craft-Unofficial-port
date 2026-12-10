@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -26,7 +26,7 @@ public class ECStructureKeys {
 	public static final ResourceKey<Structure> TAIGA_CAMP = createKey("taiga_camp");
 
 	private static ResourceKey<Structure> createKey(String name) {
-		return ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		return ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(MODID, name));
 	}
 
 	public static void init() {

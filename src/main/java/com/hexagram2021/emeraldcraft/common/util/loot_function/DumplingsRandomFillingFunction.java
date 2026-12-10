@@ -11,7 +11,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 	private final Optional<List<Item>> fillings;
 
 	// Unknown items are skipped.
-	private static final Codec<List<Item>> FILLINGS_CODEC = ResourceLocation.CODEC.listOf().xmap(
+	private static final Codec<List<Item>> FILLINGS_CODEC = Identifier.CODEC.listOf().xmap(
 			ids -> ids.stream().map(ForgeRegistries.ITEMS::getValue).filter(item -> item != null && item != Items.AIR).toList(),
 			items -> items.stream().map(RegistryHelper::getRegistryName).toList()
 	);

@@ -21,7 +21,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -273,7 +273,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 		CompoundTag compoundtag = nbt.getCompound("RecipesUsed");
 
 		for(String s : compoundtag.getAllKeys()) {
-			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(s)), compoundtag.getInt(s));
+			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, Identifier.parse(s)), compoundtag.getInt(s));
 		}
 	}
 

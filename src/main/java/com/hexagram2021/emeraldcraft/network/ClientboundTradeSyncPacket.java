@@ -6,8 +6,8 @@ import com.hexagram2021.emeraldcraft.common.config.ECCommonConfig;
 import com.hexagram2021.emeraldcraft.common.crafting.TradeShadowRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -32,7 +32,7 @@ public class ClientboundTradeSyncPacket implements IECPacket {
 		for(int i = 0; i < professionSize; ++i) {
 			VillagerProfession profession = getRegistryEntry(ForgeRegistries.VILLAGER_PROFESSIONS, buf.readResourceLocation());
 			List<Block> blocks = buf.readCollection(Lists::newArrayListWithCapacity, friendlyByteBuf -> {
-				ResourceLocation id = friendlyByteBuf.readResourceLocation();
+				Identifier id = friendlyByteBuf.readResourceLocation();
 				return getRegistryEntry(ForgeRegistries.BLOCKS, id);
 			});
 			this.jobsites.put(profession, blocks);

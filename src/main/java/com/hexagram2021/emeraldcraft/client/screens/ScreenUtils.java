@@ -1,8 +1,8 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ISynchronizableContainer;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.IFluidSyncMenu;
@@ -28,7 +28,7 @@ public final class ScreenUtils {
 			return;
 		}
 		IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluidStack.getFluid().getFluidType());
-		ResourceLocation fluidTexture = extensions.getStillTexture();
+		Identifier fluidTexture = extensions.getStillTexture();
 		TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(fluidTexture);
 		int tintColor = extensions.getTintColor();
 		int remaining = Mth.clamp((maxTankCapability - fluidStack.getAmount()) * maxTankHeight / maxTankCapability, 0, maxTankHeight - 1);

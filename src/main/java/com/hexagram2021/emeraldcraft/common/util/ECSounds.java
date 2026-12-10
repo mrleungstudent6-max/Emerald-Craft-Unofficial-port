@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
 import com.hexagram2021.emeraldcraft.common.ECContent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 import java.util.HashMap;
@@ -10,7 +10,7 @@ import java.util.Map;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class ECSounds {
-	static final Map<ResourceLocation, SoundEvent> registeredEvents = new HashMap<>();
+	static final Map<Identifier, SoundEvent> registeredEvents = new HashMap<>();
 	//public static final SoundEvent PIGLIN_CUTEY_ADMIRING_ITEM = registerSound("piglin_cutey.admiring_item");
 	public static final SoundEvent PIGLIN_CUTEY_AMBIENT = registerSound("piglin_cutey.ambient");
 	public static final SoundEvent PIGLIN_CUTEY_CELEBRATE = registerSound("piglin_cutey.celebrate");
@@ -83,7 +83,7 @@ public class ECSounds {
 	public static final SoundEvent WOMBAT_STEP = registerSound("wombat.step");
 
 	private static SoundEvent registerSound(String name) {
-		ResourceLocation location = ResourceLocation.fromNamespaceAndPath(MODID, name);
+		Identifier location = Identifier.fromNamespaceAndPath(MODID, name);
 		SoundEvent event = SoundEvent.createVariableRangeEvent(location);
 		registeredEvents.put(location, event);
 		return event;

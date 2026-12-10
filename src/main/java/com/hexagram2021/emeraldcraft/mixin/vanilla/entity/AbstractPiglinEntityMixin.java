@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PlayerHealable;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;

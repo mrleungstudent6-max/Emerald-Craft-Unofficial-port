@@ -5,7 +5,7 @@ import com.hexagram2021.emeraldcraft.common.world.structures.camp.CampPieces;
 import com.hexagram2021.emeraldcraft.common.world.structures.entrenchment.EntrenchmentPieces;
 import com.hexagram2021.emeraldcraft.common.world.structures.hollow_tree.HollowTreePieces;
 import com.hexagram2021.emeraldcraft.common.world.structures.shelter.ShelterPieces;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -16,9 +16,9 @@ public class ECStructurePieceTypes {
 	public static final StructurePieceType CAMP_TYPE = CampPieces.CampPiece::new;
 
 	public static void init(ECContent.RegisterConsumer<StructurePieceType> register) {
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "shelter"), SHELTER_TYPE);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "hollow_tree"), HOLLOW_TREE_TYPE);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "camp"), CAMP_TYPE);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "shelter"), SHELTER_TYPE);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "hollow_tree"), HOLLOW_TREE_TYPE);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "camp"), CAMP_TYPE);
 		EntrenchmentPieceTypes.init(register);
 	}
 
@@ -44,22 +44,22 @@ public class ECStructurePieceTypes {
 		}
 
 		public static void init(ECContent.RegisterConsumer<StructurePieceType> register) {
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_hall"), HALL_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_start"), START_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_crossing"), CROSSING_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_t_bridge"), T_BRIDGE_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_long_hallway"), LONG_HALLWAY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_short_hallway"), SHORT_HALLWAY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_chest_hallway"), CHEST_HALLWAY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_bridge_hallway"), BRIDGE_HALLWAY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_left_turn"), LEFT_TURN_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_right_turn"), RIGHT_TURN_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_monster_room"), MONSTER_ROOM_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_laboratory"), LABORATORY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_balcony"), BALCONY_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_portal_room"), PORTAL_ROOM_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_wall"), WALL_TYPE);
-			register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "entrenchment_kitchen"), KITCHEN_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_hall"), HALL_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_start"), START_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_crossing"), CROSSING_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_t_bridge"), T_BRIDGE_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_long_hallway"), LONG_HALLWAY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_short_hallway"), SHORT_HALLWAY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_chest_hallway"), CHEST_HALLWAY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_bridge_hallway"), BRIDGE_HALLWAY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_left_turn"), LEFT_TURN_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_right_turn"), RIGHT_TURN_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_monster_room"), MONSTER_ROOM_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_laboratory"), LABORATORY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_balcony"), BALCONY_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_portal_room"), PORTAL_ROOM_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_wall"), WALL_TYPE);
+			register.accept(Identifier.fromNamespaceAndPath(MODID, "entrenchment_kitchen"), KITCHEN_TYPE);
 		}
 	}
 }

@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -14,7 +14,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -82,7 +82,7 @@ public interface RegistryChecker {
 
 	static void registryCheck(ReloadableServerRegistries.Holder lootDataManager) {
 		ForgeRegistries.BLOCKS.forEach(block -> {
-			ResourceLocation id = getRegistryName(block);
+			Identifier id = getRegistryName(block);
 			Item blockItem = block.asItem();
 			if(!WHITELIST_NO_ITEM_BLOCKS.contains(block) && (!id.getPath().startsWith("potted_") && !id.getPath().endsWith("_candle_cake")) && blockItem.equals(Items.AIR)) {
 				ECLogger.warn("[Registry Check] No BlockItem registered for block %s.".formatted(id));
@@ -314,25 +314,25 @@ public interface RegistryChecker {
 	@OnlyIn(Dist.CLIENT)
 	static void i18nCheck() {
 		ForgeRegistries.BLOCKS.forEach(block -> {
-			ResourceLocation id = getRegistryName(block);
+			Identifier id = getRegistryName(block);
 			if(!I18n.exists(block.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for block %s.".formatted(id));
 			}
 		});
 		ForgeRegistries.ITEMS.forEach(item -> {
-			ResourceLocation id = getRegistryName(item);
+			Identifier id = getRegistryName(item);
 			if(!I18n.exists(item.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for item %s.".formatted(id));
 			}
 		});
 		ForgeRegistries.ENTITY_TYPES.forEach(entityType -> {
-			ResourceLocation id = getRegistryName(entityType);
+			Identifier id = getRegistryName(entityType);
 			if(!I18n.exists(entityType.getDescriptionId())) {
 				ECLogger.warn("[I18n Check] Missing I18n for entity type %s.".formatted(id));
 			}
 		});
 		ForgeRegistries.SOUND_EVENTS.forEach(soundEvent -> {
-			ResourceLocation id = soundEvent.location();
+			Identifier id = soundEvent.location();
 			WeighedSoundEvents weighedSoundEvents = Minecraft.getInstance().getSoundManager().getSoundEvent(id);
 			if(weighedSoundEvents != null &&
 					weighedSoundEvents.getSubtitle() instanceof MutableComponent translatableComponent &&
@@ -343,10 +343,10 @@ public interface RegistryChecker {
 		});
 	}
 
-	static CheckResult tagCheckSubstr(ResourceLocation id, String substr) {
+	static CheckResult tagCheckSubstr(Identifier id, String substr) {
 		return new CheckResult(id.getPath().contains(substr));
 	}
-	static CheckResult tagCheckSubstr(ResourceLocation id, Block block, Item blockItem, String substr, TagKey<Block> blockTag, TagKey<Item> itemTag) {
+	static CheckResult tagCheckSubstr(Identifier id, Block block, Item blockItem, String substr, TagKey<Block> blockTag, TagKey<Item> itemTag) {
 		if(id.getPath().contains(substr)) {
 			boolean error = false;
 			substr = substr.replace('_', ' ');
@@ -362,7 +362,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckSubstr(ResourceLocation id, Block block, String substr, TagKey<Block> blockTag) {
+	static CheckResult tagCheckSubstr(Identifier id, Block block, String substr, TagKey<Block> blockTag) {
 		if(id.getPath().contains(substr)) {
 			boolean error = false;
 			substr = substr.replace('_', ' ');
@@ -374,7 +374,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckSubstr(ResourceLocation id, Item item, String substr, TagKey<Item> itemTag) {
+	static CheckResult tagCheckSubstr(Identifier id, Item item, String substr, TagKey<Item> itemTag) {
 		if(id.getPath().contains(substr)) {
 			boolean error = false;
 			substr = substr.replace('_', ' ');
@@ -387,10 +387,10 @@ public interface RegistryChecker {
 		return new CheckResult(false);
 	}
 
-	static CheckResult tagCheckSuffix(ResourceLocation id, String suffix) {
+	static CheckResult tagCheckSuffix(Identifier id, String suffix) {
 		return new CheckResult(id.getPath().endsWith(suffix));
 	}
-	static CheckResult tagCheckSuffix(ResourceLocation id, Block block, Item blockItem, String suffix, TagKey<Block> blockTag, TagKey<Item> itemTag) {
+	static CheckResult tagCheckSuffix(Identifier id, Block block, Item blockItem, String suffix, TagKey<Block> blockTag, TagKey<Item> itemTag) {
 		if(id.getPath().endsWith(suffix)) {
 			boolean error = false;
 			suffix = suffix.substring(1).replace('_', ' ');
@@ -406,7 +406,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckSuffix(ResourceLocation id, Block block, String suffix, TagKey<Block> blockTag) {
+	static CheckResult tagCheckSuffix(Identifier id, Block block, String suffix, TagKey<Block> blockTag) {
 		if(id.getPath().endsWith(suffix)) {
 			boolean error = false;
 			suffix = suffix.substring(1).replace('_', ' ');
@@ -418,7 +418,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckSuffix(ResourceLocation id, Item item, String suffix, TagKey<Item> itemTag) {
+	static CheckResult tagCheckSuffix(Identifier id, Item item, String suffix, TagKey<Item> itemTag) {
 		if(id.getPath().endsWith(suffix)) {
 			boolean error = false;
 			suffix = suffix.substring(1).replace('_', ' ');
@@ -431,10 +431,10 @@ public interface RegistryChecker {
 		return new CheckResult(false);
 	}
 
-	static CheckResult tagCheckPrefix(ResourceLocation id, String prefix) {
+	static CheckResult tagCheckPrefix(Identifier id, String prefix) {
 		return new CheckResult(id.getPath().startsWith(prefix));
 	}
-	static CheckResult tagCheckPrefix(ResourceLocation id, Block block, Item blockItem, String prefix, TagKey<Block> blockTag, TagKey<Item> itemTag) {
+	static CheckResult tagCheckPrefix(Identifier id, Block block, Item blockItem, String prefix, TagKey<Block> blockTag, TagKey<Item> itemTag) {
 		if(id.getPath().startsWith(prefix)) {
 			boolean error = false;
 			prefix = prefix.substring(0, prefix.length() - 1).replace('_', ' ');
@@ -450,7 +450,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckPrefix(ResourceLocation id, Block block, String prefix, TagKey<Block> blockTag) {
+	static CheckResult tagCheckPrefix(Identifier id, Block block, String prefix, TagKey<Block> blockTag) {
 		if(id.getPath().startsWith(prefix)) {
 			boolean error = false;
 			prefix = prefix.substring(0, prefix.length() - 1).replace('_', ' ');
@@ -462,7 +462,7 @@ public interface RegistryChecker {
 		}
 		return new CheckResult(false);
 	}
-	static CheckResult tagCheckPrefix(ResourceLocation id, Item item, String prefix, TagKey<Item> itemTag) {
+	static CheckResult tagCheckPrefix(Identifier id, Item item, String prefix, TagKey<Item> itemTag) {
 		if(id.getPath().startsWith(prefix)) {
 			boolean error = false;
 			prefix = prefix.substring(0, prefix.length() - 1).replace('_', ' ');
@@ -476,7 +476,7 @@ public interface RegistryChecker {
 	}
 
 	@SafeVarargs
-	static CheckResult checkIn(ResourceLocation id, Block block, String tagDesc, TagKey<Block>... blockTags) {
+	static CheckResult checkIn(Identifier id, Block block, String tagDesc, TagKey<Block>... blockTags) {
 		boolean error = true;
 		Holder.Reference<Block> holder = block.builtInRegistryHolder();
 		for(TagKey<Block> blockTag: blockTags) {
@@ -492,7 +492,7 @@ public interface RegistryChecker {
 	}
 
 	@SafeVarargs
-	static CheckResult checkNotIn(ResourceLocation id, Block block, TagKey<Block>... blockTags) {
+	static CheckResult checkNotIn(Identifier id, Block block, TagKey<Block>... blockTags) {
 		boolean error = false;
 		Holder.Reference<Block> holder = block.builtInRegistryHolder();
 		for(TagKey<Block> blockTag: blockTags) {

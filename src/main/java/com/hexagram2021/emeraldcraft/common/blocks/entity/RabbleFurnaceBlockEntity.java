@@ -19,7 +19,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -149,7 +149,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 		CompoundTag compoundtag = nbt.getCompound("RecipesUsed");
 
 		for(String s : compoundtag.getAllKeys()) {
-			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(s)), compoundtag.getInt(s));
+			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, Identifier.parse(s)), compoundtag.getInt(s));
 		}
 	}
 

@@ -6,11 +6,11 @@ import com.hexagram2021.emeraldcraft.common.entities.ECChestBoat;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.entity.vehicle.ChestBoat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 
 import java.util.function.Supplier;
@@ -99,7 +99,7 @@ public class ECEntities {
 					.build(key("chest_boat"));
 
 	private static ResourceKey<EntityType<?>> key(String name) {
-		return ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		return ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, name));
 	}
 
 	private static EntityType<Boat> boat(String name, Supplier<Item> dropItem) {
@@ -123,23 +123,23 @@ public class ECEntities {
 	private ECEntities() { }
 
 	public static void init(ECContent.RegisterConsumer<EntityType<?>> register) {
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "piglin_cutey"), PIGLIN_CUTEY);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "nether_pigman"), NETHER_PIGMAN);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "nether_lambman"), NETHER_LAMBMAN);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "herring"), HERRING);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "purple_spotted_bigeye"), PURPLE_SPOTTED_BIGEYE);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "snakehead"), SNAKEHEAD);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "wraith"), WRAITH);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "wombat"), WOMBAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "manta"), MANTA);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "lumine"), LUMINE);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "ginkgo_boat"), GINKGO_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "palm_boat"), PALM_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "peach_boat"), PEACH_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "ginkgo_chest_boat"), GINKGO_CHEST_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "palm_chest_boat"), PALM_CHEST_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "peach_chest_boat"), PEACH_CHEST_BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "boat"), BOAT);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "chest_boat"), CHEST_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "piglin_cutey"), PIGLIN_CUTEY);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "nether_pigman"), NETHER_PIGMAN);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "nether_lambman"), NETHER_LAMBMAN);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "herring"), HERRING);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "purple_spotted_bigeye"), PURPLE_SPOTTED_BIGEYE);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "snakehead"), SNAKEHEAD);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "wraith"), WRAITH);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "wombat"), WOMBAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "manta"), MANTA);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "lumine"), LUMINE);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "ginkgo_boat"), GINKGO_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "palm_boat"), PALM_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "peach_boat"), PEACH_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "ginkgo_chest_boat"), GINKGO_CHEST_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "palm_chest_boat"), PALM_CHEST_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "peach_chest_boat"), PEACH_CHEST_BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "boat"), BOAT);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "chest_boat"), CHEST_BOAT);
 	}
 }

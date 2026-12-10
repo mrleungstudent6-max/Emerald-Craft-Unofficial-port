@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 
@@ -31,6 +31,6 @@ public class ECBiomeTags {
 
 
 	private static TagKey<Biome> create(String name) {
-		return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(MODID, name));
 	}
 }

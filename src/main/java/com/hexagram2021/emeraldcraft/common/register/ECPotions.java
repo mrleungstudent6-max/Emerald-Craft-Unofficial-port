@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import com.hexagram2021.emeraldcraft.common.ECContent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.alchemy.Potion;
@@ -39,20 +39,20 @@ public class ECPotions {
 	}
 
 	public static void init(ECContent.RegisterConsumer<Potion> register) {
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "hunger"), HUNGER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "long_hunger"), LONG_HUNGER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "strong_hunger"), STRONG_HUNGER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "saturation"), SATURATION);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "strong_saturation"), STRONG_SATURATION);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "wither"), WITHER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "long_wither"), LONG_WITHER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "strong_wither"), STRONG_WITHER);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "blindness"), BLINDNESS);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "long_blindness"), LONG_BLINDNESS);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "absorption"), ABSORPTION);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "long_absorption"), LONG_ABSORPTION);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "strong_absorption"), STRONG_ABSORPTION);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "glowing"), GLOWING);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "long_glowing"), LONG_GLOWING);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "hunger"), HUNGER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "long_hunger"), LONG_HUNGER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "strong_hunger"), STRONG_HUNGER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "saturation"), SATURATION);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "strong_saturation"), STRONG_SATURATION);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "wither"), WITHER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "long_wither"), LONG_WITHER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "strong_wither"), STRONG_WITHER);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "blindness"), BLINDNESS);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "long_blindness"), LONG_BLINDNESS);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "absorption"), ABSORPTION);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "long_absorption"), LONG_ABSORPTION);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "strong_absorption"), STRONG_ABSORPTION);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "glowing"), GLOWING);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "long_glowing"), LONG_GLOWING);
 	}
 }

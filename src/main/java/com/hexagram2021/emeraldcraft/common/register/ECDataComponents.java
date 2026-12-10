@@ -4,9 +4,9 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
@@ -30,6 +30,6 @@ public final class ECDataComponents {
 
 	@SubscribeEvent
 	public static void onRegister(RegisterEvent event) {
-		event.register(Registries.DATA_COMPONENT_TYPE, helper -> helper.register(ResourceLocation.fromNamespaceAndPath(MODID, "fillings"), FILLINGS));
+		event.register(Registries.DATA_COMPONENT_TYPE, helper -> helper.register(Identifier.fromNamespaceAndPath(MODID, "fillings"), FILLINGS));
 	}
 }

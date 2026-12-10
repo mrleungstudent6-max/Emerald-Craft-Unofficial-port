@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.world.structures.hollow_tree;
 import com.hexagram2021.emeraldcraft.common.register.ECStructurePieceTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
@@ -19,14 +19,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class HollowTreePieces {
-	private static final ResourceLocation HOLLOW_TREE = ResourceLocation.fromNamespaceAndPath(MODID, "hollow_tree/hollow_tree");
+	private static final Identifier HOLLOW_TREE = Identifier.fromNamespaceAndPath(MODID, "hollow_tree/hollow_tree");
 
 	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePieceAccessor pieces) {
 		pieces.addPiece(new HollowTreePieces.HollowTreePiece(structureManager, HOLLOW_TREE, pos, rotation));
 	}
 
 	public static class HollowTreePiece extends TemplateStructurePiece {
-		public HollowTreePiece(StructureTemplateManager structureManager, ResourceLocation location, BlockPos pos, Rotation rotation) {
+		public HollowTreePiece(StructureTemplateManager structureManager, Identifier location, BlockPos pos, Rotation rotation) {
 			super(ECStructurePieceTypes.HOLLOW_TREE_TYPE, 0, structureManager, location, location.toString(), makeSettings(rotation), pos.offset(-6, 0, -7));
 		}
 

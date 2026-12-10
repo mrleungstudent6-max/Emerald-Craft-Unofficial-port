@@ -7,14 +7,14 @@ import com.mojang.serialization.Codec;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ICookstoveDisplay {
 	Codec<ICookstoveDisplay> CODEC = ICookstoveDisplayType.REGISTRY_CODEC.dispatch(ICookstoveDisplay::type, ICookstoveDisplayType::codec);
 
-	StreamCodec<RegistryFriendlyByteBuf, ICookstoveDisplay> STREAM_CODEC = ResourceLocation.STREAM_CODEC
+	StreamCodec<RegistryFriendlyByteBuf, ICookstoveDisplay> STREAM_CODEC = Identifier.STREAM_CODEC
 			.map(ICookstoveDisplayType::getType, ICookstoveDisplayType::getId)
 			.<RegistryFriendlyByteBuf>cast()
 			.dispatch(ICookstoveDisplay::type, ICookstoveDisplayType::streamCodec);

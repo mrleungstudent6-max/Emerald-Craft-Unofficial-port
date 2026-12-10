@@ -6,12 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -51,7 +51,7 @@ public class BiomeUtil {
 		if (biome == null) {
 			throw new RuntimeException("Cannot get registry key for null biome");
 		} else {
-			ResourceLocation name = ForgeRegistries.BIOMES.getKey(biome);
+			Identifier name = ForgeRegistries.BIOMES.getKey(biome);
 			if (name == null) {
 				if (FMLEnvironment.dist == Dist.CLIENT) {
 					return ClientAccess.getClientKey(biome);

@@ -4,7 +4,7 @@ import com.hexagram2021.emeraldcraft.common.util.ECLogger;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -29,7 +29,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @SuppressWarnings("deprecation")
 public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration> {
-	private static final ResourceKey<LootTable> ZOMBIE_VILLAGER_ROOM_CHEST = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/zombie_villager_room"));
+	private static final ResourceKey<LootTable> ZOMBIE_VILLAGER_ROOM_CHEST = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/zombie_villager_room"));
 
 	private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();
 	private static final BlockState MOSSY_COBBLESTONE = Blocks.MOSSY_COBBLESTONE.defaultBlockState();

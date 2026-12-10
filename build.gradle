@@ -1,7 +1,8 @@
 plugins {
-    id 'eclipse'
+    id 'java'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
 }
 
 version = "${minecraft_version}-${mod_version}"
@@ -11,75 +12,48 @@ base {
     archivesName = 'emeraldcraft'
 }
 
-jarJar.enable()
-
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
 
-    // Forge 1.20.6+ runs with official (Mojang) names at runtime, no reobfuscation required.
-    reobf = false
-
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-
-    copyIdeResources = true
-
     runs {
         configureEach {
-            workingDirectory project.file("run/${it.name}")
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            // The MixinConfigs manifest entry only exists in the built jar; the dev runs need the argument.
-            arg '-mixin.config=emeraldcraft.mixins.json'
-            mods {
-                emeraldcraft {
-                    source sourceSets.main
-                }
-            }
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'forge.enabledGameTestNamespaces', 'emeraldcraft'
+            args '-mixin.config=emeraldcraft.mixins.json'
         }
 
-        client {
-            property 'forge.enabledGameTestNamespaces', 'emeraldcraft'
-        }
+        register('client')
 
-        server {
-            property 'forge.enabledGameTestNamespaces', 'emeraldcraft'
+        register('server') {
             args '--nogui'
         }
 
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', 'emeraldcraft'
-        }
+        register('gameTestServer')
 
-        data {
-            args '--mod', 'emeraldcraft', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        register('data') {
+            workingDir = layout.projectDirectory.dir('run-data')
+            args '--mod', 'emeraldcraft', '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
         }
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
 repositories {
-    maven { // Jade
-        name = "Curse Maven"
-        url = "https://cursemaven.com"
-        content { includeGroup "curse.maven" }
-    }
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
 
-    // Hack fix for now, force jopt-simple to be exactly 5.0.4 because Mojang ships that version, but some transitive dependencies request 6.0+
-    implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
-
-    compileOnly "com.github.glitchfiend:TerraBlender-forge:1.21.4-4.3.0.2"
-
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1")) {
-        jarJar.ranged(it, "[0.4.1,)")
-    }
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+    annotationProcessor 'io.github.llamalad7:mixinextras-common:0.4.1'
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -106,23 +80,5 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xmaxerrs' << '5000'
 }
-
-// Merge the resources and classes into the same directory, required for Forge's module based classloading in dev.
-sourceSets.each {
-    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
-    it.output.resourcesDir = dir
-    it.java.destinationDirectory = dir
-}
-
-tasks.register('printCompileClasspath') {
-    doLast {
-        file("$buildDir/compile-classpath.txt").text = sourceSets.main.compileClasspath.files.join(':')
-        file("$buildDir/ap-classpath.txt").text = configurations.annotationProcessor.files.join(':')
-    }
-}
-
-// The jar that bundles MixinExtras (jar-in-jar) is the one to distribute; the plain jar gets the "slim" classifier.
-tasks.named('jar', Jar).configure { archiveClassifier = 'slim' }
-tasks.named('jarJar').configure { archiveClassifier = '' }
-tasks.named('assemble').configure { dependsOn 'jarJar' }

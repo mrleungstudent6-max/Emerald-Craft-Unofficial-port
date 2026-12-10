@@ -1,8 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.items.armors;
 
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;
@@ -26,7 +26,7 @@ public class WoodenArmorItem extends ArmorItem {
 	 * Models and textures are described by {@code assets/emeraldcraft/equipment/wooden.json} since 1.21.2.
 	 */
 	public static final ResourceKey<EquipmentAsset> ASSET_ID = ResourceKey.create(
-			EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(MODID, name)
+			EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MODID, name)
 	);
 
 	private static final EnumMap<ArmorType, Integer> PROTECTIONS_FOR_TYPE = Util.make(new EnumMap<>(ArmorType.class), map -> {

@@ -5,7 +5,7 @@ import com.hexagram2021.emeraldcraft.api.camp.CampTypes;
 import com.hexagram2021.emeraldcraft.common.register.ECStructurePieceTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
@@ -21,16 +21,16 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class CampPieces {
-	private static final ResourceLocation BADLANDS_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/badlands_camp");
-	private static final ResourceLocation BIRCH_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/birch_camp");
-	private static final ResourceLocation DESERT_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/desert_camp");
-	private static final ResourceLocation JUNGLE_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/jungle_camp");
-	private static final ResourceLocation PLAINS_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/plains_camp");
-	private static final ResourceLocation SAVANNA_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/savanna_camp");
-	private static final ResourceLocation SNOW_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/snow_camp");
-	private static final ResourceLocation STONY_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/stony_camp");
-	private static final ResourceLocation SWAMP_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/swamp_camp");
-	private static final ResourceLocation TAIGA_CAMP = ResourceLocation.fromNamespaceAndPath(MODID, "camp/taiga_camp");
+	private static final Identifier BADLANDS_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/badlands_camp");
+	private static final Identifier BIRCH_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/birch_camp");
+	private static final Identifier DESERT_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/desert_camp");
+	private static final Identifier JUNGLE_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/jungle_camp");
+	private static final Identifier PLAINS_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/plains_camp");
+	private static final Identifier SAVANNA_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/savanna_camp");
+	private static final Identifier SNOW_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/snow_camp");
+	private static final Identifier STONY_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/stony_camp");
+	private static final Identifier SWAMP_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/swamp_camp");
+	private static final Identifier TAIGA_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/taiga_camp");
 
 	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePieceAccessor pieces, CampType type) {
 		if (CampTypes.BADLANDS.equals(type)) {
@@ -54,7 +54,7 @@ public class CampPieces {
 		} else if (CampTypes.TAIGA.equals(type)) {
 			pieces.addPiece(new CampPiece(structureManager, TAIGA_CAMP, pos, rotation));
 		} else {
-			ResourceLocation camp = CampTypes.getCampWithType(type);
+			Identifier camp = CampTypes.getCampWithType(type);
 			if (camp == null) {
 				throw new IllegalArgumentException("Unknown camp type: " + type);
 			}
@@ -63,7 +63,7 @@ public class CampPieces {
 	}
 
 	public static class CampPiece extends TemplateStructurePiece {
-		public CampPiece(StructureTemplateManager structureManager, ResourceLocation location, BlockPos pos, Rotation rotation) {
+		public CampPiece(StructureTemplateManager structureManager, Identifier location, BlockPos pos, Rotation rotation) {
 			super(ECStructurePieceTypes.CAMP_TYPE, 0, structureManager, location, location.toString(), makeSettings(rotation), pos.offset(-3, 0, -3));
 		}
 

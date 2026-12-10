@@ -6,7 +6,7 @@ import com.hexagram2021.emeraldcraft.common.world.features.VineGrowthFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.VolcanicCavesLavaPoolFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.ZombieVillagerRoomFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.configuration.VineGrowthConfiguration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
@@ -19,9 +19,9 @@ public class ECFeatures {
 	public static final Feature<NoneFeatureConfiguration> RAW_BERYL = new RawBerylFeature(NoneFeatureConfiguration.CODEC);
 
 	public static void init(ECContent.RegisterConsumer<Feature<?>> register) {
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "zombie_villager_room"), ZOMBIE_VILLAGER_ROOM);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "volcanic_caves_lava_pool"), VOLCANIC_CAVES_LAVA_POOL);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "vine_growth"), VINE_GROWTH);
-		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "raw_beryl"), RAW_BERYL);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "zombie_villager_room"), ZOMBIE_VILLAGER_ROOM);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "volcanic_caves_lava_pool"), VOLCANIC_CAVES_LAVA_POOL);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "vine_growth"), VINE_GROWTH);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "raw_beryl"), RAW_BERYL);
 	}
 }

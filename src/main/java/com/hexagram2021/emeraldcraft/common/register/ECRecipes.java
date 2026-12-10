@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import com.hexagram2021.emeraldcraft.common.crafting.*;
 import com.hexagram2021.emeraldcraft.common.crafting.display.RabbleFurnaceRecipeDisplay;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
@@ -69,7 +69,7 @@ public class ECRecipes {
 		return REGISTER.register(name, () -> new RecipeType<>() {
 			@Override
 			public String toString() {
-				return ResourceLocation.fromNamespaceAndPath(MODID, name).toString();
+				return Identifier.fromNamespaceAndPath(MODID, name).toString();
 			}
 		});
 	}

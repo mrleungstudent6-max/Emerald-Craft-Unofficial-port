@@ -4,7 +4,7 @@ import com.hexagram2021.emeraldcraft.common.entities.ECBoat;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -22,7 +22,7 @@ public class ECBoatRenderer extends BoatRenderer {
 
 	@SuppressWarnings("SameParameterValue")
 	private static ModelLayerLocation createLocation(String name, String layer) {
-		return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, name), layer);
+		return new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, name), layer);
 	}
 
 	public static ModelLayerLocation createBoatModelName(ECBoat.ECBoatType model) {

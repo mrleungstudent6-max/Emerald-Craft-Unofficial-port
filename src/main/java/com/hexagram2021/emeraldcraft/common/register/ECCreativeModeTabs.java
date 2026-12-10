@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -22,7 +22,7 @@ public class ECCreativeModeTabs {
 	public static RegistryObject<CreativeModeTab> BUILDING_BLOCKS = register(
 			"building_blocks",
 			Component.translatable("itemGroup.emeraldcraft.building_blocks"),
-			() -> new ItemStack(ECBlocks.TO_STAIRS.get(ResourceLocation.parse("emerald_block"))),
+			() -> new ItemStack(ECBlocks.TO_STAIRS.get(Identifier.parse("emerald_block"))),
 			(flags, output) -> ECItems.ItemEntry.BUILDING_BLOCKS.forEach(output::accept)
 	);
 	public static RegistryObject<CreativeModeTab> FUNCTIONAL_BLOCKS_AND_MATERIALS = register(

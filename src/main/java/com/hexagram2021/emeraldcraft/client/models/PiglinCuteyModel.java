@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -19,7 +19,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 @OnlyIn(Dist.CLIENT)
 @SuppressWarnings("unused")
 public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implements ArmedModel, HeadedModel {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "piglin_cutey"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "piglin_cutey"), "main");
 	private final ModelPart body;
 	private final ModelPart head;
 	private final ModelPart LeftArm;

@@ -4,14 +4,14 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEn
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.world.village.Villages;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.behavior.WorkAtPoi;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,7 +27,7 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 public class WorkAtPoiMixin {
 	@Inject(method = "useWorkstation", at = @At(value = "HEAD"), cancellable = true)
 	protected void emeraldcraft$specialProfessionUseWorkstation(ServerLevel level, Villager villagerWithProfession, CallbackInfo ci) {
-		ResourceLocation professionID = getRegistryName(villagerWithProfession.getVillagerData().getProfession());
+		Identifier professionID = getRegistryName(villagerWithProfession.getVillagerData().getProfession());
 		if(Villages.ASTROLOGIST.equals(professionID)) {
 			if(villagerWithProfession.getRandom().nextInt(4) == 0) {
 				List<ServerPlayer> players = level.getPlayers(player -> villagerWithProfession.distanceToSqr(player) < 1024.0D && player.hasEffect(MobEffects.HERO_OF_THE_VILLAGE));

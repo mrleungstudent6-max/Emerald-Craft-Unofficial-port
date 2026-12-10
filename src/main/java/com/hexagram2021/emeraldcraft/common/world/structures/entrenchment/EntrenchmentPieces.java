@@ -8,13 +8,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -517,7 +517,7 @@ public class EntrenchmentPieces {
 			this.generateBox(level, bbox, 6, 4, 7, 6, 4, 9, PURPLE_NETHER_BRICK_SLAB, CAVE_AIR, false);
 			this.generateBox(level, bbox, 7, 4, 7, 7, 4, 9, RIGHT_STAIRS, CAVE_AIR, false);
 
-			this.createChest(level, bbox, random, 2, 1, 9, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/hall")));
+			this.createChest(level, bbox, random, 2, 1, 9, ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/entrenchment/hall")));
 
 			this.generateBox(level, bbox, 5, 1, LENGTH - 1, 7, 3, LENGTH - 1, CAVE_AIR, CAVE_AIR, false);
 
@@ -598,7 +598,7 @@ public class EntrenchmentPieces {
 		public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator chunk, RandomSource random,
 								BoundingBox bbox, ChunkPos chunkPos, BlockPos blockPos) {
 			super.postProcess(level, manager, chunk, random, bbox, chunkPos, blockPos);
-			this.createChest(level, bbox, random, 4, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/start")));
+			this.createChest(level, bbox, random, 4, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/entrenchment/start")));
 		}
 	}
 
@@ -837,7 +837,7 @@ public class EntrenchmentPieces {
 			this.placeBlock(level, PURPLE_NETHER_SLAB, 3, 2, 2, bbox);
 			this.placeBlock(level, PURPLE_NETHER_SLAB, 3, 2, 4, bbox);
 			this.placeBlock(level, PURPLE_NETHER_SLAB.setValue(SlabBlock.TYPE, SlabType.TOP), 3, 3, 3, bbox);
-			this.createChest(level, bbox, random, 3, 2, 3, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/chest_hallway")));
+			this.createChest(level, bbox, random, 3, 2, 3, ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/entrenchment/chest_hallway")));
 		}
 
 		@Nullable
@@ -1165,7 +1165,7 @@ public class EntrenchmentPieces {
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 2, 2, bbox);
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 1, 1, bbox);
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 2, 1, bbox);
-			this.createChest(level, bbox, random, 9, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/prison")));
+			this.createChest(level, bbox, random, 9, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/entrenchment/prison")));
 			this.generateBox(level, bbox, 8, 3, 1, 8, 3, 4, PURPLE_NETHER_BRICKS, CAVE_AIR, false);
 
 			this.spawnMobs(level, bbox);

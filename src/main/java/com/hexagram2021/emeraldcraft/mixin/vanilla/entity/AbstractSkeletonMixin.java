@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
 import com.hexagram2021.emeraldcraft.common.entities.mobs.*;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
