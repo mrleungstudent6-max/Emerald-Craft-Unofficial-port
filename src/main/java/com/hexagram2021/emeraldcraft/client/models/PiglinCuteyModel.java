@@ -18,7 +18,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 @SuppressWarnings("unused")
-public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implements ArmedModel, HeadedModel {
+public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implements ArmedModel<HumanoidRenderState>, HeadedModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "piglin_cutey"), "main");
 	private final ModelPart body;
 	private final ModelPart head;
@@ -182,12 +182,12 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 	public void copyPropertiesTo(PiglinCuteyModel model) {
 		model.leftArmPose = this.leftArmPose;
 		model.rightArmPose = this.rightArmPose;
-		model.head.copyFrom(this.head);
-		model.body.copyFrom(this.body);
-		model.LeftArm.copyFrom(this.LeftArm);
-		model.RightArm.copyFrom(this.RightArm);
-		model.LeftLeg.copyFrom(this.LeftLeg);
-		model.RightLeg.copyFrom(this.RightLeg);
+		model.head.loadPose(this.head.storePose());
+		model.body.loadPose(this.body.storePose());
+		model.LeftArm.loadPose(this.LeftArm.storePose());
+		model.RightArm.loadPose(this.RightArm.storePose());
+		model.LeftLeg.loadPose(this.LeftLeg.storePose());
+		model.RightLeg.loadPose(this.RightLeg.storePose());
 	}
 
 	private void poseRightArm(HumanoidRenderState entity) {
@@ -201,7 +201,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 				this.RightArm.xRot = this.RightArm.xRot * 0.5F - ((float) Math.PI / 10F);
 				this.RightArm.yRot = 0.0F;
 			}
-			case THROW_SPEAR -> {
+			case THROW_TRIDENT -> {
 				this.RightArm.xRot = this.RightArm.xRot * 0.5F - (float) Math.PI;
 				this.RightArm.yRot = 0.0F;
 			}
@@ -232,7 +232,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 				this.LeftArm.xRot = this.LeftArm.xRot * 0.5F - ((float) Math.PI / 10F);
 				this.LeftArm.yRot = 0.0F;
 			}
-			case THROW_SPEAR -> {
+			case THROW_TRIDENT -> {
 				this.LeftArm.xRot = this.LeftArm.xRot * 0.5F - (float) Math.PI;
 				this.LeftArm.yRot = 0.0F;
 			}
@@ -261,7 +261,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 	}
 
 	@Override
-	public void translateToHand(HumanoidArm side, PoseStack matrixStack) {
+	public void translateToHand(HumanoidRenderState state, HumanoidArm side, PoseStack matrixStack) {
 		this.getArm(side).translateAndRotate(matrixStack);
 	}
 

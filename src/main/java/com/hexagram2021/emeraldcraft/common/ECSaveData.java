@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.common;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -16,7 +17,7 @@ public class ECSaveData extends SavedData {
 	}
 
 	// This save data carries no fields (yet), so it is (de)serialized as an empty compound.
-	public static final Codec<ECSaveData> CODEC = Codec.unit(ECSaveData::new);
+	public static final Codec<ECSaveData> CODEC = MapCodec.unitCodec(ECSaveData::new);
 	public static final SavedDataType<ECSaveData> TYPE = new SavedDataType<>(dataName, ECSaveData::new, CODEC, null);
 
 	public static void markInstanceDirty() {

@@ -8,15 +8,16 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Unit;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class CookstoveDisplayModel extends Model {
+public class CookstoveDisplayModel extends Model<Unit> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "cookstove_display"), "main");
 	public CookstoveDisplayModel(ModelPart root) {
-		super(root, RenderType::entityTranslucent);
+		super(root, RenderTypes::entityTranslucent);
 	}
 
 	public static LayerDefinition createBodyLayer() {

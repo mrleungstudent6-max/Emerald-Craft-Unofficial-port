@@ -33,7 +33,7 @@ public class LumineRenderer extends MobRenderer<LumineEntity, LumineRenderState,
 	@Override
 	public void extractRenderState(LumineEntity lumine, LumineRenderState state, float partialTick) {
 		super.extractRenderState(lumine, state, partialTick);
-		ArmedEntityRenderState.extractArmedEntityRenderState(lumine, state, this.itemModelResolver);
+		ArmedEntityRenderState.extractArmedEntityRenderState(lumine, state, this.itemModelResolver, partialTick);
 		state.isDancing = lumine.isDancing();
 		state.isSpinning = lumine.isSpinning();
 		state.spinningProgress = lumine.getSpinningProgress(partialTick);

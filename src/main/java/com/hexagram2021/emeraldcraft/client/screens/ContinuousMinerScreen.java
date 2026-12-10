@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
@@ -40,7 +41,7 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(RenderType::guiTextured, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 119, top + 20, 12, 50, ContinuousMinerBlockEntity.MAX_FLUID_LEVEL);
 	}
 
@@ -51,7 +52,7 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 			if(this.menu.getContainer() instanceof Tank tank) {
 				FluidStack fluidStack = tank.getFluidStack(0);
 				if(!fluidStack.isEmpty()) {
-					transform.renderTooltip(this.font, this.getFluidTypeToolTips(fluidStack.getAmount()), Optional.empty(), x, y);
+					transform.setTooltipForNextFrame(this.font, this.getFluidTypeToolTips(fluidStack.getAmount()), Optional.empty(), x, y);
 				}
 			}
 		}

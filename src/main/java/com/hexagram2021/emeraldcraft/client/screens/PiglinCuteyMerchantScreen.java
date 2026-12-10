@@ -1,11 +1,12 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.PiglinCuteyMerchantMenu;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PiglinCuteyData;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.CommonComponents;
@@ -111,7 +112,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(RenderType::guiTextured, VILLAGER_LOCATION, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+		transform.blit(RenderPipelines.GUI_TEXTURED, VILLAGER_LOCATION, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 		MerchantOffers merchantoffers = this.menu.getOffers();
 		if (!merchantoffers.isEmpty()) {
 			int k = this.shopItem;
@@ -121,7 +122,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 
 			MerchantOffer merchantoffer = merchantoffers.get(k);
 			if (merchantoffer.isOutOfStock()) {
-				transform.blitSprite(RenderType::guiTextured, OUT_OF_STOCK_SPRITE, this.leftPos + 83 + MERCHANT_MENU_PART_X, this.topPos + 35, 28, 21);
+				transform.blitSprite(RenderPipelines.GUI_TEXTURED, OUT_OF_STOCK_SPRITE, this.leftPos + 83 + MERCHANT_MENU_PART_X, this.topPos + 35, 28, 21);
 			}
 		}
 	}
@@ -130,16 +131,16 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		int level = this.menu.getTraderLevel();
 		int xp = this.menu.getTraderXp();
 		if (level < 5) {
-			transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_BACKGROUND_SPRITE, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, 102, 5);
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, 102, 5);
 			int k = PiglinCuteyData.getMinXpPerLevel(level);
 			if (xp >= k && PiglinCuteyData.canLevelUp(level)) {
 				float f = 102.0F / (float)(PiglinCuteyData.getMaxXpPerLevel(level) - k);
 				int progress = Math.min(Mth.floor(f * (float)(xp - k)), 102);
-				transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_CURRENT_SPRITE, 102, 5, 0, 0, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, progress, 5);
+				transform.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_CURRENT_SPRITE, 102, 5, 0, 0, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, progress, 5);
 				int addXp = this.menu.getFutureTraderXp();
 				if (addXp > 0) {
 					int addProgress = Math.min(Mth.floor((float)addXp * f), 102 - progress);
-					transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_RESULT_SPRITE, 102, 5, progress, 0, x + PROGRESS_BAR_X + progress, y + PROGRESS_BAR_Y, addProgress, 5);
+					transform.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_RESULT_SPRITE, 102, 5, progress, 0, x + PROGRESS_BAR_X + progress, y + PROGRESS_BAR_Y, addProgress, 5);
 				}
 			}
 		}
@@ -155,9 +156,9 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 				scrollY = 113;
 			}
 
-			transform.blitSprite(RenderType::guiTextured, SCROLLER_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y + scrollY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y + scrollY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
 		} else {
-			transform.blitSprite(RenderType::guiTextured, SCROLLER_DISABLED_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_DISABLED_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y, SCROLLER_WIDTH, SCROLLER_HEIGHT);
 		}
 
 	}
@@ -180,8 +181,6 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 					ItemStack costA = merchantoffer.getCostA();
 					ItemStack costB = merchantoffer.getCostB();
 					ItemStack result = merchantoffer.getResult();
-					transform.pose().pushPose();
-					transform.pose().translate(0.0F, 0.0F, 100.0F);
 					int itemY = merchantY + 2;
 					this.renderAndDecorateCostA(transform, costA, baseCostA, costAX, itemY);
 					if (!costB.isEmpty()) {
@@ -192,7 +191,6 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 					this.renderButtonArrows(transform, merchantoffer, left, itemY);
 					transform.renderFakeItem(result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
 					transform.renderItemDecorations(this.font, result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
-					transform.pose().popPose();
 					merchantY += TRADE_BUTTON_HEIGHT;
 				}
 				++index;
@@ -204,7 +202,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			}
 
 			if (currentOffer.isOutOfStock() && this.isHovering(186, 35, 22, 21, x, y) && this.menu.canRestock()) {
-				transform.renderTooltip(this.font, DEPRECATED_TOOLTIP, x, y);
+				transform.setTooltipForNextFrame(this.font, DEPRECATED_TOOLTIP, x, y);
 			}
 
 			for(TradeOfferButton tradeOfferButton : this.tradeOfferButtons) {
@@ -215,7 +213,6 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 				tradeOfferButton.visible = tradeOfferButton.index < this.menu.getOffers().size();
 			}
 
-			RenderSystem.enableDepthTest();
 		}
 
 		this.renderTooltip(transform, x, y);
@@ -223,9 +220,9 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 
 	private void renderButtonArrows(GuiGraphics transform, MerchantOffer offer, int x, int y) {
 		if (offer.isOutOfStock()) {
-			transform.blitSprite(RenderType::guiTextured, TRADE_ARROW_OUT_OF_STOCK_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_OUT_OF_STOCK_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
 		} else {
-			transform.blitSprite(RenderType::guiTextured, TRADE_ARROW_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
 		}
 	}
 
@@ -236,10 +233,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		} else {
 			transform.renderItemDecorations(this.font, costA, x, y, costA.getCount() == 1 ? "1" : null);
 			transform.renderItemDecorations(this.font, baseCostA, x + 14, y, baseCostA.getCount() == 1 ? "1" : null);
-			transform.pose().pushPose();
-			transform.pose().translate(0.0F, 0.0F, 300.0F);
-			transform.blitSprite(RenderType::guiTextured, DISCOUNT_STRIKETHROUGH_SPRITE, x + 7, y + 12, 9, 2);
-			transform.pose().popPose();
+			transform.blitSprite(RenderPipelines.GUI_TEXTURED, DISCOUNT_STRIKETHROUGH_SPRITE, x + 7, y + 12, 9, 2);
 		}
 	}
 
@@ -259,22 +253,24 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	}
 
 	@Override
-	public boolean mouseDragged(double fromX, double fromY, int activeButton, double toX, double toY) {
+	public boolean mouseDragged(MouseButtonEvent event, double toX, double toY) {
 		int size = this.menu.getOffers().size();
 		if (this.isDragging) {
 			int scrollTop = this.topPos + SCROLL_BAR_TOP_POS_Y;
 			int scrollBottom = scrollTop + SCROLL_BAR_HEIGHT;
 			int overSize = size - NUMBER_OF_OFFER_BUTTONS;
-			float scrollIndex = ((float)fromY - (float)scrollTop - 13.5F) / ((float)(scrollBottom - scrollTop) - 27.0F);
+			float scrollIndex = ((float)event.y() - (float)scrollTop - 13.5F) / ((float)(scrollBottom - scrollTop) - 27.0F);
 			scrollIndex = scrollIndex * (float)overSize + 0.5F;
 			this.scrollOff = Mth.clamp((int)scrollIndex, 0, overSize);
 			return true;
 		}
-		return super.mouseDragged(fromX, fromY, activeButton, toX, toY);
+		return super.mouseDragged(event, toX, toY);
 	}
 
 	@Override
-	public boolean mouseClicked(double x, double y, int mouseButton) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		double x = event.x();
+		double y = event.y();
 		this.isDragging = false;
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
@@ -284,11 +280,11 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			this.isDragging = true;
 		}
 
-		return super.mouseClicked(x, y, mouseButton);
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	@OnlyIn(Dist.CLIENT)
-	class TradeOfferButton extends Button {
+	class TradeOfferButton extends Button.Plain {
 		final int index;
 
 		public TradeOfferButton(int x, int y, int index, Button.OnPress onPress) {
@@ -305,15 +301,15 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			if (this.isHovered && PiglinCuteyMerchantScreen.this.menu.getOffers().size() > this.index + PiglinCuteyMerchantScreen.this.scrollOff) {
 				if (x < this.getX() + 20) {
 					ItemStack itemstack = PiglinCuteyMerchantScreen.this.menu.getOffers().get(this.index + PiglinCuteyMerchantScreen.this.scrollOff).getCostA();
-					transform.renderTooltip(PiglinCuteyMerchantScreen.this.font, itemstack, x, y);
+					transform.setTooltipForNextFrame(PiglinCuteyMerchantScreen.this.font, itemstack, x, y);
 				} else if (x < this.getX() + 50 && x > this.getX() + 30) {
 					ItemStack itemstack2 = PiglinCuteyMerchantScreen.this.menu.getOffers().get(this.index + PiglinCuteyMerchantScreen.this.scrollOff).getCostB();
 					if (!itemstack2.isEmpty()) {
-						transform.renderTooltip(PiglinCuteyMerchantScreen.this.font, itemstack2, x, y);
+						transform.setTooltipForNextFrame(PiglinCuteyMerchantScreen.this.font, itemstack2, x, y);
 					}
 				} else if (x > this.getX() + 65) {
 					ItemStack itemstack1 = PiglinCuteyMerchantScreen.this.menu.getOffers().get(this.index + PiglinCuteyMerchantScreen.this.scrollOff).getResult();
-					transform.renderTooltip(PiglinCuteyMerchantScreen.this.font, itemstack1, x, y);
+					transform.setTooltipForNextFrame(PiglinCuteyMerchantScreen.this.font, itemstack1, x, y);
 				}
 			}
 		}

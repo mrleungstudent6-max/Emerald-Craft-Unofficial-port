@@ -68,7 +68,7 @@ public class ClientProxy extends CommonProxy {
 		ITradableDataFactory.registerDataFactory(
 				EntityType.VILLAGER, (villager, profession, level) -> {
 					villager.setNoAi(true);
-					villager.setVillagerData(new VillagerData(VillagerType.PLAINS, Objects.requireNonNull(profession), level));
+					villager.setVillagerData(new VillagerData(villager.registryAccess().getOrThrow(VillagerType.PLAINS), net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.wrapAsHolder(Objects.requireNonNull(profession)), level));
 				}
 		);
 		ITradableDataFactory.registerDataFactory(

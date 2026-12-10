@@ -30,6 +30,6 @@
   "client": [
     "vanilla.entity.LocalPlayerMixin",
     "vanilla.network.ClientPacketListenerMixin",
-    "vanilla.registry.ModelManagerMixin"
+    "vanilla.registry.AtlasManagerMixin"
   ]
 }

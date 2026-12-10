@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.item.crafting.SelectableRecipe;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -9,6 +10,7 @@ import com.hexagram2021.emeraldcraft.common.crafting.CarpentryTableRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.CarpentryTableMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -45,9 +47,9 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 
 	@Override
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
-		transform.blit(RenderType::guiTextured, BG_LOCATION, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		int k = (int)(41.0F * this.scrollOffs);
-		transform.blit(RenderType::guiTextured, BG_LOCATION, this.leftPos + 119, this.topPos + 15 + k, 176 + (this.isScrollBarActive() ? 0 : 12), 0, 12, 15, 256, 256);
+		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, this.leftPos + 119, this.topPos + 15 + k, 176 + (this.isScrollBarActive() ? 0 : 12), 0, 12, 15, 256, 256);
 		int buttonX = this.leftPos + 52;
 		int buttonY = this.topPos + 14;
 		int endIndex = this.startIndex + 12;
@@ -71,7 +73,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 				int buttonY = top + index / 4 * 18 + 2;
 				if (x >= buttonX && x < buttonX + 16 && y >= buttonY && y < buttonY + 18) {
 					SlotDisplay display = list.entries().get(i).recipe().optionDisplay();
-					transform.renderTooltip(this.font, display.resolveForFirstStack(context), x, y);
+					transform.setTooltipForNextFrame(this.font, display.resolveForFirstStack(context), x, y);
 				}
 			}
 		}
@@ -91,7 +93,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 				buttonHeight += 36;
 			}
 
-			transform.blit(RenderType::guiTextured, BG_LOCATION, buttonX, buttonY - 1, 0, buttonHeight, 16, 18, 256, 256);
+			transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, buttonX, buttonY - 1, 0, buttonHeight, 16, 18, 256, 256);
 		}
 
 	}
@@ -111,7 +113,9 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 	}
 
 	@Override
-	public boolean mouseClicked(double x, double y, int mouseButton) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		double x = event.x();
+		double y = event.y();
 		this.scrolling = false;
 		if (this.displayRecipes) {
 			int i = this.leftPos + 52;
@@ -136,20 +140,20 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 			}
 		}
 
-		return super.mouseClicked(x, y, mouseButton);
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
-	public boolean mouseDragged(double fromX, double fromY, int activeButton, double toX, double toY) {
+	public boolean mouseDragged(MouseButtonEvent event, double toX, double toY) {
 		if (this.scrolling && this.isScrollBarActive()) {
 			int i = this.topPos + 14;
 			int j = i + 54;
-			this.scrollOffs = ((float)fromY - (float)i - 7.5F) / ((float)(j - i) - 15.0F);
+			this.scrollOffs = ((float)event.y() - (float)i - 7.5F) / ((float)(j - i) - 15.0F);
 			this.scrollOffs = Mth.clamp(this.scrollOffs, 0.0F, 1.0F);
 			this.startIndex = (int)((double)(this.scrollOffs * (float)this.getOffscreenRows()) + 0.5D) * 4;
 			return true;
 		} else {
-			return super.mouseDragged(fromX, fromY, activeButton, toX, toY);
+			return super.mouseDragged(event, toX, toY);
 		}
 	}
 

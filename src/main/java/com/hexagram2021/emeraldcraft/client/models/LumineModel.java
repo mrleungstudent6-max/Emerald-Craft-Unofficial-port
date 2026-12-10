@@ -15,7 +15,7 @@ import net.minecraft.world.entity.HumanoidArm;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class LumineModel extends EntityModel<LumineRenderState> implements ArmedModel {
+public class LumineModel extends EntityModel<LumineRenderState> implements ArmedModel<LumineRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath(MODID, "lumine"), "main");
 
 	private final ModelPart head;
@@ -105,7 +105,7 @@ public class LumineModel extends EntityModel<LumineRenderState> implements Armed
 	}
 
 	@Override
-	public void translateToHand(HumanoidArm arm, PoseStack transform) {
+	public void translateToHand(LumineRenderState state, HumanoidArm arm, PoseStack transform) {
 		this.root.translateAndRotate(transform);
 		this.body.translateAndRotate(transform);
 		transform.translate(0.0D, -0.09375D, 0.09375D);

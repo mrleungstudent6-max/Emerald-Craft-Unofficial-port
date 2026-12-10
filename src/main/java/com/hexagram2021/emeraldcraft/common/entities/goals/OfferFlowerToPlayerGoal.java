@@ -26,7 +26,7 @@ public class OfferFlowerToPlayerGoal extends Goal {
 	}
 
 	public boolean canUse() {
-		if (!this.golem.level().isDay()) {
+		if (!this.golem.level().isBrightOutside()) {
 			return false;
 		}
 		if (this.golem.getRandom().nextInt(4000) != 0) {

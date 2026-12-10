@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.GlassKilnMenu;
 import com.hexagram2021.emeraldcraft.common.crafting.recipebook.GlassKilnRecipeBookComponent;
 import net.minecraft.client.gui.GuiGraphics;
@@ -38,13 +39,13 @@ public class GlassKilnScreen extends AbstractRecipeBookScreen<GlassKilnMenu> {
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int i = this.leftPos;
 		int j = this.topPos;
-		transform.blit(RenderType::guiTextured, BG_LOCATION, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 		if (this.menu.isLit()) {
 			int k = Mth.floor(this.menu.getLitProgress() * 13.0F);
-			transform.blit(RenderType::guiTextured, BG_LOCATION, i + 56, j + 36 + 12 - k, 176.0F, 12 - k, 14, k + 1, 256, 256);
+			transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, i + 56, j + 36 + 12 - k, 176.0F, 12 - k, 14, k + 1, 256, 256);
 		}
 
 		int l = Mth.floor(this.menu.getBurnProgress() * 24.0F);
-		transform.blit(RenderType::guiTextured, BG_LOCATION, i + 79, j + 34, 176.0F, 14.0F, l + 1, 16, 256, 256);
+		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, i + 79, j + 34, 176.0F, 14.0F, l + 1, 16, 256, 256);
 	}
 }

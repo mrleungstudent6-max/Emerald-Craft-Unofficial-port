@@ -1,5 +1,10 @@
 package com.hexagram2021.emeraldcraft.common.crafting.display;
 
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import com.hexagram2021.emeraldcraft.client.renderers.state.CookstoveRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import com.hexagram2021.emeraldcraft.client.renderers.block.CookstoveRenderer;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -29,12 +34,19 @@ public record CookstoveBlockDisplay(Block block) implements ICookstoveDisplay {
 		return CookstoveDisplayTypes.BLOCK;
 	}
 
-	@SuppressWarnings("DataFlowIssue")
-	@Override
-	public void render(PoseStack transform, CookstoveRenderer renderer, CookstoveBlockEntity blockEntity, MultiBufferSource buffer, int color, int overlay) {
+	@Override @OnlyIn(Dist.CLIENT)
+	public void extractRenderState(CookstoveRenderer renderer, CookstoveBlockEntity blockEntity, CookstoveRenderState state) {
+		state.displayBlock = this.block.defaultBlockState();
+	}
+
+	@Override @OnlyIn(Dist.CLIENT)
+	public void submit(CookstoveRenderer renderer, CookstoveRenderState state, PoseStack transform, SubmitNodeCollector collector) {
+		if(state.displayBlock == null) {
+			return;
+		}
 		transform.pushPose();
 		transform.translate(0.0D, 0.575F, 0.0D);
-		renderer.getBlockRenderer().renderSingleBlock(this.block.defaultBlockState(), transform, buffer, color, overlay, ModelData.EMPTY, null);
+		collector.submitBlock(transform, state.displayBlock, state.lightAbove, OverlayTexture.NO_OVERLAY, 0);
 		transform.popPose();
 	}
 }

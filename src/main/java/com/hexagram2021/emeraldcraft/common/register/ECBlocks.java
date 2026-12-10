@@ -1034,7 +1034,7 @@ public final class ECBlocks {
 				"cabbage", CROP_PROPERTIES, CabbageBlock::new
 		);
 
-		public static final BlockEntry<BushBlock> WILD_CHILI = new BlockEntry<>(
+		public static final BlockEntry<WildCropBlock> WILD_CHILI = new BlockEntry<>(
 				"wild_chili", WILD_CROP_PROPERTIES, WildCropBlock::new
 		);
 		public static final BlockEntry<Block> WILD_CABBAGE = new BlockEntry<>(

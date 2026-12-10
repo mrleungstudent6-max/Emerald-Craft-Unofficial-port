@@ -5,7 +5,7 @@ import com.hexagram2021.emeraldcraft.common.entities.mobs.NetherLambmanEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
-import net.minecraft.client.renderer.entity.state.PlayerRenderState;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -13,7 +13,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
-public class NetherLambmanRenderer extends AgeableMobRenderer<NetherLambmanEntity, PlayerRenderState, NetherLambmanModel> {
+public class NetherLambmanRenderer extends AgeableMobRenderer<NetherLambmanEntity, AvatarRenderState, NetherLambmanModel> {
 	public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MODID, "textures/entity/nether_lambman/nether_lambman.png");
 
 	public NetherLambmanRenderer(EntityRendererProvider.Context manager) {
@@ -21,15 +21,15 @@ public class NetherLambmanRenderer extends AgeableMobRenderer<NetherLambmanEntit
 	}
 
 	@Override
-	public Identifier getTextureLocation(PlayerRenderState state) { return TEXTURE; }
+	public Identifier getTextureLocation(AvatarRenderState state) { return TEXTURE; }
 
 	@Override
-	public PlayerRenderState createRenderState() {
-		return new PlayerRenderState();
+	public AvatarRenderState createRenderState() {
+		return new AvatarRenderState();
 	}
 
 	@Override
-	public void extractRenderState(NetherLambmanEntity entity, PlayerRenderState state, float partialTick) {
+	public void extractRenderState(NetherLambmanEntity entity, AvatarRenderState state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
 		HumanoidMobRenderer.extractHumanoidRenderState(entity, state, partialTick, this.itemModelResolver);
 	}

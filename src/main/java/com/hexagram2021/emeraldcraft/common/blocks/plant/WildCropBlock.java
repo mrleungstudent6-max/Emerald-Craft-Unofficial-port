@@ -1,12 +1,12 @@
 package com.hexagram2021.emeraldcraft.common.blocks.plant;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 
 /**
- * Plain bush block (BushBlock became abstract in 1.20.3+).
+ * Plain bush block (VegetationBlock is the plain plant base class since 1.21.5).
  */
-public class WildCropBlock extends BushBlock {
+public class WildCropBlock extends VegetationBlock {
 	public static final MapCodec<WildCropBlock> CODEC = simpleCodec(WildCropBlock::new);
 
 	public WildCropBlock(Properties props) {
@@ -14,7 +14,7 @@ public class WildCropBlock extends BushBlock {
 	}
 
 	@Override
-	public MapCodec<WildCropBlock> codec() {
+	protected MapCodec<WildCropBlock> codec() {
 		return CODEC;
 	}
 }
