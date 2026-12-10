@@ -70,6 +70,7 @@ public class ECContent {
 		event.register(Registries.POTION, helper -> ECPotions.init(helper::register));
 		event.register(Registries.STRUCTURE_PIECE, helper -> ECStructurePieceTypes.init(helper::register));
 		event.register(Registries.LOOT_FUNCTION_TYPE, helper -> ECLootItemFunctions.init(helper::register));
+		event.register(Registries.TEST_FUNCTION, helper -> com.hexagram2021.emeraldcraft.gametest.ECSmokeTests.registerTestFunctions(helper::register));
 	}
 
 	@SubscribeEvent

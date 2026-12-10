@@ -125,7 +125,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 			--this.updateMerchantTimer;
 			if (this.updateMerchantTimer <= 0) {
 				if (this.increaseProfessionLevelOnUpdate) {
-					this.increaseMerchantCareer();
+					this.increaseMerchantCareer(level);
 					this.increaseProfessionLevelOnUpdate = false;
 				}
 
@@ -197,9 +197,9 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 		return PiglinCuteyData.canLevelUp(i) && this.cuteyXp >= PiglinCuteyData.getMaxXpPerLevel(i);
 	}
 
-	private void increaseMerchantCareer() {
+	private void increaseMerchantCareer(ServerLevel level) {
 		this.setPiglinCuteyData(this.getPiglinCuteyData().setLevel(this.getPiglinCuteyData().level() + 1));
-		this.updateTrades();
+		this.updateTrades(level);
 	}
 
 	@Override

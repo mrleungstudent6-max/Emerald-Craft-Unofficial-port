@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.ResourceKey;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -27,7 +28,7 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 public class WorkAtPoiMixin {
 	@Inject(method = "useWorkstation", at = @At(value = "HEAD"), cancellable = true)
 	protected void emeraldcraft$specialProfessionUseWorkstation(ServerLevel level, Villager villagerWithProfession, CallbackInfo ci) {
-		Identifier professionID = getRegistryName(villagerWithProfession.getVillagerData().getProfession());
+		Identifier professionID = villagerWithProfession.getVillagerData().profession().unwrapKey().map(ResourceKey::identifier).orElse(null);
 		if(Villages.ASTROLOGIST.equals(professionID)) {
 			if(villagerWithProfession.getRandom().nextInt(4) == 0) {
 				List<ServerPlayer> players = level.getPlayers(player -> villagerWithProfession.distanceToSqr(player) < 1024.0D && player.hasEffect(MobEffects.HERO_OF_THE_VILLAGE));

@@ -31,7 +31,7 @@ public class HollowTreePieces {
 		}
 
 		public HollowTreePiece(StructurePieceSerializationContext context, CompoundTag tag) {
-			super(ECStructurePieceTypes.HOLLOW_TREE_TYPE, tag, context.structureTemplateManager(), (location) -> makeSettings(Rotation.valueOf(tag.getString("Rot"))));
+			super(ECStructurePieceTypes.HOLLOW_TREE_TYPE, tag, context.structureTemplateManager(), (location) -> makeSettings(Rotation.valueOf(tag.getStringOr("Rot", "NONE"))));
 		}
 
 		private static StructurePlaceSettings makeSettings(Rotation rotation) {

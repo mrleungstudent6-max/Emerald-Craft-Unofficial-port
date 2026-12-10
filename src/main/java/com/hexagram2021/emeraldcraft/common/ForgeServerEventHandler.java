@@ -54,7 +54,7 @@ public class ForgeServerEventHandler {
 	}
 
 	@SubscribeEvent
-	public static void onAttackItemStackCapability(AttachCapabilitiesEvent<ItemStack> event) {
+	public static void onAttackItemStackCapability(AttachCapabilitiesEvent.ItemStacks event) {
 		if(event.getObject().getItem() instanceof FarciFoodItem farciFoodItem) {
 			event.addCapability(ECCapabilities.FOOD_CAPABILITY_ID, new ItemStackFoodHandler(event.getObject(), farciFoodItem));
 		}
@@ -77,7 +77,7 @@ public class ForgeServerEventHandler {
 			BlockPos pos = event.getPos();
 			Direction direction = event.getContext().getClickedFace();
 			BlockState original = level.getBlockState(pos);
-			if(AxeItem.STRIPPABLES.containsKey(original.getBlock()) && original.is(BlockTags.LOGS)) {
+			if(com.hexagram2021.emeraldcraft.mixin.accessor.AxeItemAccess.emeraldcraft$getStrippables().containsKey(original.getBlock()) && original.is(BlockTags.LOGS)) {
 				if(level.getRandom().nextInt(4) == 0) {
 					ItemEntity itemEntity = new ItemEntity(
 							level,
@@ -99,18 +99,18 @@ public class ForgeServerEventHandler {
 
 	@SubscribeEvent
 	public static void playerTickEvent(TickEvent.PlayerTickEvent.Post event) {
-		if(event.side.isServer() && !event.player.getAbilities().instabuild && event.player.isOnFire()) {
+		if(event.side().isServer() && !event.player().getAbilities().instabuild && event.player().isOnFire()) {
 			for(EquipmentSlot slot : EquipmentSlot.values()) {
 				if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
-					ItemStack itemstack = event.player.getItemBySlot(slot);
+					ItemStack itemstack = event.player().getItemBySlot(slot);
 					if (ECItems.WOODEN_ARMOR.values().stream().anyMatch(armor -> itemstack.is(armor.get()))) {
-						if(event.player.tickCount % 10 == 0) {
+						if(event.player().tickCount % 10 == 0) {
 							int maxDamage = itemstack.getMaxDamage();
-							if(maxDamage > 0 && event.player.getRandom().nextInt(maxDamage) >= itemstack.getDamageValue() * 9 / 10 - 1) {
-								itemstack.hurtAndBreak(1, event.player, slot);
+							if(maxDamage > 0 && event.player().getRandom().nextInt(maxDamage) >= itemstack.getDamageValue() * 9 / 10 - 1) {
+								itemstack.hurtAndBreak(1, event.player(), slot);
 							}
-							if(event.player.getRandom().nextInt(4) == 0) {
-								event.player.setRemainingFireTicks(event.player.getRemainingFireTicks() + 4);
+							if(event.player().getRandom().nextInt(4) == 0) {
+								event.player().setRemainingFireTicks(event.player().getRemainingFireTicks() + 4);
 							}
 						}
 					}

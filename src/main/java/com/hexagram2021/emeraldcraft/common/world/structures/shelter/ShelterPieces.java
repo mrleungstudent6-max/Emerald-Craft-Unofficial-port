@@ -31,7 +31,7 @@ public class ShelterPieces {
 		}
 
 		public ShelterPiece(StructurePieceSerializationContext context, CompoundTag tag) {
-			super(ECStructurePieceTypes.SHELTER_TYPE, tag, context.structureTemplateManager(), (location) -> makeSettings(Rotation.valueOf(tag.getString("Rot"))));
+			super(ECStructurePieceTypes.SHELTER_TYPE, tag, context.structureTemplateManager(), (location) -> makeSettings(Rotation.valueOf(tag.getStringOr("Rot", "NONE"))));
 		}
 
 		private static StructurePlaceSettings makeSettings(Rotation rotation) {

@@ -544,8 +544,8 @@ public final class ECBlocks {
 					CARPENTRY_TABLE.getId().getPath(),
 					() -> new BlockItem(CARPENTRY_TABLE.get(), blockItemProps(CARPENTRY_TABLE.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.carpentry_table").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.carpentry_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -553,8 +553,8 @@ public final class ECBlocks {
 					GLASS_KILN.getId().getPath(),
 					() -> new BlockItem(GLASS_KILN.get(), blockItemProps(GLASS_KILN.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.glass_kiln").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.glass_kiln").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -562,8 +562,8 @@ public final class ECBlocks {
 					MINERAL_TABLE.getId().getPath(),
 					() -> new BlockItem(MINERAL_TABLE.get(), blockItemProps(MINERAL_TABLE.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.mineral_table").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.mineral_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -571,8 +571,8 @@ public final class ECBlocks {
 					CRYSTALBALL_TABLE.getId().getPath(),
 					() -> new BlockItem(CRYSTALBALL_TABLE.get(), blockItemProps(CRYSTALBALL_TABLE.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.crystalball_table").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.crystalball_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -580,8 +580,8 @@ public final class ECBlocks {
 					SQUEEZER.getId().getPath(),
 					() -> new BlockItem(SQUEEZER.get(), blockItemProps(SQUEEZER.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.squeezer").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.squeezer").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -589,8 +589,8 @@ public final class ECBlocks {
 					CONTINUOUS_MINER.getId().getPath(),
 					() -> new BlockItem(CONTINUOUS_MINER.get(), blockItemProps(CONTINUOUS_MINER.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.continuous_miner").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.continuous_miner").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -598,8 +598,8 @@ public final class ECBlocks {
 					ICE_MAKER.getId().getPath(),
 					() -> new BlockItem(ICE_MAKER.get(), blockItemProps(ICE_MAKER.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.ice_maker").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.ice_maker").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -607,8 +607,8 @@ public final class ECBlocks {
 					MELTER.getId().getPath(),
 					() -> new BlockItem(MELTER.get(), blockItemProps(MELTER.get())) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
-							components.add(Component.translatable("desc.emeraldcraft.melter").withStyle(ChatFormatting.GRAY));
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+							components.accept(Component.translatable("desc.emeraldcraft.melter").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
@@ -1084,7 +1084,7 @@ public final class ECBlocks {
 				"stripped_ginkgo_wood", STRIPPED_GINKGO_LOG_PROPERTIES, RotatedPillarBlock::new
 		);
 		public static final BlockEntry<LeavesBlock> GINKGO_LEAVES = new BlockEntry<>(
-				"ginkgo_leaves", LEAVES_PROPERTIES, LeavesBlock::new
+				"ginkgo_leaves", LEAVES_PROPERTIES, props -> new TintedParticleLeavesBlock(0.01F, props)
 		);
 
 		public static final BlockEntry<Block> GINKGO_PLANKS = new BlockEntry<>(
@@ -1112,7 +1112,7 @@ public final class ECBlocks {
 				"stripped_palm_wood", STRIPPED_PALM_LOG_PROPERTIES, RotatedPillarBlock::new
 		);
 		public static final BlockEntry<LeavesBlock> PALM_LEAVES = new BlockEntry<>(
-				"palm_leaves", LEAVES_PROPERTIES, LeavesBlock::new
+				"palm_leaves", LEAVES_PROPERTIES, props -> new TintedParticleLeavesBlock(0.01F, props)
 		);
 
 		public static final BlockEntry<Block> PALM_PLANKS = new BlockEntry<>(
@@ -1140,7 +1140,7 @@ public final class ECBlocks {
 				"stripped_peach_wood", STRIPPED_PEACH_LOG_PROPERTIES, RotatedPillarBlock::new
 		);
 		public static final BlockEntry<LeavesBlock> PEACH_LEAVES = new BlockEntry<>(
-				"peach_leaves", LEAVES_PROPERTIES, LeavesBlock::new
+				"peach_leaves", LEAVES_PROPERTIES, props -> new TintedParticleLeavesBlock(0.01F, props)
 		);
 
 		public static final BlockEntry<Block> PEACH_PLANKS = new BlockEntry<>(

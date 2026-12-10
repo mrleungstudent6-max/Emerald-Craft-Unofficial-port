@@ -84,20 +84,9 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState newBlockState, boolean b) {
-		if (!blockState.is(newBlockState.getBlock())) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof MineralTableBlockEntity mineralTableBlockEntity) {
-				if (level instanceof ServerLevel serverLevel) {
-					Containers.dropContents(serverLevel, blockPos, mineralTableBlockEntity);
-					mineralTableBlockEntity.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(blockPos));
-				}
-
-				level.updateNeighbourForOutputSignal(blockPos, this);
-			}
-
-			super.onRemove(blockState, level, blockPos, newBlockState, b);
-		}
+	protected void affectNeighborsAfterRemoval(BlockState blockState, ServerLevel level, BlockPos blockPos, boolean movedByPiston) {
+		// Container contents are dropped by BlockEntity#preRemoveSideEffects since 1.21.5.
+		Containers.updateNeighboursAfterDestroy(blockState, level, blockPos);
 	}
 
 

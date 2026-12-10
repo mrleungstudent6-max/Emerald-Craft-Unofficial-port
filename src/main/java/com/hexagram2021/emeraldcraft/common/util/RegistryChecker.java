@@ -216,7 +216,7 @@ public interface RegistryChecker {
 				}
 			}
 		});
-		lootDataManager.getKeys(Registries.LOOT_TABLE).forEach(tableId -> {
+		lootDataManager.lookup().lookupOrThrow(Registries.LOOT_TABLE).listElementIds().map(ResourceKey::identifier).forEach(tableId -> {
 			LootTable table = lootDataManager.getLootTable(ResourceKey.create(Registries.LOOT_TABLE, tableId));
 			ContextKeySet type = RegistryChecker.<ContextKeySet>getPrivate(LootTable.class, table, "paramSet");
 			if(type.equals(LootContextParamSets.CHEST) ||
@@ -332,7 +332,7 @@ public interface RegistryChecker {
 			}
 		});
 		ForgeRegistries.SOUND_EVENTS.forEach(soundEvent -> {
-			Identifier id = soundEvent.identifier();
+			Identifier id = soundEvent.location();
 			WeighedSoundEvents weighedSoundEvents = Minecraft.getInstance().getSoundManager().getSoundEvent(id);
 			if(weighedSoundEvents != null &&
 					weighedSoundEvents.getSubtitle() instanceof MutableComponent translatableComponent &&

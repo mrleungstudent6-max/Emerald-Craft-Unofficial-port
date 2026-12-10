@@ -82,7 +82,7 @@ public class EntrenchmentPieces {
 		}
 		protected EntrenchmentPiece(StructurePieceType type, CompoundTag nbt) {
 			super(type, nbt);
-			this.entryDoor = DoorType.valueOf(nbt.getString("EntryDoor"));
+			this.entryDoor = DoorType.valueOf(nbt.getStringOr("EntryDoor", ""));
 		}
 
 		@Nullable
@@ -474,11 +474,11 @@ public class EntrenchmentPieces {
 		protected HallPiece(StructurePieceType type, @SuppressWarnings("unused") StructurePieceSerializationContext context, CompoundTag nbt) {
 			super(type, nbt);
 
-			this.left_low = nbt.getBoolean("leftLow");
-			this.left_high = nbt.getBoolean("leftHigh");
-			this.right_low = nbt.getBoolean("rightLow");
-			this.right_high = nbt.getBoolean("rightHigh");
-			this.right_hole = nbt.getBoolean("rightHole");
+			this.left_low = nbt.getBooleanOr("leftLow", false);
+			this.left_high = nbt.getBooleanOr("leftHigh", false);
+			this.right_low = nbt.getBooleanOr("rightLow", false);
+			this.right_high = nbt.getBooleanOr("rightHigh", false);
+			this.right_hole = nbt.getBooleanOr("rightHole", false);
 		}
 
 		@Override
@@ -996,7 +996,7 @@ public class EntrenchmentPieces {
 
 		public MonsterRoomPiece(@SuppressWarnings("unused") StructurePieceSerializationContext context, CompoundTag nbt) {
 			super(MONSTER_ROOM_TYPE, nbt);
-			this.hasPlacedSpawner = nbt.getBoolean("Mob");
+			this.hasPlacedSpawner = nbt.getBooleanOr("Mob", false);
 		}
 
 		@Override
@@ -1100,10 +1100,10 @@ public class EntrenchmentPieces {
 
 		public LaboratoryPiece(@SuppressWarnings("unused") StructurePieceSerializationContext context, CompoundTag nbt) {
 			super(LABORATORY_TYPE, nbt);
-			this.spawnedPig = nbt.getBoolean("SpawnedPig");
-			this.spawnedPiglin = nbt.getBoolean("SpawnedPiglin");
-			this.spawnedZombifiedPiglin = nbt.getBoolean("SpawnedZombifiedPiglin");
-			this.spawnedPiglinBrute = nbt.getBoolean("SpawnedPiglinBrute");
+			this.spawnedPig = nbt.getBooleanOr("SpawnedPig", false);
+			this.spawnedPiglin = nbt.getBooleanOr("SpawnedPiglin", false);
+			this.spawnedZombifiedPiglin = nbt.getBooleanOr("SpawnedZombifiedPiglin", false);
+			this.spawnedPiglinBrute = nbt.getBooleanOr("SpawnedPiglinBrute", false);
 		}
 
 		@Override

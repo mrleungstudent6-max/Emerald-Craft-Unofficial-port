@@ -100,7 +100,7 @@ public class SqueezerBlock extends Block {
 						1.0F, 1.0F
 				);
 				dropHoneycomb(level, blockPos);
-				itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(interactionHand));
+				itemstack.hurtAndBreak(1, player, interactionHand.asEquipmentSlot());
 				level.gameEvent(player, GameEvent.SHEAR, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);
 

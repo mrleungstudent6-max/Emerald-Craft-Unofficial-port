@@ -155,7 +155,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	public boolean causeFallDamage(float fallDistance, float modifier, DamageSource damageSource) {
+	public boolean causeFallDamage(double fallDistance, float modifier, DamageSource damageSource) {
 		return false;
 	}
 

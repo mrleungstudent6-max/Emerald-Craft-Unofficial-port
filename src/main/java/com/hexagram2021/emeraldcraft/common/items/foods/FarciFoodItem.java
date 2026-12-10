@@ -47,8 +47,13 @@ public class FarciFoodItem extends Item {
 	 * This makes sure that a dumpling with fillings always has its own food properties, no matter how the item stack is created.
 	 */
 	@Override
-	public void verifyComponentsAfterLoad(ItemStack stack) {
-		super.verifyComponentsAfterLoad(stack);
+	public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.Entity entity, @javax.annotation.Nullable net.minecraft.world.entity.EquipmentSlot slot) {
+		super.inventoryTick(stack, level, entity, slot);
+		// Item#verifyComponentsAfterLoad is gone since 1.21.5, legacy stacks are fixed when they are ticked in an inventory instead.
+		verifyComponents(stack);
+	}
+
+	public static void verifyComponents(ItemStack stack) {
 		FarciFoodStorage.fixLegacyFillings(stack);
 		if(stack.has(ECDataComponents.FILLINGS) && (stack.getComponentsPatch().get(DataComponents.FOOD) == null || stack.getComponentsPatch().get(DataComponents.CONSUMABLE) == null)) {
 			FarciFoodStorage.updateFoodProperties(stack);
@@ -82,15 +87,15 @@ public class FarciFoodItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack itemStack, TooltipContext context, List<Component> components, TooltipFlag flag) {
-		super.appendHoverText(itemStack, context, components, flag);
+	public void appendHoverText(ItemStack itemStack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> components, TooltipFlag flag) {
+		super.appendHoverText(itemStack, context, display, components, flag);
 		List<Item> fillings = FarciFoodStorage.getFillings(itemStack);
 		if(!fillings.isEmpty()) {
 			Component filling = Component.translatable(fillings.get(0).getDescriptionId());
 			for(int i = 1; i < fillings.size(); ++i) {
 				filling = Component.translatable("item.emeraldcraft.dumpling.filling_combination", filling, Component.translatable(fillings.get(i).getDescriptionId()));
 			}
-			components.add(Component.translatable("item.emeraldcraft.dumpling.filling", filling));
+			components.accept(Component.translatable("item.emeraldcraft.dumpling.filling", filling));
 		}
 	}
 

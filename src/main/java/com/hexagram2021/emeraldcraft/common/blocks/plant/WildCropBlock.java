@@ -14,7 +14,7 @@ public class WildCropBlock extends BushBlock {
 	}
 
 	@Override
-	protected MapCodec<WildCropBlock> codec() {
+	public MapCodec<WildCropBlock> codec() {
 		return CODEC;
 	}
 }

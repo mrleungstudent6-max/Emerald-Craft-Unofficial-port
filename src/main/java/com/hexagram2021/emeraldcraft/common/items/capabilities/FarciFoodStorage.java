@@ -116,7 +116,7 @@ public class FarciFoodStorage implements IFoodStorage {
 	public static List<Item> readFillings(ListTag listTag) {
 		List<Item> fillingFoods = Lists.newArrayList();
 		for(Tag tag: listTag) {
-			Identifier id = Identifier.tryParse(tag.getAsString());
+			Identifier id = tag.asString().map(Identifier::tryParse).orElse(null);
 			Item item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
 			if(item != null && item != Items.AIR) {
 				fillingFoods.add(item);
@@ -167,9 +167,9 @@ public class FarciFoodStorage implements IFoodStorage {
 	 */
 	public static void fixLegacyFillings(ItemStack itemStack) {
 		CustomData customData = itemStack.get(DataComponents.CUSTOM_DATA);
-		if(customData != null && customData.contains(TAG_FILLINGS)) {
-			CompoundTag nbt = customData.copyTag();
-			@Nullable List<Item> fillings = nbt.contains(TAG_FILLINGS, Tag.TAG_LIST) ? readFillings(nbt.getList(TAG_FILLINGS, Tag.TAG_STRING)) : null;
+		CompoundTag nbt = customData == null ? null : customData.copyTag();
+		if(nbt != null && nbt.contains(TAG_FILLINGS)) {
+			@Nullable List<Item> fillings = nbt.getList(TAG_FILLINGS).map(FarciFoodStorage::readFillings).orElse(null);
 			nbt.remove(TAG_FILLINGS);
 			CustomData.set(DataComponents.CUSTOM_DATA, itemStack, nbt);
 			if(fillings != null && !itemStack.has(ECDataComponents.FILLINGS)) {

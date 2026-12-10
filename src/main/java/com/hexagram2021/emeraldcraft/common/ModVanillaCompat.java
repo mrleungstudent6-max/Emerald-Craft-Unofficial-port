@@ -17,7 +17,7 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 public class ModVanillaCompat {
 	public static void setup() {
 		//STRIPPABLES
-		Map<Block, Block> strippables = Maps.newHashMap(AxeItem.STRIPPABLES);
+		Map<Block, Block> strippables = Maps.newHashMap(com.hexagram2021.emeraldcraft.mixin.accessor.AxeItemAccess.emeraldcraft$getStrippables());
 		strippables.putAll(
 				ImmutableMap.<Block, Block>builder()
 						.put(ECBlocks.Plant.GINKGO_LOG.get(), ECBlocks.Plant.STRIPPED_GINKGO_LOG.get())
@@ -30,7 +30,7 @@ public class ModVanillaCompat {
 						.put(ECBlocks.Plant.PURPURACEUS_HYPHAE.get(), ECBlocks.Plant.STRIPPED_PURPURACEUS_HYPHAE.get())
 						.build()
 		);
-		AxeItem.STRIPPABLES = strippables;
+		com.hexagram2021.emeraldcraft.mixin.accessor.AxeItemAccess.emeraldcraft$setStrippables(strippables);
 
 		//COMPOSTABLES
 		/* 30% */

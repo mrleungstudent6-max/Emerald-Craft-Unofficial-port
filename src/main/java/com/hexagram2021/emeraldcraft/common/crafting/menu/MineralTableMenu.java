@@ -204,7 +204,7 @@ public class MineralTableMenu extends AbstractContainerMenu {
 
 		@Override
 		protected void checkTakeAchievements(ItemStack itemStack) {
-			itemStack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+			itemStack.onCraftedBy(this.player, this.removeCount);
 			if (this.player instanceof ServerPlayer && this.container instanceof MineralTableBlockEntity) {
 				((MineralTableBlockEntity)this.container).awardUsedRecipesAndPopExperience((ServerPlayer)this.player);
 			}

@@ -146,7 +146,7 @@ public class EmeraldCraft {
 
 		it.unimi.dsi.fastutil.ints.Int2ObjectMap<VillagerTrades.ItemListing[]> wanderingTraderTrades = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
 		for(int i = 0; i < VillagerTrades.WANDERING_TRADER_TRADES.size(); ++i) {
-			wanderingTraderTrades.put(i + 1, VillagerTrades.WANDERING_TRADER_TRADES.get(i).getFirst());
+			wanderingTraderTrades.put(i + 1, VillagerTrades.WANDERING_TRADER_TRADES.get(i).getLeft());
 		}
 		TradeListingUtils.registerTradeListing(wanderingTraderTrades, EntityType.WANDERING_TRADER, null);
 		TradeListingUtils.registerTradeListing(ECTrades.PIGLIN_CUTEY_TRADES, ECEntities.PIGLIN_CUTEY, null);
@@ -207,7 +207,7 @@ public class EmeraldCraft {
 		ServerLevel world = event.getServer().getLevel(Level.OVERWORLD);
 		assert world != null;
 		if(!world.isClientSide()) {
-			ECSaveData worldData = world.getDataStorage().computeIfAbsent(ECSaveData.FACTORY, ECSaveData.dataName);
+			ECSaveData worldData = world.getDataStorage().computeIfAbsent(ECSaveData.TYPE);
 			ECSaveData.setInstance(worldData);
 		}
 		// // Run these checks when debugging:

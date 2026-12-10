@@ -32,7 +32,7 @@ public class TradeShadowRecipeSerializer<T extends TradeShadowRecipe> implements
 				Codec.INT.fieldOf("villagerLevel").forGetter(T::villagerLevel),
 				Codec.INT.fieldOf("xp").forGetter(T::xp)
 		).apply(instance, (costA, costB, result, entityType, profession, villagerLevel, xp) ->
-				creator.create(costA, costB, result, entityType, profession.orElse(VillagerProfession.NONE), villagerLevel, xp)));
+				creator.create(costA, costB, result, entityType, profession.orElse(BuiltInRegistries.VILLAGER_PROFESSION.getValue(VillagerProfession.NONE)), villagerLevel, xp)));
 		this.streamCodec = StreamCodec.of(this::toNetwork, this::fromNetwork);
 	}
 
@@ -52,7 +52,7 @@ public class TradeShadowRecipeSerializer<T extends TradeShadowRecipe> implements
 		ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.costB());
 		ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.result());
 		ByteBufCodecs.registry(Registries.ENTITY_TYPE).encode(buf, recipe.entityType());
-		ByteBufCodecs.registry(Registries.VILLAGER_PROFESSION).encode(buf, Objects.requireNonNullElse(recipe.profession(), VillagerProfession.NONE));
+		ByteBufCodecs.registry(Registries.VILLAGER_PROFESSION).encode(buf, Objects.requireNonNullElse(recipe.profession(), BuiltInRegistries.VILLAGER_PROFESSION.getValue(VillagerProfession.NONE)));
 		buf.writeVarInt(recipe.villagerLevel());
 		buf.writeVarInt(recipe.xp());
 	}

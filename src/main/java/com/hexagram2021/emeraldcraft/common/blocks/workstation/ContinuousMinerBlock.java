@@ -111,19 +111,9 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState newBlockState, boolean b) {
-		if (!blockState.is(newBlockState.getBlock())) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof ContinuousMinerBlockEntity continuousMinerBlockEntity) {
-				if (level instanceof ServerLevel serverLevel) {
-					Containers.dropContents(serverLevel, blockPos, continuousMinerBlockEntity);
-				}
-
-				level.updateNeighbourForOutputSignal(blockPos, this);
-			}
-		}
-
-		super.onRemove(blockState, level, blockPos, newBlockState, b);
+	protected void affectNeighborsAfterRemoval(BlockState blockState, ServerLevel level, BlockPos blockPos, boolean movedByPiston) {
+		// Container contents are dropped by BlockEntity#preRemoveSideEffects since 1.21.5.
+		Containers.updateNeighboursAfterDestroy(blockState, level, blockPos);
 	}
 
 	@Override

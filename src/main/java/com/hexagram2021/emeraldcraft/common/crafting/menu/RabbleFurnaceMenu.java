@@ -260,7 +260,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu {
 		}
 
 		protected void checkTakeAchievements(ItemStack itemStack) {
-			itemStack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+			itemStack.onCraftedBy(this.player, this.removeCount);
 			if (this.player instanceof ServerPlayer && this.container instanceof RabbleFurnaceBlockEntity rabbleFurnaceBlockEntity) {
 				rabbleFurnaceBlockEntity.awardUsedRecipesAndPopExperience((ServerPlayer)this.player);
 			}

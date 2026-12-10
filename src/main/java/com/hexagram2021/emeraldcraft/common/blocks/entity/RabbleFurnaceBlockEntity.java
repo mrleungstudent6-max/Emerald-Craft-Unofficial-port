@@ -467,4 +467,12 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 		super.reviveCaps();
 		this.handlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
 	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
+		super.preRemoveSideEffects(blockPos, blockState);
+		if (this.level instanceof ServerLevel serverLevel) {
+			this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(blockPos));
+		}
+	}
 }

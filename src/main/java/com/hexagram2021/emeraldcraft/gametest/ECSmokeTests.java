@@ -1,6 +1,9 @@
 package com.hexagram2021.emeraldcraft.gametest;
 
 import net.minecraftforge.gametest.GameTest;
+import net.minecraftforge.gametest.GameTestNamespace;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,11 +30,22 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
  * Smoke tests, only run by the gameTestServer run configuration: every block, item, entity and placed feature of
  * the mod is exercised once in a live world.
  */
-@GameTestHolder(MODID)
+@GameTestNamespace(MODID)
 public final class ECSmokeTests {
+	/**
+	 * Test functions live in the static registry {@link Registries#TEST_FUNCTION} since 1.21.5, the test instances that run
+	 * them are data-driven ({@code data/emeraldcraft/test_instance/*.json}).
+	 */
+	public static void registerTestFunctions(BiConsumer<Identifier, Consumer<GameTestHelper>> register) {
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_blocks"), ECSmokeTests::blocks);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_items"), ECSmokeTests::items);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_entities"), ECSmokeTests::entities);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_features"), ECSmokeTests::features);
+	}
+
 	private static final BlockPos POS = new BlockPos(1, 1, 1);
 
-	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	@GameTest(maxTicks = 400)
 	public static void blocks(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		for(Map.Entry<net.minecraft.resources.ResourceKey<Block>, Block> entry : BuiltInRegistries.BLOCK.entrySet()) {
@@ -59,7 +72,7 @@ public final class ECSmokeTests {
 		finish(helper, failures);
 	}
 
-	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	@GameTest(maxTicks = 400)
 	public static void items(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		for(Map.Entry<net.minecraft.resources.ResourceKey<Item>, Item> entry : BuiltInRegistries.ITEM.entrySet()) {
@@ -71,7 +84,8 @@ public final class ECSmokeTests {
 				ItemStack stack = new ItemStack(entry.getValue());
 				stack.getHoverName();
 				stack.getTooltipLines(Item.TooltipContext.of(helper.getLevel()), null, net.minecraft.world.item.TooltipFlag.NORMAL);
-				ItemStack.parse(helper.getLevel().registryAccess(), stack.save(helper.getLevel().registryAccess())).orElseThrow();
+				var ops = helper.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+				ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, stack).getOrThrow()).getOrThrow();
 			} catch(Throwable t) {
 				failures.add(id + ": " + t);
 			}
@@ -79,7 +93,7 @@ public final class ECSmokeTests {
 		finish(helper, failures);
 	}
 
-	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	@GameTest(maxTicks = 400)
 	public static void entities(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		List<Entity> spawned = new ArrayList<>();
@@ -103,7 +117,9 @@ public final class ECSmokeTests {
 		helper.runAfterDelay(100, () -> {
 			for(Entity entity : spawned) {
 				try {
-					entity.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+					entity.saveWithoutId(net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+							net.minecraft.util.ProblemReporter.DISCARDING, entity.registryAccess()
+					));
 				} catch(Throwable t) {
 					failures.add(entity.getType() + ": " + t);
 				}
@@ -113,7 +129,7 @@ public final class ECSmokeTests {
 		});
 	}
 
-	@GameTest(template = "forge:empty3x3x3", timeoutTicks = 400)
+	@GameTest(maxTicks = 400)
 	public static void features(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		ServerLevel level = helper.getLevel();

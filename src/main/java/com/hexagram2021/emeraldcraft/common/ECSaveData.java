@@ -1,8 +1,8 @@
 package com.hexagram2021.emeraldcraft.common;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
 import javax.annotation.Nullable;
 
@@ -15,16 +15,9 @@ public class ECSaveData extends SavedData {
 		super();
 	}
 
-	public static final Factory<ECSaveData> FACTORY = new Factory<>(ECSaveData::new, ECSaveData::new, null);
-
-	public ECSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
-		this();
-	}
-
-	@Override
-	public CompoundTag save(CompoundTag nbt, HolderLookup.Provider registries) {
-		return nbt;
-	}
+	// This save data carries no fields (yet), so it is (de)serialized as an empty compound.
+	public static final Codec<ECSaveData> CODEC = Codec.unit(ECSaveData::new);
+	public static final SavedDataType<ECSaveData> TYPE = new SavedDataType<>(dataName, ECSaveData::new, CODEC, null);
 
 	public static void markInstanceDirty() {
 		if(INSTANCE != null) {

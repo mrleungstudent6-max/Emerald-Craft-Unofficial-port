@@ -273,7 +273,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	}
 
 	@Override
-	public boolean causeFallDamage(float distance, float multiplier, DamageSource damageSource) {
+	public boolean causeFallDamage(double distance, float multiplier, DamageSource damageSource) {
 		return false;
 	}
 

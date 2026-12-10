@@ -54,7 +54,7 @@ public interface IECBoat {
 		legacy.discard();
 		serverLevel.addFreshEntity(newBoat);
 		for(Entity passenger: passengers) {
-			passenger.startRiding(newBoat, true);
+			passenger.startRiding(newBoat, true, true);
 		}
 	}
 }

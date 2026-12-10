@@ -229,7 +229,7 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 
 		@Override
 		protected void checkTakeAchievements(ItemStack itemStack) {
-			itemStack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+			itemStack.onCraftedBy(this.player, this.removeCount);
 
 			this.removeCount = 0;
 			ForgeEventFactory.firePlayerSmeltedEvent(this.player, itemStack);

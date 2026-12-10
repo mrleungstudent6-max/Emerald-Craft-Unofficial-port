@@ -67,7 +67,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 
 			@Override
 			public void onTake(Player player, ItemStack itemStack) {
-				itemStack.onCraftedBy(player.level(), player, itemStack.getCount());
+				itemStack.onCraftedBy(player, itemStack.getCount());
 				CarpentryTableMenu.this.resultContainer.awardUsedRecipes(player, this.getRelevantItems());
 				ItemStack itemstack = CarpentryTableMenu.this.inputSlot.remove(1);
 				if (!itemstack.isEmpty()) {
@@ -205,7 +205,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 			Item item = itemstack1.getItem();
 			itemstack = itemstack1.copy();
 			if (index == RESULT_SLOT) {
-				item.onCraftedBy(itemstack1, player.level(), player);
+				item.onCraftedBy(itemstack1, player);
 				if (!this.moveItemStackTo(itemstack1, INV_SLOT_START, USE_ROW_SLOT_END, true)) {
 					return ItemStack.EMPTY;
 				}

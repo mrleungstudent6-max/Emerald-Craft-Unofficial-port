@@ -136,19 +136,9 @@ public class CookstoveBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState newBlockState, boolean piston) {
-		if (!blockState.is(newBlockState.getBlock())) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof CookstoveBlockEntity cookstoveBlockEntity) {
-				if (level instanceof ServerLevel serverLevel) {
-					Containers.dropContents(serverLevel, blockPos, cookstoveBlockEntity);
-				}
-
-				level.updateNeighbourForOutputSignal(blockPos, this);
-			}
-
-			super.onRemove(blockState, level, blockPos, newBlockState, piston);
-		}
+	protected void affectNeighborsAfterRemoval(BlockState blockState, ServerLevel level, BlockPos blockPos, boolean movedByPiston) {
+		// Container contents are dropped by BlockEntity#preRemoveSideEffects since 1.21.5.
+		Containers.updateNeighboursAfterDestroy(blockState, level, blockPos);
 	}
 
 	@Override
