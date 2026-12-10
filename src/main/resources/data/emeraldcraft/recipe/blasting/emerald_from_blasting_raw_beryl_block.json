@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.7,
   "group": "emerald",
-  "ingredient": {
-    "item": "emeraldcraft:raw_beryl_block"
-  },
+  "ingredient": "emeraldcraft:raw_beryl_block",
   "result": {
     "id": "minecraft:emerald"
   }

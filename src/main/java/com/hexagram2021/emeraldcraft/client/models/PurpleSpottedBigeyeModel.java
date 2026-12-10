@@ -1,7 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import com.hexagram2021.emeraldcraft.common.entities.mobs.PurpleSpottedBigeyeEntity;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -9,18 +8,18 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class PurpleSpottedBigeyeModel<T extends PurpleSpottedBigeyeEntity> extends HierarchicalModel<T> {
+public class PurpleSpottedBigeyeModel extends EntityModel<LivingEntityRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "purple_spotted_bigeye"), "main");
-	private final ModelPart root;
 	private final ModelPart tail;
 
 	public PurpleSpottedBigeyeModel(ModelPart root) {
-		this.root = root;
+		super(root);
 		this.tail = root.getChild("body").getChild("tail");
 	}
 
@@ -41,14 +40,11 @@ public class PurpleSpottedBigeyeModel<T extends PurpleSpottedBigeyeEntity> exten
 	}
 
 	@Override
-	public ModelPart root() {
-		return this.root;
-	}
-
-	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(LivingEntityRenderState state) {
+		super.setupAnim(state);
+		float ageInTicks = state.ageInTicks;
 		float f = 1.0F;
-		if (!entity.isInWater()) {
+		if (!state.isInWater) {
 			f = 1.5F;
 		}
 

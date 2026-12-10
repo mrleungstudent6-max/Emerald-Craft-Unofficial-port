@@ -6,15 +6,9 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "H": {
-      "item": "minecraft:honeycomb_block"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "#": "#minecraft:planks",
+    "H": "minecraft:honeycomb_block",
+    "I": "minecraft:iron_ingot"
   },
   "result": {
     "id": "emeraldcraft:squeezer"

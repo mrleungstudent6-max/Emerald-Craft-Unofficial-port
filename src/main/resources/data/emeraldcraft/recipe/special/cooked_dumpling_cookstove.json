@@ -10,10 +10,6 @@
       "color": 16579836,
       "shape": "emeraldcraft:soup"
     },
-    "ingredient": [
-      {
-        "item": "emeraldcraft:cooked_dumpling"
-      }
-    ]
+    "ingredient": "emeraldcraft:cooked_dumpling"
   }
 }

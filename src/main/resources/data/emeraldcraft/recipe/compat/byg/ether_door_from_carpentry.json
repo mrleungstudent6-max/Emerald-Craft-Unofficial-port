@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:ether_logs"
-    }
-  ],
+  "ingredients": "#byg:ether_logs",
   "result": {
     "id": "byg:ether_door",
     "count": 2

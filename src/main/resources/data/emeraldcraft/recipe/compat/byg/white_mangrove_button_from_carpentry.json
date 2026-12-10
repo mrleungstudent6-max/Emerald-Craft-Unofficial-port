@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:white_mangrove_planks"
-    }
-  ],
+  "ingredients": "byg:white_mangrove_planks",
   "result": {
     "id": "byg:white_mangrove_button",
     "count": 2

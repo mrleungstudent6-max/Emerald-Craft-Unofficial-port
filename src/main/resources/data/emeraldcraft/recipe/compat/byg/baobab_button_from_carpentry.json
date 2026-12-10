@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:baobab_planks"
-    }
-  ],
+  "ingredients": "byg:baobab_planks",
   "result": {
     "id": "byg:baobab_button",
     "count": 2

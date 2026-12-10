@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_lead"
-  },
+  "ingredient": "immersiveengineering:storage_lead",
   "result": {
     "id": "emeraldcraft:lead_stairs",
     "count": 1

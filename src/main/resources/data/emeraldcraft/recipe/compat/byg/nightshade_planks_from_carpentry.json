@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:nightshade_logs"
-    }
-  ],
+  "ingredients": "#byg:nightshade_logs",
   "result": {
     "id": "byg:nightshade_planks",
     "count": 4

@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_stairs",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:peach_planks"
-    }
-  ],
+  "ingredients": "emeraldcraft:peach_planks",
   "result": {
     "id": "emeraldcraft:peach_stairs",
     "count": 1

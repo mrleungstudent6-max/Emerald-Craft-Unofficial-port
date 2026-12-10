@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:ether_log"
-    }
-  ],
+  "ingredients": "byg:ether_log",
   "result": {
     "id": "byg:stripped_ether_log",
     "count": 1

@@ -65,7 +65,7 @@ public class GlassKilnBlock extends AbstractFurnaceBlock {
 	@Nullable
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return level.isClientSide ? null : createTickerHelper(type, ECBlockEntity.GLASS_KILN.get(), GlassKilnBlockEntity::serverTick);
+		return createFurnaceTicker(level, type, ECBlockEntity.GLASS_KILN.get());
 	}
 
 	@Override

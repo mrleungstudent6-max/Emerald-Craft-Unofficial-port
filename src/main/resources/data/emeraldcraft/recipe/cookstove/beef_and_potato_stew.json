@@ -1,16 +1,10 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/potato"
-    },
-    {
-      "item": "minecraft:beef"
-    }
+    "#forge:crops/potato",
+    "minecraft:beef"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "emeraldcraft:beef_and_potato_stew",
     "count": 2
@@ -22,12 +16,8 @@
       "shape": "emeraldcraft:oil"
     },
     "ingredient": [
-      {
-        "item": "minecraft:baked_potato"
-      },
-      {
-        "item": "minecraft:cooked_beef"
-      }
+      "minecraft:baked_potato",
+      "minecraft:cooked_beef"
     ]
   }
 }

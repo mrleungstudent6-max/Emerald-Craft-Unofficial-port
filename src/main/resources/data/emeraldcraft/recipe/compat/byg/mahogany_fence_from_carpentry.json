@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence",
-  "ingredients": [
-    {
-      "item": "byg:mahogany_planks"
-    }
-  ],
+  "ingredients": "byg:mahogany_planks",
   "result": {
     "id": "byg:mahogany_fence",
     "count": 1

@@ -19,7 +19,9 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
@@ -42,7 +44,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -53,6 +55,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -132,7 +135,7 @@ public interface RegistryChecker {
 			);
 
 			if(!WHITELIST_NO_LOOT_TABLE_BLOCKS.contains(block)) {
-				if(block.getLootTable().equals(BuiltInLootTables.EMPTY) || lootDataManager.getLootTable(block.getLootTable()).equals(LootTable.EMPTY)) {
+				if(block.getLootTable().isEmpty() || lootDataManager.getLootTable(block.getLootTable().get()).equals(LootTable.EMPTY)) {
 					ECLogger.warn("[Registry Check] Missing loot table for block %s.".formatted(id));
 				}
 				if(block.defaultBlockState().requiresCorrectToolForDrops()) {
@@ -184,25 +187,26 @@ public interface RegistryChecker {
 	@SuppressWarnings("ConstantValue")
 	static void recipeCheck(ReloadableServerRegistries.Holder lootDataManager, RecipeManager recipeManager, RegistryAccess registryAccess) {
 		ItemGraph graph = new ItemGraph();
+		ContextMap displayContext = new ContextMap.Builder().withParameter(SlotDisplayContext.REGISTRIES, registryAccess).create(SlotDisplayContext.CONTEXT);
 		recipeManager.getRecipes().forEach(recipeHolder ->  {
 			Recipe<?> recipe = recipeHolder.value();
-			NonNullList<Ingredient> ingredients = recipe.getIngredients();
+			// Recipes are no longer synchronized to clients and expose their ingredients by placement info and their results by displays since 1.21.2.
+			List<Ingredient> ingredients = Lists.newArrayList(recipe.placementInfo().ingredients());
 			if(recipe instanceof SmithingTransformRecipe smithingTransformRecipe)  {
-				ingredients = NonNullList.create();
-				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "template"));
-				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "base"));
-				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "addition"));
+				ingredients.clear();
+				RegistryChecker.<Optional<Ingredient>>getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "template").ifPresent(ingredients::add);
+				RegistryChecker.<Optional<Ingredient>>getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "base").ifPresent(ingredients::add);
+				RegistryChecker.<Optional<Ingredient>>getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "addition").ifPresent(ingredients::add);
 			}
-			ItemStack result = recipe.getResultItem(registryAccess);
-			if(result != null) {
-				ingredients.forEach(
-						ingredient -> Arrays.stream(ingredient.getItems()).forEach(itemStack -> graph.addEdge(itemStack.getItem(), result.getItem()))
-				);
-			}
+			List<ItemStack> results = Lists.newArrayList();
+			recipe.display().forEach(display -> results.addAll(display.result().resolveForStacks(displayContext)));
+			results.forEach(result -> ingredients.forEach(
+					ingredient -> ingredient.items().forEach(holder -> graph.addEdge(holder.value(), result.getItem()))
+			));
 		});
 		ForgeRegistries.ENTITY_TYPES.forEach(entityType -> {
-			if (!entityType.getDefaultLootTable().equals(BuiltInLootTables.EMPTY)) {
-				LootTable table = lootDataManager.getLootTable(entityType.getDefaultLootTable());
+			if (entityType.getDefaultLootTable().isPresent()) {
+				LootTable table = lootDataManager.getLootTable(entityType.getDefaultLootTable().get());
 				if (!table.equals(LootTable.EMPTY)) {
 					forEachEntry(table, entry -> {
 						if (entry instanceof LootItem lootItem) {
@@ -212,8 +216,9 @@ public interface RegistryChecker {
 				}
 			}
 		});
-		lootDataManager.get().registryOrThrow(Registries.LOOT_TABLE).forEach(table -> {
-			LootContextParamSet type = table.getParamSet();
+		lootDataManager.getKeys(Registries.LOOT_TABLE).forEach(tableId -> {
+			LootTable table = lootDataManager.getLootTable(ResourceKey.create(Registries.LOOT_TABLE, tableId));
+			ContextKeySet type = RegistryChecker.<ContextKeySet>getPrivate(LootTable.class, table, "paramSet");
 			if(type.equals(LootContextParamSets.CHEST) ||
 					type.equals(LootContextParamSets.ARCHAEOLOGY) ||
 					type.equals(LootContextParamSets.FISHING)) {
@@ -227,9 +232,9 @@ public interface RegistryChecker {
 			}
 		});
 		EXTRA_RELATIONS.forEach(pair -> graph.addEdge(pair.getLeft(), pair.getRight()));
-		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.NATURAL_BLOCKS)), "displayItemsGenerator")
+		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.lookupOrThrow(Registries.CREATIVE_MODE_TAB).getValue(CreativeModeTabs.NATURAL_BLOCKS)), "displayItemsGenerator")
 				.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
-		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.SPAWN_EGGS)), "displayItemsGenerator")
+		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.lookupOrThrow(Registries.CREATIVE_MODE_TAB).getValue(CreativeModeTabs.SPAWN_EGGS)), "displayItemsGenerator")
 				.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
 
 		ForgeRegistries.ITEMS.forEach(item -> {
@@ -267,8 +272,8 @@ public interface RegistryChecker {
 		ITEMS_ALREADY_ADDED_EDGES.add(item);
 		if (item instanceof BlockItem blockItem) {
 			Block block = blockItem.getBlock();
-			if (!block.getLootTable().equals(BuiltInLootTables.EMPTY)) {
-				LootTable table = lootDataManager.getLootTable(block.getLootTable());
+			if (block.getLootTable().isPresent()) {
+				LootTable table = lootDataManager.getLootTable(block.getLootTable().get());
 				if (!table.equals(LootTable.EMPTY)) {
 					forEachEntry(table, entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager));
 				}
@@ -327,7 +332,7 @@ public interface RegistryChecker {
 			}
 		});
 		ForgeRegistries.SOUND_EVENTS.forEach(soundEvent -> {
-			ResourceLocation id = soundEvent.getLocation();
+			ResourceLocation id = soundEvent.location();
 			WeighedSoundEvents weighedSoundEvents = Minecraft.getInstance().getSoundManager().getSoundEvent(id);
 			if(weighedSoundEvents != null &&
 					weighedSoundEvents.getSubtitle() instanceof MutableComponent translatableComponent &&

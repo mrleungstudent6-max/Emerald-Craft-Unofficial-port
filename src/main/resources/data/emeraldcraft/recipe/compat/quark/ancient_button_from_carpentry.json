@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "quark:ancient_planks"
-    }
-  ],
+  "ingredients": "quark:ancient_planks",
   "result": {
     "id": "quark:ancient_button",
     "count": 2

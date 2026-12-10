@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:blue_nether_bricks"
-  },
+  "ingredient": "emeraldcraft:blue_nether_bricks",
   "result": {
     "id": "emeraldcraft:blue_nether_brick_wall",
     "count": 1

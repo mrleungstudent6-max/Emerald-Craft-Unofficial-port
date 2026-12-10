@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:cika_logs"
-    }
-  ],
+  "ingredients": "#byg:cika_logs",
   "result": {
     "id": "byg:cika_trapdoor",
     "count": 2

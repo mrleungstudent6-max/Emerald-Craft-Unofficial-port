@@ -9,9 +9,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:storage_uranium"
-    }
+    "#": "immersiveengineering:storage_uranium"
   },
   "result": {
     "id": "emeraldcraft:uranium_wall",

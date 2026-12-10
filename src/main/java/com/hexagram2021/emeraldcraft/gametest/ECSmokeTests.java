@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -89,7 +89,7 @@ public final class ECSmokeTests {
 				continue;
 			}
 			try {
-				Entity entity = entry.getValue().spawn(helper.getLevel(), helper.absolutePos(POS), MobSpawnType.COMMAND);
+				Entity entity = entry.getValue().spawn(helper.getLevel(), helper.absolutePos(POS), EntitySpawnReason.COMMAND);
 				if(entity == null) {
 					failures.add(id + ": could not be spawned");
 				} else {
@@ -118,7 +118,7 @@ public final class ECSmokeTests {
 		List<String> failures = new ArrayList<>();
 		ServerLevel level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(POS).offset(64, 0, 64);
-		level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).holders().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> holder) -> {
+		level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).listElements().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> holder) -> {
 			ResourceLocation id = holder.key().location();
 			if(!id.getNamespace().equals(MODID)) {
 				return;

@@ -4,11 +4,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "minecraft:diamond_block"
-      }
-    ]
+    "#": "minecraft:diamond_block"
   },
   "result": {
     "id": "emeraldcraft:diamond_slab",

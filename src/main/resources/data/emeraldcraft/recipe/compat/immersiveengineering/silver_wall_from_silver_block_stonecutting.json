@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_silver"
-  },
+  "ingredient": "immersiveengineering:storage_silver",
   "result": {
     "id": "emeraldcraft:silver_wall",
     "count": 1

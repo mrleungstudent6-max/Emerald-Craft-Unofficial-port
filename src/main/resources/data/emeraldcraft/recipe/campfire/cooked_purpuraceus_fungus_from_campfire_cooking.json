@@ -1,9 +1,7 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "emeraldcraft:purpuraceus_fungus"
-  },
+  "ingredient": "emeraldcraft:purpuraceus_fungus",
   "result": {
     "id": "emeraldcraft:cooked_purpuraceus_fungus"
   },

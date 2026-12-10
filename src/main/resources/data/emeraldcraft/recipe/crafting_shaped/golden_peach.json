@@ -6,15 +6,9 @@
     "#G#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:gold_nugget"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "X": {
-      "item": "emeraldcraft:peach"
-    }
+    "#": "minecraft:gold_nugget",
+    "G": "minecraft:gold_ingot",
+    "X": "emeraldcraft:peach"
   },
   "result": {
     "id": "emeraldcraft:golden_peach"

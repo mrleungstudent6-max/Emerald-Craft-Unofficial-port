@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:nightshade_planks"
-    }
-  ],
+  "ingredients": "byg:nightshade_planks",
   "result": {
     "id": "byg:nightshade_button",
     "count": 2

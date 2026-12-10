@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:mineral_table",
-  "ingredient": {
-    "item": "emeraldcraft:azure_sand"
-  },
+  "ingredient": "emeraldcraft:azure_sand",
   "result": {
     "id": "emeraldcraft:lapis_nugget"
   },

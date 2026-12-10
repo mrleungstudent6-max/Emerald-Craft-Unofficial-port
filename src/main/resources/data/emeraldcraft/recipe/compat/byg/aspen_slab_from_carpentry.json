@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:aspen_planks"
-    }
-  ],
+  "ingredients": "byg:aspen_planks",
   "result": {
     "id": "byg:aspen_slab",
     "count": 2

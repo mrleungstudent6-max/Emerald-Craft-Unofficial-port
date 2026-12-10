@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.server.level.ServerLevel;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
@@ -77,8 +78,8 @@ public class WraithEntity extends Monster {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel level) {
+		super.customServerAiStep(level);
 		if (this.spellCastingTickCount > 0) {
 			--this.spellCastingTickCount;
 		}

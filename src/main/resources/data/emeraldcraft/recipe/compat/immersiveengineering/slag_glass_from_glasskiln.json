@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:glass_kiln",
-  "ingredient": {
-    "item": "immersiveengineering:slag"
-  },
+  "ingredient": "immersiveengineering:slag",
   "result": {
     "id": "immersiveengineering:slag_glass"
   },

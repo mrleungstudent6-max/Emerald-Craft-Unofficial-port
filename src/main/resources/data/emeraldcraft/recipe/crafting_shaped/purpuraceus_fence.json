@@ -6,12 +6,8 @@
     "W#W"
   ],
   "key": {
-    "W": {
-      "item": "emeraldcraft:purpuraceus_planks"
-    },
-    "#": {
-      "item": "minecraft:stick"
-    }
+    "W": "emeraldcraft:purpuraceus_planks",
+    "#": "minecraft:stick"
   },
   "result": {
     "id": "emeraldcraft:purpuraceus_fence",

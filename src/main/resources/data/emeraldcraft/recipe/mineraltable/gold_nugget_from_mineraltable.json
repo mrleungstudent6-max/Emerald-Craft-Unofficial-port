@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:mineral_table",
-  "ingredient": {
-    "item": "minecraft:red_sand"
-  },
+  "ingredient": "minecraft:red_sand",
   "result": {
     "id": "minecraft:gold_nugget"
   },

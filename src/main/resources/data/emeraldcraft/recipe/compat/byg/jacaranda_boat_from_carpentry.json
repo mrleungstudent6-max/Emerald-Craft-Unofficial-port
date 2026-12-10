@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:jacaranda_logs"
-    }
-  ],
+  "ingredients": "#byg:jacaranda_logs",
   "result": {
     "id": "byg:jacaranda_boat",
     "count": 1

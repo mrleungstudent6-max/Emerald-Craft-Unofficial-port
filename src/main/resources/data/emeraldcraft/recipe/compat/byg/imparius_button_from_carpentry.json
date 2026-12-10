@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:imparius_planks"
-    }
-  ],
+  "ingredients": "byg:imparius_planks",
   "result": {
     "id": "byg:imparius_button",
     "count": 2

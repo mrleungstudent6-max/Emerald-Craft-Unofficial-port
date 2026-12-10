@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MelterBlockEntity;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
@@ -38,14 +39,14 @@ public class MelterScreen extends AbstractContainerScreen<MelterMenu> {
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		if (this.menu.isLit()) {
 			int litProgress = this.menu.getLitProgress();
-			transform.blit(BG_LOCATION, left + 41, top + 36 + 12 - litProgress, 176, 12 - litProgress, 14, litProgress + 1);
+			transform.blit(RenderType::guiTextured, BG_LOCATION, left + 41, top + 36 + 12 - litProgress, 176, 12 - litProgress, 14, litProgress + 1, 256, 256);
 		}
 
 		int progress = this.menu.getBurnProgress();
-		transform.blit(BG_LOCATION, left + 64, top + 34, 176, 14, progress + 1, 16);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, left + 64, top + 34, 176, 14, progress + 1, 16, 256, 256);
 
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 105, top + 18, 12, 50, MelterBlockEntity.MAX_FLUID_LEVEL);
 	}
@@ -66,7 +67,7 @@ public class MelterScreen extends AbstractContainerScreen<MelterMenu> {
 	private List<Component> getFluidTypeToolTips(FluidStack fluidStack) {
 		List<Component> ret = Lists.newArrayList(fluidStack.getFluid().getFluidType().getDescription());
 		if(this.minecraft != null && this.minecraft.options.advancedItemTooltips) {
-			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), fluidStack.getFluid().getBucket().getDescription()));
+			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), fluidStack.getFluid().getBucket().getName()));
 		}
 		return ret;
 	}

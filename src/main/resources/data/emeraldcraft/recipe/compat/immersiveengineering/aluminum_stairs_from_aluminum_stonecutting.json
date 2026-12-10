@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_aluminum"
-  },
+  "ingredient": "immersiveengineering:storage_aluminum",
   "result": {
     "id": "emeraldcraft:aluminum_stairs",
     "count": 1

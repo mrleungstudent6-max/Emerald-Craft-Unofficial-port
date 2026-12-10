@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:blue_enchanted_log"
-    }
-  ],
+  "ingredients": "byg:blue_enchanted_log",
   "result": {
     "id": "byg:blue_enchanted_wood",
     "count": 1

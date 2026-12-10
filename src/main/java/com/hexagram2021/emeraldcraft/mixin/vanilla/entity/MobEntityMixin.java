@@ -67,7 +67,7 @@ public class MobEntityMixin {
 							player.setItemInHand(hand, invItemStack);
 							piglin.getInventory().removeItem(i, invItemStack.getCount());
 
-							cir.setReturnValue(InteractionResult.SUCCESS);
+							cir.setReturnValue(InteractionResult.SUCCESS_SERVER);
 							cir.cancel();
 							return;
 						}

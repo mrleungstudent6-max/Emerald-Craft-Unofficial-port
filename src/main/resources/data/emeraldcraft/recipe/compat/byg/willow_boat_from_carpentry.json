@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:willow_logs"
-    }
-  ],
+  "ingredients": "#byg:willow_logs",
   "result": {
     "id": "byg:willow_boat",
     "count": 1

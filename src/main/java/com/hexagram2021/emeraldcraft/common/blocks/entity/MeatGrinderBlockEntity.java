@@ -1,5 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import com.hexagram2021.emeraldcraft.common.crafting.cache.SyncedRecipeData;
+import net.minecraft.server.level.ServerLevel;
 import com.hexagram2021.emeraldcraft.common.crafting.MeatGrinderRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
@@ -19,7 +21,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -51,6 +53,10 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 
 	int progressTicks = 0;
 	int totalTicks = 0;
+	/**
+	 * Whether the input is being ground right now (it is not when the result slot is full). Synchronized to clients.
+	 */
+	private boolean grinding = false;
 
 	private final RecipeManager.CachedCheck<SingleRecipeInput, MeatGrinderRecipe> quickCheck;
 
@@ -60,16 +66,19 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	}
 
 	public static void tick(Level level, BlockPos blockPos, @SuppressWarnings("unused") BlockState blockState, MeatGrinderBlockEntity blockEntity) {
+		if(!(level instanceof ServerLevel serverLevel)) {
+			clientTick(level, blockPos, blockEntity);
+			return;
+		}
 		ItemStack input = blockEntity.getItem(SLOT_INPUT);
 		ItemStack result = blockEntity.getItem(SLOT_RESULT);
-		MeatGrinderRecipe recipe = input.isEmpty() ? null : blockEntity.quickCheck.getRecipeFor(new SingleRecipeInput(input), level).map(RecipeHolder::value).orElse(null);
+		MeatGrinderRecipe recipe = input.isEmpty() ? null : blockEntity.quickCheck.getRecipeFor(new SingleRecipeInput(input), serverLevel).map(RecipeHolder::value).orElse(null);
 		if (recipe == null || input.isEmpty()) {
-			if(blockEntity.progressTicks != 0 || blockEntity.totalTicks != 0) {
+			if(blockEntity.progressTicks != 0 || blockEntity.totalTicks != 0 || blockEntity.grinding) {
 				blockEntity.progressTicks = 0;
 				blockEntity.totalTicks = 0;
-				if(!level.isClientSide) {
-					blockEntity.setChanged();
-				}
+				blockEntity.grinding = false;
+				blockEntity.setChanged();
 			}
 			return;
 		}
@@ -78,37 +87,52 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 		boolean emptyResult = result.isEmpty();
 		boolean sameResult = ItemStack.isSameItemSameComponents(target, result) && maxBound + result.getCount() <= Math.min(target.getMaxStackSize(), blockEntity.getMaxStackSize());
 		if(emptyResult || sameResult) {
+			// Clients do not know recipes since 1.21.2: they are told when grinding starts and stops and count the ticks in between.
+			boolean sync = !blockEntity.grinding;
+			blockEntity.grinding = true;
 			if(blockEntity.totalTicks != recipe.getCookingTime()) {
 				blockEntity.totalTicks = recipe.getCookingTime();
 				blockEntity.progressTicks = 0;
-				if(!level.isClientSide) {
-					level.playSound(null, blockPos, ECSounds.VILLAGER_WORK_HUNTER, SoundSource.BLOCKS, 1.0F, 1.0F);
-				}
+				sync = true;
+				level.playSound(null, blockPos, ECSounds.VILLAGER_WORK_HUNTER, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 			blockEntity.progressTicks += 1;
-			if(level.isClientSide) {
-				blockEntity.spawnItemParticles(input, blockPos, level.random);
-			}
 			if(blockEntity.progressTicks >= blockEntity.totalTicks) {
-				if(!level.isClientSide) {
-					int additionalCount = Mth.floor(recipe.getBonusChance());
-					float chance = recipe.getBonusChance() - (float)additionalCount;
-					if(level.random.nextFloat() < chance) {
-						additionalCount += 1;
-					}
-					target.setCount(target.getCount() + additionalCount);
-					if (sameResult) {
-						result.grow(target.getCount());
-					} else {
-						blockEntity.setItem(SLOT_RESULT, target);
-					}
-					input.shrink(1);
-					blockEntity.setChanged();
+				int additionalCount = Mth.floor(recipe.getBonusChance());
+				float chance = recipe.getBonusChance() - (float)additionalCount;
+				if(level.random.nextFloat() < chance) {
+					additionalCount += 1;
 				}
+				target.setCount(target.getCount() + additionalCount);
+				if (sameResult) {
+					result.grow(target.getCount());
+				} else {
+					blockEntity.setItem(SLOT_RESULT, target);
+				}
+				input.shrink(1);
 				blockEntity.progressTicks = 0;
 				blockEntity.totalTicks = 0;
+				blockEntity.grinding = false;
+				sync = true;
 			}
+			if(sync) {
+				blockEntity.setChanged();
+			}
+		} else if(blockEntity.grinding) {
+			blockEntity.grinding = false;
+			blockEntity.setChanged();
 		}
+	}
+
+	private static void clientTick(Level level, BlockPos blockPos, MeatGrinderBlockEntity blockEntity) {
+		ItemStack input = blockEntity.getItem(SLOT_INPUT);
+		if(!blockEntity.grinding || input.isEmpty() || blockEntity.totalTicks <= 0) {
+			return;
+		}
+		if(blockEntity.progressTicks < blockEntity.totalTicks) {
+			blockEntity.progressTicks += 1;
+		}
+		blockEntity.spawnItemParticles(input, blockPos, level.random);
 	}
 
 	private static final int ITEM_PARTICLE_AMOUNT = 4;
@@ -147,6 +171,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.progressTicks = nbt.getInt("progressTicks");
 		this.totalTicks = nbt.getInt("totalTicks");
+		this.grinding = nbt.getBoolean("grinding");
 	}
 
 	@Override
@@ -155,6 +180,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
 		nbt.putInt("progressTicks", this.progressTicks);
 		nbt.putInt("totalTicks", this.totalTicks);
+		nbt.putBoolean("grinding", this.grinding);
 	}
 
 	@Override
@@ -176,7 +202,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}
@@ -230,7 +256,8 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack itemStack) {
-		return index == SLOT_INPUT && this.level != null && this.quickCheck.getRecipeFor(new SingleRecipeInput(itemStack), this.level).isPresent();
+		// Also asked on clients (when a player clicks the grinder), which do not know recipes: both sides use the synchronized set of inputs.
+		return index == SLOT_INPUT && this.level != null && SyncedRecipeData.InputSet.MEAT_GRINDER.test(this.level, itemStack);
 	}
 
 	@Override

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:ether_planks"
-    }
-  ],
+  "ingredients": "byg:ether_planks",
   "result": {
     "id": "byg:ether_slab",
     "count": 2

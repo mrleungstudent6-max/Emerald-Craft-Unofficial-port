@@ -9,9 +9,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:storage_silver"
-    }
+    "#": "immersiveengineering:storage_silver"
   },
   "result": {
     "id": "emeraldcraft:silver_wall",

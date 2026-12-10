@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:aspen_log"
-    }
-  ],
+  "ingredients": "byg:aspen_log",
   "result": {
     "id": "byg:aspen_wood",
     "count": 1

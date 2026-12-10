@@ -9,9 +9,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:storage_electrum"
-    }
+    "#": "immersiveengineering:storage_electrum"
   },
   "result": {
     "id": "emeraldcraft:electrum_wall",

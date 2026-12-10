@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -19,8 +20,22 @@ public record ContainerRecipeInput(Container container) implements RecipeInput {
 		return this.container.getContainerSize();
 	}
 
+	/**
+	 * The recipe manager does not look for recipes at all when the input is empty.
+	 * Containers with tanks are not empty while they hold fluid: ice maker recipes only need fluid.
+	 */
 	@Override
 	public boolean isEmpty() {
-		return this.container.isEmpty();
+		if(!this.container.isEmpty()) {
+			return false;
+		}
+		if(this.container instanceof Tank tank) {
+			for(int i = 0; i < tank.getTankSize(); ++i) {
+				if(!tank.getFluidStack(i).isEmpty()) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 }

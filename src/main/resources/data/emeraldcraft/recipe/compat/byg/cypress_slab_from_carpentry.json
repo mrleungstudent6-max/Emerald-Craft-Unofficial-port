@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:cypress_planks"
-    }
-  ],
+  "ingredients": "byg:cypress_planks",
   "result": {
     "id": "byg:cypress_slab",
     "count": 2

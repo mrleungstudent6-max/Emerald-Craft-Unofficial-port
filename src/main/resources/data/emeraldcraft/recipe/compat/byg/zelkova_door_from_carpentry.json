@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:zelkova_logs"
-    }
-  ],
+  "ingredients": "#byg:zelkova_logs",
   "result": {
     "id": "byg:zelkova_door",
     "count": 2

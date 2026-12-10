@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockTags;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
 import com.hexagram2021.emeraldcraft.common.register.ECItemTags;
@@ -144,7 +145,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@Override
-	public boolean hurt(DamageSource damageSource, float value) {
+	public boolean hurtServer(ServerLevel level, DamageSource damageSource, float value) {
 		Entity entity = damageSource.getEntity();
 
 		if (entity != null && !(entity instanceof Player) && !(entity instanceof AbstractArrow)) {
@@ -159,7 +160,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 			}
 		}
 
-		return super.hurt(damageSource, value);
+		return super.hurtServer(level, damageSource, value);
 	}
 
 	@Override
@@ -187,7 +188,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 						itemstack.shrink(1);
 					}
 					this.gameEvent(GameEvent.EAT, this);
-					return InteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS_SERVER;
 				}
 			} else {
 				if (!player.getAbilities().instabuild) {
@@ -202,7 +203,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 				} else {
 					this.level().broadcastEntityEvent(this, EntityEvent.TAMING_FAILED);
 				}
-				return InteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS_SERVER;
 			}
 		}
 		return super.mobInteract(player, hand);
@@ -210,7 +211,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 
 	@Override @Nullable
 	public WombatEntity getBreedOffspring(ServerLevel serverLevel, AgeableMob other) {
-		WombatEntity ret = ECEntities.WOMBAT.create(serverLevel);
+		WombatEntity ret = ECEntities.WOMBAT.create(serverLevel, EntitySpawnReason.BREEDING);
 		if(ret != null) {
 			UUID uuid = this.getOwnerUUID();
 			if (uuid != null) {
@@ -273,7 +274,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@SuppressWarnings("unused")
-	public static boolean checkWombatSpawnRules(EntityType<? extends WombatEntity> entityType, LevelAccessor level, MobSpawnType spawnType,
+	public static boolean checkWombatSpawnRules(EntityType<? extends WombatEntity> entityType, LevelAccessor level, EntitySpawnReason spawnType,
 												BlockPos blockPos, RandomSource random) {
 		return random.nextInt(4) == 0 && level.getBlockState(blockPos.below()).is(ECBlockTags.WOMBATS_SPAWNABLE_ON) && isBrightEnoughToSpawn(level, blockPos);
 	}

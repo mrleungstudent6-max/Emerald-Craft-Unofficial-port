@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:mineral_table",
-  "ingredient": {
-    "item": "emeraldcraft:vitrified_sand"
-  },
+  "ingredient": "emeraldcraft:vitrified_sand",
   "result": {
     "id": "minecraft:blaze_powder"
   },

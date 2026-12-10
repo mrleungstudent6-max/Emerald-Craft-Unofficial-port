@@ -1,12 +1,12 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import com.hexagram2021.emeraldcraft.common.entities.mobs.PiglinCuteyEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -18,9 +18,8 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 @SuppressWarnings("unused")
-public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalModel<T> implements ArmedModel, HeadedModel {
+public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implements ArmedModel, HeadedModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "piglin_cutey"), "main");
-	private final ModelPart root;
 	private final ModelPart body;
 	private final ModelPart head;
 	private final ModelPart LeftArm;
@@ -28,11 +27,11 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 	private final ModelPart LeftLeg;
 	private final ModelPart RightLeg;
 
-	public HumanoidModel.ArmPose leftArmPose = HumanoidModel.ArmPose.EMPTY;
-	public HumanoidModel.ArmPose rightArmPose = HumanoidModel.ArmPose.EMPTY;
+	private HumanoidModel.ArmPose leftArmPose = HumanoidModel.ArmPose.EMPTY;
+	private HumanoidModel.ArmPose rightArmPose = HumanoidModel.ArmPose.EMPTY;
 
 	public PiglinCuteyModel(ModelPart root) {
-		this.root = root;
+		super(root);
 		this.body = root.getChild("body");
 		this.head = root.getChild("head");
 		this.LeftArm = root.getChild("left_arm");
@@ -100,7 +99,15 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 	}
 
 	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(HumanoidRenderState entity) {
+		super.setupAnim(entity);
+		float limbSwing = entity.walkAnimationPos;
+		float limbSwingAmount = entity.walkAnimationSpeed;
+		float ageInTicks = entity.ageInTicks;
+		float netHeadYaw = entity.yRot;
+		float headPitch = entity.xRot;
+		this.leftArmPose = entity.leftArmPose;
+		this.rightArmPose = entity.rightArmPose;
 		this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
 		this.head.xRot = headPitch * ((float)Math.PI / 180F);
 
@@ -120,7 +127,7 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 		this.RightLeg.yRot = 0.0F;
 		this.LeftLeg.zRot = 0.0F;
 		this.RightLeg.zRot = 0.0F;
-		if (this.riding) {
+		if (entity.isPassenger) {
 			this.LeftArm.xRot += (-(float)Math.PI / 5F);
 			this.RightArm.xRot += (-(float)Math.PI / 5F);
 			this.LeftLeg.xRot = -1.4137167F;
@@ -134,9 +141,9 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 		this.LeftArm.yRot = 0.0F;
 		this.RightArm.yRot = 0.0F;
 
-		boolean rightHanded = entity.getMainArm() == HumanoidArm.RIGHT;
-		if (entity.isUsingItem()) {
-			boolean mainHandUseItem = entity.getUsedItemHand() == InteractionHand.MAIN_HAND;
+		boolean rightHanded = entity.mainArm == HumanoidArm.RIGHT;
+		if (entity.isUsingItem) {
+			boolean mainHandUseItem = entity.useItemHand == InteractionHand.MAIN_HAND;
 			if (mainHandUseItem == rightHanded) {
 				this.poseRightArm(entity);
 			} else {
@@ -172,8 +179,7 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 		}
 	}
 
-	public void copyPropertiesTo(PiglinCuteyModel<T> model) {
-		super.copyPropertiesTo(model);
+	public void copyPropertiesTo(PiglinCuteyModel model) {
 		model.leftArmPose = this.leftArmPose;
 		model.rightArmPose = this.rightArmPose;
 		model.head.copyFrom(this.head);
@@ -184,7 +190,7 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 		model.RightLeg.copyFrom(this.RightLeg);
 	}
 
-	private void poseRightArm(T entity) {
+	private void poseRightArm(HumanoidRenderState entity) {
 		switch (this.rightArmPose) {
 			case EMPTY -> this.RightArm.yRot = 0.0F;
 			case BLOCK -> {
@@ -205,17 +211,17 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 				this.RightArm.xRot = (-(float) Math.PI / 2F) + this.head.xRot;
 				this.LeftArm.xRot = (-(float) Math.PI / 2F) + this.head.xRot;
 			}
-			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity, true);
+			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity.maxCrossbowChargeDuration, entity.ticksUsingItem, true);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.RightArm, this.LeftArm, this.head, true);
 			case SPYGLASS -> {
-				this.RightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				this.RightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.RightArm.yRot = this.head.yRot - 0.2617994F;
 			}
 		}
 
 	}
 
-	private void poseLeftArm(T entity) {
+	private void poseLeftArm(HumanoidRenderState entity) {
 		switch (this.leftArmPose) {
 			case EMPTY -> this.LeftArm.yRot = 0.0F;
 			case BLOCK -> {
@@ -236,10 +242,10 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 				this.RightArm.xRot = (-(float) Math.PI / 2F) + this.head.xRot;
 				this.LeftArm.xRot = (-(float) Math.PI / 2F) + this.head.xRot;
 			}
-			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity, false);
+			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity.maxCrossbowChargeDuration, entity.ticksUsingItem, false);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.RightArm, this.LeftArm, this.head, false);
 			case SPYGLASS -> {
-				this.LeftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				this.LeftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.LeftArm.yRot = this.head.yRot + 0.2617994F;
 			}
 		}
@@ -250,14 +256,8 @@ public class PiglinCuteyModel<T extends PiglinCuteyEntity> extends HierarchicalM
 		return pSide == HumanoidArm.LEFT ? this.LeftArm : this.RightArm;
 	}
 
-	private HumanoidArm getAttackArm(T pEntity) {
-		HumanoidArm humanoidarm = pEntity.getMainArm();
-		return pEntity.swingingArm == InteractionHand.MAIN_HAND ? humanoidarm : humanoidarm.getOpposite();
-	}
-
-	@Override
-	public ModelPart root() {
-		return root;
+	private HumanoidArm getAttackArm(HumanoidRenderState state) {
+		return state.attackArm;
 	}
 
 	@Override

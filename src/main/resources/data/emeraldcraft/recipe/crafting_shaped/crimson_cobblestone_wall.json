@@ -5,9 +5,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:crimson_cobblestone"
-    }
+    "#": "emeraldcraft:crimson_cobblestone"
   },
   "result": {
     "id": "emeraldcraft:crimson_cobblestone_wall",

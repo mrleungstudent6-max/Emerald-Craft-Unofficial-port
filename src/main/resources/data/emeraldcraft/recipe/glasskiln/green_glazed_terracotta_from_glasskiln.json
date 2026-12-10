@@ -1,9 +1,7 @@
 {
   "type": "emeraldcraft:glass_kiln",
   "category": "terracotta",
-  "ingredient": {
-    "item": "minecraft:green_terracotta"
-  },
+  "ingredient": "minecraft:green_terracotta",
   "result": {
     "id": "minecraft:green_glazed_terracotta"
   },

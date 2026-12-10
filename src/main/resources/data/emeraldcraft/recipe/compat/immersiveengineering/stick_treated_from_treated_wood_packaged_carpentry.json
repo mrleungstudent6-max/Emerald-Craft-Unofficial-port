@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "sticks",
-  "ingredients": [
-    {
-      "item": "immersiveengineering:treated_wood_packaged"
-    }
-  ],
+  "ingredients": "immersiveengineering:treated_wood_packaged",
   "result": {
     "id": "immersiveengineering:stick_treated",
     "count": 3

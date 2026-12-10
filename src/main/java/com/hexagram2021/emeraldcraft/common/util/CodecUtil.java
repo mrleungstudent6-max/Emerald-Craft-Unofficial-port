@@ -7,7 +7,7 @@ public final class CodecUtil {
 	/**
 	 * Non-empty ingredient codec. Vanilla (and Forge) now expose it directly.
 	 */
-	public static final Codec<Ingredient> INGREDIENT_CODEC = Ingredient.CODEC_NONEMPTY;
+	public static final Codec<Ingredient> INGREDIENT_CODEC = Ingredient.CODEC;
 
 	private CodecUtil() {
 	}

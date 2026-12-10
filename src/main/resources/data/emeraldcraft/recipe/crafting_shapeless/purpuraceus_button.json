@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "group": "wooden_button",
   "ingredients": [
-    {
-      "item": "emeraldcraft:purpuraceus_planks"
-    }
+    "emeraldcraft:purpuraceus_planks"
   ],
   "result": {
     "id": "emeraldcraft:purpuraceus_button"

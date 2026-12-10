@@ -1,5 +1,12 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import com.hexagram2021.emeraldcraft.common.crafting.display.RabbleFurnaceRecipeDisplay;
+import java.util.List;
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.crafting.cache.CachedRecipeList;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
@@ -14,7 +21,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record RabbleFurnaceRecipe(String group, String category, Ingredient ingredient, Ingredient mix1, Ingredient mix2,
+public record RabbleFurnaceRecipe(String group, String category, Ingredient ingredient, Optional<Ingredient> mix1, Optional<Ingredient> mix2,
 								  ItemStack result, float experience, int rabblingTime) implements Recipe<ContainerRecipeInput>, IPartialMatchRecipe<Container> {
 	public static final CachedRecipeList<RabbleFurnaceRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.RABBLE_FURNACE_TYPE,
@@ -26,8 +33,8 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 	@Override
 	public boolean matches(ContainerRecipeInput container, Level level) {
 		return this.ingredient.test(container.getItem(0)) && (
-				(this.mix1.test(container.getItem(1)) && this.mix2.test(container.getItem(2))) ||
-						(this.mix1.test(container.getItem(2)) && this.mix2.test(container.getItem(1)))
+				(testMix(this.mix1, container.getItem(1)) && testMix(this.mix2, container.getItem(2))) ||
+						(testMix(this.mix1, container.getItem(2)) && testMix(this.mix2, container.getItem(1)))
 		);
 	}
 
@@ -35,8 +42,8 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 	public boolean matchesAllowEmpty(Container container) {
 		boolean empty1 = container.getItem(1).isEmpty();
 		boolean empty2 = container.getItem(2).isEmpty();
-		boolean mix1 = (empty1 || this.mix1.test(container.getItem(1))) && (empty2 || this.mix2.test(container.getItem(2)));
-		boolean mix2 = (empty1 || this.mix2.test(container.getItem(1))) && (empty2 || this.mix1.test(container.getItem(2)));
+		boolean mix1 = (empty1 || testMix(this.mix1, container.getItem(1))) && (empty2 || testMix(this.mix2, container.getItem(2)));
+		boolean mix2 = (empty1 || testMix(this.mix2, container.getItem(1))) && (empty2 || testMix(this.mix1, container.getItem(2)));
 		return (container.getItem(0).isEmpty() || this.ingredient.test(container.getItem(0))) && (mix1 || mix2);
 	}
 
@@ -46,41 +53,46 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 	}
 
 	@Override
-	public boolean canCraftInDimensions(int wid, int hgt) {
-		return true;
-	}
-
-	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<RabbleFurnaceRecipe> getSerializer() {
 		return ECRecipeSerializer.RABBLE_FURNACE_SERIALIZER.get();
 	}
 
 	@Override
-	public ItemStack getToastSymbol() {
-		return new ItemStack(ECBlocks.WorkStation.RABBLE_FURNACE);
-	}
-
-	@Override
-	public NonNullList<Ingredient> getIngredients() {
-		NonNullList<Ingredient> list = NonNullList.create();
-		list.add(this.ingredient);
-		list.add(this.mix1);
-		list.add(this.mix2);
-		return list;
-	}
-
-	@Override
-	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
-		return this.result;
-	}
-
-	@Override
-	public String getGroup() {
-		return this.group;
-	}
-
-	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<RabbleFurnaceRecipe> getType() {
 		return ECRecipes.RABBLE_FURNACE_TYPE.get();
+	}
+
+	/**
+	 * An absent mix ingredient only matches an empty slot (what {@code Ingredient.EMPTY} did before 1.21.2).
+	 */
+	private static boolean testMix(Optional<Ingredient> mix, ItemStack itemStack) {
+		return Ingredient.testOptionalIngredient(mix, itemStack);
+	}
+
+	/**
+	 * The three inputs in slot order: ingredient, mix1, mix2.
+	 */
+	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.createFromOptionals(List.of(Optional.of(this.ingredient), this.mix1, this.mix2));
+	}
+
+	@Override
+	public List<RecipeDisplay> display() {
+		return List.of(new RabbleFurnaceRecipeDisplay(
+				this.ingredient.display(),
+				Ingredient.optionalIngredientToDisplay(this.mix1),
+				Ingredient.optionalIngredientToDisplay(this.mix2),
+				SlotDisplay.AnyFuel.INSTANCE,
+				new SlotDisplay.ItemStackSlotDisplay(this.result),
+				new SlotDisplay.ItemSlotDisplay(ECBlocks.WorkStation.RABBLE_FURNACE.asItem()),
+				this.rabblingTime,
+				this.experience
+		));
+	}
+
+	@Override
+	public RecipeBookCategory recipeBookCategory() {
+		return this.category.equals("resin") ? ECRecipes.RABBLE_FURNACE_RESIN.get() : ECRecipes.RABBLE_FURNACE_PAPER.get();
 	}
 }

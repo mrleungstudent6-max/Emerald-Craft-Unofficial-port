@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:raw_lead"
-    }
+    "#": "immersiveengineering:raw_lead"
   },
   "result": {
     "id": "emeraldcraft:lead_concentrate",

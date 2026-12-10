@@ -1,9 +1,7 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "emeraldcraft:sausage"
-  },
+  "ingredient": "emeraldcraft:sausage",
   "result": {
     "id": "emeraldcraft:cooked_sausage"
   },

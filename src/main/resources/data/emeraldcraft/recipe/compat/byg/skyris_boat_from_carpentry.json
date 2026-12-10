@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:skyris_logs"
-    }
-  ],
+  "ingredients": "#byg:skyris_logs",
   "result": {
     "id": "byg:skyris_boat",
     "count": 1

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:lament_planks"
-    }
-  ],
+  "ingredients": "byg:lament_planks",
   "result": {
     "id": "byg:lament_button",
     "count": 2

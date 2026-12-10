@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:lament_planks"
-    }
-  ],
+  "ingredients": "byg:lament_planks",
   "result": {
     "id": "byg:lament_slab",
     "count": 2

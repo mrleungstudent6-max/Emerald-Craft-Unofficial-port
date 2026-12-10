@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:redwood_logs"
-    }
-  ],
+  "ingredients": "#byg:redwood_logs",
   "result": {
     "id": "byg:redwood_planks",
     "count": 4

@@ -35,6 +35,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -58,6 +59,9 @@ public class Villages {
 	public static final ResourceLocation CHEF = ResourceLocation.fromNamespaceAndPath(MODID, "chef");
 
 	public static void setup() {
+		if(!(HeroGiftsTaskAccess.emeraldcraft$getGifts() instanceof HashMap)) {
+			HeroGiftsTaskAccess.emeraldcraft$setGifts(new HashMap<>(HeroGiftsTaskAccess.emeraldcraft$getGifts()));
+		}
 		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
 		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
 		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
@@ -89,8 +93,8 @@ public class Villages {
 	}
 
 	private static void addToPool(ResourceLocation poolName, RegistryAccess registryAccess, Consumer<PoolBuilder> consumer) {
-		Registry<StructureTemplatePool> registry = registryAccess.registryOrThrow(Registries.TEMPLATE_POOL);
-		StructureTemplatePool structureTemplatePool = registry.get(poolName);
+		Registry<StructureTemplatePool> registry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
+		StructureTemplatePool structureTemplatePool = registry.getValue(poolName);
 		if(structureTemplatePool == null) {
 			ECLogger.error("Ignored empty structure template pool: " + poolName);
 			return;

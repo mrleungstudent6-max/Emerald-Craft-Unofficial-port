@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "blocks",
-  "ingredient": {
-    "item": "emeraldcraft:jadeite_sandstone"
-  },
+  "ingredient": "emeraldcraft:jadeite_sandstone",
   "result": {
     "id": "emeraldcraft:smooth_jadeite_sandstone"
   },

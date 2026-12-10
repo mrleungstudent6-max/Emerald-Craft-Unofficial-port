@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:peach_planks"
-    }
+    "#": "emeraldcraft:peach_planks"
   },
   "result": {
     "id": "emeraldcraft:peach_boat"

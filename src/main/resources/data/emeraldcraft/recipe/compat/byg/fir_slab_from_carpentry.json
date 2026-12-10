@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:fir_planks"
-    }
-  ],
+  "ingredients": "byg:fir_planks",
   "result": {
     "id": "byg:fir_slab",
     "count": 2

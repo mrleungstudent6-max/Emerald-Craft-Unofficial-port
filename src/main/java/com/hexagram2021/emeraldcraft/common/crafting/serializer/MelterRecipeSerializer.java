@@ -23,7 +23,7 @@ public class MelterRecipeSerializer<T extends MelterRecipe> implements RecipeSer
 		this.factory = creator;
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::group),
-				Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(T::ingredient),
+				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::ingredient),
 				FluidStack.CODEC.fieldOf("result").forGetter(T::resultFluid),
 				Codec.INT.optionalFieldOf("meltingtime", meltingTime).forGetter(T::meltingTime)
 		).apply(instance, creator::create));

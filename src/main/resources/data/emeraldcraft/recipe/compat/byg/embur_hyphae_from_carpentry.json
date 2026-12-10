@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:embur_pedu"
-    }
-  ],
+  "ingredients": "byg:embur_pedu",
   "result": {
     "id": "byg:embur_hyphae",
     "count": 1

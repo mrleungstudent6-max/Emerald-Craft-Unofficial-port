@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:nickel_concentrate"
-  },
+  "ingredient": "emeraldcraft:nickel_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_nickel",
     "Amount": 500

@@ -10,11 +10,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "immersiveengineering:storage_constantan"
-      }
-    ]
+    "#": "immersiveengineering:storage_constantan"
   },
   "result": {
     "id": "emeraldcraft:constantan_stairs",

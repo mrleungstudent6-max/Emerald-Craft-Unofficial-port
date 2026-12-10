@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:smooth_emery_sandstone"
-  },
+  "ingredient": "emeraldcraft:smooth_emery_sandstone",
   "result": {
     "id": "emeraldcraft:smooth_emery_sandstone_slab",
     "count": 2

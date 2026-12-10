@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:witch_hazel_logs"
-    }
-  ],
+  "ingredients": "#byg:witch_hazel_logs",
   "result": {
     "id": "byg:witch_hazel_boat",
     "count": 1

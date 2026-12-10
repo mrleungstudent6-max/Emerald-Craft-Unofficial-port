@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "quark:ancient_log"
-    }
-  ],
+  "ingredients": "quark:ancient_log",
   "result": {
     "id": "quark:ancient_wood",
     "count": 1

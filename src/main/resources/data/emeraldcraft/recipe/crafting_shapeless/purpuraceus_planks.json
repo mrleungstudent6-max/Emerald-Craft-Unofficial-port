@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "group": "planks",
   "ingredients": [
-    {
-      "tag": "emeraldcraft:purpuraceus_stems"
-    }
+    "#emeraldcraft:purpuraceus_stems"
   ],
   "result": {
     "id": "emeraldcraft:purpuraceus_planks",

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "emeraldcraft:apple_juice"
-    },
-    {
-      "item": "minecraft:beetroot"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "emeraldcraft:apple_juice",
+    "minecraft:beetroot",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "emeraldcraft:beetroot_juice",

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:stripped_holly_log"
-    }
-  ],
+  "ingredients": "byg:stripped_holly_log",
   "result": {
     "id": "byg:stripped_holly_wood",
     "count": 1

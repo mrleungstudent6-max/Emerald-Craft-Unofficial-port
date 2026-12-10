@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:raw_nickel"
-    }
+    "#": "immersiveengineering:raw_nickel"
   },
   "result": {
     "id": "emeraldcraft:nickel_concentrate",

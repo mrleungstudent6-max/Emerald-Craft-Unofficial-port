@@ -1,15 +1,9 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "item": "minecraft:pumpkin"
-    },
-    {
-      "item": "minecraft:egg"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:pumpkin",
+    "minecraft:egg",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "minecraft:pumpkin_pie",
@@ -21,10 +15,6 @@
       "color": 16777215,
       "shape": "emeraldcraft:empty"
     },
-    "ingredient": [
-      {
-        "item": "minecraft:pumpkin_pie"
-      }
-    ]
+    "ingredient": "minecraft:pumpkin_pie"
   }
 }

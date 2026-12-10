@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "chest",
-  "ingredients": [
-    {
-      "tag": "minecraft:dark_oak_logs"
-    }
-  ],
+  "ingredients": "#minecraft:dark_oak_logs",
   "result": {
     "id": "quark:dark_oak_chest",
     "count": 1

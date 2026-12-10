@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "minecraft:spruce_logs"
-    }
-  ],
+  "ingredients": "#minecraft:spruce_logs",
   "result": {
     "id": "minecraft:spruce_boat",
     "count": 1

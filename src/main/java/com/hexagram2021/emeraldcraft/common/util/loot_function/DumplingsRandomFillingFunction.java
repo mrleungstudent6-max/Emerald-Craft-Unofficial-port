@@ -87,7 +87,7 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 			vegetables = fillings.stream().filter(item -> item.builtInRegistryHolder().is(ECItemTags.VEGETABLE_FILLINGS)).toList();
 		} else {
 			if(CACHED_ALL_MEAT.isEmpty()) {
-				meats = BuiltInRegistries.ITEM.getTag(ECItemTags.MINCE)
+				meats = BuiltInRegistries.ITEM.get(ECItemTags.MINCE)
 						.map(named -> named.stream().map(Holder::value).toList()).orElse(DEFAULT_ALL_MEAT);
 				if(!meats.isEmpty()) {
 					CACHED_ALL_MEAT.addAll(meats);
@@ -96,7 +96,7 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 				meats = CACHED_ALL_MEAT;
 			}
 			if(CACHED_ALL_VEGETABLES.isEmpty()) {
-				vegetables = BuiltInRegistries.ITEM.getTag(ECItemTags.VEGETABLE_FILLINGS)
+				vegetables = BuiltInRegistries.ITEM.get(ECItemTags.VEGETABLE_FILLINGS)
 						.map(named -> named.stream().map(Holder::value).toList()).orElse(DEFAULT_ALL_VEGETABLES);
 				if(!vegetables.isEmpty()) {
 					CACHED_ALL_VEGETABLES.addAll(vegetables);

@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.fluids;
 
+import net.minecraft.server.level.ServerLevel;
 import com.hexagram2021.emeraldcraft.common.register.ECFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -68,7 +69,7 @@ public abstract class ECFluid extends FlowingFluid {
 	}
 
 	@Override
-	protected boolean canConvertToSource(Level level) {
+	protected boolean canConvertToSource(ServerLevel level) {
 		return false;
 	}
 

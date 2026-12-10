@@ -23,6 +23,9 @@ public class ECItemTags {
 	public static final TagKey<Item> MINCE = create("forge", "mince");
 	public static final TagKey<Item> WHEAT_DOUGH = create("forge", "dough/wheat");
 
+	public static final TagKey<Item> REPAIRS_EMERALD_ARMOR = create("repairs_emerald_armor");
+	public static final TagKey<Item> REPAIRS_LAPIS_ARMOR = create("repairs_lapis_armor");
+
 	private static TagKey<Item> create(String name) {
 		return create(MODID, name);
 	}

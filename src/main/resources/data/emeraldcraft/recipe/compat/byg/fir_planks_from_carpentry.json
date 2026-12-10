@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:fir_logs"
-    }
-  ],
+  "ingredients": "#byg:fir_logs",
   "result": {
     "id": "byg:fir_planks",
     "count": 4

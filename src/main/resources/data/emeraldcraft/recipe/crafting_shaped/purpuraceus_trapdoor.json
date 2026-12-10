@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:purpuraceus_planks"
-    }
+    "#": "emeraldcraft:purpuraceus_planks"
   },
   "result": {
     "id": "emeraldcraft:purpuraceus_trapdoor",

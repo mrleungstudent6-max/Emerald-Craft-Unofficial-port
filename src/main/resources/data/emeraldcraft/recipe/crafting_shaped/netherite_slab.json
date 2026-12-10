@@ -4,11 +4,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "minecraft:netherite_block"
-      }
-    ]
+    "#": "minecraft:netherite_block"
   },
   "result": {
     "id": "emeraldcraft:netherite_slab",

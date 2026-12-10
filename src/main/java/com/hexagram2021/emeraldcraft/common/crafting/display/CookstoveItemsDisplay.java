@@ -15,7 +15,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -46,7 +46,7 @@ public record CookstoveItemsDisplay(Background background, Ingredient ingredient
 	@Override
 	public void render(PoseStack transform, CookstoveRenderer renderer, CookstoveBlockEntity blockEntity, MultiBufferSource buffer, int color, int overlay) {
 		// items
-		ItemStack[] displayItems = this.ingredient().getItems();
+		ItemStack[] displayItems = this.ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new);
 		int length = displayItems.length * blockEntity.getResult().getCount();
 		for(int i = 0; i < length; ++i) {
 			double angle = i * Math.PI * 2.0D / length;
@@ -68,7 +68,7 @@ public record CookstoveItemsDisplay(Background background, Ingredient ingredient
 		int r = (backgroundColor >> 16) & 0xff;
 		int g = (backgroundColor >> 8) & 0xff;
 		int b = backgroundColor & 0xff;
-		renderer.getDisplayModel().renderToBuffer(transform, shape.buffer(buffer, RenderType::entityTranslucent), color, overlay, FastColor.ARGB32.color(255, r, g, b));
+		renderer.getDisplayModel().renderToBuffer(transform, shape.buffer(buffer, RenderType::entityTranslucent), color, overlay, ARGB.color(255, r, g, b));
 		transform.popPose();
 	}
 

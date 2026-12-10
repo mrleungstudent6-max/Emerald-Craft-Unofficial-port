@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "quark:blossom_logs"
-    }
-  ],
+  "ingredients": "#quark:blossom_logs",
   "result": {
     "id": "quark:blossom_boat",
     "count": 1

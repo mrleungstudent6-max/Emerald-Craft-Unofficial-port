@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "quark:azalea_logs"
-    }
-  ],
+  "ingredients": "#quark:azalea_logs",
   "result": {
     "id": "quark:azalea_trapdoor",
     "count": 2

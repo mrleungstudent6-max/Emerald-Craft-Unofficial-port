@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "minecraft:jungle_logs"
-    }
-  ],
+  "ingredients": "#minecraft:jungle_logs",
   "result": {
     "id": "minecraft:jungle_boat",
     "count": 1

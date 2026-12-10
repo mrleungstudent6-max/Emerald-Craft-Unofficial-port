@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:nightshade_logs"
-    }
-  ],
+  "ingredients": "#byg:nightshade_logs",
   "result": {
     "id": "byg:nightshade_trapdoor",
     "count": 2

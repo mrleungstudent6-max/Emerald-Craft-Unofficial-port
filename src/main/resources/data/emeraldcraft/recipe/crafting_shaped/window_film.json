@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "emeraldcraft:thick_window_film"
-    }
+    "#": "emeraldcraft:thick_window_film"
   },
   "pattern": [
     "##"

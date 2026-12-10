@@ -4,9 +4,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:smooth_jadeite_sandstone"
-    }
+    "#": "emeraldcraft:smooth_jadeite_sandstone"
   },
   "result": {
     "id": "emeraldcraft:smooth_jadeite_sandstone_slab",

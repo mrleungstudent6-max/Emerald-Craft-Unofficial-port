@@ -15,6 +15,7 @@ import com.hexagram2021.emeraldcraft.common.world.village.ECTrades;
 import com.hexagram2021.emeraldcraft.common.world.village.Villages;
 import com.hexagram2021.emeraldcraft.mixin.accessor.BlockEntityTypeAccess;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
+import com.hexagram2021.emeraldcraft.network.ClientboundRecipeSyncPacket;
 import com.hexagram2021.emeraldcraft.network.ClientboundTradeSyncPacket;
 import com.hexagram2021.emeraldcraft.network.IECPacket;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -122,6 +123,7 @@ public class EmeraldCraft {
 
 		registerMessage(ClientboundTradeSyncPacket.class, ClientboundTradeSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 		registerMessage(ClientboundFluidSyncPacket.class, ClientboundFluidSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+		registerMessage(ClientboundRecipeSyncPacket.class, ClientboundRecipeSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 		packetHandler.build();
 
 		bus.addListener(this::setup);
@@ -214,10 +216,14 @@ public class EmeraldCraft {
 	public void datapackSync(OnDatapackSyncEvent event) {
 		ServerPlayer player = event.getPlayer();
 		IECPacket packet = new ClientboundTradeSyncPacket(TradeShadowRecipe.getAllJobsites(), TradeShadowRecipe.getTradeRecipes(event.getPlayerList().getServer().overworld()));
+		// Recipes are not sent to clients since 1.21.2, this is what the menus of our workstations need to know about them.
+		IECPacket recipePacket = ClientboundRecipeSyncPacket.create(event.getPlayerList().getServer());
 		if(player == null) {
 			packetHandler.send(packet, PacketDistributor.ALL.noArg());
+			packetHandler.send(recipePacket, PacketDistributor.ALL.noArg());
 		} else {
 			packetHandler.send(packet, PacketDistributor.PLAYER.with(player));
+			packetHandler.send(recipePacket, PacketDistributor.PLAYER.with(player));
 		}
 	}
 

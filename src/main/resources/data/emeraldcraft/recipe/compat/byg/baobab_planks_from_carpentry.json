@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:baobab_logs"
-    }
-  ],
+  "ingredients": "#byg:baobab_logs",
   "result": {
     "id": "byg:baobab_planks",
     "count": 4

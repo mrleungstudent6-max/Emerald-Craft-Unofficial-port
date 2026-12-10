@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "minecraft:crimson_stem"
-    }
-  ],
+  "ingredients": "minecraft:crimson_stem",
   "result": {
     "id": "minecraft:stripped_crimson_stem",
     "count": 1

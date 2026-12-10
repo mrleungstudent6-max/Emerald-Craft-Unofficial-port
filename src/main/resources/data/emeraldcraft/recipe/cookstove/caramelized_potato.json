@@ -1,12 +1,8 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/potato"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#forge:crops/potato",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "emeraldcraft:caramelized_potato",
@@ -18,10 +14,6 @@
       "color": 16777215,
       "shape": "emeraldcraft:empty"
     },
-    "ingredient": [
-      {
-        "item": "emeraldcraft:caramelized_potato"
-      }
-    ]
+    "ingredient": "emeraldcraft:caramelized_potato"
   }
 }

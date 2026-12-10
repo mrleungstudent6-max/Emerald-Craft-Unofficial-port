@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "create:raw_zinc"
-    }
+    "#": "create:raw_zinc"
   },
   "result": {
     "id": "emeraldcraft:zinc_concentrate",

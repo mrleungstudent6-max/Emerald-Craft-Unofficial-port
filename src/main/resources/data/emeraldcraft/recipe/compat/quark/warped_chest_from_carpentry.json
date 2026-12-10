@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "chest",
-  "ingredients": [
-    {
-      "tag": "minecraft:warped_stems"
-    }
-  ],
+  "ingredients": "#minecraft:warped_stems",
   "result": {
     "id": "quark:warped_chest",
     "count": 1

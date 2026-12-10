@@ -6,11 +6,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "emeraldcraft:reinforced_resin_block"
-      }
-    ]
+    "#": "emeraldcraft:reinforced_resin_block"
   },
   "result": {
     "id": "emeraldcraft:reinforced_resin_stairs",

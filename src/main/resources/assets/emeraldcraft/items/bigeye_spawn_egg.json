@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "emeraldcraft:item/bigeye_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1303516
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -2574132
+      }
+    ]
+  }
+}

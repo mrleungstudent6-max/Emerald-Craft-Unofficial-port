@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
@@ -1183,10 +1183,10 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(2, 1, 6);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedZombifiedPiglin = true;
-					ZombifiedPiglin mob = Objects.requireNonNull(EntityType.ZOMBIFIED_PIGLIN.create(level.getLevel()));
+					ZombifiedPiglin mob = Objects.requireNonNull(EntityType.ZOMBIFIED_PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1196,13 +1196,13 @@ public class EntrenchmentPieces {
 					this.spawnedPiglin = true;
 					Mob mob;
 					if(level.getRandom().nextInt(64) == 0) {
-						mob = Objects.requireNonNull(ECEntities.PIGLIN_CUTEY.create(level.getLevel()));
+						mob = Objects.requireNonNull(ECEntities.PIGLIN_CUTEY.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					} else {
-						mob = Objects.requireNonNull(EntityType.PIGLIN.create(level.getLevel()));
+						mob = Objects.requireNonNull(EntityType.PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					}
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
+					ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1210,10 +1210,10 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(9, 1, 3);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedPiglinBrute = true;
-					PiglinBrute mob = Objects.requireNonNull(EntityType.PIGLIN_BRUTE.create(level.getLevel()));
+					PiglinBrute mob = Objects.requireNonNull(EntityType.PIGLIN_BRUTE.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1221,10 +1221,10 @@ public class EntrenchmentPieces {
 				BlockPos blockpos = this.getWorldPos(9, 1, 2);
 				if(bbox.isInside(blockpos)) {
 					this.spawnedPig = true;
-					Pig mob = Objects.requireNonNull(EntityType.PIG.create(level.getLevel()));
+					Pig mob = Objects.requireNonNull(EntityType.PIG.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}

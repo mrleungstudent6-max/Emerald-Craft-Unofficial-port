@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:ebony_logs"
-    }
-  ],
+  "ingredients": "#byg:ebony_logs",
   "result": {
     "id": "byg:ebony_boat",
     "count": 1

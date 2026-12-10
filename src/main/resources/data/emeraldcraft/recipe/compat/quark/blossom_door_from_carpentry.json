@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "quark:blossom_logs"
-    }
-  ],
+  "ingredients": "#quark:blossom_logs",
   "result": {
     "id": "quark:blossom_door",
     "count": 2

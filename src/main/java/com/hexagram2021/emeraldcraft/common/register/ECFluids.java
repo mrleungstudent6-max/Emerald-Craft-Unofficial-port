@@ -118,7 +118,7 @@ public final class ECFluids {
 			RegistryObject<T> flowing = REGISTER.register("flowing_" + name, () -> makeFluid(
 					flowingMaker, thisMutable.getValue(), fluidTag
 			));
-			ECItems.ItemEntry<BucketItem> bucket = ECItems.ItemEntry.register(name+"_bucket", () -> makeBucket(still), ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS);
+			ECItems.ItemEntry<BucketItem> bucket = ECItems.ItemEntry.register(name+"_bucket", () -> makeBucket(name, still), ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS);
 			FluidEntry<T> entry = new FluidEntry<>(still, flowing, bucket, type);
 			thisMutable.setValue(entry);
 			return entry;
@@ -146,8 +146,8 @@ public final class ECFluids {
 			return maker.apply(entry, fluidTag);
 		}
 
-		private static <T extends Fluid> BucketItem makeBucket(RegistryObject<T> still) {
-			return new BucketItem(still, new Item.Properties().stacksTo(16).craftRemainder(Items.BUCKET)) {
+		private static <T extends Fluid> BucketItem makeBucket(String name, RegistryObject<T> still) {
+			return new BucketItem(still.get(), new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MODID, name + "_bucket"))).stacksTo(16).craftRemainder(Items.BUCKET)) {
 				@Override
 				public ICapabilityProvider getCapabilityProvider(ItemStack stack) {
 					return new FluidBucketWrapper(stack);

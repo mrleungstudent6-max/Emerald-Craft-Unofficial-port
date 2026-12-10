@@ -2,9 +2,7 @@
   "type": "crafting_shapeless",
   "group": "purple_dye",
   "ingredients": [
-    {
-      "item": "emeraldcraft:higan_bana"
-    }
+    "emeraldcraft:higan_bana"
   ],
   "result": {
     "id": "minecraft:purple_dye",

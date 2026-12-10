@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.PiglinCuteyMerchantMenu;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PiglinCuteyData;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -110,7 +111,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(VILLAGER_LOCATION, left, top, 0, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+		transform.blit(RenderType::guiTextured, VILLAGER_LOCATION, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 		MerchantOffers merchantoffers = this.menu.getOffers();
 		if (!merchantoffers.isEmpty()) {
 			int k = this.shopItem;
@@ -120,7 +121,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 
 			MerchantOffer merchantoffer = merchantoffers.get(k);
 			if (merchantoffer.isOutOfStock()) {
-				transform.blitSprite(OUT_OF_STOCK_SPRITE, this.leftPos + 83 + MERCHANT_MENU_PART_X, this.topPos + 35, 0, 28, 21);
+				transform.blitSprite(RenderType::guiTextured, OUT_OF_STOCK_SPRITE, this.leftPos + 83 + MERCHANT_MENU_PART_X, this.topPos + 35, 28, 21);
 			}
 		}
 	}
@@ -129,16 +130,16 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		int level = this.menu.getTraderLevel();
 		int xp = this.menu.getTraderXp();
 		if (level < 5) {
-			transform.blitSprite(EXPERIENCE_BAR_BACKGROUND_SPRITE, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, 0, 102, 5);
+			transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_BACKGROUND_SPRITE, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, 102, 5);
 			int k = PiglinCuteyData.getMinXpPerLevel(level);
 			if (xp >= k && PiglinCuteyData.canLevelUp(level)) {
 				float f = 102.0F / (float)(PiglinCuteyData.getMaxXpPerLevel(level) - k);
 				int progress = Math.min(Mth.floor(f * (float)(xp - k)), 102);
-				transform.blitSprite(EXPERIENCE_BAR_CURRENT_SPRITE, 102, 5, 0, 0, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, 0, progress, 5);
+				transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_CURRENT_SPRITE, 102, 5, 0, 0, x + PROGRESS_BAR_X, y + PROGRESS_BAR_Y, progress, 5);
 				int addXp = this.menu.getFutureTraderXp();
 				if (addXp > 0) {
 					int addProgress = Math.min(Mth.floor((float)addXp * f), 102 - progress);
-					transform.blitSprite(EXPERIENCE_BAR_RESULT_SPRITE, 102, 5, progress, 0, x + PROGRESS_BAR_X + progress, y + PROGRESS_BAR_Y, 0, addProgress, 5);
+					transform.blitSprite(RenderType::guiTextured, EXPERIENCE_BAR_RESULT_SPRITE, 102, 5, progress, 0, x + PROGRESS_BAR_X + progress, y + PROGRESS_BAR_Y, addProgress, 5);
 				}
 			}
 		}
@@ -154,9 +155,9 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 				scrollY = 113;
 			}
 
-			transform.blitSprite(SCROLLER_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y + scrollY, 0, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+			transform.blitSprite(RenderType::guiTextured, SCROLLER_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y + scrollY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
 		} else {
-			transform.blitSprite(SCROLLER_DISABLED_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y, 0, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+			transform.blitSprite(RenderType::guiTextured, SCROLLER_DISABLED_SPRITE, x + SCROLL_BAR_START_X, y + SCROLL_BAR_TOP_POS_Y, SCROLLER_WIDTH, SCROLLER_HEIGHT);
 		}
 
 	}
@@ -222,9 +223,9 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 
 	private void renderButtonArrows(GuiGraphics transform, MerchantOffer offer, int x, int y) {
 		if (offer.isOutOfStock()) {
-			transform.blitSprite(TRADE_ARROW_OUT_OF_STOCK_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 0, 10, 9);
+			transform.blitSprite(RenderType::guiTextured, TRADE_ARROW_OUT_OF_STOCK_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
 		} else {
-			transform.blitSprite(TRADE_ARROW_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 0, 10, 9);
+			transform.blitSprite(RenderType::guiTextured, TRADE_ARROW_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
 		}
 	}
 
@@ -234,19 +235,10 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			transform.renderItemDecorations(this.font, baseCostA, x, y);
 		} else {
 			transform.renderItemDecorations(this.font, costA, x, y, costA.getCount() == 1 ? "1" : null);
-			transform.pose().pushPose();
-			transform.pose().translate(0.0F, 0.0F, 200.0F);
-			String count = baseCostA.getCount() == 1 ? "1" : String.valueOf(baseCostA.getCount());
-			this.font.drawInBatch(
-					count, (float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count),
-					(float)(y + LABEL_Y) + 3.0F, 0xFFFFFF, true,
-					transform.pose().last().pose(), transform.bufferSource(),
-					Font.DisplayMode.NORMAL, 0, 15728880, false
-			);
-			transform.pose().popPose();
+			transform.renderItemDecorations(this.font, baseCostA, x + 14, y, baseCostA.getCount() == 1 ? "1" : null);
 			transform.pose().pushPose();
 			transform.pose().translate(0.0F, 0.0F, 300.0F);
-			transform.blitSprite(DISCOUNT_STRIKETHROUGH_SPRITE, x + 7, y + 12, 0, 9, 2);
+			transform.blitSprite(RenderType::guiTextured, DISCOUNT_STRIKETHROUGH_SPRITE, x + 7, y + 12, 9, 2);
 			transform.pose().popPose();
 		}
 	}

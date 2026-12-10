@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:lament_logs"
-    }
-  ],
+  "ingredients": "#byg:lament_logs",
   "result": {
     "id": "byg:lament_door",
     "count": 2

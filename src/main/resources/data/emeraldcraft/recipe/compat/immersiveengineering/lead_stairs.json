@@ -10,11 +10,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "immersiveengineering:storage_lead"
-      }
-    ]
+    "#": "immersiveengineering:storage_lead"
   },
   "result": {
     "id": "emeraldcraft:lead_stairs",

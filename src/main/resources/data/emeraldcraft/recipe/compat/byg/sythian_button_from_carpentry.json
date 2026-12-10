@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:sythian_planks"
-    }
-  ],
+  "ingredients": "byg:sythian_planks",
   "result": {
     "id": "byg:sythian_button",
     "count": 2

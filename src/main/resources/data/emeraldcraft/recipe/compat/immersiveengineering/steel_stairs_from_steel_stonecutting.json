@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_steel"
-  },
+  "ingredient": "immersiveengineering:storage_steel",
   "result": {
     "id": "emeraldcraft:steel_stairs",
     "count": 1

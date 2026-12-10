@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:baobab_logs"
-    }
-  ],
+  "ingredients": "#byg:baobab_logs",
   "result": {
     "id": "byg:baobab_trapdoor",
     "count": 2

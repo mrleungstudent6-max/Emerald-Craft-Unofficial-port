@@ -1,19 +1,11 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/potato"
-    },
-    {
-      "tag": "forge:crops/chili"
-    },
-    {
-      "item": "minecraft:chicken"
-    }
+    "#forge:crops/potato",
+    "#forge:crops/chili",
+    "minecraft:chicken"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "emeraldcraft:braised_chicken",
     "count": 2
@@ -25,12 +17,8 @@
       "shape": "emeraldcraft:oil"
     },
     "ingredient": [
-      {
-        "item": "minecraft:baked_potato"
-      },
-      {
-        "item": "minecraft:cooked_chicken"
-      }
+      "minecraft:baked_potato",
+      "minecraft:cooked_chicken"
     ]
   }
 }

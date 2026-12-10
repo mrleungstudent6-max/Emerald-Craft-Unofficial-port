@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import java.util.List;
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
 import com.hexagram2021.emeraldcraft.common.crafting.serializer.CookedDumplingCookstoveRecipeSerializer;
@@ -17,12 +21,11 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Ingredient container,
-											ICookstoveDisplay display, int cookTime) implements ICookstoveRecipe {
+public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Optional<Ingredient> container,
+											ICookstoveDisplay cookstoveDisplay, int cookTime) implements ICookstoveRecipe {
 	public static final int COOK_TIME = 100;
 
 	private static final Ingredient RAW_DUMPLING = Ingredient.of(ECItems.RAW_DUMPLING);
-	private static final NonNullList<Ingredient> INGREDIENTS = NonNullList.of(Ingredient.EMPTY, RAW_DUMPLING);
 	private static final ItemStack RESULT = new ItemStack(ECItems.COOKED_DUMPLING);
 
 	@Override
@@ -98,21 +101,6 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Ingredient co
 	}
 
 	@Override
-	public boolean canCraftInDimensions(int width, int height) {
-		return true;
-	}
-
-	@Override
-	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
-		return RESULT;
-	}
-
-	@Override
-	public NonNullList<Ingredient> getIngredients() {
-		return INGREDIENTS;
-	}
-
-	@Override
 	public CookedDumplingCookstoveRecipeSerializer<CookedDumplingCookstoveRecipe> getSerializer() {
 		return ECRecipeSerializer.COOKED_DUMPLING_COOKSTOVE_SERIALIZER.get();
 	}
@@ -120,5 +108,10 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Ingredient co
 	@Override
 	public RecipeType<CookedDumplingCookstoveRecipe> getType() {
 		return ECRecipes.COOKED_DUMPLING_COOKSTOVE_TYPE.get();
+	}
+
+	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.create(RAW_DUMPLING);
 	}
 }

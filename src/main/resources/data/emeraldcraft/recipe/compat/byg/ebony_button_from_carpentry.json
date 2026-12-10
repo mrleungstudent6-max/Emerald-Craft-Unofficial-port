@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:ebony_planks"
-    }
-  ],
+  "ingredients": "byg:ebony_planks",
   "result": {
     "id": "byg:ebony_button",
     "count": 2

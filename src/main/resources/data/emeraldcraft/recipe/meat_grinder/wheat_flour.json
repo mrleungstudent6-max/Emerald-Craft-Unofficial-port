@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:meat_grinder",
-  "ingredient": {
-    "item": "minecraft:wheat"
-  },
+  "ingredient": "minecraft:wheat",
   "result": {
     "id": "emeraldcraft:wheat_flour",
     "count": 1

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:pine_log"
-    }
-  ],
+  "ingredients": "byg:pine_log",
   "result": {
     "id": "byg:pine_wood",
     "count": 1

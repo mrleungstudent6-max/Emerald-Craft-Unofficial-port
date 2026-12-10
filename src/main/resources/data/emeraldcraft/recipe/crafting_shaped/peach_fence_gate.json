@@ -6,12 +6,8 @@
     "#W#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "emeraldcraft:peach_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "emeraldcraft:peach_planks"
   },
   "result": {
     "id": "emeraldcraft:peach_fence_gate"

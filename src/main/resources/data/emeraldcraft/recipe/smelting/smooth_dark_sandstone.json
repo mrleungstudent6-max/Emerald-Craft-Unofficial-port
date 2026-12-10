@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "blocks",
-  "ingredient": {
-    "item": "emeraldcraft:dark_sandstone"
-  },
+  "ingredient": "emeraldcraft:dark_sandstone",
   "result": {
     "id": "emeraldcraft:smooth_dark_sandstone"
   },

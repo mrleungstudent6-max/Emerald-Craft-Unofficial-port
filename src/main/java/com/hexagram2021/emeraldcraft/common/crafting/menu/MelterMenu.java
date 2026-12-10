@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
+import com.hexagram2021.emeraldcraft.common.crafting.cache.SyncedRecipeData;
 import com.google.common.collect.Sets;
 import com.hexagram2021.emeraldcraft.EmeraldCraft;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ISynchronizableContainer;
@@ -25,7 +26,6 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import java.util.Set;
 
-import static net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.isFuel;
 
 public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu {
 	public static final int INGREDIENT_SLOT = 0;
@@ -57,7 +57,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 		this.melterData = data;
 		this.level = inventory.player.level();
 		this.ingredientSlot = this.addSlot(new MelterMenu.IngredientSlot(this, container, INGREDIENT_SLOT, 41, 17));
-		this.addSlot(new MelterMenu.MelterFuelSlot(container, FUEL_SLOT, 41, 53));
+		this.addSlot(new MelterMenu.MelterFuelSlot(this, container, FUEL_SLOT, 41, 53));
 
 		this.resultInputSlot = this.addSlot(new Slot(container, RESULT_INPUT_SLOT, 132, 18) {
 			@Override
@@ -129,7 +129,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 					if (!this.moveItemStackTo(itemstack1, INGREDIENT_SLOT, FUEL_SLOT, false)) {
 						return ItemStack.EMPTY;
 					}
-				} else if (isFuel(itemstack1)) {
+				} else if (this.isFuel(itemstack1)) {
 					if (!this.moveItemStackTo(itemstack1, FUEL_SLOT, RESULT_INPUT_SLOT, false)) {
 						return ItemStack.EMPTY;
 					}
@@ -211,6 +211,10 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 		return this.melterData.get(0) * 13 / i;
 	}
 
+	public boolean isFuel(ItemStack itemStack) {
+		return this.level.fuelValues().isFuel(itemStack);
+	}
+
 	static class IngredientSlot extends Slot {
 		private final MelterMenu menu;
 		public IngredientSlot(MelterMenu menu, Container container, int slot, int x, int y) {
@@ -220,7 +224,8 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 
 		@Override
 		public boolean mayPlace(ItemStack itemStack) {
-			return menu.level.getRecipeManager().getRecipeFor(ECRecipes.MELTER_TYPE.get(), new ContainerRecipeInput(new SimpleContainer(itemStack)), menu.level).isPresent();
+			// Recipes only exist on the server since 1.21.2: both sides ask the synchronized set of melter inputs.
+			return SyncedRecipeData.InputSet.MELTER.test(this.menu.level, itemStack);
 		}
 
 		@Override
@@ -230,13 +235,15 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 	}
 
 	static class MelterFuelSlot extends Slot {
+		private final MelterMenu menu;
 
-		public MelterFuelSlot(Container container, int slot, int x, int y) {
+		public MelterFuelSlot(MelterMenu menu, Container container, int slot, int x, int y) {
 			super(container, slot, x, y);
+			this.menu = menu;
 		}
 
 		public boolean mayPlace(ItemStack itemStack) {
-			return isFuel(itemStack);
+			return this.menu.isFuel(itemStack);
 		}
 
 		public int getMaxStackSize(ItemStack itemStack) {

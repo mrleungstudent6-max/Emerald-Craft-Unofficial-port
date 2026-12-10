@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:silver_concentrate"
-  },
+  "ingredient": "emeraldcraft:silver_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_silver",
     "Amount": 500

@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:warped_stone"
-  },
+  "ingredient": "emeraldcraft:warped_stone",
   "result": {
     "id": "emeraldcraft:warped_stone_wall",
     "count": 1

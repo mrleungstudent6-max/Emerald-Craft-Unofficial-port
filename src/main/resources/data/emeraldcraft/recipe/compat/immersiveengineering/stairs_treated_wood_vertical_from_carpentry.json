@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_stairs",
-  "ingredients": [
-    {
-      "item": "immersiveengineering:treated_wood_vertical"
-    }
-  ],
+  "ingredients": "immersiveengineering:treated_wood_vertical",
   "result": {
     "id": "immersiveengineering:stairs_treated_wood_vertical",
     "count": 1

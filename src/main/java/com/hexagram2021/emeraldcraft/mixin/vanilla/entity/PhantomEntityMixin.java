@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.entity.ConversionParams;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.Convertible;
@@ -98,7 +99,7 @@ public class PhantomEntityMixin implements Convertible {
 	@Override
 	public void emeraldcraft$finishConversion(ServerLevel level) {
 		Phantom current = (Phantom)(Object)this;
-		MantaEntity manta = current.convertTo(ECEntities.MANTA, true);
+		MantaEntity manta = current.convertTo(ECEntities.MANTA, ConversionParams.single(current, true, true), converted -> { });
 		if(manta == null) {
 			return;
 		}

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "quark:ancient_logs"
-    }
-  ],
+  "ingredients": "#quark:ancient_logs",
   "result": {
     "id": "quark:ancient_boat",
     "count": 1

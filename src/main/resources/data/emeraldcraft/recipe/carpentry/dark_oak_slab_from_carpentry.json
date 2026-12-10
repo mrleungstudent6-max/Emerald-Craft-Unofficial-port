@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "minecraft:dark_oak_planks"
-    }
-  ],
+  "ingredients": "minecraft:dark_oak_planks",
   "result": {
     "id": "minecraft:dark_oak_slab",
     "count": 2

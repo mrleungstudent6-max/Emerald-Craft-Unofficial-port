@@ -1,47 +1,99 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
-import com.hexagram2021.emeraldcraft.common.crafting.GlassKilnRecipe;
-import com.hexagram2021.emeraldcraft.common.crafting.RabbleFurnaceRecipe;
-import net.minecraft.client.RecipeBookCategories;
+import com.google.common.collect.ImmutableList;
+import net.minecraft.client.ClientRecipeBook;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
+import net.minecraft.world.item.crafting.ExtendedRecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
 
+import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+
+/**
+ * Client side of the recipe books of the glass kiln and the rabble furnace.
+ * <p>
+ * Since 1.21.2 the categories of recipes are registry entries (see {@link ECRecipes}) and the tabs of a recipe book
+ * are given to its component. Forge 54 no longer has {@code RegisterRecipeBookCategoriesEvent}.
+ */
+@Mod.EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
 public class ECRecipeBookTypes {
-	public static final RecipeBookCategories GLASS_KILN_SEARCH = RecipeBookCategories.create("GLASS_KILN_SEARCH", new ItemStack(Items.COMPASS));
-	public static final RecipeBookCategories GLASS_KILN_SAND = RecipeBookCategories.create("GLASS_KILN_SAND", new ItemStack(Items.SAND));
-	public static final RecipeBookCategories GLASS_KILN_CLAY = RecipeBookCategories.create("GLASS_KILN_CLAY", new ItemStack(Items.CLAY));
-	public static final RecipeBookCategories GLASS_KILN_TERRACOTTA = RecipeBookCategories.create("GLASS_KILN_TERRACOTTA", new ItemStack(Items.CYAN_GLAZED_TERRACOTTA), new ItemStack(Items.MAGENTA_GLAZED_TERRACOTTA));
+	public static final SearchCategory GLASS_KILN_SEARCH = new SearchCategory("glass_kiln", List.of(ECRecipes.GLASS_KILN_SAND, ECRecipes.GLASS_KILN_CLAY, ECRecipes.GLASS_KILN_TERRACOTTA));
+	public static final SearchCategory RABBLE_FURNACE_SEARCH = new SearchCategory("rabble_furnace", List.of(ECRecipes.RABBLE_FURNACE_RESIN, ECRecipes.RABBLE_FURNACE_PAPER));
 
-	public static final RecipeBookCategories RABBLE_FURNACE_SEARCH = RecipeBookCategories.create("RABBLE_FURNACE_SEARCH", new ItemStack(Items.COMPASS));
-	public static final RecipeBookCategories RABBLE_FURNACE_RESIN = RecipeBookCategories.create("RABBLE_FURNACE_RESIN", new ItemStack(ECBlocks.Decoration.RESIN_BLOCK));
-	public static final RecipeBookCategories RABBLE_FURNACE_PAPER = RecipeBookCategories.create("RABBLE_FURNACE_PAPER", new ItemStack(Items.PAPER));
+	private static final List<SearchCategory> SEARCH_CATEGORIES = List.of(GLASS_KILN_SEARCH, RABBLE_FURNACE_SEARCH);
 
-	public static void init(RegisterRecipeBookCategoriesEvent event) {
-		event.registerBookCategories(ECRecipes.GLASS_KILN, List.of(GLASS_KILN_SEARCH, GLASS_KILN_SAND, GLASS_KILN_CLAY, GLASS_KILN_TERRACOTTA));
-		event.registerAggregateCategory(GLASS_KILN_SEARCH, List.of(GLASS_KILN_SAND, GLASS_KILN_CLAY, GLASS_KILN_TERRACOTTA));
-		event.registerRecipeCategoryFinder(ECRecipes.GLASS_KILN_TYPE.get(), recipe -> {
-			if(recipe instanceof GlassKilnRecipe glassKilnRecipe) {
-				if (glassKilnRecipe.getCategory().equals("sand")) {
-					return GLASS_KILN_SAND;
-				}
-				if (glassKilnRecipe.getCategory().equals("terracotta")) {
-					return GLASS_KILN_TERRACOTTA;
-				}
-			}
-			return GLASS_KILN_CLAY;
-		});
-		event.registerBookCategories(ECRecipes.RABBLE_FURNACE, List.of(RABBLE_FURNACE_SEARCH, RABBLE_FURNACE_RESIN, RABBLE_FURNACE_PAPER));
-		event.registerAggregateCategory(RABBLE_FURNACE_SEARCH, List.of(RABBLE_FURNACE_RESIN, RABBLE_FURNACE_PAPER));
-		event.registerRecipeCategoryFinder(ECRecipes.RABBLE_FURNACE_TYPE.get(), recipe -> {
-			if(recipe instanceof RabbleFurnaceRecipe rabbleFurnaceRecipe) {
-				if (rabbleFurnaceRecipe.category().equals("resin")) {
-					return RABBLE_FURNACE_RESIN;
-				}
-			}
-			return RABBLE_FURNACE_PAPER;
-		});
+	public static List<RecipeBookComponent.TabInfo> glassKilnTabs() {
+		return List.of(
+				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), GLASS_KILN_SEARCH),
+				new RecipeBookComponent.TabInfo(Items.SAND, ECRecipes.GLASS_KILN_SAND.get()),
+				new RecipeBookComponent.TabInfo(Items.CLAY, ECRecipes.GLASS_KILN_CLAY.get()),
+				new RecipeBookComponent.TabInfo(Items.CYAN_GLAZED_TERRACOTTA, Items.MAGENTA_GLAZED_TERRACOTTA, ECRecipes.GLASS_KILN_TERRACOTTA.get())
+		);
+	}
+
+	public static List<RecipeBookComponent.TabInfo> rabbleFurnaceTabs() {
+		return List.of(
+				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), RABBLE_FURNACE_SEARCH),
+				new RecipeBookComponent.TabInfo(ECBlocks.Decoration.RESIN_BLOCK.asItem(), ECRecipes.RABBLE_FURNACE_RESIN.get()),
+				new RecipeBookComponent.TabInfo(Items.PAPER, ECRecipes.RABBLE_FURNACE_PAPER.get())
+		);
+	}
+
+	/**
+	 * The client recipe book only builds the "all recipes" tabs of the vanilla {@code SearchRecipeBookCategory} enum,
+	 * which can not be extended. So whenever it has rebuilt its tabs, the ones of our recipe books are added.
+	 */
+	@SubscribeEvent
+	public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+		ClientRecipeBook book = event.getRecipeBook();
+		Map<ExtendedRecipeBookCategory, List<RecipeCollection>> collectionsByTab = ObfuscationReflectionHelper.getPrivateValue(ClientRecipeBook.class, book, "collectionsByTab");
+		if (collectionsByTab == null) {
+			return;
+		}
+		Map<ExtendedRecipeBookCategory, List<RecipeCollection>> newCollectionsByTab = new HashMap<>(collectionsByTab);
+		for (SearchCategory searchCategory : SEARCH_CATEGORIES) {
+			newCollectionsByTab.put(
+					searchCategory,
+					searchCategory.includedCategories().stream()
+							.flatMap(category -> collectionsByTab.getOrDefault(category, List.of()).stream())
+							.collect(ImmutableList.toImmutableList())
+			);
+		}
+		ObfuscationReflectionHelper.setPrivateValue(ClientRecipeBook.class, book, Map.copyOf(newCollectionsByTab), "collectionsByTab");
+	}
+
+	/**
+	 * The tab that shows the recipes of all other tabs of a recipe book.
+	 */
+	public static final class SearchCategory implements ExtendedRecipeBookCategory {
+		private final String name;
+		private final List<? extends Supplier<RecipeBookCategory>> includedCategories;
+
+		private SearchCategory(String name, List<? extends Supplier<RecipeBookCategory>> includedCategories) {
+			this.name = name;
+			this.includedCategories = includedCategories;
+		}
+
+		public List<RecipeBookCategory> includedCategories() {
+			return this.includedCategories.stream().map(Supplier::get).toList();
+		}
+
+		@Override
+		public String toString() {
+			return "SearchCategory[" + this.name + "]";
+		}
 	}
 }

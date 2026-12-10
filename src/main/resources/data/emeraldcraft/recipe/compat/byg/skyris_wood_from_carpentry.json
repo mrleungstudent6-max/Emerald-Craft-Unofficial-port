@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:skyris_log"
-    }
-  ],
+  "ingredients": "byg:skyris_log",
   "result": {
     "id": "byg:skyris_wood",
     "count": 1

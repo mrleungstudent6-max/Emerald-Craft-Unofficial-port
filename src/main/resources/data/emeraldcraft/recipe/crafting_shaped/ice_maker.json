@@ -6,18 +6,10 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "forge:cobblestone"
-    },
-    "B": {
-      "item": "minecraft:brick"
-    },
-    "I": {
-      "item": "minecraft:ice"
-    },
-    "E": {
-      "item": "minecraft:emerald_block"
-    }
+    "#": "#forge:cobblestone",
+    "B": "minecraft:brick",
+    "I": "minecraft:ice",
+    "E": "minecraft:emerald_block"
   },
   "result": {
     "id": "emeraldcraft:ice_maker",

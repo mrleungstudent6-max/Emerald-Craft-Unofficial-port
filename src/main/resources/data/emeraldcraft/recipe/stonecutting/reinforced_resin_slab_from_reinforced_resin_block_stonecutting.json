@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:reinforced_resin_block"
-  },
+  "ingredient": "emeraldcraft:reinforced_resin_block",
   "result": {
     "id": "emeraldcraft:reinforced_resin_slab",
     "count": 2

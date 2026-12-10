@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:green_enchanted_logs"
-    }
-  ],
+  "ingredients": "#byg:green_enchanted_logs",
   "result": {
     "id": "byg:green_enchanted_trapdoor",
     "count": 2

@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:warped_wart"
-    }
+    "#": "emeraldcraft:warped_wart"
   },
   "result": {
     "id": "minecraft:warped_wart_block"

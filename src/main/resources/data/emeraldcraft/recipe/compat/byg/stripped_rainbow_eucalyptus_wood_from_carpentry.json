@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:stripped_rainbow_eucalyptus_log"
-    }
-  ],
+  "ingredients": "byg:stripped_rainbow_eucalyptus_log",
   "result": {
     "id": "byg:stripped_rainbow_eucalyptus_wood",
     "count": 1

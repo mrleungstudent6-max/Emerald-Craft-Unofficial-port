@@ -19,12 +19,12 @@ public class CarpentryTableRecipeSerializer<T extends CarpentryTableRecipe> impl
 	public CarpentryTableRecipeSerializer(CarpentryTableRecipeSerializer.Creator<T> creator) {
 		this.factory = creator;
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
-				Ingredient.CODEC_NONEMPTY.fieldOf("ingredients").forGetter(T::getIngredient),
+				Codec.STRING.optionalFieldOf("group", "").forGetter(T::group),
+				Ingredient.CODEC.fieldOf("ingredients").forGetter(T::getIngredient),
 				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult)
 		).apply(instance, creator::create));
 		this.streamCodec = StreamCodec.composite(
-				ByteBufCodecs.STRING_UTF8, T::getGroup,
+				ByteBufCodecs.STRING_UTF8, T::group,
 				Ingredient.CONTENTS_STREAM_CODEC, T::getIngredient,
 				ItemStack.STREAM_CODEC, T::getResult,
 				creator::create

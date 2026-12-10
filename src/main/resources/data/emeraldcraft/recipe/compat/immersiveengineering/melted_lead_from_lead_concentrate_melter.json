@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:lead_concentrate"
-  },
+  "ingredient": "emeraldcraft:lead_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_lead",
     "Amount": 500

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:cika_logs"
-    }
-  ],
+  "ingredients": "#byg:cika_logs",
   "result": {
     "id": "byg:cika_planks",
     "count": 4

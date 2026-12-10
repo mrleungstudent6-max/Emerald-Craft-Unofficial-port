@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:white_mangrove_logs"
-    }
-  ],
+  "ingredients": "#byg:white_mangrove_logs",
   "result": {
     "id": "byg:white_mangrove_planks",
     "count": 4

@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import java.util.Optional;
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
@@ -107,22 +111,12 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 	}
 
 	@Override
-	public boolean canCraftInDimensions(int wid, int hgt) {
-		return false;
-	}
-
-	@Override
-	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
-		return this.result;
-	}
-
-	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<TradeShadowRecipe> getSerializer() {
 		return ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<TradeShadowRecipe> getType() {
 		return ECRecipes.TRADE_SHADOW_TYPE.get();
 	}
 
@@ -133,7 +127,7 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		if (this.entityType != EntityType.VILLAGER || this.profession == null) {
 			return LAZY_RENDER_TRADERS.computeIfAbsent(this.entityType, entityType1 -> new Int2ObjectOpenHashMap<>())
 					.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
-						Entity trader = this.entityType.create(Minecraft.getInstance().level);
+						Entity trader = this.entityType.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
 						assert trader != null;
 
 						ITradableDataFactory.setTradableMobData(trader, this.profession, this.villagerLevel);
@@ -142,11 +136,29 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		}
 		return LAZY_RENDER_VILLAGERS.computeIfAbsent(this.profession, profession1 -> new Int2ObjectOpenHashMap<>())
 				.computeIfAbsent(this.villagerLevel, villagerLevel1 -> {
-					Villager villager = EntityType.VILLAGER.create(Minecraft.getInstance().level);
+					Villager villager = EntityType.VILLAGER.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
 					assert villager != null;
 					villager.setNoAi(true);
 					villager.setVillagerData(new VillagerData(VillagerType.PLAINS, this.profession, this.villagerLevel));
 					return villager;
 				});
+	}
+
+	/**
+	 * Trade shadows are generated from the trade listings, they are never crafted, placed or unlocked.
+	 */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
+	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.NOT_PLACEABLE;
+	}
+
+	@Override
+	public RecipeBookCategory recipeBookCategory() {
+		return ECRecipes.TRADE_SHADOW_CATEGORY.get();
 	}
 }

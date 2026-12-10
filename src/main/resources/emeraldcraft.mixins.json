@@ -5,6 +5,7 @@
   "mixins": [
     "accessor.BlockEntityTypeAccess",
     "accessor.HeroGiftsTaskAccess",
+    "accessor.PiglinAiAccess",
     "accessor.StructureTemplatePoolAccess",
     "vanilla.block.NetherPortalBlockMixin",
     "vanilla.block.behavior.GlassBottleDispenseItemBehaviorMixin",

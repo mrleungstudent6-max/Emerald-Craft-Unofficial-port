@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:zelkova_logs"
-    }
-  ],
+  "ingredients": "#byg:zelkova_logs",
   "result": {
     "id": "byg:zelkova_boat",
     "count": 1

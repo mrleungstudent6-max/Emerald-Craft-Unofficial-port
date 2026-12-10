@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sand"
-    },
-    {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "minecraft:sand",
+    "minecraft:lapis_lazuli"
   ],
   "result": {
     "id": "emeraldcraft:azure_sand"

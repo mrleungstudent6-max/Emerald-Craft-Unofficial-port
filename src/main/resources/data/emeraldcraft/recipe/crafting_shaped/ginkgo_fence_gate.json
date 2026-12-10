@@ -6,12 +6,8 @@
     "#W#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "emeraldcraft:ginkgo_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "emeraldcraft:ginkgo_planks"
   },
   "result": {
     "id": "emeraldcraft:ginkgo_fence_gate"

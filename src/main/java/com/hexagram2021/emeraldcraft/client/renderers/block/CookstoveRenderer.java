@@ -72,7 +72,7 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 					Fluid fluid = fluidStack.getFluid();
 					FluidState fluidState = fluid.defaultFluidState();
 					IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid.getFluidType());
-					Material texture = new Material(InventoryMenu.BLOCK_ATLAS, extensions.getStillTexture());
+					Material texture = new Material(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS, extensions.getStillTexture());
 					int tintColor = extensions.getTintColor(fluidState, level, blockEntity.getBlockPos());
 					VertexConsumer builder = buffer.getBuffer(ItemBlockRenderTypes.getRenderLayer(fluidState));
 					renderFluid(transform, builder, fluidStack.getAmount(), texture, rgb, tintColor);

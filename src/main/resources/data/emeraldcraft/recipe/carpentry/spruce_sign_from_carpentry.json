@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_sign",
-  "ingredients": [
-    {
-      "item": "minecraft:spruce_planks"
-    }
-  ],
+  "ingredients": "minecraft:spruce_planks",
   "result": {
     "id": "minecraft:spruce_sign",
     "count": 1

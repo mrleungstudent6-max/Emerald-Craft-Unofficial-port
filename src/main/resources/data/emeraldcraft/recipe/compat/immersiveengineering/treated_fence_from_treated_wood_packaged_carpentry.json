@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence",
-  "ingredients": [
-    {
-      "item": "immersiveengineering:treated_wood_packaged"
-    }
-  ],
+  "ingredients": "immersiveengineering:treated_wood_packaged",
   "result": {
     "id": "immersiveengineering:treated_fence",
     "count": 1

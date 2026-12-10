@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "byg:lament_planks"
-    }
-  ],
+  "ingredients": "byg:lament_planks",
   "result": {
     "id": "byg:lament_fence_gate",
     "count": 1

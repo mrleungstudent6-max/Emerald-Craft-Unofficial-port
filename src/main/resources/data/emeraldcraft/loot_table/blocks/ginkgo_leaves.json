@@ -16,7 +16,7 @@
                     {
                       "condition": "minecraft:match_tool",
                       "predicate": {
-                        "items": "#forge:shears"
+                        "items": "#c:tools/shear"
                       }
                     },
                     {
@@ -105,7 +105,7 @@
               {
                 "condition": "minecraft:match_tool",
                 "predicate": {
-                  "items": "#forge:shears"
+                  "items": "#c:tools/shear"
                 }
               },
               {

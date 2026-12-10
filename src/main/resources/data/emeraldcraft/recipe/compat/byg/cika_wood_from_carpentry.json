@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:cika_log"
-    }
-  ],
+  "ingredients": "byg:cika_log",
   "result": {
     "id": "byg:cika_wood",
     "count": 1

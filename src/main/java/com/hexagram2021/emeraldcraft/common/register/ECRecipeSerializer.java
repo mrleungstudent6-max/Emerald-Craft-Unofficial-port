@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import com.hexagram2021.emeraldcraft.common.crafting.*;
 import com.hexagram2021.emeraldcraft.common.crafting.serializer.*;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -44,8 +44,8 @@ public class ECRecipeSerializer {
 	public static final RegistryObject<CookedDumplingCookstoveRecipeSerializer<CookedDumplingCookstoveRecipe>> COOKED_DUMPLING_COOKSTOVE_SERIALIZER = REGISTER.register(
 			"cooked_dumpling_cookstove", () -> new CookedDumplingCookstoveRecipeSerializer<>(CookedDumplingCookstoveRecipe::new, CookedDumplingCookstoveRecipe.COOK_TIME)
 	);
-	public static final RegistryObject<SimpleCraftingRecipeSerializer<DumplingRecipe>> CRAFTING_DUMPLING_SERIALIZER = REGISTER.register(
-			"crafting_dumpling", () -> new SimpleCraftingRecipeSerializer<>(DumplingRecipe::new)
+	public static final RegistryObject<CustomRecipe.Serializer<DumplingRecipe>> CRAFTING_DUMPLING_SERIALIZER = REGISTER.register(
+			"crafting_dumpling", () -> new CustomRecipe.Serializer<>(DumplingRecipe::new)
 	);
 	public static final RegistryObject<TradeShadowRecipeSerializer<TradeShadowRecipe>> TRADE_SHADOW_SERIALIZER = REGISTER.register(
 			"trade_shadow", () -> new TradeShadowRecipeSerializer<>(TradeShadowRecipe::new)

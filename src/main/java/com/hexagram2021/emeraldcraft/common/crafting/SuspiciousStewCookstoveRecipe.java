@@ -1,5 +1,11 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
 import com.hexagram2021.emeraldcraft.common.crafting.serializer.SuspiciousStewCookstoveRecipeSerializer;
@@ -18,14 +24,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.minecraftforge.fluids.FluidStack;
 
-public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Ingredient container, ItemStack result,
-											ICookstoveDisplay display, int cookTime) implements ICookstoveRecipe {
+public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingredient> container, ItemStack result,
+											ICookstoveDisplay cookstoveDisplay, int cookTime) implements ICookstoveRecipe {
 	public static final int COOK_TIME = 100;
 
 	private static final Ingredient BROWN_MUSHROOM = Ingredient.of(Items.BROWN_MUSHROOM);
 	private static final Ingredient RED_MUSHROOM = Ingredient.of(Items.RED_MUSHROOM);
-	private static final Ingredient SMALL_FLOWERS = Ingredient.of(ItemTags.SMALL_FLOWERS);
-	private static final NonNullList<Ingredient> INGREDIENTS = NonNullList.of(Ingredient.EMPTY, BROWN_MUSHROOM, RED_MUSHROOM, SMALL_FLOWERS);
+	// Ingredients hold tags as holder sets since 1.21.2, which do not exist yet when this class is initialized.
+	private static final Predicate<ItemStack> SMALL_FLOWERS = itemStack -> itemStack.is(ItemTags.SMALL_FLOWERS);
 
 	@Override
 	public boolean matches(ContainerRecipeInput input, Level level) {
@@ -119,21 +125,6 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Ingredient co
 	}
 
 	@Override
-	public boolean canCraftInDimensions(int width, int height) {
-		return true;
-	}
-
-	@Override
-	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
-		return this.result;
-	}
-
-	@Override
-	public NonNullList<Ingredient> getIngredients() {
-		return INGREDIENTS;
-	}
-
-	@Override
 	public SuspiciousStewCookstoveRecipeSerializer<SuspiciousStewCookstoveRecipe> getSerializer() {
 		return ECRecipeSerializer.SUSPICIOUS_STEW_COOKSTOVE_SERIALIZER.get();
 	}
@@ -141,5 +132,12 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Ingredient co
 	@Override
 	public RecipeType<SuspiciousStewCookstoveRecipe> getType() {
 		return ECRecipes.SUSPICIOUS_STEW_COOKSTOVE_TYPE.get();
+	}
+
+	@Override
+	public PlacementInfo placementInfo() {
+		return BuiltInRegistries.ITEM.get(ItemTags.SMALL_FLOWERS)
+				.map(flowers -> PlacementInfo.create(List.of(BROWN_MUSHROOM, RED_MUSHROOM, Ingredient.of(flowers))))
+				.orElse(PlacementInfo.NOT_PLACEABLE);
 	}
 }

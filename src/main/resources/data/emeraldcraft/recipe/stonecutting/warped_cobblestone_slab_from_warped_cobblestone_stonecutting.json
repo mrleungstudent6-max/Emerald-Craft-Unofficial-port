@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:warped_cobblestone"
-  },
+  "ingredient": "emeraldcraft:warped_cobblestone",
   "result": {
     "id": "emeraldcraft:warped_cobblestone_slab",
     "count": 2

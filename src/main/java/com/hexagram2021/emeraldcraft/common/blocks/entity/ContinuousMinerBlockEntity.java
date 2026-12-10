@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.world.item.crafting.Recipe;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.api.continuous_miner.ContinuousMinerCustomLoot;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.ContinuousMinerBlock;
@@ -29,7 +30,7 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.StackedContentsCompatible;
@@ -324,7 +325,7 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}

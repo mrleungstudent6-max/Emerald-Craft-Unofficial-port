@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
@@ -39,7 +40,7 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 119, top + 20, 12, 50, ContinuousMinerBlockEntity.MAX_FLUID_LEVEL);
 	}
 
@@ -59,7 +60,7 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	private List<Component> getFluidTypeToolTips(int fluidLevel) {
 		List<Component> ret = Lists.newArrayList(ECFluids.MELTED_EMERALD.getStill().getFluidType().getDescription());
 		if(this.minecraft != null && this.minecraft.options.advancedItemTooltips) {
-			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidLevel / (float)FluidType.BUCKET_VOLUME), ECFluids.MELTED_EMERALD.getBucket().getDescription()));
+			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidLevel / (float)FluidType.BUCKET_VOLUME), ECFluids.MELTED_EMERALD.getBucket().getName()));
 		}
 		return ret;
 	}

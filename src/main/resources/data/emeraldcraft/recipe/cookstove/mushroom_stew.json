@@ -1,16 +1,10 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "item": "minecraft:red_mushroom"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    }
+    "minecraft:red_mushroom",
+    "minecraft:brown_mushroom"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "minecraft:mushroom_stew",
     "count": 2
@@ -22,12 +16,8 @@
       "shape": "emeraldcraft:soup"
     },
     "ingredient": [
-      {
-        "item": "minecraft:red_mushroom"
-      },
-      {
-        "item": "minecraft:brown_mushroom"
-      }
+      "minecraft:red_mushroom",
+      "minecraft:brown_mushroom"
     ]
   }
 }

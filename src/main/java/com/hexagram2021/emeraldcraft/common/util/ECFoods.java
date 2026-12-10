@@ -1,13 +1,16 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
 import net.minecraft.util.Tuple;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraftforge.fml.InterModComms;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
 import org.apache.commons.lang3.tuple.Triple;
@@ -22,67 +25,41 @@ public class ECFoods {
 	public static final FoodProperties CABBAGE =
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build();
 	public static final FoodProperties AGATE_APPLE =
-			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F)
-					.effect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 0), 1.0F)
-					.effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0F)
-					.alwaysEdible().build();
+			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F) .alwaysEdible().build();
 	public static final FoodProperties JADE_APPLE =
-			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F)
-					.effect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 1200, 1), 1.0F)
-					.alwaysEdible().build();
-
+			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F) .alwaysEdible().build();
 	public static final FoodProperties GINKGO_NUT =
-			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F)
-					.effect(new MobEffectInstance(MobEffects.POISON, 40, 0), 0.05F)
-					.build();
-
+			new FoodProperties.Builder().nutrition(2).saturationModifier(1.2F) .build();
 	public static final FoodProperties PEACH =
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build();
-
 	public static final FoodProperties GOLDEN_PEACH =
-			new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
-					.effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 800, 1), 1.0F)
-					.effect(new MobEffectInstance(MobEffects.SATURATION, 12, 0), 1.0F)
-					.alwaysEdible().build();
-
+			new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F) .alwaysEdible().build();
 	public static final FoodProperties COOKED_TROPICAL_FISH =
 			new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
-
 	public static final FoodProperties POTION_COOKIE =
-			new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F)
-					.effect(new MobEffectInstance(MobEffects.WITHER, 400, 1), 0.8F)
-					.effect(new MobEffectInstance(MobEffects.HUNGER, 800, 0), 1.0F)
-					.effect(new MobEffectInstance(MobEffects.CONFUSION, 400, 1), 0.8F)
-					.build();
-
+			new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F) .build();
 	public static final FoodProperties COOKED_PURPURACEUS_FUNGUS =
-			new FoodProperties.Builder().nutrition(4).saturationModifier(1.2F)
-					.effect(new MobEffectInstance(MobEffects.SATURATION, 7, 0), 0.05F)
-					.build();
-
+			new FoodProperties.Builder().nutrition(4).saturationModifier(1.2F) .build();
 	public static final FoodProperties BOILED_EGG =
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).build();
-
 	public static final FoodProperties CHORUS_FLOWER_EGGDROP_SOUP =
-			new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).usingConvertsTo(Items.BOWL).build();
+			new FoodProperties.Builder().nutrition(3).saturationModifier(1.2F).build();
 	public static final FoodProperties CARAMELIZED_POTATO =
 			new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
 	public static final FoodProperties ROUGAMO =
 			new FoodProperties.Builder().nutrition(12).saturationModifier(1.2F).build();
 	public static final FoodProperties BEEF_AND_POTATO_STEW =
-			new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).usingConvertsTo(Items.BOWL).build();
+			new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build();
 	public static final FoodProperties BRAISED_CHICKEN =
-			new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).usingConvertsTo(Items.BOWL).build();
+			new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build();
 	public static final FoodProperties SAUERKRAUT_FISH =
-			new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).usingConvertsTo(Items.BOWL).build();
-
+			new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build();
 	public static final FoodProperties HERRING =
 			new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build();
 	public static final FoodProperties PURPLE_SPOTTED_BIGEYE =
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build();
 	public static final FoodProperties SNAKEHEAD =
 			new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build();
-
 	public static final FoodProperties COOKED_HERRING =
 			new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build();
 	public static final FoodProperties COOKED_PURPLE_SPOTTED_BIGEYE =
@@ -96,14 +73,9 @@ public class ECFoods {
 	public static final FoodProperties GLUTEN =
 			new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).build();
 	public static final FoodProperties WARDEN_HEART =
-			new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F)
-					.effect(new MobEffectInstance(MobEffects.DARKNESS, 800, 0), 1.0F)
-					.build();
+			new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F) .build();
 	public static final FoodProperties STIR_FRIED_WARDEN_HEART =
-			new FoodProperties.Builder().nutrition(12).saturationModifier(1.2F)
-					.effect(new MobEffectInstance(MobEffects.ABSORPTION, 6000, 3), 1.0F)
-					.effect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 1), 1.0F)
-					.usingConvertsTo(Items.BOWL).build();
+			new FoodProperties.Builder().nutrition(12).saturationModifier(1.2F) .build();
 	public static final FoodProperties APPLE_JUICE =
 			new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build();
 	public static final FoodProperties BEETROOT_JUICE =
@@ -116,6 +88,48 @@ public class ECFoods {
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).build();
 	public static final FoodProperties PUMPKIN_JUICE =
 			new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).build();
+
+	/** Effects of foods are consume effects of the consumable component since 1.21.2. */
+	public static final Consumable AGATE_APPLE_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 0), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0F))
+			.build();
+	public static final Consumable JADE_APPLE_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 1200, 1), 1.0F))
+			.build();
+	public static final Consumable GINKGO_NUT_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 40, 0), 0.05F))
+			.build();
+	public static final Consumable GOLDEN_PEACH_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 800, 1), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SATURATION, 12, 0), 1.0F))
+			.build();
+	public static final Consumable POTION_COOKIE_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WITHER, 400, 1), 0.8F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 800, 0), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.CONFUSION, 400, 1), 0.8F))
+			.build();
+	public static final Consumable COOKED_PURPURACEUS_FUNGUS_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SATURATION, 7, 0), 0.05F))
+			.build();
+	public static final Consumable WARDEN_HEART_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DARKNESS, 800, 0), 1.0F))
+			.build();
+	public static final Consumable STIR_FRIED_WARDEN_HEART_CONSUMABLE = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 6000, 3), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 1), 1.0F))
+			.build();
+
+	/**
+	 * @param ticks	Time of drinking.
+	 */
+	public static Consumable drink(int ticks) {
+		return Consumables.defaultDrink().consumeSeconds(ticks / 20.0F).sound(SoundEvents.HONEY_DRINK).build();
+	}
+
+	public static Consumable defaultFood() {
+		return Consumables.DEFAULT_FOOD;
+	}
 
 	public static void compatDiet(Item foodItem, FoodProperties food) {
 		// FoodProperties stores the final saturation value since 1.20.5, while diet wants the saturation modifier.

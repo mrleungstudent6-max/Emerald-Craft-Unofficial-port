@@ -116,7 +116,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	@Override
-	protected void customServerAiStep() {
+	protected void customServerAiStep(ServerLevel level) {
 		if (!this.isTrading() && this.updateMerchantTimer > 0) {
 			--this.updateMerchantTimer;
 			if (this.updateMerchantTimer <= 0) {
@@ -130,7 +130,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 		}
 
 		if (!this.isNoAi() && this.random.nextInt(100) == 0) {
-			Raid raid = ((ServerLevel)this.level()).getRaidAt(this.blockPosition());
+			Raid raid = level.getRaidAt(this.blockPosition());
 			if (raid != null && raid.isActive() && !raid.isOver()) {
 				this.level().broadcastEntityEvent(this, EntityEvent.VILLAGER_SWEAT);
 			}
@@ -140,7 +140,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 			this.restrictTo(this.findNearestAnchor(), 16);
 		}
 
-		super.customServerAiStep();
+		super.customServerAiStep(level);
 	}
 
 	@Override
@@ -153,17 +153,13 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	@Override
-	public boolean hurt(DamageSource source, float v) {
-		boolean flag = super.hurt(source, v);
-		if (this.level().isClientSide) {
-			return false;
-		} else {
-			if (flag && source.getEntity() instanceof Player) {
-				PiglinAi.angerNearbyPiglins((Player)source.getEntity(), true);
-			}
-
-			return flag;
+	public boolean hurtServer(ServerLevel level, DamageSource source, float v) {
+		boolean flag = super.hurtServer(level, source, v);
+		if (flag && source.getEntity() instanceof Player) {
+			PiglinAi.angerNearbyPiglins(level, (Player)source.getEntity(), true);
 		}
+
+		return flag;
 	}
 
 	@Override @Nullable
@@ -182,12 +178,12 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 		if (!itemstack.is(ECItems.PIGLIN_CUTEY_SPAWN_EGG.asItem()) && this.isAlive() && !this.isTrading() && !this.isBaby()) {
 			//TODO: player.awardStat
 			if (this.getOffers().isEmpty()) {
-				return InteractionResult.sidedSuccess(this.level().isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 			if (!this.level().isClientSide) {
 				this.startTrading(player);
 			}
-			return InteractionResult.sidedSuccess(this.level().isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		return super.mobInteract(player, hand);
 	}
@@ -247,7 +243,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	@Override
-	public boolean wantsToPickUp(ItemStack itemStack) {
+	public boolean wantsToPickUp(ServerLevel level, ItemStack itemStack) {
 		Item item = itemStack.getItem();
 		return WANTED_ITEMS.contains(item) && this.getInventory().canAddItem(itemStack);
 	}

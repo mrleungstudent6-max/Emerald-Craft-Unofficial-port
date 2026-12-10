@@ -1,10 +1,12 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.crafting.RabbleFurnaceRecipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -23,14 +25,14 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 		// "mix2" is only read when "mix1" is present, as before.
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::group),
-				Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(T::ingredient),
-				Ingredient.CODEC.optionalFieldOf("mix1", Ingredient.EMPTY).forGetter(T::mix1),
-				Ingredient.CODEC.optionalFieldOf("mix2", Ingredient.EMPTY).forGetter(T::mix2),
+				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::ingredient),
+				Ingredient.CODEC.optionalFieldOf("mix1").forGetter(T::mix1),
+				Ingredient.CODEC.optionalFieldOf("mix2").forGetter(T::mix2),
 				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::result),
 				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::experience),
 				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::rabblingTime)
 		).apply(instance, (group, ingredient, mix1, mix2, result, experience, time) ->
-				creator.create(group, group, ingredient, mix1, mix1.isEmpty() ? Ingredient.EMPTY : mix2, result, experience, time)));
+				creator.create(group, group, ingredient, mix1, mix1.isEmpty() ? Optional.empty() : mix2, result, experience, time)));
 		this.streamCodec = StreamCodec.of(this::toNetwork, this::fromNetwork);
 	}
 
@@ -38,8 +40,8 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 		String group = buf.readUtf();
 		String category = buf.readUtf();
 		Ingredient ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
-		Ingredient mix1 = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
-		Ingredient mix2 = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
+		Optional<Ingredient> mix1 = ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).decode(buf);
+		Optional<Ingredient> mix2 = ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).decode(buf);
 		ItemStack itemstack = ItemStack.STREAM_CODEC.decode(buf);
 		float xp = buf.readFloat();
 		int time = buf.readVarInt();
@@ -50,8 +52,8 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 		buf.writeUtf(recipe.group());
 		buf.writeUtf(recipe.category());
 		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.ingredient());
-		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.mix1());
-		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.mix2());
+		ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).encode(buf, recipe.mix1());
+		ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).encode(buf, recipe.mix2());
 		ItemStack.STREAM_CODEC.encode(buf, recipe.result());
 		buf.writeFloat(recipe.experience());
 		buf.writeVarInt(recipe.rabblingTime());
@@ -68,7 +70,7 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 	}
 
 	public interface Creator<T extends RabbleFurnaceRecipe> {
-		T create(String group, String category, Ingredient ingredient, Ingredient mix1, Ingredient mix2,
+		T create(String group, String category, Ingredient ingredient, Optional<Ingredient> mix1, Optional<Ingredient> mix2,
 				 ItemStack result, float experience, int cookingTime);
 	}
 }

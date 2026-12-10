@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:skyris_logs"
-    }
-  ],
+  "ingredients": "#byg:skyris_logs",
   "result": {
     "id": "byg:skyris_door",
     "count": 2

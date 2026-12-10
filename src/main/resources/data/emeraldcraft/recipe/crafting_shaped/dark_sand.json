@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:sand"
-    },
-    "O": {
-      "item": "minecraft:copper_ingot"
-    }
+    "#": "minecraft:sand",
+    "O": "minecraft:copper_ingot"
   },
   "result": {
     "id": "emeraldcraft:dark_sand",

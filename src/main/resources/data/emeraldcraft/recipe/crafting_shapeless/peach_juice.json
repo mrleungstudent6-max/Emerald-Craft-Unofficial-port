@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "forge:fruits/peach"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "#forge:fruits/peach",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "emeraldcraft:peach_juice",

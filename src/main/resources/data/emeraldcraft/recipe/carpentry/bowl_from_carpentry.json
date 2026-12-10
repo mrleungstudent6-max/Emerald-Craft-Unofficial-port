@@ -1,10 +1,6 @@
 {
   "type": "emeraldcraft:carpentry",
-  "ingredients": [
-    {
-      "tag": "minecraft:planks"
-    }
-  ],
+  "ingredients": "#minecraft:planks",
   "result": {
     "id": "minecraft:bowl",
     "count": 2

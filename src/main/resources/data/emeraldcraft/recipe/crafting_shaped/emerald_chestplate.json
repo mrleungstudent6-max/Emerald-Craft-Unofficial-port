@@ -6,9 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:emerald"
-    }
+    "X": "minecraft:emerald"
   },
   "result": {
     "id": "emeraldcraft:emerald_chestplate"

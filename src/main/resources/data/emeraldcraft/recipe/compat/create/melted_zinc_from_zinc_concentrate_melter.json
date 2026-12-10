@@ -4,9 +4,7 @@
     "modid": "create"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:zinc_concentrate"
-  },
+  "ingredient": "emeraldcraft:zinc_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_zinc",
     "Amount": 500

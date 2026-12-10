@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -20,7 +20,7 @@ public interface MultipleRecipeCachedCheck<I extends RecipeInput, T extends Reci
 					.toArray(RecipeManager.CachedCheck[]::new);
 
 			@Override
-			public Optional<RecipeHolder<T>> getRecipeFor(I input, Level level) {
+			public Optional<RecipeHolder<T>> getRecipeFor(I input, ServerLevel level) {
 				for (RecipeManager.CachedCheck<I, T> check : this.checks) {
 					Optional<RecipeHolder<T>> optional = check.getRecipeFor(input, level);
 					if(optional.isPresent()) {
@@ -32,5 +32,5 @@ public interface MultipleRecipeCachedCheck<I extends RecipeInput, T extends Reci
 		};
 	}
 
-	Optional<RecipeHolder<T>> getRecipeFor(I input, Level level);
+	Optional<RecipeHolder<T>> getRecipeFor(I input, ServerLevel level);
 }

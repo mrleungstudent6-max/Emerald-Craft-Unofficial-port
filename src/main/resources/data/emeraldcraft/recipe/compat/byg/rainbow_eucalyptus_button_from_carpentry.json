@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:rainbow_eucalyptus_planks"
-    }
-  ],
+  "ingredients": "byg:rainbow_eucalyptus_planks",
   "result": {
     "id": "byg:rainbow_eucalyptus_button",
     "count": 2

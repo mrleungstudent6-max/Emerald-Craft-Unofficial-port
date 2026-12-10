@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_nickel"
-  },
+  "ingredient": "immersiveengineering:storage_nickel",
   "result": {
     "id": "emeraldcraft:nickel_wall",
     "count": 1

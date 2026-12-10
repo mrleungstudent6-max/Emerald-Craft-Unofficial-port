@@ -1,15 +1,9 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "item": "minecraft:cocoa_beans"
-    }
+    "#forge:flour/wheat",
+    "#forge:flour/wheat",
+    "minecraft:cocoa_beans"
   ],
   "result": {
     "id": "minecraft:cookie",
@@ -21,10 +15,6 @@
       "color": 16777215,
       "shape": "emeraldcraft:empty"
     },
-    "ingredient": [
-      {
-        "item": "minecraft:cookie"
-      }
-    ]
+    "ingredient": "minecraft:cookie"
   }
 }

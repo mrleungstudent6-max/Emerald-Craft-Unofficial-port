@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "quark:ancient_logs"
-    }
-  ],
+  "ingredients": "#quark:ancient_logs",
   "result": {
     "id": "quark:ancient_door",
     "count": 2

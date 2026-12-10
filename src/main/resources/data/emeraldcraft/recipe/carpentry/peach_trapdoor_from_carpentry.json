@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:peach_logs"
-    }
-  ],
+  "ingredients": "#emeraldcraft:peach_logs",
   "result": {
     "id": "emeraldcraft:peach_trapdoor",
     "count": 2

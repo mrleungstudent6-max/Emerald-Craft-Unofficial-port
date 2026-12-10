@@ -2,9 +2,7 @@
   "type": "crafting_shapeless",
   "group": "planks",
   "ingredients": [
-    {
-      "tag": "emeraldcraft:peach_logs"
-    }
+    "#emeraldcraft:peach_logs"
   ],
   "result": {
     "id": "emeraldcraft:peach_planks",

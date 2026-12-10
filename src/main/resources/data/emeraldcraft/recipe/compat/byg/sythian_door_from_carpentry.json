@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:sythian_logs"
-    }
-  ],
+  "ingredients": "#byg:sythian_logs",
   "result": {
     "id": "byg:sythian_door",
     "count": 2

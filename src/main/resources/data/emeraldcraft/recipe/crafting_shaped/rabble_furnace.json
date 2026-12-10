@@ -6,15 +6,9 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "forge:cobblestone"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "E": {
-      "item": "minecraft:emerald_block"
-    }
+    "#": "#forge:cobblestone",
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:emerald_block"
   },
   "result": {
     "id": "emeraldcraft:rabble_furnace"

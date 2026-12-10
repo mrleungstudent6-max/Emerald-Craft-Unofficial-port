@@ -37,7 +37,7 @@ public class WarpedWartBlock extends NetherWartBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState blockState) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState blockState, boolean includeData) {
 		return new ItemStack(ECItems.WARPED_WART.asItem());
 	}
 }

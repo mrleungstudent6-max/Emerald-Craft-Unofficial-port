@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:peach_logs"
-    }
-  ],
+  "ingredients": "#emeraldcraft:peach_logs",
   "result": {
     "id": "emeraldcraft:peach_boat",
     "count": 1

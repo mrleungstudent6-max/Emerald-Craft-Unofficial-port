@@ -7,12 +7,8 @@
   ],
   "key": {
     "#": [
-      {
-        "item": "emeraldcraft:jadeite_sandstone"
-      },
-      {
-        "item": "emeraldcraft:cut_jadeite_sandstone"
-      }
+      "emeraldcraft:jadeite_sandstone",
+      "emeraldcraft:cut_jadeite_sandstone"
     ]
   },
   "result": {

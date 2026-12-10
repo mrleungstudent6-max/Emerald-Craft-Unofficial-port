@@ -62,12 +62,7 @@ public class DumplingRecipe extends CustomRecipe {
 	}
 
 	@Override
-	public boolean canCraftInDimensions(int wid, int hgt) {
-		return wid >= 2 && hgt >= 2;
-	}
-
-	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<DumplingRecipe> getSerializer() {
 		return ECRecipeSerializer.CRAFTING_DUMPLING_SERIALIZER.get();
 	}
 }

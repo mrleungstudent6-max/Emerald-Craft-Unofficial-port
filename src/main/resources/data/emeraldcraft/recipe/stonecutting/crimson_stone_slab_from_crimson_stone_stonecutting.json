@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:crimson_stone"
-  },
+  "ingredient": "emeraldcraft:crimson_stone",
   "result": {
     "id": "emeraldcraft:crimson_stone_slab",
     "count": 2

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:white_mangrove_logs"
-    }
-  ],
+  "ingredients": "#byg:white_mangrove_logs",
   "result": {
     "id": "byg:white_mangrove_door",
     "count": 2

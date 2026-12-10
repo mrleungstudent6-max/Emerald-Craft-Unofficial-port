@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:mahogany_logs"
-    }
-  ],
+  "ingredients": "#byg:mahogany_logs",
   "result": {
     "id": "byg:mahogany_boat",
     "count": 1

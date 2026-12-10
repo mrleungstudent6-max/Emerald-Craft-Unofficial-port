@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "immersiveengineering:storage_lead"
-  },
+  "ingredient": "immersiveengineering:storage_lead",
   "result": {
     "FluidName": "emeraldcraft:melted_lead",
     "Amount": 1000

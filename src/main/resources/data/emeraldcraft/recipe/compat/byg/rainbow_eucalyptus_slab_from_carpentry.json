@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:rainbow_eucalyptus_planks"
-    }
-  ],
+  "ingredients": "byg:rainbow_eucalyptus_planks",
   "result": {
     "id": "byg:rainbow_eucalyptus_slab",
     "count": 2

@@ -1,9 +1,7 @@
 {
   "type": "emeraldcraft:glass_kiln",
   "category": "sand",
-  "ingredient": {
-    "tag": "minecraft:sand"
-  },
+  "ingredient": "#minecraft:sand",
   "result": {
     "id": "minecraft:glass"
   },

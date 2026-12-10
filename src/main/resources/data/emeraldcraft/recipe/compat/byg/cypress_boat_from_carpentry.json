@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:cypress_logs"
-    }
-  ],
+  "ingredients": "#byg:cypress_logs",
   "result": {
     "id": "byg:cypress_boat",
     "count": 1

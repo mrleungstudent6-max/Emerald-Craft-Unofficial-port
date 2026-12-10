@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:raw_silver"
-    }
+    "#": "immersiveengineering:raw_silver"
   },
   "result": {
     "id": "emeraldcraft:silver_concentrate",

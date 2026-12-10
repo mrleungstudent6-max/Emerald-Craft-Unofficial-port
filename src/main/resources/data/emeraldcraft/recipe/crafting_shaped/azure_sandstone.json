@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:azure_sand"
-    }
+    "#": "emeraldcraft:azure_sand"
   },
   "result": {
     "id": "emeraldcraft:azure_sandstone"

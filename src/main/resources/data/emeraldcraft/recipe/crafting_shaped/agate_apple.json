@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:lapis_lazuli"
-    },
-    "X": {
-      "item": "minecraft:apple"
-    }
+    "#": "minecraft:lapis_lazuli",
+    "X": "minecraft:apple"
   },
   "result": {
     "id": "emeraldcraft:agate_apple"

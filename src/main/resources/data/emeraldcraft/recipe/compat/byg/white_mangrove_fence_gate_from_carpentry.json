@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "byg:white_mangrove_planks"
-    }
-  ],
+  "ingredients": "byg:white_mangrove_planks",
   "result": {
     "id": "byg:white_mangrove_fence_gate",
     "count": 1

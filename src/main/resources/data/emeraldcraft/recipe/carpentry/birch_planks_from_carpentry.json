@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "minecraft:birch_logs"
-    }
-  ],
+  "ingredients": "#minecraft:birch_logs",
   "result": {
     "id": "minecraft:birch_planks",
     "count": 4

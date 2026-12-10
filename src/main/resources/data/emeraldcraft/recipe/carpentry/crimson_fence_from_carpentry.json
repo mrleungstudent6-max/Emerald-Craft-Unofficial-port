@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence",
-  "ingredients": [
-    {
-      "item": "minecraft:crimson_planks"
-    }
-  ],
+  "ingredients": "minecraft:crimson_planks",
   "result": {
     "id": "minecraft:crimson_fence",
     "count": 1

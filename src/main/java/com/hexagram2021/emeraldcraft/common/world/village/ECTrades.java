@@ -358,7 +358,7 @@ public class ECTrades {
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			int i = 5 + rand.nextInt(15);
 			RegistryAccess registryAccess = trader.level().registryAccess();
-			Optional<HolderSet.Named<Enchantment>> enchantments = registryAccess.registryOrThrow(Registries.ENCHANTMENT).getTag(EnchantmentTags.ON_TRADED_EQUIPMENT);
+			Optional<HolderSet.Named<Enchantment>> enchantments = registryAccess.lookupOrThrow(Registries.ENCHANTMENT).get(EnchantmentTags.ON_TRADED_EQUIPMENT);
 			ItemStack itemstack = EnchantmentHelper.enchantItem(rand, new ItemStack(this.itemStack.getItem()), i, registryAccess, enchantments);
 			int j = Math.min(this.baseEmeraldCost + i, 64);
 			return offer(new ItemStack(Items.EMERALD, j), itemstack, this.maxUses, this.Xp, this.priceMultiplier);

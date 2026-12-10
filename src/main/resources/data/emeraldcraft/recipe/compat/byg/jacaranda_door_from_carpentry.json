@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:jacaranda_logs"
-    }
-  ],
+  "ingredients": "#byg:jacaranda_logs",
   "result": {
     "id": "byg:jacaranda_door",
     "count": 2

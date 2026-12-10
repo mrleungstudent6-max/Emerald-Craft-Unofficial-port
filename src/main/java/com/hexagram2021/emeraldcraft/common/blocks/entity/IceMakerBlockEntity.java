@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.Recipe;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.IceMakerBlock;
 import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.IceMakerRecipe;
@@ -22,7 +26,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.StackedContentsCompatible;
@@ -131,6 +135,9 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 
 	@SuppressWarnings({"DataFlowIssue", "ConstantValue"})
 	public static void serverTick(Level level, BlockPos pos, BlockState blockState, IceMakerBlockEntity blockEntity) {
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return;
+		}
 		boolean flag = blockEntity.isLit() && blockEntity.hasInput();
 		boolean changed = false;
 
@@ -147,7 +154,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 
 		boolean inputExists = blockEntity.hasInput();
 		if (blockEntity.isLit() && inputExists) {
-			IceMakerRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(RecipeHolder::value).orElse(null);
+			IceMakerRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(RecipeHolder::value).orElse(null);
 
 			if (blockEntity.canFreeze(level.registryAccess(), recipe, blockEntity.items, blockEntity.getMaxStackSize())) {
 				++blockEntity.freezingProgress;
@@ -367,7 +374,10 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	}
 
 	private static int getTotalFreezeTime(Level level, IceMakerBlockEntity blockEntity) {
-		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(holder -> holder.value().freezingTime()).orElse(IceMakerRecipe.FREEZING_TIME);
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return IceMakerRecipe.FREEZING_TIME;
+		}
+		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(holder -> holder.value().freezingTime()).orElse(IceMakerRecipe.FREEZING_TIME);
 	}
 
 	@Override
@@ -376,7 +386,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}

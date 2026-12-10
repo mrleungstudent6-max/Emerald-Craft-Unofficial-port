@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.crafting.SuspiciousStewCookstoveRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
 import com.hexagram2021.emeraldcraft.common.util.FluidUtil;
@@ -25,16 +26,16 @@ public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCoo
 		this.factory = factory;
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				FluidStack.CODEC.optionalFieldOf("fluid", FluidStack.EMPTY).forGetter(T::fluidStack),
-				Ingredient.CODEC.optionalFieldOf("container", Ingredient.EMPTY).forGetter(T::container),
+				Ingredient.CODEC.optionalFieldOf("container").forGetter(T::container),
 				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
-				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::display),
+				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::cookstoveDisplay),
 				Codec.INT.optionalFieldOf("cookTime", cookingTime).forGetter(T::cookTime)
 		).apply(instance, factory::create));
 		this.streamCodec = StreamCodec.composite(
 				FluidUtil.FLUID_STACK_STREAM_CODEC, T::fluidStack,
-				Ingredient.CONTENTS_STREAM_CODEC, T::container,
+				ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC), T::container,
 				ItemStack.STREAM_CODEC, T::result,
-				ICookstoveDisplay.STREAM_CODEC, T::display,
+				ICookstoveDisplay.STREAM_CODEC, T::cookstoveDisplay,
 				ByteBufCodecs.VAR_INT, T::cookTime,
 				factory::create
 		);
@@ -51,6 +52,6 @@ public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCoo
 	}
 
 	public interface Creator<T extends SuspiciousStewCookstoveRecipe> {
-		T create(FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime);
+		T create(FluidStack fluidStack, Optional<Ingredient> container, ItemStack result, ICookstoveDisplay display, int cookTime);
 	}
 }

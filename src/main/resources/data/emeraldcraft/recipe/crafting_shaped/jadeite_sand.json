@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:sand"
-    },
-    "O": {
-      "item": "minecraft:emerald"
-    }
+    "#": "minecraft:sand",
+    "O": "minecraft:emerald"
   },
   "result": {
     "id": "emeraldcraft:jadeite_sand",

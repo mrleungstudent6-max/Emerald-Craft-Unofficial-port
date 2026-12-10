@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:resin_shard"
-    }
+    "#": "emeraldcraft:resin_shard"
   },
   "result": {
     "id": "emeraldcraft:resin_block"

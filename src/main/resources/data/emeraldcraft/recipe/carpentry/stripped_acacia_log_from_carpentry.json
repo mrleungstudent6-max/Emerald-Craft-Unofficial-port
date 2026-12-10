@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "minecraft:acacia_log"
-    }
-  ],
+  "ingredients": "minecraft:acacia_log",
   "result": {
     "id": "minecraft:stripped_acacia_log",
     "count": 1

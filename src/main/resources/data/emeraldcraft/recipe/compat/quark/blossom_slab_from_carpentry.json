@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "quark:blossom_planks"
-    }
-  ],
+  "ingredients": "quark:blossom_planks",
   "result": {
     "id": "quark:blossom_planks_slab",
     "count": 2

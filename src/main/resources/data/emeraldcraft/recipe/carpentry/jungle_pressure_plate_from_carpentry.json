@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_pressure_plate",
-  "ingredients": [
-    {
-      "item": "minecraft:jungle_planks"
-    }
-  ],
+  "ingredients": "minecraft:jungle_planks",
   "result": {
     "id": "minecraft:jungle_pressure_plate",
     "count": 1

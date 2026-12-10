@@ -2,9 +2,7 @@
   "type": "crafting_shapeless",
   "group": "cyan_dye",
   "ingredients": [
-    {
-      "item": "emeraldcraft:cyan_petunia"
-    }
+    "emeraldcraft:cyan_petunia"
   ],
   "result": {
     "id": "minecraft:cyan_dye",

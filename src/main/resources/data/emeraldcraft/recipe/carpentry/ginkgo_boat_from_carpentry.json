@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:ginkgo_logs"
-    }
-  ],
+  "ingredients": "#emeraldcraft:ginkgo_logs",
   "result": {
     "id": "emeraldcraft:ginkgo_boat",
     "count": 1

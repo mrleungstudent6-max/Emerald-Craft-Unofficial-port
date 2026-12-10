@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:baobab_log"
-    }
-  ],
+  "ingredients": "byg:baobab_log",
   "result": {
     "id": "byg:stripped_baobab_log",
     "count": 1

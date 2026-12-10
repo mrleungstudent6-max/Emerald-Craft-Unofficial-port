@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:holly_logs"
-    }
-  ],
+  "ingredients": "#byg:holly_logs",
   "result": {
     "id": "byg:holly_boat",
     "count": 1

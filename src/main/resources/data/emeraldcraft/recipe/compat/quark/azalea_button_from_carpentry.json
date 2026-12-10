@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "quark:azalea_planks"
-    }
-  ],
+  "ingredients": "quark:azalea_planks",
   "result": {
     "id": "quark:azalea_button",
     "count": 2

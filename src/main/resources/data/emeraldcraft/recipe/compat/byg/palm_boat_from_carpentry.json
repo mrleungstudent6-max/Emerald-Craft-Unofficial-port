@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:palm_logs"
-    }
-  ],
+  "ingredients": "#byg:palm_logs",
   "result": {
     "id": "byg:palm_boat",
     "count": 1

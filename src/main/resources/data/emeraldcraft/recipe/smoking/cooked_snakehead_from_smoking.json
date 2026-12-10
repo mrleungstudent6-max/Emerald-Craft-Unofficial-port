@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smoking",
   "category": "food",
-  "ingredient": {
-    "item": "emeraldcraft:snakehead"
-  },
+  "ingredient": "emeraldcraft:snakehead",
   "result": {
     "id": "emeraldcraft:cooked_snakehead"
   },

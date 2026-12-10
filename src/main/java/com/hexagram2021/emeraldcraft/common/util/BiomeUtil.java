@@ -132,7 +132,7 @@ public class BiomeUtil {
 			if (world == null) {
 				throw new RuntimeException("Cannot acquire biome registry when the world is null.");
 			} else {
-				return world.registryAccess().registryOrThrow(Registries.BIOME);
+				return world.registryAccess().lookupOrThrow(Registries.BIOME);
 			}
 		}
 
@@ -143,7 +143,7 @@ public class BiomeUtil {
 		}
 
 		static Biome getClientBiome(ResourceKey<Biome> key) {
-			Biome biome = getClientBiomeRegistry().get(key);
+			Biome biome = getClientBiomeRegistry().getValue(key);
 			if (biome == null) {
 				throw new RuntimeException("Failed to get client biome for registry key " + key.location() + "!");
 			}
@@ -162,7 +162,7 @@ public class BiomeUtil {
 			}
 
 			Level world = var1.next();
-			biome = world.registryAccess().registryOrThrow(Registries.BIOME).get(key);
+			biome = world.registryAccess().lookupOrThrow(Registries.BIOME).getValue(key);
 		} while(biome == null);
 
 		return biome;

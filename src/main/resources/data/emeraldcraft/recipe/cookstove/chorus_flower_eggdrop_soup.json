@@ -1,16 +1,10 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "item": "minecraft:chorus_flower"
-    },
-    {
-      "item": "minecraft:egg"
-    }
+    "minecraft:chorus_flower",
+    "minecraft:egg"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "emeraldcraft:chorus_flower_eggdrop_soup",
     "count": 2
@@ -21,10 +15,6 @@
       "color": 12094652,
       "shape": "emeraldcraft:soup"
     },
-    "ingredient": [
-      {
-        "item": "minecraft:egg"
-      }
-    ]
+    "ingredient": "minecraft:egg"
   }
 }

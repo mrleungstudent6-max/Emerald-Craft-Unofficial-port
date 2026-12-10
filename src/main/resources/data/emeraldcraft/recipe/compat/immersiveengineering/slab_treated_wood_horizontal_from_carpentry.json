@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "immersiveengineering:treated_wood_horizontal"
-    }
-  ],
+  "ingredients": "immersiveengineering:treated_wood_horizontal",
   "result": {
     "id": "immersiveengineering:slab_treated_wood_horizontal",
     "count": 2

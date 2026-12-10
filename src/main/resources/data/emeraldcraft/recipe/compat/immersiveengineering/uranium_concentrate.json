@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:raw_uranium"
-    }
+    "#": "immersiveengineering:raw_uranium"
   },
   "result": {
     "id": "emeraldcraft:uranium_concentrate",

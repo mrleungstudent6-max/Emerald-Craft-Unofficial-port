@@ -4,6 +4,7 @@ import com.hexagram2021.emeraldcraft.common.crafting.TradeShadowRecipe;
 import com.hexagram2021.emeraldcraft.common.world.village.ECTrades;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -63,7 +64,7 @@ public class TradeUtil {
 	public static <T extends LivingEntity> void addTradeShadowRecipesFromListingMap(Int2ObjectMap<VillagerTrades.ItemListing[]> listingMap, EntityType<T> entityType, @Nullable VillagerProfession profession,
 																					Level world, Set<String> names, List<TradeShadowRecipe> shadows) {
 		listingMap.forEach((level, lists) -> {
-			T entity = entityType.create(world);
+			T entity = entityType.create(world, EntitySpawnReason.LOAD);
 			if(entity != null) {
 				for(VillagerTrades.ItemListing list: lists) {
 					addTradeShadowRecipe(list, entity, profession, level, names, shadows);

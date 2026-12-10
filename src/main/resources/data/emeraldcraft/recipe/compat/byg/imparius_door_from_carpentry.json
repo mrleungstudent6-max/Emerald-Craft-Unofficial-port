@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:imparius_logs"
-    }
-  ],
+  "ingredients": "#byg:imparius_logs",
   "result": {
     "id": "byg:imparius_door",
     "count": 2

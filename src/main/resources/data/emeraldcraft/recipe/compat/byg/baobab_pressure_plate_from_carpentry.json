@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_pressure_plate",
-  "ingredients": [
-    {
-      "item": "byg:baobab_planks"
-    }
-  ],
+  "ingredients": "byg:baobab_planks",
   "result": {
     "id": "byg:baobab_pressure_plate",
     "count": 1

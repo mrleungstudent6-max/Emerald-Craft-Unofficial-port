@@ -1,15 +1,9 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/chili"
-    },
-    {
-      "item": "minecraft:bread"
-    },
-    {
-      "item": "minecraft:porkchop"
-    }
+    "#forge:crops/chili",
+    "minecraft:bread",
+    "minecraft:porkchop"
   ],
   "result": {
     "id": "emeraldcraft:rougamo",
@@ -21,10 +15,6 @@
       "color": 16777215,
       "shape": "emeraldcraft:empty"
     },
-    "ingredient": [
-      {
-        "item": "emeraldcraft:rougamo"
-      }
-    ]
+    "ingredient": "emeraldcraft:rougamo"
   }
 }

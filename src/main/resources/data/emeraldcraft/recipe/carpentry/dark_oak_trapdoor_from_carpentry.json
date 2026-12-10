@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "minecraft:dark_oak_logs"
-    }
-  ],
+  "ingredients": "#minecraft:dark_oak_logs",
   "result": {
     "id": "minecraft:dark_oak_trapdoor",
     "count": 2

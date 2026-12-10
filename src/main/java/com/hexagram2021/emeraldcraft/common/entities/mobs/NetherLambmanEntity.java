@@ -78,7 +78,7 @@ public class NetherLambmanEntity extends AbstractVillager {
 	}
 
 	@Override
-	public boolean wantsToPickUp(ItemStack itemStack) {
+	public boolean wantsToPickUp(ServerLevel level, ItemStack itemStack) {
 		Item item = itemStack.getItem();
 		return WANTED_ITEMS.contains(item) && this.getInventory().canAddItem(itemStack);
 	}
@@ -92,14 +92,14 @@ public class NetherLambmanEntity extends AbstractVillager {
 			//}
 
 			if (this.getOffers().isEmpty()) {
-				return InteractionResult.sidedSuccess(this.level().isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 			if (!this.level().isClientSide) {
 				this.setTradingPlayer(player);
 				this.openTradingScreen(player, this.getDisplayName(), 1);
 			}
 
-			return InteractionResult.sidedSuccess(this.level().isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		return super.mobInteract(player, hand);
 	}

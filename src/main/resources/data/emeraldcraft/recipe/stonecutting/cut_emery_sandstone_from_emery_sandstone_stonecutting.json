@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:emery_sandstone"
-  },
+  "ingredient": "emeraldcraft:emery_sandstone",
   "result": {
     "id": "emeraldcraft:cut_emery_sandstone",
     "count": 1

@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:resin_block"
-  },
+  "ingredient": "emeraldcraft:resin_block",
   "result": {
     "FluidName": "emeraldcraft:resin",
     "Amount": 1000

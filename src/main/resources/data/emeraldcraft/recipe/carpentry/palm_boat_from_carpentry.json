@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:palm_logs"
-    }
-  ],
+  "ingredients": "#emeraldcraft:palm_logs",
   "result": {
     "id": "emeraldcraft:palm_boat",
     "count": 1

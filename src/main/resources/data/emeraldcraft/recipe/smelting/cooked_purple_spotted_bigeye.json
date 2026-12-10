@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "food",
-  "ingredient": {
-    "item": "emeraldcraft:purple_spotted_bigeye"
-  },
+  "ingredient": "emeraldcraft:purple_spotted_bigeye",
   "result": {
     "id": "emeraldcraft:cooked_purple_spotted_bigeye"
   },

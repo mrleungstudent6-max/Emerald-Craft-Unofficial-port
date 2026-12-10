@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:skyris_logs"
-    }
-  ],
+  "ingredients": "#byg:skyris_logs",
   "result": {
     "id": "byg:skyris_trapdoor",
     "count": 2

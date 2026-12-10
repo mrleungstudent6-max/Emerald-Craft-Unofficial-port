@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_pressure_plate",
-  "ingredients": [
-    {
-      "item": "quark:azalea_planks"
-    }
-  ],
+  "ingredients": "quark:azalea_planks",
   "result": {
     "id": "quark:azalea_pressure_plate",
     "count": 1

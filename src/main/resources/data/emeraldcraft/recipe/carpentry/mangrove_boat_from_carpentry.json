@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "minecraft:mangrove_logs"
-    }
-  ],
+  "ingredients": "#minecraft:mangrove_logs",
   "result": {
     "id": "minecraft:mangrove_boat",
     "count": 1

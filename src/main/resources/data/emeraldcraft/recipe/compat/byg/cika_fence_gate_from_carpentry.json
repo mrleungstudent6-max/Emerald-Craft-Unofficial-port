@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "byg:cika_planks"
-    }
-  ],
+  "ingredients": "byg:cika_planks",
   "result": {
     "id": "byg:cika_fence_gate",
     "count": 1

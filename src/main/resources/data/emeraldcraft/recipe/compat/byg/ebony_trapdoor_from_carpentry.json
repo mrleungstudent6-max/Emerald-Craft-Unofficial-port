@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "byg:ebony_logs"
-    }
-  ],
+  "ingredients": "#byg:ebony_logs",
   "result": {
     "id": "byg:ebony_trapdoor",
     "count": 2

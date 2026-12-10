@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.IceMakerBlockEntity;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
@@ -38,10 +39,10 @@ public class IceMakerScreen extends AbstractContainerScreen<IceMakerMenu> {
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		int progress = this.menu.getFreezeProgress();
-		transform.blit(BG_LOCATION, left + 97, top + 34, 176, 8, progress + 1, 16);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, left + 97, top + 34, 176, 8, progress + 1, 16, 256, 256);
 
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 79, top + 18, 12, 50, IceMakerBlockEntity.MAX_INGREDIENT_FLUID_LEVEL);
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 1, left + 8, top + 64, 32, 8, IceMakerBlockEntity.MAX_CONDENSATE_FLUID_LEVEL);
@@ -68,7 +69,7 @@ public class IceMakerScreen extends AbstractContainerScreen<IceMakerMenu> {
 	private List<Component> getFluidTypeToolTips(FluidStack fluidStack) {
 		List<Component> ret = Lists.newArrayList(fluidStack.getFluid().getFluidType().getDescription());
 		if(this.minecraft != null && this.minecraft.options.advancedItemTooltips) {
-			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), fluidStack.getFluid().getBucket().getDescription()));
+			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), fluidStack.getFluid().getBucket().getName()));
 		}
 		return ret;
 	}

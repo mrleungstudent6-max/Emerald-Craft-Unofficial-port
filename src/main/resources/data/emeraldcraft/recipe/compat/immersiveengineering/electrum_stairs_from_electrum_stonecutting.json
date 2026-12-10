@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_electrum"
-  },
+  "ingredient": "immersiveengineering:storage_electrum",
   "result": {
     "id": "emeraldcraft:electrum_stairs",
     "count": 1

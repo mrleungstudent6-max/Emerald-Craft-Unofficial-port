@@ -3,120 +3,48 @@ package com.hexagram2021.emeraldcraft.client.screens;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.GlassKilnMenu;
 import com.hexagram2021.emeraldcraft.common.crafting.recipebook.GlassKilnRecipeBookComponent;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
+import net.minecraft.client.gui.navigation.ScreenPosition;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
-public class GlassKilnScreen extends AbstractContainerScreen<GlassKilnMenu> implements RecipeUpdateListener {
+public class GlassKilnScreen extends AbstractRecipeBookScreen<GlassKilnMenu> {
 	private static final ResourceLocation BG_LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/container/glass_kiln.png");
-	public final GlassKilnRecipeBookComponent recipeBookComponent = new GlassKilnRecipeBookComponent();
-
-	private boolean widthTooNarrow;
 
 	public GlassKilnScreen(GlassKilnMenu menu, Inventory inventory, Component component) {
-		super(menu, inventory, component);
+		super(menu, new GlassKilnRecipeBookComponent(menu), inventory, component);
 	}
 
 	@Override
 	public void init() {
 		super.init();
-		assert this.minecraft != null;
-
-		this.widthTooNarrow = this.width < 379;
-		this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
-		this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-		this.addRenderableWidget(new ImageButton(this.leftPos + 20, this.height / 2 - 49, 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, button -> {
-			this.recipeBookComponent.toggleVisibility();
-			this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-			button.setPosition(this.leftPos + 20, this.height / 2 - 49);
-		}));
 		this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
 	}
 
 	@Override
-	public void containerTick() {
-		super.containerTick();
-		this.recipeBookComponent.tick();
-	}
-
-	@Override
-	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-			this.renderBackground(transform, x, y, partialTicks);
-			this.recipeBookComponent.render(transform, x, y, partialTicks);
-		} else {
-			super.render(transform, x, y, partialTicks);
-			this.recipeBookComponent.render(transform, x, y, partialTicks);
-			this.recipeBookComponent.renderGhostRecipe(transform, this.leftPos, this.topPos, true, partialTicks);
-		}
-
-		this.renderTooltip(transform, x, y);
-		this.recipeBookComponent.renderTooltip(transform, this.leftPos, this.topPos, x, y);
+	protected ScreenPosition getRecipeBookButtonPosition() {
+		return new ScreenPosition(this.leftPos + 20, this.height / 2 - 49);
 	}
 
 	@Override
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
 		int i = this.leftPos;
 		int j = this.topPos;
-		transform.blit(BG_LOCATION, i, j, 0, 0, this.imageWidth, this.imageHeight);
+		transform.blit(RenderType::guiTextured, BG_LOCATION, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 		if (this.menu.isLit()) {
 			int k = Mth.floor(this.menu.getLitProgress() * 13.0F);
-			transform.blit(BG_LOCATION, i + 56, j + 36 + 12 - k, 176, 12 - k, 14, k + 1);
+			transform.blit(RenderType::guiTextured, BG_LOCATION, i + 56, j + 36 + 12 - k, 176.0F, 12 - k, 14, k + 1, 256, 256);
 		}
 
 		int l = Mth.floor(this.menu.getBurnProgress() * 24.0F);
-		transform.blit(BG_LOCATION, i + 79, j + 34, 176, 14, l + 1, 16);
-	}
-
-	@Override
-	public boolean mouseClicked(double x, double y, int mouseButton) {
-		if (this.recipeBookComponent.mouseClicked(x, y, mouseButton)) {
-			return true;
-		}
-		return this.widthTooNarrow && this.recipeBookComponent.isVisible() || super.mouseClicked(x, y, mouseButton);
-	}
-
-	@Override
-	protected void slotClicked(Slot clickedSlot, int x, int y, ClickType type) {
-		super.slotClicked(clickedSlot, x, y, type);
-		this.recipeBookComponent.slotClicked(clickedSlot);
-	}
-
-	@Override
-	public boolean keyPressed(int key, int scanCode, int modifiers) {
-		return !this.recipeBookComponent.keyPressed(key, scanCode, modifiers) && super.keyPressed(key, scanCode, modifiers);
-	}
-
-	@Override
-	protected boolean hasClickedOutside(double x, double y, int left, int top, int mouseButton) {
-		boolean flag = x < (double)left || y < (double)top || x >= (double)(left + this.imageWidth) || y >= (double)(top + this.imageHeight);
-		return this.recipeBookComponent.hasClickedOutside(x, y, this.leftPos, this.topPos, this.imageWidth, this.imageHeight, mouseButton) && flag;
-	}
-
-	@Override
-	public boolean charTyped(char code, int modifiers) {
-		return this.recipeBookComponent.charTyped(code, modifiers) || super.charTyped(code, modifiers);
-	}
-
-	@Override
-	public void recipesUpdated() {
-		this.recipeBookComponent.recipesUpdated();
-	}
-
-	@Override
-	public RecipeBookComponent getRecipeBookComponent() {
-		return this.recipeBookComponent;
+		transform.blit(RenderType::guiTextured, BG_LOCATION, i + 79, j + 34, 176.0F, 14.0F, l + 1, 16, 256, 256);
 	}
 }

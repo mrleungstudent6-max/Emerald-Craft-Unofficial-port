@@ -1,5 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.util.profiling.Profiler;
 import com.google.common.collect.ImmutableList;
 import com.hexagram2021.emeraldcraft.common.entities.ai.MantaAi;
 import com.hexagram2021.emeraldcraft.common.register.ECTriggers;
@@ -120,12 +122,11 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 		FlyingPathNavigation flyingpathnavigation = new FlyingPathNavigation(this, level);
 		flyingpathnavigation.setCanOpenDoors(false);
 		flyingpathnavigation.setCanFloat(true);
-		flyingpathnavigation.setCanPassDoors(true);
 		return flyingpathnavigation;
 	}
 
 	@Override
-	public boolean hurt(DamageSource damageSource, float damage) {
+	public boolean hurtServer(ServerLevel level, DamageSource damageSource, float damage) {
 		Entity entity = damageSource.getEntity();
 		if (entity instanceof Player player) {
 			UUID owner = this.getOwnerUUID();
@@ -134,7 +135,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 			}
 		}
 
-		return super.hurt(damageSource, damage);
+		return super.hurtServer(level, damageSource, damage);
 	}
 
 	@Override
@@ -158,8 +159,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 				this.setDeltaMovement(this.getDeltaMovement().scale(0.8D));
 			}
 		}
-
-		this.calculateEntityAnimation(false);
+		// LivingEntity#aiStep calculates the walk animation since 1.21.2.
 	}
 
 	@Override
@@ -236,14 +236,15 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		this.level().getProfiler().push("mantaBrain");
-		this.getBrain().tick((ServerLevel)this.level(), this);
-		this.level().getProfiler().pop();
-		this.level().getProfiler().push("mantaActivityUpdate");
+	protected void customServerAiStep(ServerLevel level) {
+		ProfilerFiller profiler = Profiler.get();
+		profiler.push("mantaBrain");
+		this.getBrain().tick(level, this);
+		profiler.pop();
+		profiler.push("mantaActivityUpdate");
 		MantaAi.updateActivity(this);
-		this.level().getProfiler().pop();
-		super.customServerAiStep();
+		profiler.pop();
+		super.customServerAiStep(level);
 	}
 
 	@Override
@@ -285,7 +286,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 			player.startRiding(this);
 		}
 
-		return InteractionResult.sidedSuccess(this.level().isClientSide);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

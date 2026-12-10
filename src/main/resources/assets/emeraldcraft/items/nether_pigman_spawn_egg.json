@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "emeraldcraft:item/nether_pigman_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -29005
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -16435658
+      }
+    ]
+  }
+}

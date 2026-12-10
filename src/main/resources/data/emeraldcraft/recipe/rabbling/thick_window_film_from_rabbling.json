@@ -1,15 +1,9 @@
 {
   "type": "emeraldcraft:rabble_furnace",
   "category": "paper",
-  "ingredient": {
-    "item": "emeraldcraft:paper_block"
-  },
-  "mix1": {
-    "item": "minecraft:vine"
-  },
-  "mix2": {
-    "item": "emeraldcraft:resin_shard"
-  },
+  "ingredient": "emeraldcraft:paper_block",
+  "mix1": "minecraft:vine",
+  "mix2": "emeraldcraft:resin_shard",
   "result": {
     "id": "emeraldcraft:thick_window_film"
   },

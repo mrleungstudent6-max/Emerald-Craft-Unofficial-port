@@ -6,12 +6,8 @@
     "W#W"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "emeraldcraft:palm_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "emeraldcraft:palm_planks"
   },
   "result": {
     "id": "emeraldcraft:palm_fence",

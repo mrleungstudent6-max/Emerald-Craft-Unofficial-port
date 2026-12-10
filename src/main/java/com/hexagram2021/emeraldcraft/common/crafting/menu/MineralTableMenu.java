@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
+import com.hexagram2021.emeraldcraft.common.crafting.cache.SyncedRecipeData;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MineralTableBlockEntity;
 import com.hexagram2021.emeraldcraft.common.crafting.MineralTableRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
@@ -156,7 +157,8 @@ public class MineralTableMenu extends AbstractContainerMenu {
 
 		@Override
 		public boolean mayPlace(ItemStack itemStack) {
-			return this.menu.level.getRecipeManager().getRecipeFor(ECRecipes.MINERAL_TABLE_TYPE.get(), new SingleRecipeInput(itemStack), menu.level).isPresent();
+			// Recipes only exist on the server since 1.21.2: both sides ask the synchronized set of mineral table inputs.
+			return SyncedRecipeData.InputSet.MINERAL_TABLE.test(this.menu.level, itemStack);
 		}
 
 		@Override

@@ -6,18 +6,10 @@
     "COC"
   ],
   "key": {
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "O": {
-      "item": "minecraft:obsidian"
-    },
-    "B": {
-      "item": "minecraft:blaze_rod"
-    },
-    "C": {
-      "item": "minecraft:copper_ingot"
-    }
+    "D": "minecraft:diamond",
+    "O": "minecraft:obsidian",
+    "B": "minecraft:blaze_rod",
+    "C": "minecraft:copper_ingot"
   },
   "result": {
     "id": "emeraldcraft:rock_breaker",

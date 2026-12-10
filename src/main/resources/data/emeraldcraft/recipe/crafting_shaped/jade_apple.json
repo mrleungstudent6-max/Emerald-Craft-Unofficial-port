@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:emerald"
-    },
-    "X": {
-      "item": "minecraft:apple"
-    }
+    "#": "minecraft:emerald",
+    "X": "minecraft:apple"
   },
   "result": {
     "id": "emeraldcraft:jade_apple"

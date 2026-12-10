@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PlayerRideableFlying;
 import com.hexagram2021.emeraldcraft.common.register.ECEntityActionPacketActions;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.player.Input;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import org.spongepowered.asm.mixin.Final;
@@ -19,7 +19,7 @@ public class LocalPlayerMixin {
 	private int jumpRidingTicks;
 
 	@Shadow
-	public Input input;
+	public ClientInput input;
 
 	@Shadow @Final
 	public ClientPacketListener connection;
@@ -28,7 +28,7 @@ public class LocalPlayerMixin {
 	public void emeraldcraft$handlePlayerFlyable(CallbackInfo ci) {
 		LocalPlayer current = (LocalPlayer)(Object)this;
 		if(current.isPassenger() && current.getVehicle() instanceof PlayerRideableFlying flyable && flyable.canFly()) {
-			if(this.input.jumping) {
+			if(this.input.keyPresses.jump()) {
 				if(this.jumpRidingTicks < 40) {
 					++this.jumpRidingTicks;
 				}

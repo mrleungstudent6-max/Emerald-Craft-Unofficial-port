@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "emeraldcraft:item/lumine_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -524459
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -393302
+      }
+    ]
+  }
+}

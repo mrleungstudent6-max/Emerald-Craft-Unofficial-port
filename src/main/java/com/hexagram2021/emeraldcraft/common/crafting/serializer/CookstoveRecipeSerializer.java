@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.crafting.CookstoveRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
 import com.hexagram2021.emeraldcraft.common.util.FluidUtil;
@@ -25,11 +26,11 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> implements Rec
 		this.defaultCookingTime = cookingTime;
 		this.factory = factory;
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-				Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").forGetter(recipe -> recipe.ingredients()),
+				Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(recipe -> recipe.ingredients()),
 				FluidStack.CODEC.optionalFieldOf("fluid", FluidStack.EMPTY).forGetter(T::fluidStack),
-				Ingredient.CODEC.optionalFieldOf("container", Ingredient.EMPTY).forGetter(T::container),
+				Ingredient.CODEC.optionalFieldOf("container").forGetter(T::container),
 				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
-				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::display),
+				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::cookstoveDisplay),
 				Codec.INT.optionalFieldOf("cookTime", cookingTime).forGetter(T::cookTime)
 		).apply(instance, (ingredients, fluidStack, container, result, display, cookTime) -> {
 			NonNullList<Ingredient> list = NonNullList.create();
@@ -41,10 +42,12 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> implements Rec
 
 	private T fromNetwork(RegistryFriendlyByteBuf buf) {
 		int size = buf.readVarInt();
-		NonNullList<Ingredient> ingredients = NonNullList.withSize(size, Ingredient.EMPTY);
-		ingredients.replaceAll(ignored -> Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
+		NonNullList<Ingredient> ingredients = NonNullList.create();
+		for(int i = 0; i < size; ++i) {
+			ingredients.add(Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
+		}
 		FluidStack fluidStack = FluidUtil.FLUID_STACK_STREAM_CODEC.decode(buf);
-		Ingredient container = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
+		Optional<Ingredient> container = ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).decode(buf);
 		ItemStack result = ItemStack.STREAM_CODEC.decode(buf);
 		ICookstoveDisplay display = ICookstoveDisplay.STREAM_CODEC.decode(buf);
 		int cookTime = buf.readVarInt();
@@ -57,9 +60,9 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> implements Rec
 			Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ingredient);
 		}
 		FluidUtil.FLUID_STACK_STREAM_CODEC.encode(buf, recipe.fluidStack());
-		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.container());
+		ByteBufCodecs.optional(Ingredient.CONTENTS_STREAM_CODEC).encode(buf, recipe.container());
 		ItemStack.STREAM_CODEC.encode(buf, recipe.result());
-		ICookstoveDisplay.STREAM_CODEC.encode(buf, recipe.display());
+		ICookstoveDisplay.STREAM_CODEC.encode(buf, recipe.cookstoveDisplay());
 		buf.writeVarInt(recipe.cookTime());
 	}
 
@@ -74,6 +77,6 @@ public class CookstoveRecipeSerializer<T extends CookstoveRecipe> implements Rec
 	}
 
 	public interface Creator<T extends CookstoveRecipe> {
-		T create(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime);
+		T create(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Optional<Ingredient> container, ItemStack result, ICookstoveDisplay display, int cookTime);
 	}
 }

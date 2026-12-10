@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:ginkgo_planks"
-    }
+    "#": "emeraldcraft:ginkgo_planks"
   },
   "result": {
     "id": "emeraldcraft:ginkgo_trapdoor",

@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "minecraft:acacia_logs"
-    }
-  ],
+  "ingredients": "#minecraft:acacia_logs",
   "result": {
     "id": "minecraft:acacia_boat",
     "count": 1

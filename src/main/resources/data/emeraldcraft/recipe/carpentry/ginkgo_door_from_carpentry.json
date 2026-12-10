@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:ginkgo_logs"
-    }
-  ],
+  "ingredients": "#emeraldcraft:ginkgo_logs",
   "result": {
     "id": "emeraldcraft:ginkgo_door",
     "count": 2

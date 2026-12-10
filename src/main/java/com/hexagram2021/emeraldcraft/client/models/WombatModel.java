@@ -1,21 +1,26 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import com.hexagram2021.emeraldcraft.common.entities.mobs.WombatEntity;
+import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.QuadrupedModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
+import java.util.Set;
+
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class WombatModel<T extends WombatEntity> extends QuadrupedModel<T> {
+public class WombatModel extends QuadrupedModel<LivingEntityRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "wombat"), "main");
+	public static final ModelLayerLocation BABY_LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "wombat"), "baby");
+	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 10.0F, 3.0F, 2.0F, 2.0F, 24.0F, Set.of("head"));
 
 	public WombatModel(ModelPart root) {
-		super(root, true, 10.0F, 3.0F, 2.0F, 2.0F, 24);
+		super(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -40,8 +45,7 @@ public class WombatModel<T extends WombatEntity> extends QuadrupedModel<T> {
 		return LayerDefinition.create(meshdefinition, 64, 64);
 	}
 
-	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+	public static LayerDefinition createBabyBodyLayer() {
+		return createBodyLayer().apply(BABY_TRANSFORMER);
 	}
 }

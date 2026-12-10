@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "chest",
-  "ingredients": [
-    {
-      "tag": "minecraft:spruce_logs"
-    }
-  ],
+  "ingredients": "#minecraft:spruce_logs",
   "result": {
     "id": "quark:spruce_chest",
     "count": 1

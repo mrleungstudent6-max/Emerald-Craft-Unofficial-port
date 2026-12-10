@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:redwood_logs"
-    }
-  ],
+  "ingredients": "#byg:redwood_logs",
   "result": {
     "id": "byg:redwood_door",
     "count": 2

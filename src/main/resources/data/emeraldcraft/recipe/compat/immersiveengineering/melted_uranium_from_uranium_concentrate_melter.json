@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:uranium_concentrate"
-  },
+  "ingredient": "emeraldcraft:uranium_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_uranium",
     "Amount": 500

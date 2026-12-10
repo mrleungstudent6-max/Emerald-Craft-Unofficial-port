@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "minecraft:birch_log"
-    }
-  ],
+  "ingredients": "minecraft:birch_log",
   "result": {
     "id": "minecraft:birch_wood",
     "count": 1

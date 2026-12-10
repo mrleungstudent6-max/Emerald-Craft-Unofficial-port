@@ -4,12 +4,8 @@
     "#X#"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:wheat"
-    },
-    "X": {
-      "item": "emeraldcraft:warped_wart"
-    }
+    "#": "minecraft:wheat",
+    "X": "emeraldcraft:warped_wart"
   },
   "result": {
     "id": "emeraldcraft:potion_cookie",

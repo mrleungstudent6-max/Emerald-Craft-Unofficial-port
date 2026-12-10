@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:window_film"
-    }
+    "#": "emeraldcraft:window_film"
   },
   "result": {
     "count": 1,

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "minecraft:potato",
+    "minecraft:beef",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "emeraldcraft:beef_and_potato_stew"

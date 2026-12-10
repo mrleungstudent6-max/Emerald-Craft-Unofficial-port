@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence",
-  "ingredients": [
-    {
-      "item": "minecraft:birch_planks"
-    }
-  ],
+  "ingredients": "minecraft:birch_planks",
   "result": {
     "id": "minecraft:birch_fence",
     "count": 1

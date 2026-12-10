@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:stripped_zelkova_log"
-    }
-  ],
+  "ingredients": "byg:stripped_zelkova_log",
   "result": {
     "id": "byg:stripped_zelkova_wood",
     "count": 1

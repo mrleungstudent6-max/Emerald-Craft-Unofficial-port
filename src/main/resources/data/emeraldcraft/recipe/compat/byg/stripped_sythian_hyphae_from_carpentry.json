@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:stripped_sythian_stem"
-    }
-  ],
+  "ingredients": "byg:stripped_sythian_stem",
   "result": {
     "id": "byg:stripped_sythian_hyphae",
     "count": 1

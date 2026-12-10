@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:raw_copper"
-    }
+    "#": "minecraft:raw_copper"
   },
   "result": {
     "id": "emeraldcraft:copper_concentrate",

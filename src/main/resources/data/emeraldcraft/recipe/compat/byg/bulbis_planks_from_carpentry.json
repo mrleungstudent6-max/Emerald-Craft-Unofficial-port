@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:bulbis_logs"
-    }
-  ],
+  "ingredients": "#byg:bulbis_logs",
   "result": {
     "id": "byg:bulbis_planks",
     "count": 4

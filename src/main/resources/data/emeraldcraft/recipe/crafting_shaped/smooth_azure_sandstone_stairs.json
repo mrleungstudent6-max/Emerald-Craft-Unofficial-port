@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:smooth_azure_sandstone"
-    }
+    "#": "emeraldcraft:smooth_azure_sandstone"
   },
   "result": {
     "id": "emeraldcraft:smooth_azure_sandstone_stairs",

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "chest",
-  "ingredients": [
-    {
-      "tag": "minecraft:birch_logs"
-    }
-  ],
+  "ingredients": "#minecraft:birch_logs",
   "result": {
     "id": "quark:birch_chest",
     "count": 1

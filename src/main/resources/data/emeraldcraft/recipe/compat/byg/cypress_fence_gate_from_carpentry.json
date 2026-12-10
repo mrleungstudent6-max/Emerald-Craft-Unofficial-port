@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "byg:cypress_planks"
-    }
-  ],
+  "ingredients": "byg:cypress_planks",
   "result": {
     "id": "byg:cypress_fence_gate",
     "count": 1

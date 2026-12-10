@@ -16,7 +16,11 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -35,9 +39,25 @@ public class FarciFoodStorage implements IFoodStorage {
 	 */
 	public static final String TAG_FILLINGS = "emeraldcraft:fillings";
 
+	/**
+	 * Since 1.21.2, the nutrition is in {@link FoodProperties} and effects are consume effects of {@link Consumable}.
+	 */
+	public record FarciFood(FoodProperties foodProperties, Consumable consumable) {
+	}
+
+	private static void addEffects(Consumable consumable, List<Pair<Supplier<MobEffectInstance>, Float>> newEffects) {
+		for(ConsumeEffect consumeEffect: consumable.onConsumeEffects()) {
+			if(consumeEffect instanceof ApplyStatusEffectsConsumeEffect apply) {
+				for(MobEffectInstance effect: apply.effects()) {
+					newEffects.add(Pair.of(() -> new MobEffectInstance(effect), apply.probability()));
+				}
+			}
+		}
+	}
+
 	@SuppressWarnings("deprecation")
-	public static FoodProperties buildFoodProperties(List<Item> fillingFoods, boolean cooked, int nutrition, float saturationModifier,
-													 List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
+	public static FarciFood buildFarciFood(List<Item> fillingFoods, boolean cooked, int nutrition, float saturationModifier,
+										   List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
 		List<Pair<Supplier<MobEffectInstance>, Float>> newEffects = Lists.newArrayList();
 		for(Item item: fillingFoods) {
 			if(item != null) {
@@ -45,16 +65,23 @@ public class FarciFoodStorage implements IFoodStorage {
 				FoodProperties foodProperties = item.components().get(DataComponents.FOOD);
 				if(foodProperties != null) {
 					nutritionAdder = (foodProperties.nutrition() + 1) / 2;
-					foodProperties.effects().forEach(possibleEffect -> newEffects.add(Pair.of(possibleEffect::effect, possibleEffect.probability())));
+					Consumable consumable = item.components().get(DataComponents.CONSUMABLE);
+					if(consumable != null) {
+						addEffects(consumable, newEffects);
+					}
 				} else if(item.builtInRegistryHolder().is(Tags.Items.MUSHROOMS)) {
 					nutritionAdder = 1;
 				} else if(item.builtInRegistryHolder().is(Tags.Items.EGGS)) {
 					nutritionAdder = cooked ? 2 : 1;
 				} else if(item instanceof AbstractMincedMeatItem mincedMeatItem) {
-					FoodProperties meatFoodProperties = (cooked ? mincedMeatItem.cookedMeatItem() : mincedMeatItem.rawMeatItem()).components().get(DataComponents.FOOD);
+					Item meatItem = cooked ? mincedMeatItem.cookedMeatItem() : mincedMeatItem.rawMeatItem();
+					FoodProperties meatFoodProperties = meatItem.components().get(DataComponents.FOOD);
 					if(meatFoodProperties != null) {
 						nutritionAdder = (meatFoodProperties.nutrition() + 1) / 2;
-						meatFoodProperties.effects().forEach(possibleEffect -> newEffects.add(Pair.of(possibleEffect::effect, possibleEffect.probability())));
+						Consumable consumable = meatItem.components().get(DataComponents.CONSUMABLE);
+						if(consumable != null) {
+							addEffects(consumable, newEffects);
+						}
 					}
 				}
 				FarciFoodComputeNutritionEvent event = new FarciFoodComputeNutritionEvent(item, cooked, nutritionAdder, newEffects);
@@ -62,15 +89,25 @@ public class FarciFoodStorage implements IFoodStorage {
 				nutrition += event.getNutritionAdder();
 			}
 		}
-		FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturationModifier);
-		effects.forEach(pair -> builder.effect(pair.getFirst().get(), pair.getSecond()));
-		newEffects.forEach(pair -> builder.effect(pair.getFirst().get(), pair.getSecond()));
+		FoodProperties foodProperties = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturationModifier).build();
+		Consumable.Builder builder = Consumables.defaultFood();
+		effects.forEach(pair -> builder.onConsume(new ApplyStatusEffectsConsumeEffect(pair.getFirst().get(), pair.getSecond())));
+		newEffects.forEach(pair -> builder.onConsume(new ApplyStatusEffectsConsumeEffect(pair.getFirst().get(), pair.getSecond())));
 
-		return builder.build();
+		return new FarciFood(foodProperties, builder.build());
+	}
+
+	public static FarciFood buildFarciFood(List<Item> fillingFoods, FarciFoodItem item) {
+		return buildFarciFood(fillingFoods, item.isCooked(), item.getNutrition(), item.getSaturationModifier(), item.getEffects());
+	}
+
+	public static FoodProperties buildFoodProperties(List<Item> fillingFoods, boolean cooked, int nutrition, float saturationModifier,
+													 List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
+		return buildFarciFood(fillingFoods, cooked, nutrition, saturationModifier, effects).foodProperties();
 	}
 
 	public static FoodProperties buildFoodProperties(List<Item> fillingFoods, FarciFoodItem item) {
-		return buildFoodProperties(fillingFoods, item.isCooked(), item.getNutrition(), item.getSaturationModifier(), item.getEffects());
+		return buildFarciFood(fillingFoods, item).foodProperties();
 	}
 
 	/**
@@ -119,7 +156,9 @@ public class FarciFoodStorage implements IFoodStorage {
 	 */
 	public static void updateFoodProperties(ItemStack itemStack) {
 		if(itemStack.getItem() instanceof FarciFoodItem farciFoodItem) {
-			itemStack.set(DataComponents.FOOD, buildFoodProperties(getFillings(itemStack), farciFoodItem));
+			FarciFood farciFood = buildFarciFood(getFillings(itemStack), farciFoodItem);
+			itemStack.set(DataComponents.FOOD, farciFood.foodProperties());
+			itemStack.set(DataComponents.CONSUMABLE, farciFood.consumable());
 		}
 	}
 

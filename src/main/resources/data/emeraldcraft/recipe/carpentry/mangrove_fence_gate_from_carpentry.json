@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "minecraft:mangrove_planks"
-    }
-  ],
+  "ingredients": "minecraft:mangrove_planks",
   "result": {
     "id": "minecraft:mangrove_fence_gate",
     "count": 1

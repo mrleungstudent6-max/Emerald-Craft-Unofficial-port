@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "emeraldcraft:item/herring_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -15546644
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -4963296
+      }
+    ]
+  }
+}

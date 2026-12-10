@@ -5,9 +5,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:blue_nether_bricks"
-    }
+    "#": "emeraldcraft:blue_nether_bricks"
   },
   "result": {
     "id": "emeraldcraft:blue_nether_brick_wall",

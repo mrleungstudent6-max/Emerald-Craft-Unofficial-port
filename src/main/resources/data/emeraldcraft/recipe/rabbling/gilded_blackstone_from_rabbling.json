@@ -1,12 +1,8 @@
 {
   "type": "emeraldcraft:rabble_furnace",
   "category": "stone",
-  "ingredient": {
-    "item": "minecraft:blackstone"
-  },
-  "mix1": {
-    "item": "minecraft:gold_ingot"
-  },
+  "ingredient": "minecraft:blackstone",
+  "mix1": "minecraft:gold_ingot",
   "result": {
     "id": "minecraft:gilded_blackstone"
   },

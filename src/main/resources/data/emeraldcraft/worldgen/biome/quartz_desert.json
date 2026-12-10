@@ -1,7 +1,7 @@
 {
-  "carvers": {
-    "air": "minecraft:nether_cave"
-  },
+  "carvers": [
+    "minecraft:nether_cave"
+  ],
   "has_precipitation": false,
   "downfall": 0.0,
   "effects": {
@@ -17,12 +17,17 @@
       "sound": "minecraft:ambient.soul_sand_valley.mood",
       "tick_delay": 6000
     },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.nether.soul_sand_valley"
-    },
+    "music": [
+      {
+        "data": {
+          "max_delay": 24000,
+          "min_delay": 12000,
+          "replace_current_music": false,
+          "sound": "minecraft:music.nether.soul_sand_valley"
+        },
+        "weight": 1
+      }
+    ],
     "sky_color": 7254527,
     "water_color": 4159204,
     "water_fog_color": 329011

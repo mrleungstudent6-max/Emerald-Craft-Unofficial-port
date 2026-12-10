@@ -6,21 +6,11 @@
     "P#P"
   ],
   "key": {
-    "R": {
-      "item": "emeraldcraft:rock_breaker"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "E": {
-      "item": "minecraft:emerald_block"
-    },
-    "#": {
-      "item": "minecraft:redstone"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    }
+    "R": "emeraldcraft:rock_breaker",
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:emerald_block",
+    "#": "minecraft:redstone",
+    "P": "minecraft:piston"
   },
   "result": {
     "id": "emeraldcraft:continuous_miner"

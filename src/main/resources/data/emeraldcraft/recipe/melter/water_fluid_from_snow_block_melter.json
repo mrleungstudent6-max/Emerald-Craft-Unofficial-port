@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "minecraft:snow_block"
-  },
+  "ingredient": "minecraft:snow_block",
   "result": {
     "FluidName": "minecraft:water",
     "Amount": 1000

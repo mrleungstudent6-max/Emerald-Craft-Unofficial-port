@@ -82,7 +82,7 @@ public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration>
 							if (!blockstate.is(Blocks.CHEST) && !blockstate.is(Blocks.SPAWNER)) {
 								this.safeSetBlock(worldgenlevel, current, AIR, predicate);
 							}
-						} else if (current.getY() >= worldgenlevel.getMinBuildHeight() && !worldgenlevel.getBlockState(current.below()).isSolid()) {
+						} else if (current.getY() >= worldgenlevel.getMinY() && !worldgenlevel.getBlockState(current.below()).isSolid()) {
 							worldgenlevel.setBlock(current, AIR, Block.UPDATE_CLIENTS);
 						} else if (blockstate.isSolid() && !blockstate.is(Blocks.CHEST)) {
 							if (y == -1 && random.nextInt(2) != 0) {

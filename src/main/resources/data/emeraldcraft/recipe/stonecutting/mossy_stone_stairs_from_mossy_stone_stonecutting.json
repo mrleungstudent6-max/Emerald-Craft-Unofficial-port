@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:mossy_stone"
-  },
+  "ingredient": "emeraldcraft:mossy_stone",
   "result": {
     "id": "emeraldcraft:mossy_stone_stairs",
     "count": 1

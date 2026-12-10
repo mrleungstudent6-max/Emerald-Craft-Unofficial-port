@@ -1,9 +1,7 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "emeraldcraft:herring"
-  },
+  "ingredient": "emeraldcraft:herring",
   "result": {
     "id": "emeraldcraft:cooked_herring"
   },

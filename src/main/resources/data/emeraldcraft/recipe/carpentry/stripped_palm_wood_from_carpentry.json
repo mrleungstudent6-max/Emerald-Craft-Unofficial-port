@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:stripped_palm_log"
-    }
-  ],
+  "ingredients": "emeraldcraft:stripped_palm_log",
   "result": {
     "id": "emeraldcraft:stripped_palm_wood",
     "count": 1

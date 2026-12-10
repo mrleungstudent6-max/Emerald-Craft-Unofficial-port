@@ -23,7 +23,7 @@ public class MeatGrinderRecipeSerializer<T extends MeatGrinderRecipe> implements
 		// Faithful to the 1.20.1 serializer: the bonus chance was read from the "experience" key (the "bonus" key in data files was never read).
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
-				Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(T::getIngredient),
+				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::getIngredient),
 				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult),
 				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::getExperience),
 				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::getCookingTime)

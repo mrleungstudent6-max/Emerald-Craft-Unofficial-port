@@ -1,12 +1,8 @@
 {
   "type": "emeraldcraft:rabble_furnace",
   "category": "resin",
-  "ingredient": {
-    "item": "emeraldcraft:resin_block"
-  },
-  "mix1": {
-    "item": "minecraft:phantom_membrane"
-  },
+  "ingredient": "emeraldcraft:resin_block",
+  "mix1": "minecraft:phantom_membrane",
   "result": {
     "id": "emeraldcraft:reinforced_resin_block"
   },

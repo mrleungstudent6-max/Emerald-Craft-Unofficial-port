@@ -4,9 +4,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:cut_quartz_sandstone"
-    }
+    "#": "emeraldcraft:cut_quartz_sandstone"
   },
   "result": {
     "id": "emeraldcraft:cut_quartz_sandstone_slab",

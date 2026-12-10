@@ -1,19 +1,11 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/chili"
-    },
-    {
-      "tag": "forge:crops/cabbage"
-    },
-    {
-      "item": "emeraldcraft:snakehead"
-    }
+    "#forge:crops/chili",
+    "#forge:crops/cabbage",
+    "emeraldcraft:snakehead"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "emeraldcraft:sauerkraut_fish",
     "count": 2
@@ -25,12 +17,8 @@
       "shape": "emeraldcraft:oil"
     },
     "ingredient": [
-      {
-        "item": "emeraldcraft:cabbage"
-      },
-      {
-        "item": "emeraldcraft:cooked_snakehead"
-      }
+      "emeraldcraft:cabbage",
+      "emeraldcraft:cooked_snakehead"
     ]
   }
 }

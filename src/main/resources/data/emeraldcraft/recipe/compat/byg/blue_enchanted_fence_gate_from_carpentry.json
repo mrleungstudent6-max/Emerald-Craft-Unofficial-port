@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "byg:blue_enchanted_planks"
-    }
-  ],
+  "ingredients": "byg:blue_enchanted_planks",
   "result": {
     "id": "byg:blue_enchanted_fence_gate",
     "count": 1

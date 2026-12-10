@@ -1,5 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.Recipe;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.RabbleFurnaceBlock;
 import com.hexagram2021.emeraldcraft.common.crafting.RabbleFurnaceRecipe;
@@ -7,8 +10,8 @@ import com.hexagram2021.emeraldcraft.common.crafting.menu.RabbleFurnaceMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.common.util.PartialRecipeCachedCheck;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2IntMap;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
@@ -26,7 +29,7 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
@@ -41,7 +44,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -99,7 +101,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 			return NUM_DATA_VALUES;
 		}
 	};
-	private final Object2IntOpenHashMap<ResourceLocation> recipesUsed = new Object2IntOpenHashMap<>();
+	private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>> recipesUsed = new Reference2IntOpenHashMap<>();
 	private final RecipeManager.CachedCheck<ContainerRecipeInput, RabbleFurnaceRecipe> quickCheck;
 	private final PartialRecipeCachedCheck<Container, RabbleFurnaceRecipe> partialQuickCheck;
 
@@ -142,11 +144,12 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 		this.litTime = nbt.getInt("BurnTime");
 		this.cookingProgress = nbt.getInt("CookTime");
 		this.cookingTotalTime = nbt.getInt("CookTimeTotal");
-		this.litDuration = this.getBurnDuration(this.items.get(SLOT_FUEL));
+		// The level (and with it the fuel values) is not known yet when loading, so the total burn time is saved like vanilla furnaces do since 1.21.2.
+		this.litDuration = nbt.contains("BurnTimeTotal") ? nbt.getInt("BurnTimeTotal") : Math.max(this.litTime, this.getBurnDuration(this.items.get(SLOT_FUEL)));
 		CompoundTag compoundtag = nbt.getCompound("RecipesUsed");
 
 		for(String s : compoundtag.getAllKeys()) {
-			this.recipesUsed.put(ResourceLocation.parse(s), compoundtag.getInt(s));
+			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(s)), compoundtag.getInt(s));
 		}
 	}
 
@@ -154,15 +157,19 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.saveAdditional(nbt, registries);
 		nbt.putInt("BurnTime", this.litTime);
+		nbt.putInt("BurnTimeTotal", this.litDuration);
 		nbt.putInt("CookTime", this.cookingProgress);
 		nbt.putInt("CookTimeTotal", this.cookingTotalTime);
 		ContainerHelper.saveAllItems(nbt, this.items, registries);
 		CompoundTag compoundtag = new CompoundTag();
-		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.toString(), value));
+		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.location().toString(), value));
 		nbt.put("RecipesUsed", compoundtag);
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState blockState, RabbleFurnaceBlockEntity blockEntity) {
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return;
+		}
 		boolean isBurning = blockEntity.isLit();
 		boolean changed = false;
 		if (blockEntity.isLit()) {
@@ -175,7 +182,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 		if (blockEntity.isLit() || fuelExists && inputExists) {
 			RecipeHolder<RabbleFurnaceRecipe> recipeHolder;
 			if (inputExists) {
-				recipeHolder = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).orElse(null);
+				recipeHolder = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).orElse(null);
 			} else {
 				recipeHolder = null;
 			}
@@ -186,12 +193,12 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 				blockEntity.litDuration = blockEntity.litTime;
 				if (blockEntity.isLit()) {
 					changed = true;
-					if (fuelItemStack.hasCraftingRemainingItem()) {
-						blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainingItem());
+					if (!fuelItemStack.getCraftingRemainder().isEmpty()) {
+						blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
 					} else if (!fuelItemStack.isEmpty()) {
 						fuelItemStack.shrink(1);
 						if (fuelItemStack.isEmpty()) {
-							blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainingItem());
+							blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
 						}
 					}
 				}
@@ -274,14 +281,17 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	}
 
 	protected int getBurnDuration(ItemStack itemStack) {
-		if (itemStack.isEmpty()) {
+		if (itemStack.isEmpty() || this.level == null) {
 			return 0;
 		}
-		return ForgeHooks.getBurnTime(itemStack, null) / 2;
+		return this.level.fuelValues().burnDuration(itemStack) / 2;
 	}
 
 	private static int getTotalCookTime(Level level, RabbleFurnaceBlockEntity blockEntity) {
-		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(holder -> holder.value().rabblingTime()).orElse(RabbleFurnaceRecipe.RABBLING_TIME);
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return RabbleFurnaceRecipe.RABBLING_TIME;
+		}
+		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(holder -> holder.value().rabblingTime()).orElse(RabbleFurnaceRecipe.RABBLING_TIME);
 	}
 
 	@Override
@@ -368,7 +378,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 			return true;
 		}
 		ItemStack fuelItemStack = this.items.get(SLOT_FUEL);
-		return ForgeHooks.getBurnTime(itemStack, null) > 0 || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
+		return this.level != null && this.level.fuelValues().isFuel(itemStack) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
 	}
 
 	@Override
@@ -379,7 +389,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	@Override
 	public void setRecipeUsed(@Nullable RecipeHolder<?> recipe) {
 		if (recipe != null) {
-			ResourceLocation resourcelocation = recipe.id();
+			ResourceKey<Recipe<?>> resourcelocation = recipe.id();
 			this.recipesUsed.addTo(resourcelocation, 1);
 		}
 	}
@@ -402,8 +412,8 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	public List<RecipeHolder<?>> getRecipesToAwardAndPopExperience(ServerLevel level, Vec3 pos) {
 		List<RecipeHolder<?>> list = Lists.newArrayList();
 
-		for(Object2IntMap.Entry<ResourceLocation> entry : this.recipesUsed.object2IntEntrySet()) {
-			this.level.getRecipeManager().byKey(entry.getKey()).ifPresent(recipe -> {
+		for(Reference2IntMap.Entry<ResourceKey<Recipe<?>>> entry : this.recipesUsed.reference2IntEntrySet()) {
+			level.recipeAccess().byKey(entry.getKey()).ifPresent(recipe -> {
 				list.add(recipe);
 				createExperience(level, pos, entry.getIntValue(), ((RabbleFurnaceRecipe)recipe.value()).experience());
 			});
@@ -423,7 +433,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}

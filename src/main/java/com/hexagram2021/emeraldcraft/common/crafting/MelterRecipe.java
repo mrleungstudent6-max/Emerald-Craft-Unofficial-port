@@ -1,5 +1,11 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
+import java.util.List;
 import com.hexagram2021.emeraldcraft.common.crafting.cache.CachedRecipeList;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.MelterMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
@@ -24,18 +30,8 @@ public record MelterRecipe(String group, Ingredient ingredient, FluidStack resul
 	public static final int MELTING_TIME = 200;
 
 	@Override
-	public boolean canCraftInDimensions(int wid, int hgt) {
-		return true;
-	}
-
-	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<MelterRecipe> getSerializer() {
 		return ECRecipeSerializer.MELTER_SERIALIZER.get();
-	}
-
-	@Override
-	public ItemStack getToastSymbol() {
-		return new ItemStack(ECBlocks.WorkStation.MELTER);
 	}
 
 	public Ingredient getIngredient() {
@@ -43,22 +39,7 @@ public record MelterRecipe(String group, Ingredient ingredient, FluidStack resul
 	}
 
 	@Override
-	public NonNullList<Ingredient> getIngredients() {
-		return NonNullList.of(this.ingredient);
-	}
-
-	@Override
-	public String getGroup() {
-		return this.group;
-	}
-
-	@Override
 	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
-		return ItemStack.EMPTY;
-	}
-
-	@Override
-	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return ItemStack.EMPTY;
 	}
 
@@ -68,7 +49,27 @@ public record MelterRecipe(String group, Ingredient ingredient, FluidStack resul
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<MelterRecipe> getType() {
 		return ECRecipes.MELTER_TYPE.get();
+	}
+
+	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.create(this.ingredient);
+	}
+
+	/**
+	 * Only used by the "recipe unlocked" toast (workstation icon; the result is a fluid, so no item is shown, as before).
+	 */
+	@Override
+	public List<RecipeDisplay> display() {
+		return List.of(new StonecutterRecipeDisplay(
+				this.ingredient.display(), SlotDisplay.Empty.INSTANCE, new SlotDisplay.ItemSlotDisplay(ECBlocks.WorkStation.MELTER.asItem())
+		));
+	}
+
+	@Override
+	public RecipeBookCategory recipeBookCategory() {
+		return ECRecipes.MELTER_CATEGORY.get();
 	}
 }

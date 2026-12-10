@@ -1,10 +1,6 @@
 {
   "type": "emeraldcraft:carpentry",
-  "ingredients": [
-    {
-      "tag": "minecraft:logs"
-    }
-  ],
+  "ingredients": "#minecraft:logs",
   "result": {
     "id": "minecraft:barrel",
     "count": 1

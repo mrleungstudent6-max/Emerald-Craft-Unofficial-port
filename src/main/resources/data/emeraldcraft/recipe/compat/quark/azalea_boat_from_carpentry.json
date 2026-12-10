@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "quark:azalea_logs"
-    }
-  ],
+  "ingredients": "#quark:azalea_logs",
   "result": {
     "id": "quark:azalea_boat",
     "count": 1

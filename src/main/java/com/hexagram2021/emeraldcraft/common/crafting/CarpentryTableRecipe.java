@@ -4,11 +4,17 @@ import com.hexagram2021.emeraldcraft.common.crafting.cache.CachedRecipeList;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
+
+import java.util.List;
 
 public class CarpentryTableRecipe extends SingleItemRecipe {
 	public static final CachedRecipeList<CarpentryTableRecipe> recipeList = new CachedRecipeList<>(
@@ -17,24 +23,38 @@ public class CarpentryTableRecipe extends SingleItemRecipe {
 	);
 
 	public CarpentryTableRecipe(String group, Ingredient ingredient, ItemStack result) {
-		super(ECRecipes.CARPENTRY_TABLE_TYPE.get(), ECRecipeSerializer.CARPENTRY_SERIALIZER.get(), group, ingredient, result);
+		super(group, ingredient, result);
 	}
 
 	@Override
-	public boolean matches(SingleRecipeInput input, Level level) {
-		return this.ingredient.test(input.item());
+	public RecipeType<CarpentryTableRecipe> getType() {
+		return ECRecipes.CARPENTRY_TABLE_TYPE.get();
 	}
 
 	@Override
-	public ItemStack getToastSymbol() {
-		return new ItemStack(ECBlocks.WorkStation.CARPENTRY_TABLE);
+	public RecipeSerializer<? extends CarpentryTableRecipe> getSerializer() {
+		return ECRecipeSerializer.CARPENTRY_SERIALIZER.get();
+	}
+
+	@Override
+	public List<RecipeDisplay> display() {
+		return List.of(new StonecutterRecipeDisplay(this.input().display(), this.resultDisplay(), new SlotDisplay.ItemSlotDisplay(ECBlocks.WorkStation.CARPENTRY_TABLE.asItem())));
+	}
+
+	public SlotDisplay resultDisplay() {
+		return new SlotDisplay.ItemStackSlotDisplay(this.result());
+	}
+
+	@Override
+	public RecipeBookCategory recipeBookCategory() {
+		return ECRecipes.CARPENTRY_TABLE_CATEGORY.get();
 	}
 
 	public Ingredient getIngredient() {
-		return this.ingredient;
+		return this.input();
 	}
 
 	public ItemStack getResult() {
-		return this.result;
+		return this.result();
 	}
 }

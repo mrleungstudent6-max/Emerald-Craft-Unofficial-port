@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:potato",
+    "minecraft:sugar"
   ],
   "result": {
     "id": "emeraldcraft:caramelized_potato"

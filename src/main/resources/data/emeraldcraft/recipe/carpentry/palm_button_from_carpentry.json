@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:palm_planks"
-    }
-  ],
+  "ingredients": "emeraldcraft:palm_planks",
   "result": {
     "id": "emeraldcraft:palm_button",
     "count": 2

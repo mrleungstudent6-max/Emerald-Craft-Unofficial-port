@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "emeraldcraft:emerald"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "emeraldcraft:emerald"
+      }
+    ]
+  }
+}

@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "emeraldcraft:quartz_sand"
-    },
-    {
-      "item": "minecraft:charcoal"
-    }
+    "emeraldcraft:quartz_sand",
+    "minecraft:charcoal"
   ],
   "result": {
     "id": "emeraldcraft:emery_sand"

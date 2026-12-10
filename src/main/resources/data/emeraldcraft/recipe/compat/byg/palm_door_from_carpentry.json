@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:palm_logs"
-    }
-  ],
+  "ingredients": "#byg:palm_logs",
   "result": {
     "id": "byg:palm_door",
     "count": 2

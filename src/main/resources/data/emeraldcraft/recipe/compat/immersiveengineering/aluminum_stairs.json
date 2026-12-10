@@ -10,11 +10,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "immersiveengineering:storage_aluminum"
-      }
-    ]
+    "#": "immersiveengineering:storage_aluminum"
   },
   "result": {
     "id": "emeraldcraft:aluminum_stairs",

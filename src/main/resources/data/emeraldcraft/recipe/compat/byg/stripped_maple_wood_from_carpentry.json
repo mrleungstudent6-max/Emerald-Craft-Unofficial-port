@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:stripped_maple_log"
-    }
-  ],
+  "ingredients": "byg:stripped_maple_log",
   "result": {
     "id": "byg:stripped_maple_wood",
     "count": 1

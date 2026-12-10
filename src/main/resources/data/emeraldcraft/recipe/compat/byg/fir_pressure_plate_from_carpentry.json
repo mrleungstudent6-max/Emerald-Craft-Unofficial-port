@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_pressure_plate",
-  "ingredients": [
-    {
-      "item": "byg:fir_planks"
-    }
-  ],
+  "ingredients": "byg:fir_planks",
   "result": {
     "id": "byg:fir_pressure_plate",
     "count": 1

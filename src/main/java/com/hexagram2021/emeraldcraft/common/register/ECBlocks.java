@@ -14,6 +14,8 @@ import com.hexagram2021.emeraldcraft.common.world.grower.PeachTreeGrower;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -52,6 +54,11 @@ public final class ECBlocks {
 	public static final DeferredRegister<Block> REGISTER = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
 
 	private ECBlocks() {}
+
+	public static Item.Properties blockItemProps(Block block) {
+		ResourceLocation id = Objects.requireNonNull(getRegistryName(block));
+		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix();
+	}
 
 	private static String changeNameTo(String name, String postfix) {
 		if(name.endsWith("_block")) {
@@ -93,7 +100,7 @@ public final class ECBlocks {
 		if(addToTab.get()) {
 			TO_STAIRS.put(fullBlockRegistryName, blockEntry);
 		} else {
-			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), new Item.Properties()));
+			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), blockItemProps(blockEntry.get())));
 		}
 	}
 
@@ -140,7 +147,7 @@ public final class ECBlocks {
 		if(addToTab.get()) {
 			TO_SLAB.put(fullBlockRegistryName, blockEntry);
 		} else {
-			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), new Item.Properties()));
+			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), blockItemProps(blockEntry.get())));
 		}
 	}
 
@@ -170,7 +177,7 @@ public final class ECBlocks {
 		if(addToTab.get()) {
 			TO_WALL.put(fullBlockRegistryName, blockEntry);
 		} else {
-			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), new Item.Properties()));
+			ECItems.REGISTER.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), blockItemProps(blockEntry.get())));
 		}
 	}
 
@@ -285,50 +292,50 @@ public final class ECBlocks {
 
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<SlabBlock>> blockSlab : ECBlocks.TO_SLAB.entrySet()) {
 			ECItems.ItemEntry.register(blockSlab.getValue().getId().getPath(), () ->
-					new BlockItem(blockSlab.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockSlab.getValue().get(), blockItemProps(blockSlab.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<StairBlock>> blockStairs : ECBlocks.TO_STAIRS.entrySet()) {
 			ECItems.ItemEntry.register(blockStairs.getValue().getId().getPath(), () ->
-					new BlockItem(blockStairs.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockStairs.getValue().get(), blockItemProps(blockStairs.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<WallBlock>> blockWall : ECBlocks.TO_WALL.entrySet()) {
 			ECItems.ItemEntry.register(blockWall.getValue().getId().getPath(), () ->
-					new BlockItem(blockWall.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockWall.getValue().get(), blockItemProps(blockWall.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<FenceBlock>> blockFence : ECBlocks.TO_FENCE.entrySet()) {
 			ECItems.ItemEntry.register(blockFence.getValue().getId().getPath(), () ->
-					new BlockItem(blockFence.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockFence.getValue().get(), blockItemProps(blockFence.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<FenceGateBlock>> blockFenceGate : ECBlocks.TO_FENCE_GATE.entrySet()) {
 			ECItems.ItemEntry.register(blockFenceGate.getValue().getId().getPath(), () ->
-					new BlockItem(blockFenceGate.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockFenceGate.getValue().get(), blockItemProps(blockFenceGate.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<DoorBlock>> blockDoor : ECBlocks.TO_DOOR.entrySet()) {
 			ECItems.ItemEntry.register(blockDoor.getValue().getId().getPath(), () ->
-					new BlockItem(blockDoor.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockDoor.getValue().get(), blockItemProps(blockDoor.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<TrapDoorBlock>> blockTrapDoor : ECBlocks.TO_TRAPDOOR.entrySet()) {
 			ECItems.ItemEntry.register(blockTrapDoor.getValue().getId().getPath(), () ->
-					new BlockItem(blockTrapDoor.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockTrapDoor.getValue().get(), blockItemProps(blockTrapDoor.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<PressurePlateBlock>> blockPressurePlate : ECBlocks.TO_PRESSURE_PLATE.entrySet()) {
 			ECItems.ItemEntry.register(blockPressurePlate.getValue().getId().getPath(), () ->
-					new BlockItem(blockPressurePlate.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockPressurePlate.getValue().get(), blockItemProps(blockPressurePlate.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, ECBlocks.BlockEntry<ButtonBlock>> blockButton : ECBlocks.TO_BUTTON.entrySet()) {
 			ECItems.ItemEntry.register(blockButton.getValue().getId().getPath(), () ->
-					new BlockItem(blockButton.getValue().get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new BlockItem(blockButton.getValue().get(), blockItemProps(blockButton.getValue().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> blockSign :
 				ECBlocks.TO_SIGN.entrySet()) {
 			ECItems.ItemEntry.register(blockSign.getValue().getA().getId().getPath(), () ->
-					new SignItem(new Item.Properties(),
-							blockSign.getValue().getA().get(),
-							blockSign.getValue().getB().get()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new SignItem(blockSign.getValue().getA().get(),
+							blockSign.getValue().getB().get(),
+							blockItemProps(blockSign.getValue().getA().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<ResourceLocation, List<BlockEntry<?>>> colorBlock: ECBlocks.TO_COLORS.entrySet()) {
 			for(BlockEntry<?> blockEntry: colorBlock.getValue()) {
-				ECItems.ItemEntry.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+				ECItems.ItemEntry.register(blockEntry.getId().getPath(), () -> new BlockItem(blockEntry.get(), blockItemProps(blockEntry.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 			}
 		}
 	}
@@ -535,7 +542,7 @@ public final class ECBlocks {
 		private static void init() {
 			ECItems.ItemEntry.register(
 					CARPENTRY_TABLE.getId().getPath(),
-					() -> new BlockItem(CARPENTRY_TABLE.get(), new Item.Properties()) {
+					() -> new BlockItem(CARPENTRY_TABLE.get(), blockItemProps(CARPENTRY_TABLE.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.carpentry_table").withStyle(ChatFormatting.GRAY));
@@ -544,7 +551,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					GLASS_KILN.getId().getPath(),
-					() -> new BlockItem(GLASS_KILN.get(), new Item.Properties()) {
+					() -> new BlockItem(GLASS_KILN.get(), blockItemProps(GLASS_KILN.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.glass_kiln").withStyle(ChatFormatting.GRAY));
@@ -553,7 +560,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					MINERAL_TABLE.getId().getPath(),
-					() -> new BlockItem(MINERAL_TABLE.get(), new Item.Properties()) {
+					() -> new BlockItem(MINERAL_TABLE.get(), blockItemProps(MINERAL_TABLE.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.mineral_table").withStyle(ChatFormatting.GRAY));
@@ -562,7 +569,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					CRYSTALBALL_TABLE.getId().getPath(),
-					() -> new BlockItem(CRYSTALBALL_TABLE.get(), new Item.Properties()) {
+					() -> new BlockItem(CRYSTALBALL_TABLE.get(), blockItemProps(CRYSTALBALL_TABLE.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.crystalball_table").withStyle(ChatFormatting.GRAY));
@@ -571,7 +578,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					SQUEEZER.getId().getPath(),
-					() -> new BlockItem(SQUEEZER.get(), new Item.Properties()) {
+					() -> new BlockItem(SQUEEZER.get(), blockItemProps(SQUEEZER.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.squeezer").withStyle(ChatFormatting.GRAY));
@@ -580,7 +587,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					CONTINUOUS_MINER.getId().getPath(),
-					() -> new BlockItem(CONTINUOUS_MINER.get(), new Item.Properties()) {
+					() -> new BlockItem(CONTINUOUS_MINER.get(), blockItemProps(CONTINUOUS_MINER.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.continuous_miner").withStyle(ChatFormatting.GRAY));
@@ -589,7 +596,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					ICE_MAKER.getId().getPath(),
-					() -> new BlockItem(ICE_MAKER.get(), new Item.Properties()) {
+					() -> new BlockItem(ICE_MAKER.get(), blockItemProps(ICE_MAKER.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.ice_maker").withStyle(ChatFormatting.GRAY));
@@ -598,7 +605,7 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					MELTER.getId().getPath(),
-					() -> new BlockItem(MELTER.get(), new Item.Properties()) {
+					() -> new BlockItem(MELTER.get(), blockItemProps(MELTER.get())) {
 						@Override
 						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.melter").withStyle(ChatFormatting.GRAY));
@@ -607,17 +614,17 @@ public final class ECBlocks {
 			);
 			ECItems.ItemEntry.register(
 					RABBLE_FURNACE.getId().getPath(),
-					() -> new BlockItem(RABBLE_FURNACE.get(), new Item.Properties()),
+					() -> new BlockItem(RABBLE_FURNACE.get(), blockItemProps(RABBLE_FURNACE.get())),
 					ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
 			ECItems.ItemEntry.register(
 					COOKSTOVE.getId().getPath(),
-					() -> new BlockItem(COOKSTOVE.get(), new Item.Properties()),
+					() -> new BlockItem(COOKSTOVE.get(), blockItemProps(COOKSTOVE.get())),
 					ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
 			ECItems.ItemEntry.register(
 					MEAT_GRINDER.getId().getPath(),
-					() -> new BlockItem(MEAT_GRINDER.get(), new Item.Properties()),
+					() -> new BlockItem(MEAT_GRINDER.get(), blockItemProps(MEAT_GRINDER.get())),
 					ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 			);
 		}
@@ -639,10 +646,10 @@ public final class ECBlocks {
 		);
 
 		private static void init() {
-			ECItems.ItemEntry.register(VILLAGER_SCULPTURE.getId().getPath(), () -> new BlockItem(VILLAGER_SCULPTURE.get(), new Item.Properties()));
-			ECItems.ItemEntry.register(IRON_GOLEM_SCULPTURE.getId().getPath(), () -> new BlockItem(IRON_GOLEM_SCULPTURE.get(), new Item.Properties()));
-			ECItems.ItemEntry.register(WOLF_SCULPTURE.getId().getPath(), () -> new BlockItem(WOLF_SCULPTURE.get(), new Item.Properties()));
-			ECItems.ItemEntry.register(CAT_SCULPTURE.getId().getPath(), () -> new BlockItem(CAT_SCULPTURE.get(), new Item.Properties()));
+			ECItems.ItemEntry.register(VILLAGER_SCULPTURE.getId().getPath(), () -> new BlockItem(VILLAGER_SCULPTURE.get(), blockItemProps(VILLAGER_SCULPTURE.get())));
+			ECItems.ItemEntry.register(IRON_GOLEM_SCULPTURE.getId().getPath(), () -> new BlockItem(IRON_GOLEM_SCULPTURE.get(), blockItemProps(IRON_GOLEM_SCULPTURE.get())));
+			ECItems.ItemEntry.register(WOLF_SCULPTURE.getId().getPath(), () -> new BlockItem(WOLF_SCULPTURE.get(), blockItemProps(WOLF_SCULPTURE.get())));
+			ECItems.ItemEntry.register(CAT_SCULPTURE.getId().getPath(), () -> new BlockItem(CAT_SCULPTURE.get(), blockItemProps(CAT_SCULPTURE.get())));
 		}
 	}
 	//*/
@@ -825,46 +832,46 @@ public final class ECBlocks {
 		);
 
 		private static void init() {
-			ECItems.ItemEntry.register(VITRIFIED_SAND.getId().getPath(), () -> new BlockItem(VITRIFIED_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(VITRIFIED_SAND.getId().getPath(), () -> new BlockItem(VITRIFIED_SAND.get(), blockItemProps(VITRIFIED_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(AZURE_SAND.getId().getPath(), () -> new BlockItem(AZURE_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(QUARTZ_SAND.getId().getPath(), () -> new BlockItem(QUARTZ_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(JADEITE_SAND.getId().getPath(), () -> new BlockItem(JADEITE_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(EMERY_SAND.getId().getPath(), () -> new BlockItem(EMERY_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(DARK_SAND.getId().getPath(), () -> new BlockItem(DARK_SAND.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(AZURE_SAND.getId().getPath(), () -> new BlockItem(AZURE_SAND.get(), blockItemProps(AZURE_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(QUARTZ_SAND.getId().getPath(), () -> new BlockItem(QUARTZ_SAND.get(), blockItemProps(QUARTZ_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(JADEITE_SAND.getId().getPath(), () -> new BlockItem(JADEITE_SAND.get(), blockItemProps(JADEITE_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(EMERY_SAND.getId().getPath(), () -> new BlockItem(EMERY_SAND.get(), blockItemProps(EMERY_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(DARK_SAND.getId().getPath(), () -> new BlockItem(DARK_SAND.get(), blockItemProps(DARK_SAND.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(AZURE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(QUARTZ_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(JADEITE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(EMERY_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(DARK_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(AZURE_SANDSTONE.get(), blockItemProps(AZURE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(QUARTZ_SANDSTONE.get(), blockItemProps(QUARTZ_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(JADEITE_SANDSTONE.get(), blockItemProps(JADEITE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(EMERY_SANDSTONE.get(), blockItemProps(EMERY_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(DARK_SANDSTONE.get(), blockItemProps(DARK_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(SMOOTH_AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_AZURE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(SMOOTH_QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_QUARTZ_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(SMOOTH_JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_JADEITE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(SMOOTH_EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_EMERY_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(SMOOTH_DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_DARK_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(SMOOTH_AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_AZURE_SANDSTONE.get(), blockItemProps(SMOOTH_AZURE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(SMOOTH_QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_QUARTZ_SANDSTONE.get(), blockItemProps(SMOOTH_QUARTZ_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(SMOOTH_JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_JADEITE_SANDSTONE.get(), blockItemProps(SMOOTH_JADEITE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(SMOOTH_EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_EMERY_SANDSTONE.get(), blockItemProps(SMOOTH_EMERY_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(SMOOTH_DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(SMOOTH_DARK_SANDSTONE.get(), blockItemProps(SMOOTH_DARK_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(CUT_AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_AZURE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CUT_QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_QUARTZ_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CUT_JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_JADEITE_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CUT_EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_EMERY_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CUT_DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_DARK_SANDSTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CUT_AZURE_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_AZURE_SANDSTONE.get(), blockItemProps(CUT_AZURE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CUT_QUARTZ_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_QUARTZ_SANDSTONE.get(), blockItemProps(CUT_QUARTZ_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CUT_JADEITE_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_JADEITE_SANDSTONE.get(), blockItemProps(CUT_JADEITE_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CUT_EMERY_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_EMERY_SANDSTONE.get(), blockItemProps(CUT_EMERY_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CUT_DARK_SANDSTONE.getId().getPath(), () -> new BlockItem(CUT_DARK_SANDSTONE.get(), blockItemProps(CUT_DARK_SANDSTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(BLUE_NETHER_BRICKS.getId().getPath(), () -> new BlockItem(BLUE_NETHER_BRICKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPLE_NETHER_BRICKS.getId().getPath(), () -> new BlockItem(PURPLE_NETHER_BRICKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(BLUE_NETHER_BRICKS.getId().getPath(), () -> new BlockItem(BLUE_NETHER_BRICKS.get(), blockItemProps(BLUE_NETHER_BRICKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPLE_NETHER_BRICKS.getId().getPath(), () -> new BlockItem(PURPLE_NETHER_BRICKS.get(), blockItemProps(PURPLE_NETHER_BRICKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(CRIMSON_STONE.getId().getPath(), () -> new BlockItem(CRIMSON_STONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CRIMSON_COBBLESTONE.getId().getPath(), () -> new BlockItem(CRIMSON_COBBLESTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(WARPED_STONE.getId().getPath(), () -> new BlockItem(WARPED_STONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(WARPED_COBBLESTONE.getId().getPath(), () -> new BlockItem(WARPED_COBBLESTONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CRIMSON_STONE.getId().getPath(), () -> new BlockItem(CRIMSON_STONE.get(), blockItemProps(CRIMSON_STONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CRIMSON_COBBLESTONE.getId().getPath(), () -> new BlockItem(CRIMSON_COBBLESTONE.get(), blockItemProps(CRIMSON_COBBLESTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(WARPED_STONE.getId().getPath(), () -> new BlockItem(WARPED_STONE.get(), blockItemProps(WARPED_STONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(WARPED_COBBLESTONE.getId().getPath(), () -> new BlockItem(WARPED_COBBLESTONE.get(), blockItemProps(WARPED_COBBLESTONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(MOSSY_STONE.getId().getPath(), () -> new BlockItem(MOSSY_STONE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PAPER_BLOCK.getId().getPath(), () -> new BlockItem(PAPER_BLOCK.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(MOSSY_STONE.getId().getPath(), () -> new BlockItem(MOSSY_STONE.get(), blockItemProps(MOSSY_STONE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PAPER_BLOCK.getId().getPath(), () -> new BlockItem(PAPER_BLOCK.get(), blockItemProps(PAPER_BLOCK.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
-			ECItems.ItemEntry.register(RESIN_BLOCK.getId().getPath(), () -> new BlockItem(RESIN_BLOCK.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(REINFORCED_RESIN_BLOCK.getId().getPath(), () -> new BlockItem(REINFORCED_RESIN_BLOCK.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(RAW_BERYL_BLOCK.getId().getPath(), () -> new BlockItem(RAW_BERYL_BLOCK.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(RESIN_BLOCK.getId().getPath(), () -> new BlockItem(RESIN_BLOCK.get(), blockItemProps(RESIN_BLOCK.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(REINFORCED_RESIN_BLOCK.getId().getPath(), () -> new BlockItem(REINFORCED_RESIN_BLOCK.get(), blockItemProps(REINFORCED_RESIN_BLOCK.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(RAW_BERYL_BLOCK.getId().getPath(), () -> new BlockItem(RAW_BERYL_BLOCK.get(), blockItemProps(RAW_BERYL_BLOCK.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
 			registerStairs(Decoration.AZURE_SANDSTONE);
 			registerStairs(Decoration.QUARTZ_SANDSTONE);
@@ -1201,41 +1208,41 @@ public final class ECBlocks {
 		}
 
 		private static void init() {
-			ECItems.ItemEntry.register(WILD_CHILI.getId().getPath(), () -> new BlockItem(WILD_CHILI.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(WILD_CABBAGE.getId().getPath(), () -> new BlockItem(WILD_CABBAGE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(CYAN_PETUNIA.getId().getPath(), () -> new BlockItem(CYAN_PETUNIA.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(MAGENTA_PETUNIA.getId().getPath(), () -> new BlockItem(MAGENTA_PETUNIA.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(HIGAN_BANA.getId().getPath(), () -> new BlockItem(HIGAN_BANA.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(GINKGO_SAPLING.getId().getPath(), () -> new BlockItem(GINKGO_SAPLING.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(GINKGO_LOG.getId().getPath(), () -> new BlockItem(GINKGO_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_GINKGO_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_GINKGO_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(GINKGO_WOOD.getId().getPath(), () -> new BlockItem(GINKGO_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_GINKGO_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_GINKGO_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(GINKGO_LEAVES.getId().getPath(), () -> new BlockItem(GINKGO_LEAVES.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(GINKGO_PLANKS.getId().getPath(), () -> new BlockItem(GINKGO_PLANKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PALM_SAPLING.getId().getPath(), () -> new BlockItem(PALM_SAPLING.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PALM_LOG.getId().getPath(), () -> new BlockItem(PALM_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PALM_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_PALM_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PALM_WOOD.getId().getPath(), () -> new BlockItem(PALM_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PALM_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_PALM_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PALM_LEAVES.getId().getPath(), () -> new BlockItem(PALM_LEAVES.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PALM_PLANKS.getId().getPath(), () -> new BlockItem(PALM_PLANKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PEACH_SAPLING.getId().getPath(), () -> new BlockItem(PEACH_SAPLING.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PEACH_LOG.getId().getPath(), () -> new BlockItem(PEACH_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PEACH_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_PEACH_LOG.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PEACH_WOOD.getId().getPath(), () -> new BlockItem(PEACH_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PEACH_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_PEACH_WOOD.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PEACH_LEAVES.getId().getPath(), () -> new BlockItem(PEACH_LEAVES.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PEACH_PLANKS.getId().getPath(), () -> new BlockItem(PEACH_PLANKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_FUNGUS.getId().getPath(), () -> new BlockItem(PURPURACEUS_FUNGUS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_STEM.getId().getPath(), () -> new BlockItem(PURPURACEUS_STEM.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PURPURACEUS_STEM.getId().getPath(), () -> new BlockItem(STRIPPED_PURPURACEUS_STEM.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_HYPHAE.getId().getPath(), () -> new BlockItem(PURPURACEUS_HYPHAE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(STRIPPED_PURPURACEUS_HYPHAE.getId().getPath(), () -> new BlockItem(STRIPPED_PURPURACEUS_HYPHAE.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_WART_BLOCK.getId().getPath(), () -> new BlockItem(PURPURACEUS_WART_BLOCK.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_PLANKS.getId().getPath(), () -> new BlockItem(PURPURACEUS_PLANKS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_NYLIUM.getId().getPath(), () -> new BlockItem(PURPURACEUS_NYLIUM.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
-			ECItems.ItemEntry.register(PURPURACEUS_ROOTS.getId().getPath(), () -> new BlockItem(PURPURACEUS_ROOTS.get(), new Item.Properties()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(WILD_CHILI.getId().getPath(), () -> new BlockItem(WILD_CHILI.get(), blockItemProps(WILD_CHILI.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(WILD_CABBAGE.getId().getPath(), () -> new BlockItem(WILD_CABBAGE.get(), blockItemProps(WILD_CABBAGE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(CYAN_PETUNIA.getId().getPath(), () -> new BlockItem(CYAN_PETUNIA.get(), blockItemProps(CYAN_PETUNIA.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(MAGENTA_PETUNIA.getId().getPath(), () -> new BlockItem(MAGENTA_PETUNIA.get(), blockItemProps(MAGENTA_PETUNIA.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(HIGAN_BANA.getId().getPath(), () -> new BlockItem(HIGAN_BANA.get(), blockItemProps(HIGAN_BANA.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(GINKGO_SAPLING.getId().getPath(), () -> new BlockItem(GINKGO_SAPLING.get(), blockItemProps(GINKGO_SAPLING.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(GINKGO_LOG.getId().getPath(), () -> new BlockItem(GINKGO_LOG.get(), blockItemProps(GINKGO_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_GINKGO_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_GINKGO_LOG.get(), blockItemProps(STRIPPED_GINKGO_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(GINKGO_WOOD.getId().getPath(), () -> new BlockItem(GINKGO_WOOD.get(), blockItemProps(GINKGO_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_GINKGO_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_GINKGO_WOOD.get(), blockItemProps(STRIPPED_GINKGO_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(GINKGO_LEAVES.getId().getPath(), () -> new BlockItem(GINKGO_LEAVES.get(), blockItemProps(GINKGO_LEAVES.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(GINKGO_PLANKS.getId().getPath(), () -> new BlockItem(GINKGO_PLANKS.get(), blockItemProps(GINKGO_PLANKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PALM_SAPLING.getId().getPath(), () -> new BlockItem(PALM_SAPLING.get(), blockItemProps(PALM_SAPLING.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PALM_LOG.getId().getPath(), () -> new BlockItem(PALM_LOG.get(), blockItemProps(PALM_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PALM_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_PALM_LOG.get(), blockItemProps(STRIPPED_PALM_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PALM_WOOD.getId().getPath(), () -> new BlockItem(PALM_WOOD.get(), blockItemProps(PALM_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PALM_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_PALM_WOOD.get(), blockItemProps(STRIPPED_PALM_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PALM_LEAVES.getId().getPath(), () -> new BlockItem(PALM_LEAVES.get(), blockItemProps(PALM_LEAVES.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PALM_PLANKS.getId().getPath(), () -> new BlockItem(PALM_PLANKS.get(), blockItemProps(PALM_PLANKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PEACH_SAPLING.getId().getPath(), () -> new BlockItem(PEACH_SAPLING.get(), blockItemProps(PEACH_SAPLING.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PEACH_LOG.getId().getPath(), () -> new BlockItem(PEACH_LOG.get(), blockItemProps(PEACH_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PEACH_LOG.getId().getPath(), () -> new BlockItem(STRIPPED_PEACH_LOG.get(), blockItemProps(STRIPPED_PEACH_LOG.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PEACH_WOOD.getId().getPath(), () -> new BlockItem(PEACH_WOOD.get(), blockItemProps(PEACH_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PEACH_WOOD.getId().getPath(), () -> new BlockItem(STRIPPED_PEACH_WOOD.get(), blockItemProps(STRIPPED_PEACH_WOOD.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PEACH_LEAVES.getId().getPath(), () -> new BlockItem(PEACH_LEAVES.get(), blockItemProps(PEACH_LEAVES.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PEACH_PLANKS.getId().getPath(), () -> new BlockItem(PEACH_PLANKS.get(), blockItemProps(PEACH_PLANKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_FUNGUS.getId().getPath(), () -> new BlockItem(PURPURACEUS_FUNGUS.get(), blockItemProps(PURPURACEUS_FUNGUS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_STEM.getId().getPath(), () -> new BlockItem(PURPURACEUS_STEM.get(), blockItemProps(PURPURACEUS_STEM.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PURPURACEUS_STEM.getId().getPath(), () -> new BlockItem(STRIPPED_PURPURACEUS_STEM.get(), blockItemProps(STRIPPED_PURPURACEUS_STEM.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_HYPHAE.getId().getPath(), () -> new BlockItem(PURPURACEUS_HYPHAE.get(), blockItemProps(PURPURACEUS_HYPHAE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(STRIPPED_PURPURACEUS_HYPHAE.getId().getPath(), () -> new BlockItem(STRIPPED_PURPURACEUS_HYPHAE.get(), blockItemProps(STRIPPED_PURPURACEUS_HYPHAE.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_WART_BLOCK.getId().getPath(), () -> new BlockItem(PURPURACEUS_WART_BLOCK.get(), blockItemProps(PURPURACEUS_WART_BLOCK.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_PLANKS.getId().getPath(), () -> new BlockItem(PURPURACEUS_PLANKS.get(), blockItemProps(PURPURACEUS_PLANKS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_NYLIUM.getId().getPath(), () -> new BlockItem(PURPURACEUS_NYLIUM.get(), blockItemProps(PURPURACEUS_NYLIUM.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+			ECItems.ItemEntry.register(PURPURACEUS_ROOTS.getId().getPath(), () -> new BlockItem(PURPURACEUS_ROOTS.get(), blockItemProps(PURPURACEUS_ROOTS.get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 
 			registerAllPlanksDecorationBlocks(GINKGO_PLANKS, ECWoodType.GINKGO);
 			registerAllPlanksDecorationBlocks(PALM_PLANKS, ECWoodType.PALM);
@@ -1266,7 +1273,8 @@ public final class ECBlocks {
 
 		public BlockEntry(String name, Supplier<BlockBehaviour.Properties> properties, Function<BlockBehaviour.Properties, T> make) {
 			this.properties = properties;
-			this.regObject = REGISTER.register(name, () -> make.apply(properties.get()));
+			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MODID, name));
+			this.regObject = REGISTER.register(name, () -> make.apply(properties.get().setId(key)));
 		}
 
 		@Override

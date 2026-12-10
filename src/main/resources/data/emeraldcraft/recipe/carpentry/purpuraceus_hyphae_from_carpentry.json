@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:purpuraceus_stem"
-    }
-  ],
+  "ingredients": "emeraldcraft:purpuraceus_stem",
   "result": {
     "id": "emeraldcraft:purpuraceus_hyphae",
     "count": 1

@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:gold_concentrate"
-  },
+  "ingredient": "emeraldcraft:gold_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_gold",
     "Amount": 500

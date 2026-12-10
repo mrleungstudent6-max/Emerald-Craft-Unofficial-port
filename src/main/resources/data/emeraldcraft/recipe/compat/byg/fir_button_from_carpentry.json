@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:fir_planks"
-    }
-  ],
+  "ingredients": "byg:fir_planks",
   "result": {
     "id": "byg:fir_button",
     "count": 2

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:lament_log"
-    }
-  ],
+  "ingredients": "byg:lament_log",
   "result": {
     "id": "byg:stripped_lament_log",
     "count": 1

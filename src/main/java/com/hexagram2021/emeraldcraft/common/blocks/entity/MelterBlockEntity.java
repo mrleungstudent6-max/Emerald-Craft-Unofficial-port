@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.Recipe;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.MelterBlock;
 import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
@@ -8,8 +12,8 @@ import com.hexagram2021.emeraldcraft.common.crafting.menu.MelterMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Reference2IntMap;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
@@ -24,7 +28,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeCraftingHolder;
@@ -38,7 +42,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -101,7 +104,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 			return MelterMenu.DATA_COUNT;
 		}
 	};
-	private final Object2IntOpenHashMap<ResourceLocation> recipesUsed = new Object2IntOpenHashMap<>();
+	private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>> recipesUsed = new Reference2IntOpenHashMap<>();
 	private final RecipeManager.CachedCheck<ContainerRecipeInput, MelterRecipe> quickCheck;
 
 	public MelterBlockEntity(BlockPos pos, BlockState state) {
@@ -115,6 +118,9 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 
 	@SuppressWarnings({"DataFlowIssue", "ConstantValue"})
 	public static void serverTick(Level level, BlockPos pos, BlockState blockState, MelterBlockEntity blockEntity) {
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return;
+		}
 		boolean isBurning = blockEntity.isLit();
 		boolean changed = false;
 		if (blockEntity.isLit()) {
@@ -127,7 +133,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 		if (blockEntity.isLit() || fuelExists && inputExists) {
 			MelterRecipe recipe;
 			if (inputExists) {
-				recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(RecipeHolder::value).orElse(null);
+				recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(RecipeHolder::value).orElse(null);
 			} else {
 				recipe = null;
 			}
@@ -136,12 +142,12 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 				blockEntity.litDuration = blockEntity.litTime;
 				if (blockEntity.isLit()) {
 					changed = true;
-					if (fuelItemStack.hasCraftingRemainingItem()) {
-						blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainingItem());
+					if (!fuelItemStack.getCraftingRemainder().isEmpty()) {
+						blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainder());
 					} else if (!fuelItemStack.isEmpty()) {
 						fuelItemStack.shrink(1);
 						if (fuelItemStack.isEmpty()) {
-							blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainingItem());
+							blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainder());
 						}
 					}
 				}
@@ -259,14 +265,15 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.litTime = nbt.getInt("BurnTime");
-		this.litDuration = this.getBurnDuration(this.items.get(1));
+		// The level (and with it the fuel values) is not known yet when loading, so the total burn time is saved like vanilla furnaces do since 1.21.2.
+		this.litDuration = nbt.contains("BurnTimeTotal") ? nbt.getInt("BurnTimeTotal") : Math.max(this.litTime, this.getBurnDuration(this.items.get(1)));
 		this.meltingProgress = nbt.getInt("MeltTime");
 		this.meltingTotalTime = nbt.getInt("MeltTimeTotal");
 		this.tank.readFromNBT(nbt);
 		CompoundTag compoundtag = nbt.getCompound("RecipesUsed");
 
 		for(String s : compoundtag.getAllKeys()) {
-			this.recipesUsed.put(ResourceLocation.parse(s), compoundtag.getInt(s));
+			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(s)), compoundtag.getInt(s));
 		}
 	}
 
@@ -274,12 +281,13 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.saveAdditional(nbt, registries);
 		nbt.putInt("BurnTime", this.litTime);
+		nbt.putInt("BurnTimeTotal", this.litDuration);
 		nbt.putInt("MeltTime", this.meltingProgress);
 		nbt.putInt("MeltTimeTotal", this.meltingTotalTime);
 		this.tank.writeToNBT(nbt);
 		ContainerHelper.saveAllItems(nbt, this.items, registries);
 		CompoundTag compoundtag = new CompoundTag();
-		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.toString(), value));
+		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.location().toString(), value));
 		nbt.put("RecipesUsed", compoundtag);
 	}
 
@@ -371,18 +379,21 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 			return true;
 		}
 		ItemStack fuelItemStack = this.items.get(MelterMenu.FUEL_SLOT);
-		return ForgeHooks.getBurnTime(itemStack, null) > 0 || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
+		return this.level != null && this.level.fuelValues().isFuel(itemStack) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
 	}
 
 	protected int getBurnDuration(ItemStack itemStack) {
-		if (itemStack.isEmpty()) {
+		if (itemStack.isEmpty() || this.level == null) {
 			return 0;
 		}
-		return ForgeHooks.getBurnTime(itemStack, null);
+		return this.level.fuelValues().burnDuration(itemStack);
 	}
 
 	private static int getTotalMeltTime(Level level, MelterBlockEntity blockEntity) {
-		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(holder -> holder.value().meltingTime()).orElse(MelterRecipe.MELTING_TIME);
+		if(!(level instanceof ServerLevel serverLevel)) {
+			return MelterRecipe.MELTING_TIME;
+		}
+		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(holder -> holder.value().meltingTime()).orElse(MelterRecipe.MELTING_TIME);
 	}
 
 	@Override
@@ -393,7 +404,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 	@Override
 	public void setRecipeUsed(@Nullable RecipeHolder<?> recipe) {
 		if (recipe != null) {
-			ResourceLocation resourcelocation = recipe.id();
+			ResourceKey<Recipe<?>> resourcelocation = recipe.id();
 			this.recipesUsed.addTo(resourcelocation, 1);
 		}
 	}
@@ -407,8 +418,10 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 	public void awardUsedRecipes(Player player, List<ItemStack> items) {
 		List<RecipeHolder<?>> list = Lists.newArrayList();
 
-		for(Object2IntMap.Entry<ResourceLocation> entry : this.recipesUsed.object2IntEntrySet()) {
-			Objects.requireNonNull(this.level).getRecipeManager().byKey(entry.getKey()).ifPresent(list::add);
+		for(Reference2IntMap.Entry<ResourceKey<Recipe<?>>> entry : this.recipesUsed.reference2IntEntrySet()) {
+			if(this.level instanceof ServerLevel serverLevel) {
+				serverLevel.recipeAccess().byKey(entry.getKey()).ifPresent(list::add);
+			}
 		}
 		player.awardRecipes(list);
 
@@ -416,7 +429,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}

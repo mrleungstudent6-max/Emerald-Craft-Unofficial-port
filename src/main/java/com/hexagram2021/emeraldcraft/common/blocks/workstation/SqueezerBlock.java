@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,13 +50,13 @@ public class SqueezerBlock extends Block {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack itemstack, BlockState blockState, Level level, BlockPos blockPos, Player player,
+	protected InteractionResult useItemOn(ItemStack itemstack, BlockState blockState, Level level, BlockPos blockPos, Player player,
 											  InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		ItemStack itemstack2 = player.getItemInHand(InteractionHand.OFF_HAND);
 		if (interactionHand == InteractionHand.MAIN_HAND &&
 				!isSqueezable(itemstack) && !isEmptyBottle(itemstack) && !itemstack.canPerformAction(SHEARS_HARVEST) &&
 				(isSqueezable(itemstack2) || isEmptyBottle(itemstack2) || itemstack2.canPerformAction(SHEARS_HARVEST))) {
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS;
 		}
 
 		if (isSqueezable(itemstack) && canBeCharged(blockState)) {
@@ -65,7 +65,7 @@ public class SqueezerBlock extends Block {
 				itemstack.shrink(1);
 			}
 
-			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		if (blockState.getValue(HONEY_COUNT) != 0) {
 			if (isEmptyBottle(itemstack)) {
@@ -87,7 +87,7 @@ public class SqueezerBlock extends Block {
 				level.gameEvent(player, GameEvent.FLUID_PICKUP, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 			if (itemstack.canPerformAction(SHEARS_HARVEST)) {
 				level.playSound(
@@ -104,10 +104,10 @@ public class SqueezerBlock extends Block {
 				level.gameEvent(player, GameEvent.SHEAR, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);
 
-				return ItemInteractionResult.sidedSuccess(level.isClientSide);
+				return InteractionResult.SUCCESS;
 			}
 		}
-		return ItemInteractionResult.CONSUME;
+		return InteractionResult.CONSUME;
 	}
 
 	public static void dropHoneycomb(Level level, BlockPos blockPos) {

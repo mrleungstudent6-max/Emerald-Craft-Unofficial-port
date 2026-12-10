@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "minecraft:emerald_block"
-  },
+  "ingredient": "minecraft:emerald_block",
   "result": {
     "FluidName": "emeraldcraft:melted_emerald",
     "Amount": 1000

@@ -1,24 +1,12 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:egg"
-    }
+    "#forge:flour/wheat",
+    "#forge:flour/wheat",
+    "#forge:flour/wheat",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:egg"
   ],
   "fluid": {
     "FluidName": "minecraft:milk",

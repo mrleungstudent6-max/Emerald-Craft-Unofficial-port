@@ -4,9 +4,7 @@
     "modid": "byg"
   },
   "type": "emeraldcraft:glass_kiln",
-  "ingredient": {
-    "item": "byg:blue_netherrack"
-  },
+  "ingredient": "byg:blue_netherrack",
   "result": {
     "id": "byg:blue_nether_brick"
   },

@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "minecraft:acacia_planks"
-    }
-  ],
+  "ingredients": "minecraft:acacia_planks",
   "result": {
     "id": "minecraft:acacia_fence_gate",
     "count": 1

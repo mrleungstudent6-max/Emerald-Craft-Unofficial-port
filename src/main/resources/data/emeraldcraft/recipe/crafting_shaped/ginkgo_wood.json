@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:ginkgo_log"
-    }
+    "#": "emeraldcraft:ginkgo_log"
   },
   "result": {
     "id": "emeraldcraft:ginkgo_wood",

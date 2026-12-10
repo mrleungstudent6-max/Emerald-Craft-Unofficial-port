@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +34,7 @@ public class ECCreativeModeTabs {
 	public static RegistryObject<CreativeModeTab> TOOLS_AND_ARMORS = register(
 			"tools_and_armors",
 			Component.translatable("itemGroup.emeraldcraft.tools_and_armors"),
-			() -> new ItemStack(ECItems.EMERALD_ARMOR.get(ArmorItem.Type.CHESTPLATE)),
+			() -> new ItemStack(ECItems.EMERALD_ARMOR.get(ArmorType.CHESTPLATE)),
 			(flags, output) -> ECItems.ItemEntry.TOOLS_AND_ARMORS.forEach(output::accept)
 	);
 	public static RegistryObject<CreativeModeTab> FOODS_AND_DRINKS = register(

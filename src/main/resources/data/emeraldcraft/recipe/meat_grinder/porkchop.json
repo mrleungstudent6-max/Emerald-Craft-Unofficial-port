@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:meat_grinder",
-  "ingredient": {
-    "item": "minecraft:porkchop"
-  },
+  "ingredient": "minecraft:porkchop",
   "result": {
     "id": "emeraldcraft:minced_pork",
     "count": 3

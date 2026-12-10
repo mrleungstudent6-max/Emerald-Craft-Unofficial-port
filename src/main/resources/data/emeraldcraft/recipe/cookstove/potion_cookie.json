@@ -1,15 +1,9 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "item": "emeraldcraft:warped_wart"
-    }
+    "#forge:flour/wheat",
+    "#forge:flour/wheat",
+    "emeraldcraft:warped_wart"
   ],
   "result": {
     "id": "emeraldcraft:potion_cookie",
@@ -21,10 +15,6 @@
       "color": 16777215,
       "shape": "emeraldcraft:empty"
     },
-    "ingredient": [
-      {
-        "item": "emeraldcraft:potion_cookie"
-      }
-    ]
+    "ingredient": "emeraldcraft:potion_cookie"
   }
 }

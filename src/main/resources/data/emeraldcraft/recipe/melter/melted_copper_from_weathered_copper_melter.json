@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "minecraft:weathered_copper"
-  },
+  "ingredient": "minecraft:weathered_copper",
   "result": {
     "FluidName": "emeraldcraft:melted_copper",
     "Amount": 1000

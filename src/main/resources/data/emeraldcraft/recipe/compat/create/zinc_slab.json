@@ -8,11 +8,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "create:zinc_block"
-      }
-    ]
+    "#": "create:zinc_block"
   },
   "result": {
     "id": "emeraldcraft:zinc_slab",

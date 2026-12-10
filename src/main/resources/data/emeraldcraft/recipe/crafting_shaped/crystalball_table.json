@@ -6,15 +6,9 @@
     "###"
   ],
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    }
+    "#": "#minecraft:planks",
+    "G": "minecraft:glass",
+    "A": "minecraft:amethyst_shard"
   },
   "result": {
     "id": "emeraldcraft:crystalball_table"

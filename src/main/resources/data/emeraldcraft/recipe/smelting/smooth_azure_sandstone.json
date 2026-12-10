@@ -1,9 +1,7 @@
 {
   "type": "minecraft:smelting",
   "category": "blocks",
-  "ingredient": {
-    "item": "emeraldcraft:azure_sandstone"
-  },
+  "ingredient": "emeraldcraft:azure_sandstone",
   "result": {
     "id": "emeraldcraft:smooth_azure_sandstone"
   },

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "chest",
-  "ingredients": [
-    {
-      "tag": "minecraft:crimson_stems"
-    }
-  ],
+  "ingredients": "#minecraft:crimson_stems",
   "result": {
     "id": "quark:crimson_chest",
     "count": 1

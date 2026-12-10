@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:bulbis_planks"
-    }
-  ],
+  "ingredients": "byg:bulbis_planks",
   "result": {
     "id": "byg:bulbis_slab",
     "count": 2

@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:stripped_purpuraceus_stem"
-    }
+    "#": "emeraldcraft:stripped_purpuraceus_stem"
   },
   "result": {
     "id": "emeraldcraft:stripped_purpuraceus_hyphae",

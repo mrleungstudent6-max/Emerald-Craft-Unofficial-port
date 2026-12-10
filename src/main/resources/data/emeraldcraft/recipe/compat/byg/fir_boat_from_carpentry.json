@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
-  "ingredients": [
-    {
-      "tag": "byg:fir_logs"
-    }
-  ],
+  "ingredients": "#byg:fir_logs",
   "result": {
     "id": "byg:fir_boat",
     "count": 1

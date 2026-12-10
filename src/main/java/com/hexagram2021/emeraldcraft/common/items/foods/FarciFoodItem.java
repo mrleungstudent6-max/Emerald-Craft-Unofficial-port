@@ -24,20 +24,22 @@ public class FarciFoodItem extends Item {
 	private final List<Pair<Supplier<MobEffectInstance>, Float>> effects;
 	private final DefaultFarciFoodStorageWrapper defaultStorage;
 
-	private static FoodProperties buildDefaultFoodProperties(int nutrition, float saturationModifier, List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
-		FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturationModifier);
-		effects.forEach(pair -> builder.effect(pair.getFirst().get(), pair.getSecond()));
-		return builder.build();
+	private static FarciFoodStorage.FarciFood buildDefault(int nutrition, float saturationModifier, List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
+		return FarciFoodStorage.buildFarciFood(List.of(), false, nutrition, saturationModifier, effects);
 	}
 
 	public FarciFoodItem(Properties properties, int nutrition, float saturationModifier, boolean cooked, List<Pair<Supplier<MobEffectInstance>, Float>> effects) {
-		super(properties.food(buildDefaultFoodProperties(nutrition, saturationModifier, effects)));
+		super(withDefaultFood(properties, buildDefault(nutrition, saturationModifier, effects)));
 		this.nutrition = nutrition;
 		this.saturationModifier = saturationModifier;
 		this.cooked = cooked;
 		this.effects = effects;
 
-		this.defaultStorage = new DefaultFarciFoodStorageWrapper(buildDefaultFoodProperties(nutrition, saturationModifier, effects));
+		this.defaultStorage = new DefaultFarciFoodStorageWrapper(buildDefault(nutrition, saturationModifier, effects).foodProperties());
+	}
+
+	private static Properties withDefaultFood(Properties properties, FarciFoodStorage.FarciFood food) {
+		return properties.food(food.foodProperties(), food.consumable());
 	}
 
 	/**
@@ -48,7 +50,7 @@ public class FarciFoodItem extends Item {
 	public void verifyComponentsAfterLoad(ItemStack stack) {
 		super.verifyComponentsAfterLoad(stack);
 		FarciFoodStorage.fixLegacyFillings(stack);
-		if(stack.has(ECDataComponents.FILLINGS) && stack.getComponentsPatch().get(DataComponents.FOOD) == null) {
+		if(stack.has(ECDataComponents.FILLINGS) && (stack.getComponentsPatch().get(DataComponents.FOOD) == null || stack.getComponentsPatch().get(DataComponents.CONSUMABLE) == null)) {
 			FarciFoodStorage.updateFoodProperties(stack);
 		}
 	}
@@ -72,8 +74,11 @@ public class FarciFoodItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
-		// Always compute from fillings, in case of the food component of the item stack is not up-to-date (e.g. copied from another farci food item).
-		return entity.eat(level, itemStack, this.getFoodProperties(itemStack));
+		// Always compute from fillings, in case of the food components of the item stack are not up-to-date (e.g. copied from another farci food item).
+		if(itemStack.has(ECDataComponents.FILLINGS)) {
+			FarciFoodStorage.updateFoodProperties(itemStack);
+		}
+		return super.finishUsingItem(itemStack, level, entity);
 	}
 
 	@Override

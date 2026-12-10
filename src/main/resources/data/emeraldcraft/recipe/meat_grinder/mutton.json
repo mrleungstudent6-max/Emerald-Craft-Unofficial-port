@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:meat_grinder",
-  "ingredient": {
-    "item": "minecraft:mutton"
-  },
+  "ingredient": "minecraft:mutton",
   "result": {
     "id": "emeraldcraft:minced_mutton",
     "count": 3

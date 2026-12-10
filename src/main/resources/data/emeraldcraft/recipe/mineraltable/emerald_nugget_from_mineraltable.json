@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:mineral_table",
-  "ingredient": {
-    "item": "emeraldcraft:jadeite_sand"
-  },
+  "ingredient": "emeraldcraft:jadeite_sand",
   "result": {
     "id": "emeraldcraft:emerald_nugget"
   },

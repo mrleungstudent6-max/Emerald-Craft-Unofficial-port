@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:azure_sandstone"
-  },
+  "ingredient": "emeraldcraft:azure_sandstone",
   "result": {
     "id": "emeraldcraft:cut_azure_sandstone",
     "count": 1

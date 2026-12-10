@@ -2,9 +2,7 @@
   "type": "crafting_shapeless",
   "group": "planks",
   "ingredients": [
-    {
-      "tag": "emeraldcraft:ginkgo_logs"
-    }
+    "#emeraldcraft:ginkgo_logs"
   ],
   "result": {
     "id": "emeraldcraft:ginkgo_planks",

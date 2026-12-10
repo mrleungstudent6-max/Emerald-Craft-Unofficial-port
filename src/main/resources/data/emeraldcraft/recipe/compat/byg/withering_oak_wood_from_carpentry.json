@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:withering_oak_log"
-    }
-  ],
+  "ingredients": "byg:withering_oak_log",
   "result": {
     "id": "byg:withering_oak_wood",
     "count": 1

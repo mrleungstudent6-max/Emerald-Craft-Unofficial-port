@@ -1,10 +1,10 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import com.hexagram2021.emeraldcraft.common.entities.mobs.LumineEntity;
+import com.hexagram2021.emeraldcraft.client.renderers.state.LumineRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.ArmedModel;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -15,10 +15,9 @@ import net.minecraft.world.entity.HumanoidArm;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class LumineModel extends HierarchicalModel<LumineEntity> implements ArmedModel {
+public class LumineModel extends EntityModel<LumineRenderState> implements ArmedModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "lumine"), "main");
 
-	private final ModelPart root;
 	private final ModelPart head;
 	private final ModelPart body;
 	private final ModelPart right_arm;
@@ -31,18 +30,13 @@ public class LumineModel extends HierarchicalModel<LumineEntity> implements Arme
 	private static final float DEFAULT_ARM_Y_ROT = 0.27925268F;
 
 	public LumineModel(ModelPart root) {
-		this.root = root.getChild("root");
+		super(root.getChild("root"));
 		this.head = this.root.getChild("head");
 		this.body = this.root.getChild("body");
 		this.right_arm = this.body.getChild("right_arm");
 		this.left_arm = this.body.getChild("left_arm");
 		this.right_wing = this.body.getChild("right_wing");
 		this.left_wing = this.body.getChild("left_wing");
-	}
-
-	@Override
-	public ModelPart root() {
-		return this.root;
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -65,22 +59,25 @@ public class LumineModel extends HierarchicalModel<LumineEntity> implements Arme
 	}
 
 	@Override
-	public void setupAnim(LumineEntity lumine, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+	public void setupAnim(LumineRenderState lumine) {
+		super.setupAnim(lumine);
+		float limbSwingAmount = lumine.walkAnimationSpeed;
+		float ageInTicks = lumine.ageInTicks;
+		float netHeadYaw = lumine.yRot;
+		float headPitch = lumine.xRot;
 		float f = ageInTicks * 20.0F * (Mth.PI / 180F) + limbSwingAmount;
 		float f1 = Mth.cos(f) * Mth.PI * 0.15F;
-		float f2 = ageInTicks - lumine.tickCount;
 		float f3 = ageInTicks * 9.0F * (Mth.PI / 180F);
 		float f4 = Math.min(limbSwingAmount / 0.3F, 1.0F);
 		float f5 = 1.0F - f4;
-		float f6 = lumine.getHoldingItemAnimationProgress(f2);
-		if (lumine.isDancing()) {
+		float f6 = lumine.holdingAnimationProgress;
+		if (lumine.isDancing) {
 			float f7 = ageInTicks * 8.0F * (Mth.PI / 180F) + limbSwingAmount;
 			float f8 = Mth.cos(f7) * 16.0F * (Mth.PI / 180F);
-			float f9 = lumine.getSpinningProgress(f2);
+			float f9 = lumine.spinningProgress;
 			float f10 = Mth.cos(f7) * 14.0F * (Mth.PI / 180F);
 			float f11 = Mth.cos(f7) * 30.0F * (Mth.PI / 180F);
-			this.root.yRot = lumine.isSpinning() ? 12.566371F * f9 : this.root.yRot;
+			this.root.yRot = lumine.isSpinning ? 12.566371F * f9 : this.root.yRot;
 			this.root.zRot = f8 * (1.0F - f9);
 			this.head.yRot = f11 * (1.0F - f9);
 			this.head.zRot = f10 * (1.0F - f9);

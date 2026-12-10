@@ -4,11 +4,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "emeraldcraft:mossy_stone"
-      }
-    ]
+    "#": "emeraldcraft:mossy_stone"
   },
   "result": {
     "id": "emeraldcraft:mossy_stone_slab",

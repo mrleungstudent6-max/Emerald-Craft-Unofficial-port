@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:mahogany_logs"
-    }
-  ],
+  "ingredients": "#byg:mahogany_logs",
   "result": {
     "id": "byg:mahogany_door",
     "count": 2

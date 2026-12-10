@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "emeraldcraft:item/snakehead_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -12502992
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -10197916
+      }
+    ]
+  }
+}

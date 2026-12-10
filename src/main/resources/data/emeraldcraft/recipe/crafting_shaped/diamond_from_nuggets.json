@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:diamond_nugget"
-    }
+    "#": "emeraldcraft:diamond_nugget"
   },
   "result": {
     "id": "minecraft:diamond"

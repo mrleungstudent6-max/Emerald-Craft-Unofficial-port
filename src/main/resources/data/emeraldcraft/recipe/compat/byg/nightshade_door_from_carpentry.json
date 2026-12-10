@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
-  "ingredients": [
-    {
-      "tag": "byg:nightshade_logs"
-    }
-  ],
+  "ingredients": "#byg:nightshade_logs",
   "result": {
     "id": "byg:nightshade_door",
     "count": 2

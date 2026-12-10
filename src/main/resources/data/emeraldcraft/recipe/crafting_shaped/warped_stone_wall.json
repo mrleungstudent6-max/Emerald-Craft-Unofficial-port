@@ -5,9 +5,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:warped_stone"
-    }
+    "#": "emeraldcraft:warped_stone"
   },
   "result": {
     "id": "emeraldcraft:warped_stone_wall",

@@ -1,23 +1,17 @@
 package com.hexagram2021.emeraldcraft.common.items.armors;
 
-import com.google.common.base.Suppliers;
+import com.hexagram2021.emeraldcraft.common.register.ECItemTags;
 import net.minecraft.Util;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.EnumMap;
-import java.util.List;
-import java.util.function.Supplier;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
@@ -28,37 +22,26 @@ public class LapisArmorItem extends ArmorItem {
 	private static final float toughness = 0.0F;
 	private static final float knockbackResistance = 0.0F;
 
-	private static final Supplier<Ingredient> repairIngredient = Suppliers.memoize(() -> Ingredient.of(Items.LAPIS_LAZULI));
+	/**
+	 * Models and textures are described by {@code assets/emeraldcraft/equipment/lapis.json} since 1.21.2.
+	 */
+	public static final ResourceKey<EquipmentAsset> ASSET_ID = ResourceKey.create(
+			EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(MODID, name)
+	);
 
-	private static final EnumMap<Type, Integer> PROTECTIONS_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-		map.put(ArmorItem.Type.BOOTS, 1);
-		map.put(ArmorItem.Type.LEGGINGS, 3);
-		map.put(ArmorItem.Type.CHESTPLATE, 4);
-		map.put(ArmorItem.Type.HELMET, 1);
+	private static final EnumMap<ArmorType, Integer> PROTECTIONS_FOR_TYPE = Util.make(new EnumMap<>(ArmorType.class), map -> {
+		map.put(ArmorType.BOOTS, 1);
+		map.put(ArmorType.LEGGINGS, 3);
+		map.put(ArmorType.CHESTPLATE, 4);
+		map.put(ArmorType.HELMET, 1);
 	});
 
-	private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MODID, "textures/models/armor_lapis.png");
-	private static final ResourceLocation TEXTURE_LEGS = ResourceLocation.fromNamespaceAndPath(MODID, "textures/models/armor_lapis_legs.png");
+	public static final ArmorMaterial mat = new ArmorMaterial(
+			durabilityMultiplier, PROTECTIONS_FOR_TYPE, enchantmentValue, SoundEvents.ARMOR_EQUIP_GOLD,
+			toughness, knockbackResistance, ECItemTags.REPAIRS_LAPIS_ARMOR, ASSET_ID
+	);
 
-	/**
-	 * Armor materials are registry objects since 1.20.5. The registry of items is filled before the registry of armor materials,
-	 * so the material is registered lazily when the first armor item is constructed (all the registries are not frozen at that moment).
-	 */
-	public static final Supplier<Holder<ArmorMaterial>> mat = Suppliers.memoize(() -> Registry.registerForHolder(
-			BuiltInRegistries.ARMOR_MATERIAL, ResourceLocation.fromNamespaceAndPath(MODID, name),
-			new ArmorMaterial(
-					PROTECTIONS_FOR_TYPE, enchantmentValue, SoundEvents.ARMOR_EQUIP_GOLD, repairIngredient,
-					List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(MODID, name))),
-					toughness, knockbackResistance
-			)
-	));
-
-	public LapisArmorItem(ArmorItem.Type type) {
-		super(mat.get(), type, new Properties().durability(type.getDurability(durabilityMultiplier)));
-	}
-
-	@Override
-	public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean inner) {
-		return slot == EquipmentSlot.LEGS ? TEXTURE_LEGS : TEXTURE;
+	public LapisArmorItem(ArmorType type, Properties properties) {
+		super(mat, type, properties);
 	}
 }

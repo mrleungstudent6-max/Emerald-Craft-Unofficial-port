@@ -9,7 +9,8 @@ import com.hexagram2021.emeraldcraft.common.items.armors.EmeraldArmorItem;
 import com.hexagram2021.emeraldcraft.common.items.armors.LapisArmorItem;
 import com.hexagram2021.emeraldcraft.common.items.armors.WoodenArmorItem;
 import com.hexagram2021.emeraldcraft.common.util.ECFoods;
-import net.minecraft.Util;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
@@ -17,10 +18,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -32,6 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -41,15 +43,15 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 public class ECItems {
 	public static final DeferredRegister<Item> REGISTER = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
 
-	public static final Map<ArmorItem.Type, ItemEntry<EmeraldArmorItem>> EMERALD_ARMOR = new EnumMap<>(ArmorItem.Type.class);
-	public static final Map<ArmorItem.Type, ItemEntry<LapisArmorItem>> LAPIS_ARMOR = new EnumMap<>(ArmorItem.Type.class);
-	public static final Map<ArmorItem.Type, ItemEntry<WoodenArmorItem>> WOODEN_ARMOR = new EnumMap<>(ArmorItem.Type.class);
+	public static final Map<ArmorType, ItemEntry<EmeraldArmorItem>> EMERALD_ARMOR = new EnumMap<>(ArmorType.class);
+	public static final Map<ArmorType, ItemEntry<LapisArmorItem>> LAPIS_ARMOR = new EnumMap<>(ArmorType.class);
+	public static final Map<ArmorType, ItemEntry<WoodenArmorItem>> WOODEN_ARMOR = new EnumMap<>(ArmorType.class);
 
-	public static final ItemEntry<ItemNameBlockItem> WARPED_WART = ItemEntry.register(
-			"warped_wart", () -> new ItemNameBlockItem(ECBlocks.Plant.WARPED_WART.get(), new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+	public static final ItemEntry<BlockItem> WARPED_WART = ItemEntry.register(
+			"warped_wart", props -> new BlockItem(ECBlocks.Plant.WARPED_WART.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> BARK = ItemEntry.register(
-			"bark", () -> new Item(new Item.Properties()) {
+			"bark", props -> new Item(props) {
 				@Override
 				public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
 					return 50;
@@ -57,163 +59,143 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> CHILI = ItemEntry.register(
-			"chili", () -> new Item(new Item.Properties().food(ECFoods.CHILI)) {
+			"chili", props -> new Item(props.food(ECFoods.CHILI)) {
 				@Override
 				public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
 					if(entity instanceof Player player) {
-						player.getCooldowns().addCooldown(this, 120);
+						player.getCooldowns().addCooldown(itemStack, 120);
 					}
 					return super.finishUsingItem(itemStack, level, entity);
 				}
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<ItemNameBlockItem> CHILI_SEED = ItemEntry.register(
-			"chili_seed", () -> new ItemNameBlockItem(ECBlocks.Plant.CHILI.get(), new Item.Properties()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<BlockItem> CHILI_SEED = ItemEntry.register(
+			"chili_seed", props -> new BlockItem(ECBlocks.Plant.CHILI.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> CABBAGE = ItemEntry.register(
-			"cabbage", () -> new Item(new Item.Properties().food(ECFoods.CABBAGE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cabbage", props -> new Item(props.food(ECFoods.CABBAGE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<ItemNameBlockItem> CABBAGE_SEED = ItemEntry.register(
-			"cabbage_seed", () -> new ItemNameBlockItem(ECBlocks.Plant.CABBAGE.get(), new Item.Properties()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<BlockItem> CABBAGE_SEED = ItemEntry.register(
+			"cabbage_seed", props -> new BlockItem(ECBlocks.Plant.CABBAGE.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<SpawnEggItem> PIGLIN_CUTEY_SPAWN_EGG = ItemEntry.register(
-			"piglin_cutey_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.PIGLIN_CUTEY, 0xF1E2B1, 0xE6BE02, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"piglin_cutey_spawn_egg", props -> new SpawnEggItem(ECEntities.PIGLIN_CUTEY, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_PIGMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_pigman_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.NETHER_PIGMAN, 0xFF8EB3, 0x053636, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_pigman_spawn_egg", props -> new SpawnEggItem(ECEntities.NETHER_PIGMAN, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_LAMBMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_lambman_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.NETHER_LAMBMAN, 0xFFFFFF, 0x0F9B9B, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_lambman_spawn_egg", props -> new SpawnEggItem(ECEntities.NETHER_LAMBMAN, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> BIGEYE_SPAWN_EGG = ItemEntry.register(
-			"bigeye_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.PURPLE_SPOTTED_BIGEYE, 0xEC1C24, 0xD8B8CC, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"bigeye_spawn_egg", props -> new SpawnEggItem(ECEntities.PURPLE_SPOTTED_BIGEYE, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> HERRING_SPAWN_EGG = ItemEntry.register(
-			"herring_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.HERRING, 0x12C6EC, 0xB44420, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"herring_spawn_egg", props -> new SpawnEggItem(ECEntities.HERRING, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> SNAKEHEAD_SPAWN_EGG = ItemEntry.register(
-			"snakehead_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.SNAKEHEAD, 0x413830, 0x646464, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"snakehead_spawn_egg", props -> new SpawnEggItem(ECEntities.SNAKEHEAD, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WRAITH_SPAWN_EGG = ItemEntry.register(
-			"wraith_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.WRAITH, 0x400040, 0xC8C8C8, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wraith_spawn_egg", props -> new SpawnEggItem(ECEntities.WRAITH, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> MANTA_SPAWN_EGG = ItemEntry.register(
-			"manta_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.MANTA, 0xFFFFC8, 0xF8F8E0, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"manta_spawn_egg", props -> new SpawnEggItem(ECEntities.MANTA, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> LUMINE_SPAWN_EGG = ItemEntry.register(
-			"lumine_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.LUMINE, 0xF7FF55, 0xF9FFAA, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"lumine_spawn_egg", props -> new SpawnEggItem(ECEntities.LUMINE, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WOMBAT_SPAWN_EGG = ItemEntry.register(
-			"wombat_spawn_egg", () -> new ForgeSpawnEggItem(
-					() -> ECEntities.WOMBAT, 0x7A6347, 0xC89681, new Item.Properties()
-			), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wombat_spawn_egg", props -> new SpawnEggItem(ECEntities.WOMBAT, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<Item> AGATE_APPLE = ItemEntry.register(
-			"agate_apple", () -> new Item(new Item.Properties().rarity(Rarity.RARE).food(ECFoods.AGATE_APPLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"agate_apple", props -> new Item(props.rarity(Rarity.RARE).food(ECFoods.AGATE_APPLE, ECFoods.AGATE_APPLE_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> JADE_APPLE = ItemEntry.register(
-			"jade_apple", () -> new Item(new Item.Properties().rarity(Rarity.RARE).food(ECFoods.JADE_APPLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"jade_apple", props -> new Item(props.rarity(Rarity.RARE).food(ECFoods.JADE_APPLE, ECFoods.JADE_APPLE_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> GINKGO_NUT = ItemEntry.register(
-			"ginkgo_nut", () -> new Item(new Item.Properties().food(ECFoods.GINKGO_NUT)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"ginkgo_nut", props -> new Item(props.food(ECFoods.GINKGO_NUT, ECFoods.GINKGO_NUT_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> PEACH = ItemEntry.register(
-			"peach", () -> new Item(new Item.Properties().food(ECFoods.PEACH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"peach", props -> new Item(props.food(ECFoods.PEACH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> GOLDEN_PEACH = ItemEntry.register(
-			"golden_peach", () -> new Item(new Item.Properties().food(ECFoods.GOLDEN_PEACH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"golden_peach", props -> new Item(props.food(ECFoods.GOLDEN_PEACH, ECFoods.GOLDEN_PEACH_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 
 	public static final ItemEntry<Item> POTION_COOKIE = ItemEntry.register(
-			"potion_cookie", () -> new Item(new Item.Properties().food(ECFoods.POTION_COOKIE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"potion_cookie", props -> new Item(props.food(ECFoods.POTION_COOKIE, ECFoods.POTION_COOKIE_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> COOKED_TROPICAL_FISH = ItemEntry.register(
-			"cooked_tropical_fish", () -> new Item(new Item.Properties().food(ECFoods.COOKED_TROPICAL_FISH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_tropical_fish", props -> new Item(props.food(ECFoods.COOKED_TROPICAL_FISH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> COOKED_PURPURACEUS_FUNGUS = ItemEntry.register(
-			"cooked_purpuraceus_fungus", () -> new Item(new Item.Properties().food(ECFoods.COOKED_PURPURACEUS_FUNGUS)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_purpuraceus_fungus", props -> new Item(props.food(ECFoods.COOKED_PURPURACEUS_FUNGUS, ECFoods.COOKED_PURPURACEUS_FUNGUS_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> BOILED_EGG = ItemEntry.register(
-			"boiled_egg", () -> new Item(new Item.Properties().food(ECFoods.BOILED_EGG)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"boiled_egg", props -> new Item(props.food(ECFoods.BOILED_EGG)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> CHORUS_FLOWER_EGGDROP_SOUP = ItemEntry.register(
-			"chorus_flower_eggdrop_soup", () -> new ChorusFlowerEggdropSoupItem(new Item.Properties().stacksTo(16).food(ECFoods.CHORUS_FLOWER_EGGDROP_SOUP)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"chorus_flower_eggdrop_soup", props -> new ChorusFlowerEggdropSoupItem(props.stacksTo(16).food(ECFoods.CHORUS_FLOWER_EGGDROP_SOUP).usingConvertsTo(Items.BOWL)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> CARAMELIZED_POTATO = ItemEntry.register(
-			"caramelized_potato", () -> new Item(new Item.Properties().food(ECFoods.CARAMELIZED_POTATO)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"caramelized_potato", props -> new Item(props.food(ECFoods.CARAMELIZED_POTATO)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> ROUGAMO = ItemEntry.register(
-			"rougamo", () -> new Item(new Item.Properties().food(ECFoods.ROUGAMO)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"rougamo", props -> new Item(props.food(ECFoods.ROUGAMO)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> BEEF_AND_POTATO_STEW = ItemEntry.register(
-			"beef_and_potato_stew", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.BEEF_AND_POTATO_STEW)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"beef_and_potato_stew", props -> new Item(props.stacksTo(16).food(ECFoods.BEEF_AND_POTATO_STEW).usingConvertsTo(Items.BOWL)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> BRAISED_CHICKEN = ItemEntry.register(
-			"braised_chicken", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.BRAISED_CHICKEN)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"braised_chicken", props -> new Item(props.stacksTo(16).food(ECFoods.BRAISED_CHICKEN).usingConvertsTo(Items.BOWL)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> SAUERKRAUT_FISH = ItemEntry.register(
-			"sauerkraut_fish", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.SAUERKRAUT_FISH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"sauerkraut_fish", props -> new Item(props.stacksTo(16).food(ECFoods.SAUERKRAUT_FISH).usingConvertsTo(Items.BOWL)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<StickFoodItem> SAUSAGE = ItemEntry.register(
-			"sausage", () -> new StickFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.SAUSAGE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"sausage", props -> new StickFoodItem(props.stacksTo(16).food(ECFoods.SAUSAGE).usingConvertsTo(Items.STICK)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<StickFoodItem> COOKED_SAUSAGE = ItemEntry.register(
-			"cooked_sausage", () -> new StickFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.COOKED_SAUSAGE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_sausage", props -> new StickFoodItem(props.stacksTo(16).food(ECFoods.COOKED_SAUSAGE).usingConvertsTo(Items.STICK)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<StickFoodItem> GLUTEN = ItemEntry.register(
-			"gluten", () -> new StickFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.GLUTEN)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"gluten", props -> new StickFoodItem(props.stacksTo(16).food(ECFoods.GLUTEN).usingConvertsTo(Items.STICK)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> WARDEN_HEART = ItemEntry.register(
-			"warden_heart", () -> new Item(new Item.Properties().rarity(Rarity.EPIC).food(ECFoods.WARDEN_HEART)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"warden_heart", props -> new Item(props.rarity(Rarity.EPIC).food(ECFoods.WARDEN_HEART, ECFoods.WARDEN_HEART_CONSUMABLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> STIR_FRIED_WARDEN_HEART = ItemEntry.register(
-			"stir_fried_warden_heart", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).food(ECFoods.STIR_FRIED_WARDEN_HEART)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"stir_fried_warden_heart", props -> new Item(props.stacksTo(16).rarity(Rarity.EPIC).food(ECFoods.STIR_FRIED_WARDEN_HEART, ECFoods.STIR_FRIED_WARDEN_HEART_CONSUMABLE).usingConvertsTo(Items.BOWL)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> HERRING = ItemEntry.register(
-			"herring", () -> new Item(new Item.Properties().food(ECFoods.HERRING)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"herring", props -> new Item(props.food(ECFoods.HERRING)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> COOKED_HERRING = ItemEntry.register(
-			"cooked_herring", () -> new Item(new Item.Properties().food(ECFoods.COOKED_HERRING)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_herring", props -> new Item(props.food(ECFoods.COOKED_HERRING)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> PURPLE_SPOTTED_BIGEYE = ItemEntry.register(
-			"purple_spotted_bigeye", () -> new Item(new Item.Properties().food(ECFoods.PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"purple_spotted_bigeye", props -> new Item(props.food(ECFoods.PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> COOKED_PURPLE_SPOTTED_BIGEYE = ItemEntry.register(
-			"cooked_purple_spotted_bigeye", () -> new Item(new Item.Properties().food(ECFoods.COOKED_PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_purple_spotted_bigeye", props -> new Item(props.food(ECFoods.COOKED_PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> SNAKEHEAD = ItemEntry.register(
-			"snakehead", () -> new Item(new Item.Properties().food(ECFoods.SNAKEHEAD)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"snakehead", props -> new Item(props.food(ECFoods.SNAKEHEAD)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> COOKED_SNAKEHEAD = ItemEntry.register(
-			"cooked_snakehead", () -> new Item(new Item.Properties().food(ECFoods.COOKED_SNAKEHEAD)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"cooked_snakehead", props -> new Item(props.food(ECFoods.COOKED_SNAKEHEAD)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> APPLE_JUICE = ItemEntry.register(
-			"apple_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.APPLE_JUICE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"apple_juice", props -> new BottleFoodItem(20, props.food(ECFoods.APPLE_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> BEETROOT_JUICE = ItemEntry.register(
-			"beetroot_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.BEETROOT_JUICE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"beetroot_juice", props -> new BottleFoodItem(20, props.food(ECFoods.BEETROOT_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> CARROT_JUICE = ItemEntry.register(
-			"carrot_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.CARROT_JUICE)) {
+			"carrot_juice", props -> new BottleFoodItem(20, props.food(ECFoods.CARROT_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
 					if(!level.isClientSide) {
@@ -224,7 +206,7 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> MELON_JUICE = ItemEntry.register(
-			"melon_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.MELON_JUICE)) {
+			"melon_juice", props -> new BottleFoodItem(20, props.food(ECFoods.MELON_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
 					if(!level.isClientSide) {
@@ -236,10 +218,10 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> PEACH_JUICE = ItemEntry.register(
-			"peach_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.PEACH_JUICE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"peach_juice", props -> new BottleFoodItem(20, props.food(ECFoods.PEACH_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<BottleFoodItem> PUMPKIN_JUICE = ItemEntry.register(
-			"pumpkin_juice", () -> new BottleFoodItem(20, new Item.Properties().food(ECFoods.PUMPKIN_JUICE)) {
+			"pumpkin_juice", props -> new BottleFoodItem(20, props.food(ECFoods.PUMPKIN_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
 					if(!level.isClientSide) {
@@ -250,74 +232,74 @@ public class ECItems {
 	);
 
 	public static final ItemEntry<Item> RESIN_SHARD = ItemEntry.register(
-			"resin_shard", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"resin_shard", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> RESIN_BOTTLE = ItemEntry.register(
-			"resin_bottle", () -> new Item(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"resin_bottle", props -> new Item(props.craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> WINDOW_FILM = ItemEntry.register(
-			"window_film", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"window_film", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> THICK_WINDOW_FILM = ItemEntry.register(
-			"thick_window_film", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"thick_window_film", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 
 	public static final ItemEntry<Item> DIAMOND_NUGGET = ItemEntry.register(
-			"diamond_nugget", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"diamond_nugget", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> EMERALD_NUGGET = ItemEntry.register(
-			"emerald_nugget", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"emerald_nugget", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> LAPIS_NUGGET = ItemEntry.register(
-			"lapis_nugget", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"lapis_nugget", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 
 	public static final ItemEntry<Item> IRON_CONCENTRATE = ItemEntry.register(
-			"iron_concentrate", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"iron_concentrate", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> GOLD_CONCENTRATE = ItemEntry.register(
-			"gold_concentrate", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"gold_concentrate", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> COPPER_CONCENTRATE = ItemEntry.register(
-			"copper_concentrate", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"copper_concentrate", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 
 	public static final ItemEntry<Item> ROCK_BREAKER = ItemEntry.register(
-			"rock_breaker", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"rock_breaker", props -> new Item(props), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 
 	public static final ItemEntry<ECBoatItem> GINKGO_BOAT = ItemEntry.register(
-			"ginkgo_boat", () -> new ECBoatItem(false, ECBoat.ECBoatType.GINKGO, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"ginkgo_boat", props -> new ECBoatItem(false, ECBoat.ECBoatType.GINKGO, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<ECBoatItem> PALM_BOAT = ItemEntry.register(
-			"palm_boat", () -> new ECBoatItem(false, ECBoat.ECBoatType.PALM, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"palm_boat", props -> new ECBoatItem(false, ECBoat.ECBoatType.PALM, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<ECBoatItem> PEACH_BOAT = ItemEntry.register(
-			"peach_boat", () -> new ECBoatItem(false, ECBoat.ECBoatType.PEACH, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"peach_boat", props -> new ECBoatItem(false, ECBoat.ECBoatType.PEACH, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<ECBoatItem> GINKGO_CHEST_BOAT = ItemEntry.register(
-			"ginkgo_chest_boat", () -> new ECBoatItem(true, ECBoat.ECBoatType.GINKGO, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"ginkgo_chest_boat", props -> new ECBoatItem(true, ECBoat.ECBoatType.GINKGO, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<ECBoatItem> PALM_CHEST_BOAT = ItemEntry.register(
-			"palm_chest_boat", () -> new ECBoatItem(true, ECBoat.ECBoatType.PALM, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"palm_chest_boat", props -> new ECBoatItem(true, ECBoat.ECBoatType.PALM, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<ECBoatItem> PEACH_CHEST_BOAT = ItemEntry.register(
-			"peach_chest_boat", () -> new ECBoatItem(true, ECBoat.ECBoatType.PEACH, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"peach_chest_boat", props -> new ECBoatItem(true, ECBoat.ECBoatType.PEACH, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<MobBucketItem> HERRING_BUCKET = ItemEntry.register(
-			"herring_bucket", () -> new MobBucketItem(() -> ECEntities.HERRING, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"herring_bucket", props -> new MobBucketItem(() -> ECEntities.HERRING, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<MobBucketItem> BIGEYE_BUCKET = ItemEntry.register(
-			"bigeye_bucket", () -> new MobBucketItem(() -> ECEntities.PURPLE_SPOTTED_BIGEYE, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"bigeye_bucket", props -> new MobBucketItem(() -> ECEntities.PURPLE_SPOTTED_BIGEYE, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<MobBucketItem> SNAKEHEAD_BUCKET = ItemEntry.register(
-			"snakehead_bucket", () -> new MobBucketItem(() -> ECEntities.SNAKEHEAD, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"snakehead_bucket", props -> new MobBucketItem(() -> ECEntities.SNAKEHEAD, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, props.stacksTo(1)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<Item> MINCED_BEEF = ItemEntry.register(
-			"minced_beef", () -> new AbstractMincedMeatItem(new Item.Properties()) {
+			"minced_beef", props -> new AbstractMincedMeatItem(props) {
 				@Override
 				public Item rawMeatItem() {
 					return Items.BEEF;
@@ -329,7 +311,7 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> MINCED_CHICKEN = ItemEntry.register(
-			"minced_chicken", () -> new AbstractMincedMeatItem(new Item.Properties()) {
+			"minced_chicken", props -> new AbstractMincedMeatItem(props) {
 				@Override
 				public Item rawMeatItem() {
 					return Items.CHICKEN;
@@ -341,7 +323,7 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> MINCED_MUTTON = ItemEntry.register(
-			"minced_mutton", () -> new AbstractMincedMeatItem(new Item.Properties()) {
+			"minced_mutton", props -> new AbstractMincedMeatItem(props) {
 				@Override
 				public Item rawMeatItem() {
 					return Items.MUTTON;
@@ -353,7 +335,7 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> MINCED_PORK = ItemEntry.register(
-			"minced_pork", () -> new AbstractMincedMeatItem(new Item.Properties()) {
+			"minced_pork", props -> new AbstractMincedMeatItem(props) {
 				@Override
 				public Item rawMeatItem() {
 					return Items.PORKCHOP;
@@ -365,7 +347,7 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> MINCED_RABBIT = ItemEntry.register(
-			"minced_rabbit", () -> new AbstractMincedMeatItem(new Item.Properties()) {
+			"minced_rabbit", props -> new AbstractMincedMeatItem(props) {
 				@Override
 				public Item rawMeatItem() {
 					return Items.RABBIT;
@@ -377,21 +359,21 @@ public class ECItems {
 			}, ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> WHEAT_DOUGH = ItemEntry.register(
-			"wheat_dough", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"wheat_dough", props -> new Item(props), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> WHEAT_FLOUR = ItemEntry.register(
-			"wheat_flour", () -> new Item(new Item.Properties()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+			"wheat_flour", props -> new Item(props), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<FarciFoodItem> RAW_DUMPLING = ItemEntry.register(
-			"raw_dumpling", () -> new FarciFoodItem(new Item.Properties(), 1, 0.3F, false, Lists.newArrayList()), null
+			"raw_dumpling", props -> new FarciFoodItem(props, 1, 0.3F, false, Lists.newArrayList()), null
 	);
 	public static final ItemEntry<FarciFoodItem> COOKED_DUMPLING = ItemEntry.register(
-			"cooked_dumpling", () -> new FarciFoodItem(new Item.Properties(), 2, 1.0F, true, Lists.newArrayList()), null
+			"cooked_dumpling", props -> new FarciFoodItem(props, 2, 1.0F, true, Lists.newArrayList()), null
 	);
 
 	public static class CreateCompatItems {
 		public static final ItemEntry<Item> ZINC_CONCENTRATE = ItemEntry.register(
-				"zinc_concentrate", () -> new Item(new Item.Properties()),
+				"zinc_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.CREATE
 		);
 
@@ -400,23 +382,23 @@ public class ECItems {
 
 	public static class IECompatItems {
 		public static final ItemEntry<Item> ALUMINUM_CONCENTRATE = ItemEntry.register(
-				"aluminum_concentrate", () -> new Item(new Item.Properties()),
+				"aluminum_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.IE
 		);
 		public static final ItemEntry<Item> LEAD_CONCENTRATE = ItemEntry.register(
-				"lead_concentrate", () -> new Item(new Item.Properties()),
+				"lead_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.IE
 		);
 		public static final ItemEntry<Item> SILVER_CONCENTRATE = ItemEntry.register(
-				"silver_concentrate", () -> new Item(new Item.Properties()),
+				"silver_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.IE
 		);
 		public static final ItemEntry<Item> NICKEL_CONCENTRATE = ItemEntry.register(
-				"nickel_concentrate", () -> new Item(new Item.Properties()),
+				"nickel_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.IE
 		);
 		public static final ItemEntry<Item> URANIUM_CONCENTRATE = ItemEntry.register(
-				"uranium_concentrate", () -> new Item(new Item.Properties()),
+				"uranium_concentrate", props -> new Item(props),
 				ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS, ModsLoadedEventSubscriber.IE
 		);
 
@@ -428,19 +410,19 @@ public class ECItems {
 	public static void init(IEventBus bus) {
 		REGISTER.register(bus);
 
-		for(ArmorItem.Type type : ArmorItem.Type.values()) {
-			if(type == ArmorItem.Type.BODY) {
+		for(ArmorType type : ArmorType.values()) {
+			if(type == ArmorType.BODY) {
 				// Armors for animals (since 1.20.5).
 				continue;
 			}
 			EMERALD_ARMOR.put(type, ItemEntry.register(
-					"emerald_" + type.getName().toLowerCase(Locale.ENGLISH), () -> new EmeraldArmorItem(type), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+					"emerald_" + type.getName().toLowerCase(Locale.ENGLISH), props -> new EmeraldArmorItem(type, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 			));
 			LAPIS_ARMOR.put(type, ItemEntry.register(
-					"lapis_" + type.getName().toLowerCase(Locale.ENGLISH), () -> new LapisArmorItem(type), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+					"lapis_" + type.getName().toLowerCase(Locale.ENGLISH), props -> new LapisArmorItem(type, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 			));
 			WOODEN_ARMOR.put(type, ItemEntry.register(
-					"wooden_" + type.getName().toLowerCase(Locale.ENGLISH), () -> new WoodenArmorItem(type), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+					"wooden_" + type.getName().toLowerCase(Locale.ENGLISH), props -> new WoodenArmorItem(type, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 			));
 		}
 
@@ -463,21 +445,41 @@ public class ECItems {
 
 		private final RegistryObject<T> regObject;
 
+		/**
+		 * Item ids must be set before the item is constructed since 1.21.2.
+		 * @return	Item properties with the id of the item set.
+		 */
+		public static Item.Properties props(String name) {
+			return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MODID, name)));
+		}
+
 		private static ItemEntry<Item> simple(String name, ItemGroupType type) {
 			return simple(name, $ -> { }, $ -> { }, type);
 		}
 
 		private static ItemEntry<Item> simple(String name, Consumer<Item.Properties> makeProps, Consumer<Item> processItem, ItemGroupType type) {
-			return register(name, () -> Util.make(new Item(Util.make(new Item.Properties(), makeProps)), processItem), type);
+			return register(name, props -> {
+				makeProps.accept(props);
+				Item item = new Item(props);
+				processItem.accept(item);
+				return item;
+			}, type);
 		}
 
-		static <T extends Item> ItemEntry<T> register(String name, Supplier<? extends T> make, @Nullable ItemGroupType type) {
+		static <T extends Item> ItemEntry<T> register(String name, Function<Item.Properties, ? extends T> make, @Nullable ItemGroupType type) {
+			return new ItemEntry<>(REGISTER.register(name, () -> make.apply(props(name))), type);
+		}
+
+		/**
+		 * The supplier must construct the item with properties whose id is set (see {@link #props(String)}).
+		 */
+		public static <T extends Item> ItemEntry<T> register(String name, Supplier<? extends T> make, @Nullable ItemGroupType type) {
 			return new ItemEntry<>(REGISTER.register(name, make), type);
 		}
 
 		@SuppressWarnings("SameParameterValue")
-		static <T extends Item> ItemEntry<T> register(String name, Supplier<? extends T> make, ItemGroupType type, boolean compat) {
-			return new ItemEntry<>(REGISTER.register(name, make), compat ? type : null);
+		static <T extends Item> ItemEntry<T> register(String name, Function<Item.Properties, ? extends T> make, ItemGroupType type, boolean compat) {
+			return new ItemEntry<>(REGISTER.register(name, () -> make.apply(props(name))), compat ? type : null);
 		}
 
 		private static <T extends Item> ItemEntry<T> of(T existing, ItemGroupType type) {

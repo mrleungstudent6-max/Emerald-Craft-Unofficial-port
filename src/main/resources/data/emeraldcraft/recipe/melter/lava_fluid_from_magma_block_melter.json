@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "minecraft:magma_block"
-  },
+  "ingredient": "minecraft:magma_block",
   "result": {
     "FluidName": "minecraft:lava",
     "Amount": 1000

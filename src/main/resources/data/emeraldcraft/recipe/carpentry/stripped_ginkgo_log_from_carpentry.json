@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:ginkgo_log"
-    }
-  ],
+  "ingredients": "emeraldcraft:ginkgo_log",
   "result": {
     "id": "emeraldcraft:stripped_ginkgo_log",
     "count": 1

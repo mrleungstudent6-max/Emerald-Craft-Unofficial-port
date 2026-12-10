@@ -4,11 +4,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "emeraldcraft:dark_sandstone"
-      }
-    ]
+    "#": "emeraldcraft:dark_sandstone"
   },
   "result": {
     "id": "emeraldcraft:dark_sandstone_slab",

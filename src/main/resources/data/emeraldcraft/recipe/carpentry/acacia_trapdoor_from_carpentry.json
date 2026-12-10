@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "minecraft:acacia_logs"
-    }
-  ],
+  "ingredients": "#minecraft:acacia_logs",
   "result": {
     "id": "minecraft:acacia_trapdoor",
     "count": 2

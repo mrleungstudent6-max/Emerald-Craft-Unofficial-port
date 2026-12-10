@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:sand"
-    },
-    "O": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "#": "minecraft:sand",
+    "O": "minecraft:lapis_lazuli"
   },
   "result": {
     "id": "emeraldcraft:azure_sand",

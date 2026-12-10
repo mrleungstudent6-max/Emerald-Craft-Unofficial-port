@@ -11,16 +11,18 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.recipebook.ServerPlaceRecipe;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ForgeHooks;
+import java.util.List;
 
 import static com.hexagram2021.emeraldcraft.common.blocks.entity.RabbleFurnaceBlockEntity.*;
 
-public class RabbleFurnaceMenu extends RecipeBookMenu<ContainerRecipeInput, RabbleFurnaceRecipe> {
+public class RabbleFurnaceMenu extends RecipeBookMenu {
 	public static final int INV_SLOT_START = 5;
 	private static final int INV_SLOT_END = 32;
 	private static final int USE_ROW_SLOT_START = 32;
@@ -137,7 +139,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu<ContainerRecipeInput, Rabb
 	}
 
 	public boolean isFuel(ItemStack itemStack) {
-		return ForgeHooks.getBurnTime(itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get()) > 0;
+		return this.level.fuelValues().isFuel(itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get());
 	}
 
 	@Override
@@ -146,18 +148,10 @@ public class RabbleFurnaceMenu extends RecipeBookMenu<ContainerRecipeInput, Rabb
 	}
 
 	@Override
-	public void fillCraftSlotsStackedContents(StackedContents contents) {
+	public void fillCraftSlotsStackedContents(StackedItemContents contents) {
 		if (this.container instanceof StackedContentsCompatible) {
 			((StackedContentsCompatible)this.container).fillStackedContents(contents);
 		}
-	}
-
-	@Override
-	public void clearCraftingContent() {
-		this.getSlot(SLOT_INPUT).set(ItemStack.EMPTY);
-		this.getSlot(SLOT_MIX1).set(ItemStack.EMPTY);
-		this.getSlot(SLOT_MIX2).set(ItemStack.EMPTY);
-		this.getSlot(SLOT_RESULT).set(ItemStack.EMPTY);
 	}
 
 	public int getBurnProgress() {
@@ -179,39 +173,40 @@ public class RabbleFurnaceMenu extends RecipeBookMenu<ContainerRecipeInput, Rabb
 		return this.data.get(0) > 0;
 	}
 
-	@Override
-	public boolean recipeMatches(RecipeHolder<RabbleFurnaceRecipe> recipe) {
-		return recipe.value().matches(new ContainerRecipeInput(this.container), this.level);
+	public Slot getResultSlot() {
+		return this.slots.get(SLOT_RESULT);
 	}
 
+	/**
+	 * Called on the server when a player clicks a recipe in the recipe book: moves the ingredient and both mixes
+	 * from the inventory to their slots.
+	 */
+	@SuppressWarnings("unchecked")
 	@Override
-	public int getResultSlotIndex() {
-		return SLOT_RESULT;
-	}
+	public PostPlaceAction handlePlacement(boolean useMaxItems, boolean isCreative, RecipeHolder<?> recipe, final ServerLevel level, Inventory inventory) {
+		final List<Slot> inputSlots = List.of(this.getSlot(SLOT_INPUT), this.getSlot(SLOT_MIX1), this.getSlot(SLOT_MIX2));
+		final List<Slot> slotsToClear = List.of(this.getSlot(SLOT_INPUT), this.getSlot(SLOT_MIX1), this.getSlot(SLOT_MIX2), this.getSlot(SLOT_RESULT));
+		return ServerPlaceRecipe.placeRecipe(new ServerPlaceRecipe.CraftingMenuAccess<RabbleFurnaceRecipe>() {
+			@Override
+			public void fillCraftSlotsStackedContents(StackedItemContents contents) {
+				RabbleFurnaceMenu.this.fillCraftSlotsStackedContents(contents);
+			}
 
-	@Override
-	public int getGridWidth() {
-		return 1;
-	}
+			@Override
+			public void clearCraftingContent() {
+				slotsToClear.forEach(slot -> slot.set(ItemStack.EMPTY));
+			}
 
-	@Override
-	public int getGridHeight() {
-		return 1;
-	}
-
-	@Override
-	public int getSize() {
-		return SLOT_COUNT;
+			@Override
+			public boolean recipeMatches(RecipeHolder<RabbleFurnaceRecipe> recipe) {
+				return recipe.value().matches(new ContainerRecipeInput(RabbleFurnaceMenu.this.container), level);
+			}
+		}, 3, 1, inputSlots, slotsToClear, inventory, (RecipeHolder<RabbleFurnaceRecipe>)recipe, useMaxItems, isCreative);
 	}
 
 	@Override
 	public RecipeBookType getRecipeBookType() {
 		return ECRecipes.RABBLE_FURNACE;
-	}
-
-	@Override
-	public boolean shouldMoveToInventory(int flag) {
-		return flag != 1;
 	}
 
 	static class RabbleFurnaceFuelSlot extends Slot {

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cooked_porkchop"
-    },
-    {
-      "item": "minecraft:bread"
-    },
-    {
-      "item": "emeraldcraft:chili"
-    }
+    "minecraft:cooked_porkchop",
+    "minecraft:bread",
+    "emeraldcraft:chili"
   ],
   "result": {
     "id": "emeraldcraft:rougamo"

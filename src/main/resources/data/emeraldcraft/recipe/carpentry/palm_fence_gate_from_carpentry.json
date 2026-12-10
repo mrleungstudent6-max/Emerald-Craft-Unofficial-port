@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
-  "ingredients": [
-    {
-      "item": "emeraldcraft:palm_planks"
-    }
-  ],
+  "ingredients": "emeraldcraft:palm_planks",
   "result": {
     "id": "emeraldcraft:palm_fence_gate",
     "count": 1

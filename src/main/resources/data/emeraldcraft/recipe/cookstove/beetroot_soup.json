@@ -1,28 +1,14 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/beetroot"
-    },
-    {
-      "tag": "forge:crops/beetroot"
-    },
-    {
-      "tag": "forge:crops/beetroot"
-    },
-    {
-      "tag": "forge:crops/beetroot"
-    },
-    {
-      "tag": "forge:crops/beetroot"
-    },
-    {
-      "tag": "forge:crops/beetroot"
-    }
+    "#forge:crops/beetroot",
+    "#forge:crops/beetroot",
+    "#forge:crops/beetroot",
+    "#forge:crops/beetroot",
+    "#forge:crops/beetroot",
+    "#forge:crops/beetroot"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "minecraft:beetroot_soup",
     "count": 2
@@ -34,15 +20,9 @@
       "shape": "emeraldcraft:soup"
     },
     "ingredient": [
-      {
-        "item": "minecraft:beetroot"
-      },
-      {
-        "item": "minecraft:beetroot"
-      },
-      {
-        "item": "minecraft:beetroot"
-      }
+      "minecraft:beetroot",
+      "minecraft:beetroot",
+      "minecraft:beetroot"
     ]
   }
 }

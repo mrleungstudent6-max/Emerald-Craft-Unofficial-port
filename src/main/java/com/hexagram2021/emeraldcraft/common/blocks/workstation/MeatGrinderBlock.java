@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
+import net.minecraft.core.Direction;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MeatGrinderBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.mojang.serialization.MapCodec;
@@ -7,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -30,7 +31,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("deprecation")
 public class MeatGrinderBlock extends BaseEntityBlock {
 	protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 9.0D, 16.0D);
-	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
@@ -52,10 +53,10 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack handItem, BlockState blockState, Level level, BlockPos blockPos, Player player,
+	protected InteractionResult useItemOn(ItemStack handItem, BlockState blockState, Level level, BlockPos blockPos, Player player,
 											  InteractionHand hand, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		BlockEntity blockEntity = level.getBlockEntity(blockPos);
 		if(blockEntity instanceof MeatGrinderBlockEntity meatGrinderBlockEntity) {
@@ -64,7 +65,7 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 			if(handItem.isEmpty()) {
 				if(result.isEmpty()) {
 					if(input.isEmpty()) {
-						return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+						return InteractionResult.PASS;
 					}
 					player.setItemInHand(hand, input);
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_INPUT, ItemStack.EMPTY);
@@ -73,7 +74,7 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_RESULT, ItemStack.EMPTY);
 				}
 				meatGrinderBlockEntity.setChanged();
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 			if(ItemStack.isSameItemSameComponents(result, handItem)) {
 				int grow = Math.min(handItem.getMaxStackSize() - handItem.getCount(), result.getCount());
@@ -83,21 +84,21 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_RESULT, ItemStack.EMPTY);
 				}
 				meatGrinderBlockEntity.setChanged();
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 			if (input.isEmpty() && meatGrinderBlockEntity.canPlaceItem(MeatGrinderBlockEntity.SLOT_INPUT, handItem)) {
 				meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_INPUT, handItem.split(1));
 				meatGrinderBlockEntity.setChanged();
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 			if (ItemStack.isSameItemSameComponents(input, handItem)) {
 				input.grow(1);
 				handItem.shrink(1);
 				meatGrinderBlockEntity.setChanged();
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 		}
-		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS;
 	}
 
 	@Override

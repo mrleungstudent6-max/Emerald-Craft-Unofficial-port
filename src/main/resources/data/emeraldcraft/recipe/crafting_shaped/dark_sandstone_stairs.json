@@ -7,12 +7,8 @@
   ],
   "key": {
     "#": [
-      {
-        "item": "emeraldcraft:dark_sandstone"
-      },
-      {
-        "item": "emeraldcraft:cut_dark_sandstone"
-      }
+      "emeraldcraft:dark_sandstone",
+      "emeraldcraft:cut_dark_sandstone"
     ]
   },
   "result": {

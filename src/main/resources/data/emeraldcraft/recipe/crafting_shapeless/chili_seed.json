@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "emeraldcraft:chili"
-    }
+    "emeraldcraft:chili"
   ],
   "result": {
     "id": "emeraldcraft:chili_seed",

@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
-import net.minecraft.client.model.HierarchicalModel;
+import com.hexagram2021.emeraldcraft.client.renderers.state.MantaRenderState;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,9 +14,8 @@ import net.minecraft.util.Mth;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class MantaModel<T extends MantaEntity> extends HierarchicalModel<T> {
+public class MantaModel extends EntityModel<MantaRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "manta"), "main");
-	private final ModelPart root;
 	private final ModelPart leftWingBase;
 	private final ModelPart leftWingTip;
 	private final ModelPart rightWingBase;
@@ -25,7 +24,7 @@ public class MantaModel<T extends MantaEntity> extends HierarchicalModel<T> {
 	private final ModelPart tailTip;
 
 	public MantaModel(ModelPart root) {
-		this.root = root;
+		super(root);
 		ModelPart modelpart = root.getChild("body");
 		this.tailBase = modelpart.getChild("tail_base");
 		this.tailTip = this.tailBase.getChild("tail_tip");
@@ -50,13 +49,9 @@ public class MantaModel<T extends MantaEntity> extends HierarchicalModel<T> {
 	}
 
 	@Override
-	public ModelPart root() {
-		return this.root;
-	}
-
-	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		float f = ((float)entity.getUniqueFlapTickOffset() + ageInTicks) * 7.448451F * ((float)Math.PI / 180F);
+	public void setupAnim(MantaRenderState state) {
+		super.setupAnim(state);
+		float f = state.flapTime * 7.448451F * ((float)Math.PI / 180F);
 		float f1 = 16.0F;
 		this.leftWingBase.zRot = Mth.cos(f) * f1 * ((float)Math.PI / 180F);
 		this.leftWingTip.zRot = Mth.cos(f) * f1 * ((float)Math.PI / 180F);

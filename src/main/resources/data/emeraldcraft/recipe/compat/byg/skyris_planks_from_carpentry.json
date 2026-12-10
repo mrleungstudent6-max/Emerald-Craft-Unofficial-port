@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:skyris_logs"
-    }
-  ],
+  "ingredients": "#byg:skyris_logs",
   "result": {
     "id": "byg:skyris_planks",
     "count": 4

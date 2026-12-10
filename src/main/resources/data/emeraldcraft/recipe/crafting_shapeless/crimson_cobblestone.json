@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cobblestone"
-    },
-    {
-      "item": "minecraft:nether_wart_block"
-    }
+    "minecraft:cobblestone",
+    "minecraft:nether_wart_block"
   ],
   "result": {
     "id": "emeraldcraft:crimson_cobblestone"

@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_slab",
-  "ingredients": [
-    {
-      "item": "byg:witch_hazel_planks"
-    }
-  ],
+  "ingredients": "byg:witch_hazel_planks",
   "result": {
     "id": "byg:witch_hazel_slab",
     "count": 2

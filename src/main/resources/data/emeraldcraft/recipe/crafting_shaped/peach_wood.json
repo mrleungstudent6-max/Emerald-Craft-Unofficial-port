@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:peach_log"
-    }
+    "#": "emeraldcraft:peach_log"
   },
   "result": {
     "id": "emeraldcraft:peach_wood",

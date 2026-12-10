@@ -1,5 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
+import com.hexagram2021.emeraldcraft.common.crafting.cache.SyncedRecipeData;
+import net.minecraft.world.item.crafting.SelectableRecipe;
+import java.util.Optional;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.crafting.CarpentryTableRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
@@ -31,7 +34,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 	private final ContainerLevelAccess access;
 	private final DataSlot selectedRecipeIndex = DataSlot.standalone();
 	private final Level level;
-	private List<RecipeHolder<CarpentryTableRecipe>> recipes = Lists.newArrayList();
+	private SelectableRecipe.SingleInputSet<CarpentryTableRecipe> recipesForInput = SelectableRecipe.SingleInputSet.empty();
 	private ItemStack input = ItemStack.EMPTY;
 	long lastSoundTime;
 	final Slot inputSlot;
@@ -104,20 +107,20 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 		return this.selectedRecipeIndex.get();
 	}
 
-	public List<CarpentryTableRecipe> getRecipes() {
-		return this.recipes.stream().map(RecipeHolder::value).toList();
-	}
-
-	public List<RecipeHolder<CarpentryTableRecipe>> getRecipeHolders() {
-		return this.recipes;
+	/**
+	 * The recipes that can be selected for the current input.
+	 * On clients they only contain what the screen shows ({@code optionDisplay}), not the recipe itself.
+	 */
+	public SelectableRecipe.SingleInputSet<CarpentryTableRecipe> getVisibleRecipes() {
+		return this.recipesForInput;
 	}
 
 	public int getNumRecipes() {
-		return this.recipes.size();
+		return this.recipesForInput.size();
 	}
 
 	public boolean hasInputItem() {
-		return this.inputSlot.hasItem() && !this.recipes.isEmpty();
+		return this.inputSlot.hasItem() && !this.recipesForInput.isEmpty();
 	}
 
 	@Override
@@ -136,7 +139,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 	}
 
 	private boolean isValidRecipeIndex(int index) {
-		return index >= 0 && index < this.recipes.size();
+		return index >= 0 && index < this.recipesForInput.size();
 	}
 
 	@Override
@@ -150,23 +153,32 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 	}
 
 	private void setupRecipeList(Container container, ItemStack itemStack) {
-		this.recipes.clear();
 		this.selectedRecipeIndex.set(-1);
 		this.resultSlot.set(ItemStack.EMPTY);
 		if (!itemStack.isEmpty()) {
-			this.recipes = this.level.getRecipeManager().getRecipesFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), new SingleRecipeInput(container.getItem(0)), this.level);
+			this.recipesForInput = SyncedRecipeData.get(this.level).carpentryRecipes().selectByInput(itemStack);
+		} else {
+			this.recipesForInput = SelectableRecipe.SingleInputSet.empty();
 		}
 	}
 
 	void setupResultSlot() {
-		if (!this.recipes.isEmpty() && this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
-			RecipeHolder<CarpentryTableRecipe> carpentrytableRecipe = this.recipes.get(this.selectedRecipeIndex.get());
-			this.resultContainer.setRecipeUsed(carpentrytableRecipe);
-			this.resultSlot.set(carpentrytableRecipe.value().assemble(new SingleRecipeInput(this.container.getItem(0)), this.level.registryAccess()));
+		Optional<RecipeHolder<CarpentryTableRecipe>> optional;
+		int index = this.selectedRecipeIndex.get();
+		if (!this.recipesForInput.isEmpty() && this.isValidRecipeIndex(index)) {
+			optional = this.recipesForInput.entries().get(index).recipe().recipe();
 		} else {
-			this.resultSlot.set(ItemStack.EMPTY);
+			optional = Optional.empty();
 		}
 
+		// On clients the recipe is absent: the result slot is filled by the server.
+		optional.ifPresentOrElse(recipe -> {
+			this.resultContainer.setRecipeUsed(recipe);
+			this.resultSlot.set(recipe.value().assemble(new SingleRecipeInput(this.container.getItem(0)), this.level.registryAccess()));
+		}, () -> {
+			this.resultSlot.set(ItemStack.EMPTY);
+			this.resultContainer.setRecipeUsed(null);
+		});
 		this.broadcastChanges();
 	}
 
@@ -203,9 +215,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 				if (!this.moveItemStackTo(itemstack1, INV_SLOT_START, USE_ROW_SLOT_END, false)) {
 					return ItemStack.EMPTY;
 				}
-			} else if (this.level.getRecipeManager()
-					.getRecipeFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), new SingleRecipeInput(itemstack1), this.level)
-					.isPresent()) {
+			} else if (SyncedRecipeData.get(this.level).carpentryRecipes().acceptsInput(itemstack1)) {
 				if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
 					return ItemStack.EMPTY;
 				}

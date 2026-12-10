@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "emeraldcraft:purpuraceus_stems"
-    }
-  ],
+  "ingredients": "#emeraldcraft:purpuraceus_stems",
   "result": {
     "id": "emeraldcraft:purpuraceus_planks",
     "count": 4

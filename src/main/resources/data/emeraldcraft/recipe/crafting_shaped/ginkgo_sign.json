@@ -7,12 +7,8 @@
     " X "
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:ginkgo_planks"
-    },
-    "X": {
-      "item": "minecraft:stick"
-    }
+    "#": "emeraldcraft:ginkgo_planks",
+    "X": "minecraft:stick"
   },
   "result": {
     "id": "emeraldcraft:ginkgo_sign",

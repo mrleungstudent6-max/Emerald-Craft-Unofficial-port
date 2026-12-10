@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
-  "ingredients": [
-    {
-      "tag": "quark:ancient_logs"
-    }
-  ],
+  "ingredients": "#quark:ancient_logs",
   "result": {
     "id": "quark:ancient_trapdoor",
     "count": 2

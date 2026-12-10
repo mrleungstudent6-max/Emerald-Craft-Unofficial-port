@@ -4,9 +4,7 @@
     "modid": "byg"
   },
   "type": "emeraldcraft:glass_kiln",
-  "ingredient": {
-    "item": "byg:brimstone"
-  },
+  "ingredient": "byg:brimstone",
   "result": {
     "id": "byg:yellow_nether_brick"
   },

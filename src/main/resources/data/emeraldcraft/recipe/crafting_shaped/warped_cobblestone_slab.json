@@ -4,11 +4,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "emeraldcraft:warped_cobblestone"
-      }
-    ]
+    "#": "emeraldcraft:warped_cobblestone"
   },
   "result": {
     "id": "emeraldcraft:warped_cobblestone_slab",

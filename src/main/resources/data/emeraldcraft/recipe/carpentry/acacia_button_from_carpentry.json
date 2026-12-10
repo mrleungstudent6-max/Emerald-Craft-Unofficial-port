@@ -1,11 +1,7 @@
 {
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "minecraft:acacia_planks"
-    }
-  ],
+  "ingredients": "minecraft:acacia_planks",
   "result": {
     "id": "minecraft:acacia_button",
     "count": 2

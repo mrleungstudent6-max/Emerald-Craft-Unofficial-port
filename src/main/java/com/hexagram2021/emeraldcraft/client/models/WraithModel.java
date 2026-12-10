@@ -5,13 +5,13 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class WraithModel<T extends LivingEntity> extends HumanoidModel<T> {
+public class WraithModel extends HumanoidModel<HumanoidRenderState> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, "wraith"), "main");
 	private final ModelPart heart;
 	private final ModelPart intestine;
@@ -30,7 +30,8 @@ public class WraithModel<T extends LivingEntity> extends HumanoidModel<T> {
 		PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-0.5F))
 				.texOffs(0, 0).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 1.0F, 2.0F), PartPose.offset(0.0F, -4.0F, 0.0F));
-		partdefinition.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(0, 25).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F), PartPose.offset(0.0F, -4.0F, 0.0F));
+		// Since 1.21.2 the hat is a child of the head (it used to copy the pose of the head).
+		head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(0, 25).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F), PartPose.ZERO);
 		head.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 16).addBox(-3.5F, -1.5F, -4.0F, 7.0F, 1.0F, 8.0F), PartPose.rotation(0.3054F, 0.0F, 0.0F));
 
 		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create()
@@ -50,8 +51,9 @@ public class WraithModel<T extends LivingEntity> extends HumanoidModel<T> {
 	}
 
 	@Override
-	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+	public void setupAnim(HumanoidRenderState state) {
+		super.setupAnim(state);
+		float ageInTicks = state.ageInTicks;
 
 		float t1 = ageInTicks / 8.0F;
 		this.heart.z = Mth.sin(t1 + Mth.PI / 4.0F) / 4.0F + Mth.sin(2.0F * t1) / 7.0F + Mth.sin(5.0F * t1) / 31.0F - Mth.sin(7.0F * t1) / 17.0F - 1.0F;

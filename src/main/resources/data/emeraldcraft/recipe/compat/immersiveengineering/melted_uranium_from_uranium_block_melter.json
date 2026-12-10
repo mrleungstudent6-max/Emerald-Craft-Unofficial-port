@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "immersiveengineering:storage_uranium"
-  },
+  "ingredient": "immersiveengineering:storage_uranium",
   "result": {
     "FluidName": "emeraldcraft:melted_uranium",
     "Amount": 1000

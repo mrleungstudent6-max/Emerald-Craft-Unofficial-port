@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "emeraldcraft:cut_jadeite_sandstone"
-  },
+  "ingredient": "emeraldcraft:cut_jadeite_sandstone",
   "result": {
     "id": "emeraldcraft:cut_jadeite_sandstone_slab",
     "count": 2

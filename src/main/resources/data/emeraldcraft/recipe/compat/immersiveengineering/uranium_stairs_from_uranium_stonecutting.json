@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "immersiveengineering:storage_uranium"
-  },
+  "ingredient": "immersiveengineering:storage_uranium",
   "result": {
     "id": "emeraldcraft:uranium_stairs",
     "count": 1

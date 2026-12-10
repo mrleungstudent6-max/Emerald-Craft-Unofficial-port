@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
-  "ingredients": [
-    {
-      "tag": "byg:willow_logs"
-    }
-  ],
+  "ingredients": "#byg:willow_logs",
   "result": {
     "id": "byg:willow_planks",
     "count": 4

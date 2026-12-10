@@ -1,8 +1,6 @@
 {
   "type": "emeraldcraft:meat_grinder",
-  "ingredient": {
-    "item": "minecraft:chicken"
-  },
+  "ingredient": "minecraft:chicken",
   "result": {
     "id": "emeraldcraft:minced_chicken",
     "count": 3

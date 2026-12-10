@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:water_bucket"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    }
+    "minecraft:water_bucket",
+    "#forge:flour/wheat",
+    "#forge:flour/wheat",
+    "#forge:flour/wheat"
   ],
   "result": {
     "id": "emeraldcraft:wheat_dough"

@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "emeraldcraft:lapis_nugget"
-    }
+    "#": "emeraldcraft:lapis_nugget"
   },
   "result": {
     "id": "minecraft:lapis_lazuli"

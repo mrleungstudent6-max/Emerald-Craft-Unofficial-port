@@ -9,9 +9,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "immersiveengineering:raw_aluminum"
-    }
+    "#": "immersiveengineering:raw_aluminum"
   },
   "result": {
     "id": "emeraldcraft:aluminum_concentrate",

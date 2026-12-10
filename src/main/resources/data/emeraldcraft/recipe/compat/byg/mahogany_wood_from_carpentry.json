@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
-  "ingredients": [
-    {
-      "item": "byg:mahogany_log"
-    }
-  ],
+  "ingredients": "byg:mahogany_log",
   "result": {
     "id": "byg:mahogany_wood",
     "count": 1

@@ -6,15 +6,9 @@
     "DDD"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:iron_ingot"
-    },
-    "X": {
-      "item": "minecraft:furnace"
-    },
-    "D": {
-      "item": "minecraft:polished_deepslate"
-    }
+    "#": "minecraft:iron_ingot",
+    "X": "minecraft:furnace",
+    "D": "minecraft:polished_deepslate"
   },
   "result": {
     "id": "emeraldcraft:mineral_table"

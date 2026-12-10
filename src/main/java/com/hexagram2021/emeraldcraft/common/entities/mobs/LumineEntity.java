@@ -1,5 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.util.profiling.Profiler;
 import com.google.common.collect.ImmutableList;
 import com.hexagram2021.emeraldcraft.common.entities.ai.LumineAi;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
@@ -117,7 +119,6 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 		FlyingPathNavigation flyingpathnavigation = new FlyingPathNavigation(this, level);
 		flyingpathnavigation.setCanOpenDoors(false);
 		flyingpathnavigation.setCanFloat(true);
-		flyingpathnavigation.setCanPassDoors(true);
 		return flyingpathnavigation;
 	}
 
@@ -145,8 +146,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 				this.setDeltaMovement(this.getDeltaMovement().scale(0.91D));
 			}
 		}
-
-		this.calculateEntityAnimation(false);
+		// LivingEntity#aiStep calculates the walk animation since 1.21.2.
 	}
 
 	@Override
@@ -155,7 +155,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	public boolean hurt(DamageSource damageSource, float value) {
+	public boolean hurtServer(ServerLevel level, DamageSource damageSource, float value) {
 		Entity entity = damageSource.getEntity();
 		if (entity instanceof Player player) {
 			Optional<UUID> optional = this.getBrain().getMemory(MemoryModuleType.LIKED_PLAYER);
@@ -164,7 +164,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 			}
 		}
 
-		return super.hurt(damageSource, value);
+		return super.hurtServer(level, damageSource, value);
 	}
 
 	@Override
@@ -196,14 +196,15 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		this.level().getProfiler().push("lumineBrain");
-		this.getBrain().tick((ServerLevel)this.level(), this);
-		this.level().getProfiler().pop();
-		this.level().getProfiler().push("lumineActivityUpdate");
+	protected void customServerAiStep(ServerLevel level) {
+		ProfilerFiller profiler = Profiler.get();
+		profiler.push("lumineBrain");
+		this.getBrain().tick(level, this);
+		profiler.pop();
+		profiler.push("lumineActivityUpdate");
 		LumineAi.updateActivity(this);
-		this.level().getProfiler().pop();
-		super.customServerAiStep();
+		profiler.pop();
+		super.customServerAiStep(level);
 	}
 
 	@Override
@@ -295,7 +296,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	public boolean canTakeItem(ItemStack itemStack) {
+	protected boolean canDispenserEquipIntoSlot(EquipmentSlot slot) {
 		return false;
 	}
 
@@ -323,14 +324,14 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	public boolean wantsToPickUp(ItemStack itemStack) {
+	public boolean wantsToPickUp(ServerLevel level, ItemStack itemStack) {
 		ItemStack handItemStack = this.getItemInHand(InteractionHand.MAIN_HAND);
-		return itemStack.is(ECItemTags.TORCHES) && ItemStack.isSameItem(handItemStack, itemStack) && this.inventory.canAddItem(itemStack) && ForgeEventFactory.getMobGriefingEvent(this.level(), this);
+		return itemStack.is(ECItemTags.TORCHES) && ItemStack.isSameItem(handItemStack, itemStack) && this.inventory.canAddItem(itemStack) && ForgeEventFactory.getMobGriefingEvent(level, this);
 	}
 
 	@Override
-	protected void pickUpItem(ItemEntity itemStack) {
-		InventoryCarrier.pickUpItem(this, this, itemStack);
+	protected void pickUpItem(ServerLevel level, ItemEntity itemStack) {
+		InventoryCarrier.pickUpItem(level, this, this, itemStack);
 	}
 
 	@Override
@@ -370,12 +371,12 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	protected void dropEquipment() {
-		super.dropEquipment();
-		this.inventory.removeAllItems().forEach(this::spawnAtLocation);
+	protected void dropEquipment(ServerLevel level) {
+		super.dropEquipment(level);
+		this.inventory.removeAllItems().forEach(itemStack -> this.spawnAtLocation(level, itemStack));
 		ItemStack handItem = this.getItemBySlot(EquipmentSlot.MAINHAND);
 		if (!handItem.isEmpty() && !EnchantmentHelper.has(handItem, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
-			this.spawnAtLocation(handItem);
+			this.spawnAtLocation(level, handItem);
 			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 		}
 	}
@@ -425,7 +426,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	private void duplicateLumine() {
-		LumineEntity lumine = ECEntities.LUMINE.create(this.level());
+		LumineEntity lumine = ECEntities.LUMINE.create(this.level(), EntitySpawnReason.BREEDING);
 		if (lumine != null) {
 			lumine.moveTo(this.position());
 			lumine.setPersistenceRequired();

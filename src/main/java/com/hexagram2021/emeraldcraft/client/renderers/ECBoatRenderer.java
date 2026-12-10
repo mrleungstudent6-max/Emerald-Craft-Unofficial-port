@@ -1,55 +1,23 @@
 package com.hexagram2021.emeraldcraft.client.renderers;
 
-import com.google.common.collect.ImmutableMap;
 import com.hexagram2021.emeraldcraft.common.entities.ECBoat;
-import com.hexagram2021.emeraldcraft.common.entities.ECChestBoat;
-import com.mojang.datafixers.util.Pair;
-import net.minecraft.client.model.BoatModel;
-import net.minecraft.client.model.ChestBoatModel;
-import net.minecraft.client.model.ListModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.Map;
-import java.util.stream.Stream;
-
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
+/**
+ * Since 1.21.2 every boat has its own entity type and vanilla's {@link BoatRenderer} derives the texture
+ * ({@code <namespace>:textures/entity/<layer path>.png}) from the model layer, so one renderer per wood type is created.
+ */
 @OnlyIn(Dist.CLIENT)
 public class ECBoatRenderer extends BoatRenderer {
-	private final Map<ECBoat.ECBoatType, Pair<ResourceLocation, ListModel<Boat>>> boatResources;
-	private final boolean withChest;
-
-	public ECBoatRenderer(EntityRendererProvider.Context context, boolean withChest) {
-		super(context, withChest);
-		this.boatResources = Stream.of(ECBoat.ECBoatType.values()).collect(
-				ImmutableMap.toImmutableMap(
-						key -> key,
-						withChest ?
-								model -> Pair.of(
-										ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/chest_boat/" + model.getName() + ".png"),
-										new ChestBoatModel(context.bakeLayer(createChestBoatModelName(model)))
-								) :
-								model -> Pair.of(
-										ResourceLocation.fromNamespaceAndPath(MODID, "textures/entity/boat/" + model.getName() + ".png"),
-										new BoatModel(context.bakeLayer(createBoatModelName(model)))
-								)
-				)
-		);
-		this.withChest = withChest;
-	}
-
-	@Override
-	public Pair<ResourceLocation, ListModel<Boat>> getModelWithLocation(Boat boat) {
-		if(this.withChest) {
-			return this.boatResources.get(((ECChestBoat)boat).getECBoatType());
-		}
-		return this.boatResources.get(((ECBoat)boat).getECBoatType());
+	public ECBoatRenderer(EntityRendererProvider.Context context, ECBoat.ECBoatType type, boolean withChest) {
+		super(context, withChest ? createChestBoatModelName(type) : createBoatModelName(type));
 	}
 
 	@SuppressWarnings("SameParameterValue")

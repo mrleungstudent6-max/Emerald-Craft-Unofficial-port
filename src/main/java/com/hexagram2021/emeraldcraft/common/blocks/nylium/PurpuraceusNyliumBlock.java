@@ -34,7 +34,7 @@ public class PurpuraceusNyliumBlock extends NyliumBlock {
 		BlockState current = level.getBlockState(blockPos);
 		BlockPos above = blockPos.above();
 		ChunkGenerator chunkgenerator = level.getChunkSource().getGenerator();
-		Registry<ConfiguredFeature<?, ?>> registry = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+		net.minecraft.core.HolderGetter<ConfiguredFeature<?, ?>> registry = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
 		if (current.is(ECBlocks.Plant.PURPURACEUS_NYLIUM.get())) {
 			place(registry, PURPURACEUS_SWAMP_VEGETATION_BONEMEAL, level, chunkgenerator, random, above);
 		}
@@ -48,9 +48,9 @@ public class PurpuraceusNyliumBlock extends NyliumBlock {
 	}
 
 	@SuppressWarnings("SameParameterValue")
-	private static void place(Registry<ConfiguredFeature<?, ?>> registry, ResourceKey<ConfiguredFeature<?, ?>> feature,
+	private static void place(net.minecraft.core.HolderGetter<ConfiguredFeature<?, ?>> registry, ResourceKey<ConfiguredFeature<?, ?>> feature,
 							  ServerLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos blockPos) {
-		registry.getHolder(feature).ifPresent(
+		registry.get(feature).ifPresent(
 				holder -> holder.value().place(level, chunkGenerator, random, blockPos)
 		);
 	}

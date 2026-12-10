@@ -1,19 +1,11 @@
 {
   "type": "emeraldcraft:cookstove",
   "ingredients": [
-    {
-      "tag": "forge:crops/chili"
-    },
-    {
-      "tag": "forge:crops/chili"
-    },
-    {
-      "item": "emeraldcraft:warden_heart"
-    }
+    "#forge:crops/chili",
+    "#forge:crops/chili",
+    "emeraldcraft:warden_heart"
   ],
-  "container": {
-    "item": "minecraft:bowl"
-  },
+  "container": "minecraft:bowl",
   "result": {
     "id": "emeraldcraft:stir_fried_warden_heart",
     "count": 2
@@ -24,10 +16,6 @@
       "color": 922136,
       "shape": "emeraldcraft:soup"
     },
-    "ingredient": [
-      {
-        "item": "emeraldcraft:chili"
-      }
-    ]
+    "ingredient": "emeraldcraft:chili"
   }
 }

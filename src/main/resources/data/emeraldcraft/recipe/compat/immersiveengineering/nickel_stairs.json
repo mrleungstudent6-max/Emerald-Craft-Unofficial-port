@@ -10,11 +10,7 @@
     "###"
   ],
   "key": {
-    "#": [
-      {
-        "item": "immersiveengineering:storage_nickel"
-      }
-    ]
+    "#": "immersiveengineering:storage_nickel"
   },
   "result": {
     "id": "emeraldcraft:nickel_stairs",

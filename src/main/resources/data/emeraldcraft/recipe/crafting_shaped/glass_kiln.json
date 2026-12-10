@@ -6,15 +6,9 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:glass"
-    },
-    "X": {
-      "item": "minecraft:furnace"
-    },
-    "B": {
-      "item": "minecraft:brick"
-    }
+    "#": "minecraft:glass",
+    "X": "minecraft:furnace",
+    "B": "minecraft:brick"
   },
   "result": {
     "id": "emeraldcraft:glass_kiln"

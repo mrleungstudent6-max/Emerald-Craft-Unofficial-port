@@ -6,9 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "minecraft:planks"
-    }
+    "X": "#minecraft:planks"
   },
   "result": {
     "id": "emeraldcraft:wooden_chestplate"

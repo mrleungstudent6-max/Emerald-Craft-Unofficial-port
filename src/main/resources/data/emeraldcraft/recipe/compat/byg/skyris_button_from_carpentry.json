@@ -5,11 +5,7 @@
   },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
-  "ingredients": [
-    {
-      "item": "byg:skyris_planks"
-    }
-  ],
+  "ingredients": "byg:skyris_planks",
   "result": {
     "id": "byg:skyris_button",
     "count": 2

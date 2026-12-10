@@ -1,5 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import net.minecraft.server.level.ServerLevel;
+import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.CookstoveBlock;
 import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.ICookstoveRecipe;
@@ -21,7 +23,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -33,7 +35,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
@@ -59,8 +60,11 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 
 	private final NonNullList<ItemStack> items = NonNullList.withSize(COUNT_SLOTS, ItemStack.EMPTY);
 	private final SimpleContainer shadowedContainer = new SimpleContainer(COUNT_SLOTS);
+	/**
+	 * What the result has to be taken with: {@code null} while there is no result, empty if the result can be taken with anything.
+	 */
 	@Nullable
-	private Ingredient container = null;
+	private Optional<Ingredient> container = null;
 	private ItemStack result = ItemStack.EMPTY;
 	@Nullable
 	private ICookstoveDisplay display;
@@ -84,10 +88,14 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	}
 
 	public static void tick(Level level, BlockPos blockPos, BlockState blockState, CookstoveBlockEntity blockEntity) {
+		if(!(level instanceof ServerLevel serverLevel)) {
+			clientTick(blockPos, blockState, blockEntity);
+			return;
+		}
 		ItemStack result = blockEntity.getResult();
 		if(blockEntity.currentRecipe == null) {
 			if(blockEntity.result.isEmpty()) {
-				ICookstoveRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(RecipeHolder::value).orElse(null);
+				ICookstoveRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), serverLevel).map(RecipeHolder::value).orElse(null);
 				if (recipe == null) {
 					return;
 				}
@@ -96,21 +104,23 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 				blockEntity.currentRecipe = recipe;
 			}
 		} else if(!blockEntity.currentRecipe.matches(new ContainerRecipeInput(blockEntity), level)) {
+			boolean changed = false;
 			if (blockEntity.progressTicks != 0 || blockEntity.totalTicks != 0) {
 				blockEntity.progressTicks = 0;
 				blockEntity.totalTicks = 0;
-				if (!level.isClientSide) {
-					blockEntity.setChanged();
-				}
+				changed = true;
 			}
 			if(!blockEntity.result.isEmpty()) {
 				blockEntity.container = blockEntity.currentRecipe.container();
-				blockEntity.display = blockEntity.currentRecipe.display();
+				blockEntity.display = blockEntity.currentRecipe.cookstoveDisplay();
+				// Clients do not know recipes since 1.21.2, so they have to be told how the result looks like.
+				changed = true;
 			}
 			blockEntity.currentRecipe = null;
-			if (!level.isClientSide) {
-				level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
+			if (changed) {
+				blockEntity.setChanged();
 			}
+			level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
 			return;
 		}
 		boolean lit = blockState.getValue(CookstoveBlock.LIT);
@@ -118,11 +128,9 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 			if(blockEntity.totalTicks != blockEntity.currentRecipe.cookTime()) {
 				blockEntity.totalTicks = blockEntity.currentRecipe.cookTime();
 				blockEntity.progressTicks = 0;
-				if(level.isClientSide) {
-					blockEntity.animateTick = 0;
-				} else {
-					level.playSound(null, blockPos, ECSounds.VILLAGER_WORK_CHEF, SoundSource.BLOCKS, 1.0F, 1.0F);
-				}
+				level.playSound(null, blockPos, ECSounds.VILLAGER_WORK_CHEF, SoundSource.BLOCKS, 1.0F, 1.0F);
+				// Tells clients that cooking has started, they count the ticks themselves from here.
+				blockEntity.setChanged();
 			}
 			if(!lit && blockEntity.fuel > 0) {
 				level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, true), Block.UPDATE_ALL);
@@ -131,38 +139,42 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 			if(lit) {
 				blockEntity.fuel -= 1;
 				blockEntity.progressTicks += 1;
-				if (level.isClientSide) {
-					blockEntity.animateTick += 1;
-					if(blockEntity.animateTick % 10 == 0) {
-						blockEntity.spawnItemParticles(blockPos);
-					}
-				}
 				if(blockEntity.fuel <= 0) {
 					blockEntity.fuel = 0;
 					level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
 				}
 				if (blockEntity.progressTicks >= blockEntity.totalTicks) {
-					if (level.isClientSide) {
-						blockEntity.animateTick = 0;
-					} else {
-						ItemStack target = blockEntity.currentRecipe.assemble(new ContainerRecipeInput(blockEntity), level.registryAccess());
-						blockEntity.setResult(target);
-						for (int i = SLOT_INPUT_START; i < COUNT_SLOTS; ++i) {
-							ItemStack input = blockEntity.getItem(i);
-							if (!input.isEmpty()) {
-								input.shrink(1);
-							}
+					ItemStack target = blockEntity.currentRecipe.assemble(new ContainerRecipeInput(blockEntity), level.registryAccess());
+					blockEntity.setResult(target);
+					for (int i = SLOT_INPUT_START; i < COUNT_SLOTS; ++i) {
+						ItemStack input = blockEntity.getItem(i);
+						if (!input.isEmpty()) {
+							input.shrink(1);
 						}
-						blockEntity.tank.setFluid(FluidStack.EMPTY);
-						blockEntity.setChanged();
 					}
+					blockEntity.tank.setFluid(FluidStack.EMPTY);
 					blockEntity.progressTicks = 0;
 					blockEntity.totalTicks = 0;
-					if (!level.isClientSide) {
-						level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
-					}
+					blockEntity.setChanged();
+					level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
 				}
 			}
+		}
+	}
+
+	/**
+	 * Clients only animate: what is being cooked, for how long, and how the result looks like comes from the server.
+	 */
+	private static void clientTick(BlockPos blockPos, BlockState blockState, CookstoveBlockEntity blockEntity) {
+		if(!blockEntity.result.isEmpty() || blockEntity.totalTicks <= 0 || !blockState.getValue(CookstoveBlock.LIT)) {
+			return;
+		}
+		if(blockEntity.progressTicks < blockEntity.totalTicks) {
+			blockEntity.progressTicks += 1;
+		}
+		blockEntity.animateTick += 1;
+		if(blockEntity.animateTick % 10 == 0) {
+			blockEntity.spawnItemParticles(blockPos);
 		}
 	}
 
@@ -194,7 +206,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	public boolean interact(Player player, ItemStack item, int index) {
 		//add fuel
 		if(index == ADD_FUEL_INDEX) {
-			int itemBurnTime = ForgeHooks.getBurnTime(item, ECRecipes.COOKSTOVE_TYPE.get());
+			int itemBurnTime = player.level().fuelValues().burnDuration(item, ECRecipes.COOKSTOVE_TYPE.get());
 			if (itemBurnTime > 0 && this.fuel < MAX_FUEL) {
 				this.fuel += itemBurnTime;
 				item.shrink(1);
@@ -240,8 +252,8 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 			return false;
 		}
 		//take result
-		if(this.container.isEmpty() || this.container.test(item)) {
-			if(!this.container.isEmpty() && !item.isEmpty()) {
+		if(this.container.isEmpty() || this.container.get().test(item)) {
+			if(this.container.isPresent() && !item.isEmpty()) {
 				item.shrink(1);
 			}
 			player.addItem(this.getResult().split(1));
@@ -266,11 +278,9 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 		this.items.clear();
 		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.copyItemsToShadowedContainer();
-		if(nbt.contains("container", Tag.TAG_COMPOUND)) {
-			this.container = CodecUtil.INGREDIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), nbt.getCompound("container")).getOrThrow(CookstoveBlockEntity::logAndCreateException);
-		} else {
-			this.container = null;
-		}
+		Tag containerTag = nbt.get("container");
+		this.container = containerTag == null ? Optional.empty() :
+				CodecUtil.INGREDIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), containerTag).resultOrPartial(ECLogger::error);
 		if(nbt.contains("display", Tag.TAG_COMPOUND)) {
 			this.display = ICookstoveDisplay.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), nbt.getCompound("display")).getOrThrow(CookstoveBlockEntity::logAndCreateException);
 		} else {
@@ -281,18 +291,26 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 		} else {
 			this.result = ItemStack.EMPTY;
 		}
+		if(this.result.isEmpty()) {
+			this.container = null;
+		}
 		this.fuel = nbt.getInt("fuel");
 		this.tank.readFromNBT(nbt);
+		int totalTicks = nbt.getInt("totalTicks");
+		if(totalTicks != this.totalTicks) {
+			// Cooking has started or stopped.
+			this.animateTick = 0;
+		}
 		this.progressTicks = nbt.getInt("progressTicks");
-		this.totalTicks = nbt.getInt("totalTicks");
+		this.totalTicks = totalTicks;
 	}
 
 	@Override
 	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.saveAdditional(nbt, registries);
 		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
-		if(this.container != null) {
-			CodecUtil.INGREDIENT_CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.container)
+		if(this.container != null && this.container.isPresent()) {
+			CodecUtil.INGREDIENT_CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.container.get())
 					.resultOrPartial(ECLogger::error)
 					.ifPresent(tag -> nbt.put("container", tag));
 		}
@@ -333,7 +351,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	}
 
 	@Override
-	public void fillStackedContents(StackedContents contents) {
+	public void fillStackedContents(StackedItemContents contents) {
 		for(ItemStack itemstack : this.items) {
 			contents.accountStack(itemstack);
 		}

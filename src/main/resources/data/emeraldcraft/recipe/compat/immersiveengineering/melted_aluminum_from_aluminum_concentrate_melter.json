@@ -4,9 +4,7 @@
     "modid": "immersiveengineering"
   },
   "type": "emeraldcraft:melter",
-  "ingredient": {
-    "item": "emeraldcraft:aluminum_concentrate"
-  },
+  "ingredient": "emeraldcraft:aluminum_concentrate",
   "result": {
     "FluidName": "emeraldcraft:melted_aluminum",
     "Amount": 500
