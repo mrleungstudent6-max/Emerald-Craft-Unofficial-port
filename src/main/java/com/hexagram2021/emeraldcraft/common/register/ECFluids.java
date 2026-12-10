@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.minecraftforge.registries.DeferredRegister;
@@ -156,7 +156,7 @@ public final class ECFluids {
 		}
 	}
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 		TYPE_REGISTER.register(bus);
 	}

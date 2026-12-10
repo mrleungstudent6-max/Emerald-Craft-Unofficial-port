@@ -1,5 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import net.minecraft.server.level.ServerLevel;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
 import net.minecraft.nbt.CompoundTag;
@@ -51,13 +54,13 @@ public class WraithEntity extends Monster {
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt) {
+	public void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
-		this.spellCastingTickCount = nbt.getInt("SpellTicks");
+		this.spellCastingTickCount = nbt.getIntOr("SpellTicks", 0);
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt) {
+	public void addAdditionalSaveData(ValueOutput nbt) {
 		super.addAdditionalSaveData(nbt);
 		nbt.putInt("SpellTicks", this.spellCastingTickCount);
 	}
@@ -124,7 +127,7 @@ public class WraithEntity extends Monster {
 
 		protected void performSpellCasting() {
 			LivingEntity target = Objects.requireNonNull(WraithEntity.this.getTarget());
-			target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 400, 2), WraithEntity.this);
+			target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 400, 2), WraithEntity.this);
 			target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 160), WraithEntity.this);
 			target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120), WraithEntity.this);
 		}

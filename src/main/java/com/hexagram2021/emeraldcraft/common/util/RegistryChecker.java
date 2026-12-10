@@ -332,7 +332,7 @@ public interface RegistryChecker {
 			}
 		});
 		ForgeRegistries.SOUND_EVENTS.forEach(soundEvent -> {
-			Identifier id = soundEvent.location();
+			Identifier id = soundEvent.identifier();
 			WeighedSoundEvents weighedSoundEvents = Minecraft.getInstance().getSoundManager().getSoundEvent(id);
 			if(weighedSoundEvents != null &&
 					weighedSoundEvents.getSubtitle() instanceof MutableComponent translatableComponent &&

@@ -5,7 +5,7 @@ import net.minecraft.util.Util;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -15,7 +15,7 @@ import java.util.EnumMap;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class EmeraldArmorItem extends ArmorItem {
+public class EmeraldArmorItem extends Item {
 	private static final String name = "emerald";
 	private static final int durabilityMultiplier = 12;
 	private static final int enchantmentValue = 25;
@@ -42,6 +42,6 @@ public class EmeraldArmorItem extends ArmorItem {
 	);
 
 	public EmeraldArmorItem(ArmorType type, Properties properties) {
-		super(mat, type, properties);
+		super(properties.humanoidArmor(mat, type));
 	}
 }

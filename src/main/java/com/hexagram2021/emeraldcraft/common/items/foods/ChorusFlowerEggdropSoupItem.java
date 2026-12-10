@@ -16,7 +16,7 @@ public class ChorusFlowerEggdropSoupItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
-		if(!level.isClientSide) {
+		if(!level.isClientSide()) {
 			entity.removeEffect(MobEffects.HUNGER);
 			entity.removeEffect(MobEffects.POISON);
 			entity.removeEffect(MobEffects.WITHER);

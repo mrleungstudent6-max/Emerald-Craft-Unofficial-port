@@ -1,5 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockTags;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
@@ -19,6 +22,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -46,10 +50,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class WombatEntity extends TamableAnimal implements NeutralMob {
-	private static final EntityDataAccessor<Integer> DATA_REMAINING_ANGER_TIME = SynchedEntityData.defineId(WombatEntity.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Long> DATA_ANGER_END_TIME = SynchedEntityData.defineId(WombatEntity.class, EntityDataSerializers.LONG);
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(16, 31);
 	@Nullable
-	private UUID persistentAngerTarget;
+	private EntityReference<LivingEntity> persistentAngerTarget;
 
 	public WombatEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
 		super(entityType, level);
@@ -96,7 +100,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(DATA_REMAINING_ANGER_TIME, 0);
+		builder.define(DATA_ANGER_END_TIME, -1L);
 	}
 
 	@Override
@@ -105,13 +109,13 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt) {
+	public void addAdditionalSaveData(ValueOutput nbt) {
 		super.addAdditionalSaveData(nbt);
 		this.addPersistentAngerSaveData(nbt);
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt) {
+	public void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
 		this.readPersistentAngerSaveData(this.level(), nbt);
 	}
@@ -139,7 +143,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	public void aiStep() {
 		super.aiStep();
 
-		if (!this.level().isClientSide) {
+		if (!this.level().isClientSide()) {
 			this.updatePersistentAnger((ServerLevel)this.level(), true);
 		}
 	}
@@ -177,7 +181,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	@Override
 	public InteractionResult mobInteract(Player player, InteractionHand hand) {
 		ItemStack itemstack = player.getItemInHand(hand);
-		if (this.level().isClientSide) {
+		if (this.level().isClientSide()) {
 			return this.isFood(itemstack) ? InteractionResult.CONSUME : InteractionResult.PASS;
 		}
 		if(this.isFood(itemstack)) {
@@ -213,9 +217,9 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	public WombatEntity getBreedOffspring(ServerLevel serverLevel, AgeableMob other) {
 		WombatEntity ret = ECEntities.WOMBAT.create(serverLevel, EntitySpawnReason.BREEDING);
 		if(ret != null) {
-			UUID uuid = this.getOwnerUUID();
-			if (uuid != null) {
-				ret.setOwnerUUID(uuid);
+			EntityReference<LivingEntity> owner = this.getOwnerReference();
+			if (owner != null) {
+				ret.setOwnerReference(owner);
 				ret.setTame(true, true);
 			}
 		}
@@ -252,25 +256,29 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 		return 2;
 	}
 
-	public int getRemainingPersistentAngerTime() {
-		return this.entityData.get(DATA_REMAINING_ANGER_TIME);
+	@Override
+	public long getPersistentAngerEndTime() {
+		return this.entityData.get(DATA_ANGER_END_TIME);
 	}
 
-	public void setRemainingPersistentAngerTime(int p_30404_) {
-		this.entityData.set(DATA_REMAINING_ANGER_TIME, p_30404_);
+	@Override
+	public void setPersistentAngerEndTime(long endTime) {
+		this.entityData.set(DATA_ANGER_END_TIME, endTime);
 	}
 
+	@Override
 	public void startPersistentAngerTimer() {
-		this.setRemainingPersistentAngerTime(PERSISTENT_ANGER_TIME.sample(this.random));
+		this.setTimeToRemainAngry(PERSISTENT_ANGER_TIME.sample(this.random));
 	}
 
-	@Nullable
-	public UUID getPersistentAngerTarget() {
+	@Override @Nullable
+	public EntityReference<LivingEntity> getPersistentAngerTarget() {
 		return this.persistentAngerTarget;
 	}
 
-	public void setPersistentAngerTarget(@Nullable UUID uuid) {
-		this.persistentAngerTarget = uuid;
+	@Override
+	public void setPersistentAngerTarget(@Nullable EntityReference<LivingEntity> target) {
+		this.persistentAngerTarget = target;
 	}
 
 	@SuppressWarnings("unused")

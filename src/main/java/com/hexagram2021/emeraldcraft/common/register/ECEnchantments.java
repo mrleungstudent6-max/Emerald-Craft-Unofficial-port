@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 
 import java.util.Optional;
 
@@ -37,6 +37,6 @@ public class ECEnchantments {
 		return getHolder(registries, enchantment).map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, itemStack)).orElse(0);
 	}
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 	}
 }

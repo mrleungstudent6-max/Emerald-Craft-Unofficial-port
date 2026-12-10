@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.UUIDUtil;
+
 import net.minecraft.world.entity.ConversionParams;
 import com.hexagram2021.emeraldcraft.common.config.ECCommonConfig;
 import com.hexagram2021.emeraldcraft.common.register.ECTriggers;
@@ -92,7 +96,7 @@ public class ZombifiedPiglinEntityMixin implements Convertible {
 		ZombifiedPiglin current = (ZombifiedPiglin)(Object)this;
 		current.getEntityData().set(Ids.DATA_PIGLIN_CONVERTING_ID, true);
 		current.removeEffect(MobEffects.HUNGER);
-		current.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, time, Math.min(current.level().getDifficulty().getId() - 1, 0)));
+		current.addEffect(new MobEffectInstance(MobEffects.STRENGTH, time, Math.min(current.level().getDifficulty().getId() - 1, 0)));
 		current.playSound(SoundEvents.ZOMBIE_VILLAGER_CURE);
 	}
 
@@ -123,7 +127,7 @@ public class ZombifiedPiglinEntityMixin implements Convertible {
 			}
 		}
 
-		piglin.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+		piglin.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
 		piglin.playSound(SoundEvents.ZOMBIE_VILLAGER_CONVERTED);
 		ForgeEventFactory.onLivingConvert(current, piglin);
 	}
@@ -134,17 +138,18 @@ public class ZombifiedPiglinEntityMixin implements Convertible {
 	}
 
 	@Inject(method = "addAdditionalSaveData", at = @At(value = "TAIL"))
-	public void emeraldcraft$addConversionData(CompoundTag nbt, CallbackInfo ci) {
+	public void emeraldcraft$addConversionData(ValueOutput nbt, CallbackInfo ci) {
 		nbt.putInt("ConversionTime", this.emeraldcraft$isConverting() ? this.emeraldcraft$piglinConversionTime : -1);
 		if (this.emeraldcraft$conversionStarter != null) {
-			nbt.putUUID("ConversionPlayer", this.emeraldcraft$conversionStarter);
+			nbt.store("ConversionPlayer", UUIDUtil.CODEC, this.emeraldcraft$conversionStarter);
 		}
 	}
 
 	@Inject(method = "readAdditionalSaveData", at = @At(value = "TAIL"))
-	public void emeraldcraft$readConversionData(CompoundTag nbt, CallbackInfo ci) {
-		if (nbt.contains("ConversionTime", Tag.TAG_ANY_NUMERIC) && nbt.getInt("ConversionTime") > -1) {
-			this.emeraldcraft$startConverting(nbt.hasUUID("ConversionPlayer") ? nbt.getUUID("ConversionPlayer") : null, nbt.getInt("ConversionTime"));
+	public void emeraldcraft$readConversionData(ValueInput nbt, CallbackInfo ci) {
+		int conversionTime = nbt.getIntOr("ConversionTime", -1);
+		if (conversionTime > -1) {
+			this.emeraldcraft$startConverting(nbt.read("ConversionPlayer", UUIDUtil.CODEC).orElse(null), conversionTime);
 		}
 	}
 

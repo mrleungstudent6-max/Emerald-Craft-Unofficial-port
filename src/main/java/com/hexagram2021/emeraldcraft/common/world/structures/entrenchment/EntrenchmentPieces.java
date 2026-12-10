@@ -388,13 +388,13 @@ public class EntrenchmentPieces {
 				case GOLD_WALL -> {
 					this.placeBlock(level, CAVE_AIR, x + 1, y, z, bbox);
 					this.placeBlock(level, CAVE_AIR, x + 1, y + 1, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST_WALL, WallSide.TALL), x, y, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST_WALL, WallSide.TALL), x, y + 1, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST_WALL, WallSide.TALL).setValue(WallBlock.EAST_WALL, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x, y + 2, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST_WALL, WallSide.TALL).setValue(WallBlock.EAST_WALL, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x + 1, y + 2, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST_WALL, WallSide.TALL).setValue(WallBlock.EAST_WALL, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x + 2, y + 2, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.EAST_WALL, WallSide.TALL), x + 2, y + 1, z, bbox);
-					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.EAST_WALL, WallSide.TALL), x + 2, y, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST, WallSide.TALL), x, y, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST, WallSide.TALL), x, y + 1, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST, WallSide.TALL).setValue(WallBlock.EAST, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x, y + 2, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST, WallSide.TALL).setValue(WallBlock.EAST, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x + 1, y + 2, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.WEST, WallSide.TALL).setValue(WallBlock.EAST, WallSide.TALL).setValue(WallBlock.UP, Boolean.FALSE), x + 2, y + 2, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.EAST, WallSide.TALL), x + 2, y + 1, z, bbox);
+					this.placeBlock(level, GOLD_WALL.setValue(WallBlock.EAST, WallSide.TALL), x + 2, y, z, bbox);
 					this.generateBox(level, bbox, x, y, z + 1, x + 3 - 1, y + 3 - 1, z + 1, CAVE_AIR, CAVE_AIR, false);
 				}
 				case PISTON_DOOR -> {
@@ -1185,7 +1185,7 @@ public class EntrenchmentPieces {
 					this.spawnedZombifiedPiglin = true;
 					ZombifiedPiglin mob = Objects.requireNonNull(EntityType.ZOMBIFIED_PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
-					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
+					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
@@ -1201,7 +1201,7 @@ public class EntrenchmentPieces {
 						mob = Objects.requireNonNull(EntityType.PIGLIN.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					}
 					mob.setPersistenceRequired();
-					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
+					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
@@ -1212,7 +1212,7 @@ public class EntrenchmentPieces {
 					this.spawnedPiglinBrute = true;
 					PiglinBrute mob = Objects.requireNonNull(EntityType.PIGLIN_BRUTE.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
-					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
+					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
@@ -1223,7 +1223,7 @@ public class EntrenchmentPieces {
 					this.spawnedPig = true;
 					Pig mob = Objects.requireNonNull(EntityType.PIG.create(level.getLevel(), EntitySpawnReason.STRUCTURE));
 					mob.setPersistenceRequired();
-					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
+					mob.snapTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
 					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), EntitySpawnReason.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
@@ -1446,7 +1446,7 @@ public class EntrenchmentPieces {
 								BoundingBox bbox, ChunkPos chunkPos, BlockPos blockPos) {
 			BlockState PURPLE_NETHER_BRICKS = ECBlocks.Decoration.PURPLE_NETHER_BRICKS.defaultBlockState();
 			BlockState FIRE = Blocks.FIRE.defaultBlockState();
-			BlockState CHAIN = Blocks.CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Z);
+			BlockState CHAIN = Blocks.IRON_CHAIN.defaultBlockState().setValue(ChainBlock.AXIS, Direction.Axis.Z);
 			BlockState NETHERRACK = Blocks.NETHERRACK.defaultBlockState();
 			BlockState PURPURACEUS_TRAPDOOR = ECBlocks.TO_TRAPDOOR.get(ECBlocks.Plant.PURPURACEUS_PLANKS.getId()).defaultBlockState().setValue(TrapDoorBlock.FACING, Direction.EAST).setValue(TrapDoorBlock.OPEN, Boolean.TRUE);
 			BlockState HAY_BLOCK = Blocks.HAY_BLOCK.defaultBlockState();

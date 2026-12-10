@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.UUIDUtil;
+
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PlayerHealable;
 import net.minecraft.util.Util;
 import net.minecraft.nbt.CompoundTag;
@@ -40,17 +44,15 @@ public class AbstractPiglinEntityMixin extends Monster implements PlayerHealable
 	}
 
 	@Inject(method = "addAdditionalSaveData", at = @At(value = "TAIL"))
-	public void emeraldcraft$addPlayerHealed(CompoundTag nbt, CallbackInfo ci) {
+	public void emeraldcraft$addPlayerHealed(ValueOutput nbt, CallbackInfo ci) {
 		nbt.putBoolean("PlayerHealed", this.emeraldcraft$isPlayerHealed());
-		nbt.putUUID("HealedPlayer", this.emeraldcraft$healedPlayer);
+		nbt.storeNullable("HealedPlayer", UUIDUtil.CODEC, this.emeraldcraft$healedPlayer);
 	}
 
 	@Inject(method = "readAdditionalSaveData", at = @At(value = "TAIL"))
-	public void emeraldcraft$readPlayerHealed(CompoundTag nbt, CallbackInfo ci) {
-		this.emeraldcraft$setPlayerHealed(nbt.getBoolean("PlayerHealed"));
-		if(nbt.hasUUID("HealedPlayer")) {
-			this.emeraldcraft$setHealedPlayer(nbt.getUUID("HealedPlayer"));
-		}
+	public void emeraldcraft$readPlayerHealed(ValueInput nbt, CallbackInfo ci) {
+		this.emeraldcraft$setPlayerHealed(nbt.getBooleanOr("PlayerHealed", false));
+		nbt.read("HealedPlayer", UUIDUtil.CODEC).ifPresent(this::emeraldcraft$setHealedPlayer);
 	}
 
 	@Override

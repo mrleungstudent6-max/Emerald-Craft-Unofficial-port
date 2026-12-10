@@ -1,5 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.entities;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
@@ -37,22 +40,22 @@ public class ECBoat extends Boat implements IECBoat {
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag nbt) {
+	protected void addAdditionalSaveData(ValueOutput nbt) {
 		super.addAdditionalSaveData(nbt);
 		nbt.putString("Type", this.getECBoatType().getName());
 	}
 
 	@Override
-	protected void readAdditionalSaveData(CompoundTag nbt) {
+	protected void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
-		if (nbt.contains("Type", Tag.TAG_STRING)) {
-			this.entityData.set(DATA_ID_ECTYPE, ECBoat.ECBoatType.byName(nbt.getString("Type")).ordinal());
+		if (nbt.getString("Type").isPresent()) {
+			this.entityData.set(DATA_ID_ECTYPE, ECBoat.ECBoatType.byName(nbt.getStringOr("Type", "")).ordinal());
 		}
 	}
 
 	@Override
 	public void tick() {
-		if(!this.level().isClientSide) {
+		if(!this.level().isClientSide()) {
 			IECBoat.convertLegacyBoat(this, this.getECBoatType().getBoat());
 			return;
 		}

@@ -1,5 +1,14 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.monster.illager.Vindicator;
+import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.world.entity.monster.illager.Illusioner;
+import net.minecraft.world.entity.monster.illager.Evoker;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import com.google.common.collect.ImmutableSet;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
@@ -94,7 +103,7 @@ public class NetherPigmanEntity extends AbstractVillager {
 			if (this.getOffers().isEmpty()) {
 				return InteractionResult.SUCCESS;
 			}
-			if (!this.level().isClientSide) {
+			if (!this.level().isClientSide()) {
 				this.setTradingPlayer(player);
 				this.openTradingScreen(player, this.getDisplayName(), 1);
 			}
@@ -105,28 +114,28 @@ public class NetherPigmanEntity extends AbstractVillager {
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt) {
+	public void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
 		this.setCanPickUpLoot(true);
 	}
 
 	@Override
-	protected void updateTrades() {
+	protected void updateTrades(ServerLevel level) {
 		VillagerTrades.ItemListing[] list1 = ECTrades.NETHER_PIGMAN_TRADES.get(1);
 		VillagerTrades.ItemListing[] list2 = ECTrades.NETHER_PIGMAN_TRADES.get(2);
 		VillagerTrades.ItemListing[] list3 = ECTrades.NETHER_PIGMAN_TRADES.get(3);
 		if (list1 != null && list2 != null) {
 			MerchantOffers merchantoffers = this.getOffers();
-			this.addOffersFromItemListings(merchantoffers, list1, NUMBER_OF_TRADE_OFFERS);
+			this.addOffersFromItemListings(level, merchantoffers, list1, NUMBER_OF_TRADE_OFFERS);
 			int i = this.random.nextInt(list2.length);
 			VillagerTrades.ItemListing itemListing1 = list2[i];
 			int j = this.random.nextInt(list3.length);
 			VillagerTrades.ItemListing itemListing2 = list3[j];
-			MerchantOffer merchantoffer1 = itemListing1.getOffer(this, this.random);
+			MerchantOffer merchantoffer1 = itemListing1.getOffer(level, this, this.random);
 			if (merchantoffer1 != null) {
 				merchantoffers.add(merchantoffer1);
 			}
-			MerchantOffer merchantoffer2 = itemListing2.getOffer(this, this.random);
+			MerchantOffer merchantoffer2 = itemListing2.getOffer(level, this, this.random);
 			if (merchantoffer2 != null) {
 				merchantoffers.add(merchantoffer2);
 			}

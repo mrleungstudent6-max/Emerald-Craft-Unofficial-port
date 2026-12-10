@@ -30,7 +30,7 @@ public class TradeUtil {
 		if(list instanceof VillagerTrades.TreasureMapForEmeralds || list instanceof ECTrades.NetherStructureMapForEmeralds) {
 			offer = new MerchantOffer(new ItemCost(Items.EMERALD, 13), Optional.of(new ItemCost(Items.COMPASS)), new ItemStack(Items.FILLED_MAP), 12, 5, 0.2F);
 		} else {
-			offer = list.getOffer(trader, trader.getRandom());
+			offer = trader.level() instanceof net.minecraft.server.level.ServerLevel serverLevel ? list.getOffer(serverLevel, trader, trader.getRandom()) : null;
 		}
 		if(offer != null) {
 			ItemStack costAItem = withoutComponents(offer.getBaseCostA());

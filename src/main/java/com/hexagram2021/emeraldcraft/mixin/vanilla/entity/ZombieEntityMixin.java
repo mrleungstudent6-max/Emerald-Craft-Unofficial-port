@@ -28,7 +28,7 @@ public class ZombieEntityMixin {
 
 		if(current instanceof ZombifiedPiglin zombifiedPiglin) {
 			Convertible convertible = (Convertible)zombifiedPiglin;
-			if (!zombifiedPiglin.level().isClientSide && zombifiedPiglin.isAlive() && convertible.emeraldcraft$isConverting()) {
+			if (!zombifiedPiglin.level().isClientSide() && zombifiedPiglin.isAlive() && convertible.emeraldcraft$isConverting()) {
 				int i = convertible.emeraldcraft$getConversionProgress();
 				convertible.emeraldcraft$decreaseConversionRemainTime(i);
 				if (convertible.emeraldcraft$getConversionRemainTime() <= 0 &&

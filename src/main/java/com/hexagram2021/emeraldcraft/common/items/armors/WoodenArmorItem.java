@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -15,7 +15,7 @@ import java.util.EnumMap;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class WoodenArmorItem extends ArmorItem {
+public class WoodenArmorItem extends Item {
 	private static final String name = "wooden";
 	private static final int durabilityMultiplier = 4;
 	private static final int enchantmentValue = 5;
@@ -42,6 +42,6 @@ public class WoodenArmorItem extends ArmorItem {
 	);
 
 	public WoodenArmorItem(ArmorType type, Properties properties) {
-		super(mat, type, properties);
+		super(properties.humanoidArmor(mat, type));
 	}
 }

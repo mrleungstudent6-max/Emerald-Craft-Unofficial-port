@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import com.hexagram2021.emeraldcraft.common.util.placement_modifiers.AboveHeightmapFilter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -16,7 +16,7 @@ public class ECPlacementModifierType {
 			"above_heightmap_filter", () -> () -> AboveHeightmapFilter.CODEC
 	);
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 	}
 }

@@ -3,6 +3,7 @@ package com.hexagram2021.emeraldcraft.common.world.village;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.Items;
 public final class TradingConstants {
 	// API for trading. Don't call before FMLCommonSetupEvent is fired.
 
-	public static final ImmutableMap.Builder<VillagerType, Item> CARPENTER_LEVEL_1_SAPLINGS = ImmutableMap.<VillagerType, Item>builder()
+	public static final ImmutableMap.Builder<ResourceKey<VillagerType>, Item> CARPENTER_LEVEL_1_SAPLINGS = ImmutableMap.<ResourceKey<VillagerType>, Item>builder()
 			.put(VillagerType.PLAINS, Items.OAK_SAPLING)
 			.put(VillagerType.TAIGA, Items.SPRUCE_SAPLING)
 			.put(VillagerType.SNOW, Items.SPRUCE_SAPLING)
@@ -18,7 +19,7 @@ public final class TradingConstants {
 			.put(VillagerType.JUNGLE, Items.JUNGLE_SAPLING)
 			.put(VillagerType.SAVANNA, Items.ACACIA_SAPLING)
 			.put(VillagerType.SWAMP, Items.DARK_OAK_SAPLING);
-	public static final ImmutableMap.Builder<VillagerType, Item> CARPENTER_LEVEL_1_LOGS = ImmutableMap.<VillagerType, Item>builder()
+	public static final ImmutableMap.Builder<ResourceKey<VillagerType>, Item> CARPENTER_LEVEL_1_LOGS = ImmutableMap.<ResourceKey<VillagerType>, Item>builder()
 			.put(VillagerType.PLAINS, Items.OAK_LOG)
 			.put(VillagerType.TAIGA, Items.SPRUCE_LOG)
 			.put(VillagerType.SNOW, Items.SPRUCE_LOG)
@@ -26,7 +27,7 @@ public final class TradingConstants {
 			.put(VillagerType.JUNGLE, Items.JUNGLE_LOG)
 			.put(VillagerType.SAVANNA, Items.ACACIA_LOG)
 			.put(VillagerType.SWAMP, Items.DARK_OAK_LOG);
-	public static final ImmutableMap.Builder<VillagerType, Item> CARPENTER_LEVEL_4_SIGNS = ImmutableMap.<VillagerType, Item>builder()
+	public static final ImmutableMap.Builder<ResourceKey<VillagerType>, Item> CARPENTER_LEVEL_4_SIGNS = ImmutableMap.<ResourceKey<VillagerType>, Item>builder()
 			.put(VillagerType.PLAINS, Items.OAK_SIGN)
 			.put(VillagerType.TAIGA, Items.SPRUCE_SIGN)
 			.put(VillagerType.SNOW, Items.SPRUCE_SIGN)
@@ -34,7 +35,7 @@ public final class TradingConstants {
 			.put(VillagerType.JUNGLE, Items.JUNGLE_SIGN)
 			.put(VillagerType.SAVANNA, Items.ACACIA_SIGN)
 			.put(VillagerType.SWAMP, Items.DARK_OAK_SIGN);
-	public static final ImmutableMap.Builder<VillagerType, Item> PAPERHANGER_LEVEL_4_PLANKS = ImmutableMap.<VillagerType, Item>builder()
+	public static final ImmutableMap.Builder<ResourceKey<VillagerType>, Item> PAPERHANGER_LEVEL_4_PLANKS = ImmutableMap.<ResourceKey<VillagerType>, Item>builder()
 			.put(VillagerType.PLAINS, Items.OAK_PLANKS)
 			.put(VillagerType.TAIGA, Items.SPRUCE_PLANKS)
 			.put(VillagerType.SNOW, Items.SPRUCE_PLANKS)

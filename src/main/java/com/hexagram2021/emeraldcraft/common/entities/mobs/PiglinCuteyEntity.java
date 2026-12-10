@@ -1,5 +1,9 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -136,8 +140,8 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 			}
 		}
 
-		if (!this.hasRestriction()) {
-			this.restrictTo(this.findNearestAnchor(), 16);
+		if (!this.hasHome()) {
+			this.setHomeTo(this.findNearestAnchor(), 16);
 		}
 
 		super.customServerAiStep(level);
@@ -180,7 +184,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 			if (this.getOffers().isEmpty()) {
 				return InteractionResult.SUCCESS;
 			}
-			if (!this.level().isClientSide) {
+			if (!this.level().isClientSide()) {
 				this.startTrading(player);
 			}
 			return InteractionResult.SUCCESS;
@@ -220,14 +224,14 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	@Override
-	protected void updateTrades() {
+	protected void updateTrades(ServerLevel level) {
 		PiglinCuteyData cuteyData = this.getPiglinCuteyData();
 		Int2ObjectMap<VillagerTrades.ItemListing[]> allTrades = ECTrades.PIGLIN_CUTEY_TRADES;
 		if (!allTrades.isEmpty()) {
 			VillagerTrades.ItemListing[] trades = allTrades.get(cuteyData.level());
 			if (trades != null) {
 				MerchantOffers merchantoffers = this.getOffers();
-				this.addOffersFromItemListings(merchantoffers, trades, TRADES_PER_LEVEL);
+				this.addOffersFromItemListings(level, merchantoffers, trades, TRADES_PER_LEVEL);
 			}
 		}
 	}
@@ -258,7 +262,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (!this.level().isClientSide) {
+		if (!this.level().isClientSide()) {
 			this.maybeDespawn();
 		}
 	}
@@ -268,7 +272,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	private void maybeDespawn() {
-		if (!this.level().dimensionType().piglinSafe() && !isImmuneToDespawn() && !this.isNoAi()) {
+		if (this.level().environmentAttributes().getValue(EnvironmentAttributes.PIGLINS_ZOMBIFY, this.position()) && !isImmuneToDespawn() && !this.isNoAi()) {
 			this.discard();
 		}
 	}
@@ -405,7 +409,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 				for(int x = 0; x <= l; x = x > 0 ? -x : 1 - x) {
 					for(int z = 0; z <= l; z = z > 0 ? -z : 1 - z) {
 						mutable.setWithOffset(blockpos, x, k, z);
-						if (this.isWithinRestriction(mutable) && this.level().getBlockState(mutable).is(Blocks.RESPAWN_ANCHOR)) {
+						if (this.isWithinHome(mutable) && this.level().getBlockState(mutable).is(Blocks.RESPAWN_ANCHOR)) {
 							return mutable;
 						}
 					}
@@ -417,37 +421,23 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt) {
+	public void addAdditionalSaveData(ValueOutput nbt) {
 		super.addAdditionalSaveData(nbt);
-		PiglinCuteyData.CODEC.encodeStart(NbtOps.INSTANCE, this.getPiglinCuteyData()).resultOrPartial(ECLogger::error).ifPresent(
-				piglinCuteyData -> nbt.put("PiglinCuteyData", piglinCuteyData)
-		);
+		nbt.store("PiglinCuteyData", PiglinCuteyData.CODEC, this.getPiglinCuteyData());
 		nbt.putInt("FoodLevel", this.foodLevel);
 		nbt.putInt("Xp", this.cuteyXp);
 		if(this.lastTradedPlayer != null) {
-			nbt.putUUID("lastTradedPlayer", this.lastTradedPlayer.getUUID());
+			nbt.store("lastTradedPlayer", UUIDUtil.CODEC, this.lastTradedPlayer.getUUID());
 		}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt) {
+	public void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
-		if (nbt.contains("PiglinCuteyData", Tag.TAG_COMPOUND)) {
-			DataResult<PiglinCuteyData> dataResult = PiglinCuteyData.CODEC.parse(new Dynamic<>(NbtOps.INSTANCE, nbt.get("PiglinCuteyData")));
-			dataResult.resultOrPartial(ECLogger::error).ifPresent(this::setPiglinCuteyData);
-		}
-
-		if (nbt.contains("FoodLevel", Tag.TAG_ANY_NUMERIC)) {
-			this.foodLevel = nbt.getInt("FoodLevel");
-		}
-
-		if (nbt.contains("Xp", Tag.TAG_ANY_NUMERIC)) {
-			this.cuteyXp = nbt.getInt("Xp");
-		}
-
-		if(nbt.contains("lastTradedPlayer", Tag.TAG_INT_ARRAY)) {
-			this.lastTradedPlayer = this.level().getPlayerByUUID(nbt.getUUID("lastTradedPlayer"));
-		}
+		nbt.read("PiglinCuteyData", PiglinCuteyData.CODEC).ifPresent(this::setPiglinCuteyData);
+		this.foodLevel = nbt.getIntOr("FoodLevel", this.foodLevel);
+		this.cuteyXp = nbt.getIntOr("Xp", this.cuteyXp);
+		nbt.read("lastTradedPlayer", UUIDUtil.CODEC).ifPresent(uuid -> this.lastTradedPlayer = this.level().getPlayerByUUID(uuid));
 
 		this.setCanPickUpLoot(true);
 	}
@@ -496,7 +486,7 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 			this.mob.getNavigation().stop();
 
 			if(this.mob instanceof PiglinCuteyEntity cutey && this.isReachedTarget()) {
-				if (cutey.lastTradedPlayer != null && !isTooFarAway(cutey.lastTradedPlayer, this.giveupDistance) && !cutey.level().isClientSide) {
+				if (cutey.lastTradedPlayer != null && !isTooFarAway(cutey.lastTradedPlayer, this.giveupDistance) && !cutey.level().isClientSide()) {
 					cutey.level().addFreshEntity(new ItemEntity(
 							cutey.lastTradedPlayer.level(),
 							cutey.lastTradedPlayer.getX(),

@@ -94,7 +94,7 @@ public class CachedRecipeList<R extends Recipe<?>> {
 			List<? extends RecipeHolder<?>> subRecipes = holder.value() instanceof IListRecipe listRecipe ? listRecipe.getSubRecipes() : List.of(holder);
 			for(RecipeHolder<?> subRecipe: subRecipes) {
 				ResourceKey<Recipe<?>> id = subRecipe.id();
-				recipes.put(id.location(), new RecipeHolder<>(id, this.recipeClass.cast(subRecipe.value())));
+				recipes.put(id.identifier(), new RecipeHolder<>(id, this.recipeClass.cast(subRecipe.value())));
 			}
 		}
 		this.recipes = Objects.requireNonNull(recipes);

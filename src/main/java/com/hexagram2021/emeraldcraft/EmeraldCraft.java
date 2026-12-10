@@ -34,11 +34,10 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.*;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -108,10 +107,10 @@ public class EmeraldCraft {
 
 	public EmeraldCraft(FMLJavaModLoadingContext context) {
 		ForgeMod.enableMilkFluid();
-		IEventBus bus = context.getModEventBus();
-		MinecraftForge.EVENT_BUS.addListener(this::tagsUpdated);
-		MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
-		MinecraftForge.EVENT_BUS.addListener(this::datapackSync);
+		BusGroup bus = context.getModBusGroup();
+		TagsUpdatedEvent.BUS.addListener(this::tagsUpdated);
+		ServerStartedEvent.BUS.addListener(this::serverStarted);
+		OnDatapackSyncEvent.BUS.addListener(this::datapackSync);
 		DeferredWorkQueue queue = DeferredWorkQueue.lookup(Optional.of(ModLoadingStage.CONSTRUCT)).orElseThrow();
 		Consumer<Runnable> runLater = job -> queue.enqueueWork(
 				context.getContainer(), job
@@ -126,9 +125,8 @@ public class EmeraldCraft {
 		registerMessage(ClientboundRecipeSyncPacket.class, ClientboundRecipeSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 		packetHandler.build();
 
-		bus.addListener(this::setup);
-		bus.addListener(this::enqueueIMC);
-		MinecraftForge.EVENT_BUS.register(this);
+		FMLCommonSetupEvent.getBus(bus).addListener(this::setup);
+		InterModEnqueueEvent.getBus(bus).addListener(this::enqueueIMC);
 	}
 
 	public void setup(FMLCommonSetupEvent event) {
@@ -136,7 +134,7 @@ public class EmeraldCraft {
 		ECBrewingRecipes.init();
 
 		event.enqueueWork(() -> {
-			VillagerType.BY_BIOME.putAll(ImmutableMap.of(
+			com.hexagram2021.emeraldcraft.mixin.accessor.VillagerTypeAccess.emeraldcraft$getByBiome().putAll(ImmutableMap.of(
 					ECBiomeKeys.AZURE_DESERT.key(), VillagerType.DESERT,
 					ECBiomeKeys.JADEITE_DESERT.key(), VillagerType.DESERT,
 					ECBiomeKeys.XANADU.key(), VillagerType.SWAMP
@@ -146,7 +144,11 @@ public class EmeraldCraft {
 			ModVanillaCompat.setup();
 		});
 
-		TradeListingUtils.registerTradeListing(VillagerTrades.WANDERING_TRADER_TRADES, EntityType.WANDERING_TRADER, null);
+		it.unimi.dsi.fastutil.ints.Int2ObjectMap<VillagerTrades.ItemListing[]> wanderingTraderTrades = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+		for(int i = 0; i < VillagerTrades.WANDERING_TRADER_TRADES.size(); ++i) {
+			wanderingTraderTrades.put(i + 1, VillagerTrades.WANDERING_TRADER_TRADES.get(i).getFirst());
+		}
+		TradeListingUtils.registerTradeListing(wanderingTraderTrades, EntityType.WANDERING_TRADER, null);
 		TradeListingUtils.registerTradeListing(ECTrades.PIGLIN_CUTEY_TRADES, ECEntities.PIGLIN_CUTEY, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_LAMBMAN_TRADES, ECEntities.NETHER_LAMBMAN, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_PIGMAN_TRADES, ECEntities.NETHER_PIGMAN, null);
@@ -204,7 +206,7 @@ public class EmeraldCraft {
 	public void serverStarted(ServerStartedEvent event) {
 		ServerLevel world = event.getServer().getLevel(Level.OVERWORLD);
 		assert world != null;
-		if(!world.isClientSide) {
+		if(!world.isClientSide()) {
 			ECSaveData worldData = world.getDataStorage().computeIfAbsent(ECSaveData.FACTORY, ECSaveData.dataName);
 			ECSaveData.setInstance(worldData);
 		}

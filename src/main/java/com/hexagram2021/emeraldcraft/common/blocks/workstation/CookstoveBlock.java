@@ -107,7 +107,7 @@ public class CookstoveBlock extends BaseEntityBlock {
 											  InteractionHand hand, BlockHitResult blockHitResult) {
 		BlockEntity blockEntity = level.getBlockEntity(blockPos);
 		if(blockEntity instanceof CookstoveBlockEntity cookstove) {
-			if (level.isClientSide) {
+			if (level.isClientSide()) {
 				return InteractionResult.SUCCESS;
 			}
 

@@ -50,7 +50,7 @@ public class RabbleFurnaceBlock extends AbstractFurnaceBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		} else {
 			this.openContainer(level, blockPos, player);
@@ -60,7 +60,7 @@ public class RabbleFurnaceBlock extends AbstractFurnaceBlock {
 
 	@Override @Nullable
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return level.isClientSide ? null : createTickerHelper(type, ECBlockEntity.RABBLE_FURNACE.get(), RabbleFurnaceBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, ECBlockEntity.RABBLE_FURNACE.get(), RabbleFurnaceBlockEntity::serverTick);
 	}
 
 	@Override

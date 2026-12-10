@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -240,11 +240,11 @@ public final class ECBlocks {
 		String name2 = changeNameTo(fullBlock.getId().getPath(), "_wall_sign");
 		TO_SIGN.put(fullBlock.getId(), new Tuple<>(new BlockEntry<>(
 				name1,
-				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
+				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
 				(props) -> new StandingSignBlock(woodType, props)
 		), new BlockEntry<>(
 				name2,
-				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
+				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
 				(props) -> new WallSignBlock(woodType, props)
 		)));
 	}
@@ -281,7 +281,7 @@ public final class ECBlocks {
 		return list;
 	}
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 
 		MineralDecoration.init();
@@ -938,11 +938,11 @@ public final class ECBlocks {
 
 	public static final class Plant {
 		public static final Supplier<BlockBehaviour.Properties> FLOWER_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> HIGAN_BANA_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().randomTicks().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().randomTicks().sound(SoundType.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> SAPLING_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> POTTED_FLOWER_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY);
 		public static final Supplier<BlockBehaviour.Properties> GINKGO_LOG_PROPERTIES = () ->
@@ -1016,10 +1016,10 @@ public final class ECBlocks {
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_PURPLE)
 						.strength(2.0F, 3.0F).sound(SoundType.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> CROP_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks()
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks()
 						.instabreak().sound(SoundType.CROP);
 		public static final Supplier<BlockBehaviour.Properties> WILD_CROP_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission()
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision()
 						.instabreak().sound(SoundType.CROP);
 
 
@@ -1157,7 +1157,7 @@ public final class ECBlocks {
 
 		public static final BlockEntry<FungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"purpuraceus_fungus",
-				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollission().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY),
+				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY),
 				(props) -> new FungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_FUNGUS = new BlockEntry<>(
@@ -1187,7 +1187,7 @@ public final class ECBlocks {
 		public static final BlockEntry<Block> PURPURACEUS_ROOTS = new BlockEntry<>(
 				"purpuraceus_roots",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().instabreak()
-						.noCollission().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY),
+						.noCollision().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY),
 				RootsBlock::new
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_ROOTS = new BlockEntry<>(

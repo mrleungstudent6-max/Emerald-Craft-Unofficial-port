@@ -91,8 +91,8 @@ public class ECFoods {
 
 	/** Effects of foods are consume effects of the consumable component since 1.21.2. */
 	public static final Consumable AGATE_APPLE_CONSUMABLE = Consumables.defaultFood()
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 0), 1.0F))
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, 1200, 0), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0), 1.0F))
 			.build();
 	public static final Consumable JADE_APPLE_CONSUMABLE = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 1200, 1), 1.0F))
@@ -107,7 +107,7 @@ public class ECFoods {
 	public static final Consumable POTION_COOKIE_CONSUMABLE = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WITHER, 400, 1), 0.8F))
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 800, 0), 1.0F))
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.CONFUSION, 400, 1), 0.8F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 400, 1), 0.8F))
 			.build();
 	public static final Consumable COOKED_PURPURACEUS_FUNGUS_CONSUMABLE = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SATURATION, 7, 0), 0.05F))
@@ -117,7 +117,7 @@ public class ECFoods {
 			.build();
 	public static final Consumable STIR_FRIED_WARDEN_HEART_CONSUMABLE = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 6000, 3), 1.0F))
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 1), 1.0F))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.RESISTANCE, 6000, 1), 1.0F))
 			.build();
 
 	/**

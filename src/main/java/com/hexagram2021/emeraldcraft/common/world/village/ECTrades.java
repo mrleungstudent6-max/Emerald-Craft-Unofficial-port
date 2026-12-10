@@ -28,7 +28,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.VillagerDataHolder;
 import net.minecraft.world.entity.npc.villager.VillagerTrades;
-import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
+import net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -167,7 +168,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(Items.WRITTEN_BOOK);
 			String titleString = this.title.getString();
 			if(titleString.length() > WrittenBookContent.TITLE_MAX_LENGTH) {
@@ -199,7 +200,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
 			return offer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
 		}
@@ -223,7 +224,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			Item item = this.items.get(rand.nextInt(this.items.size()));
 			ItemStack itemstack = new ItemStack(item, this.cost);
 			return offer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
@@ -252,7 +253,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.itemStack.getItem(), this.numberOfItems), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
@@ -301,7 +302,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemStack = new ItemStack(this.itemStack.getItem(), this.numberOfItems);
 			return offer(
 					new ItemStack(Items.EMERALD, this.emeraldCost),
@@ -330,11 +331,11 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(Items.PLAYER_HEAD);
 			Player lastTradedPlayer = trader.level().getNearestPlayer(trader, 12.0D);
 			if(lastTradedPlayer != null) {
-				itemstack.set(DataComponents.PROFILE, new ResolvableProfile(lastTradedPlayer.getGameProfile()));
+				itemstack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(lastTradedPlayer.getGameProfile()));
 			}
 			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
 		}
@@ -355,7 +356,7 @@ public class ECTrades {
 			this.priceMultiplier = LOW_TIER_PRICE_MULTIPLIER;
 		}
 
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			int i = 5 + rand.nextInt(15);
 			RegistryAccess registryAccess = trader.level().registryAccess();
 			Optional<HolderSet.Named<Enchantment>> enchantments = registryAccess.lookupOrThrow(Registries.ENCHANTMENT).get(EnchantmentTags.ON_TRADED_EQUIPMENT);
@@ -387,7 +388,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
@@ -408,7 +409,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(Items.SUSPICIOUS_STEW, 1);
 			itemstack.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, new SuspiciousStewEffects(List.of(new SuspiciousStewEffects.Entry(this.effect, this.duration))));
 			return offer(new ItemStack(Items.EMERALD, 1), itemstack, this.maxUses, this.xp, this.priceMultiplier);
@@ -416,7 +417,7 @@ public class ECTrades {
 	}
 
 	static class EmeraldsForVillagerTypeItem implements VillagerTrades.ItemListing {
-		private final Map<VillagerType, Item> trades;
+		private final Map<ResourceKey<VillagerType>, Item> trades;
 		private final Item defaultTradeItem;
 		private final int cost;
 		private final int emeraldCost;
@@ -424,7 +425,7 @@ public class ECTrades {
 		private final int Xp;
 		private final float priceMultiplier;
 
-		public EmeraldsForVillagerTypeItem(int cost, int emeraldCost, int maxUses, int Xp, Map<VillagerType, Item> trades, Item defaultTradeItem) {
+		public EmeraldsForVillagerTypeItem(int cost, int emeraldCost, int maxUses, int Xp, Map<ResourceKey<VillagerType>, Item> trades, Item defaultTradeItem) {
 			BuiltInRegistries.VILLAGER_TYPE.stream().filter((villagerType) -> !trades.containsKey(villagerType)).findAny().ifPresent((villagerType) ->
 					ECLogger.debug("Missing trade for villager type: " + BuiltInRegistries.VILLAGER_TYPE.getKey(villagerType)));
 			this.trades = trades;
@@ -437,9 +438,9 @@ public class ECTrades {
 		}
 
 		@Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			if (trader instanceof VillagerDataHolder villagerDataHolder) {
-				Item item = this.trades.get(villagerDataHolder.getVillagerData().getType());
+				Item item = this.trades.get(villagerDataHolder.getVillagerData().type().unwrapKey().orElse(null));
 				if(item == null) {
 					item = this.defaultTradeItem;
 				}
@@ -452,7 +453,7 @@ public class ECTrades {
 	}
 
 	static class VillagerTypeItemForEmeralds implements VillagerTrades.ItemListing {
-		private final Map<VillagerType, Item> trades;
+		private final Map<ResourceKey<VillagerType>, Item> trades;
 		private final Item defaultTradeItem;
 		private final int numberOfItems;
 		private final int emeraldCost;
@@ -460,7 +461,7 @@ public class ECTrades {
 		private final int Xp;
 		private final float priceMultiplier;
 
-		public VillagerTypeItemForEmeralds(int numberOfItems, int emeraldCost, int maxUses, int Xp, Map<VillagerType, Item> trades, Item defaultTradeItem) {
+		public VillagerTypeItemForEmeralds(int numberOfItems, int emeraldCost, int maxUses, int Xp, Map<ResourceKey<VillagerType>, Item> trades, Item defaultTradeItem) {
 			BuiltInRegistries.VILLAGER_TYPE.stream().filter((villagerType) -> !trades.containsKey(villagerType)).findAny().ifPresent((villagerType) ->
 					ECLogger.debug("Missing trade for villager type: " + BuiltInRegistries.VILLAGER_TYPE.getKey(villagerType)));
 			this.trades = trades;
@@ -473,9 +474,9 @@ public class ECTrades {
 		}
 
 		@Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			if (trader instanceof VillagerDataHolder villagerDataHolder) {
-				Item item = this.trades.get(villagerDataHolder.getVillagerData().getType());
+				Item item = this.trades.get(villagerDataHolder.getVillagerData().type().unwrapKey().orElse(null));
 				if(item == null) {
 					item = this.defaultTradeItem;
 				}
@@ -504,7 +505,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
 			return offer(itemstack, new ItemStack(Items.GOLD_INGOT), this.maxUses, this.Xp, this.priceMultiplier);
 		}
@@ -530,7 +531,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(
 					new ItemStack(Items.GOLD_INGOT, this.goldCost),
 					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
@@ -561,7 +562,7 @@ public class ECTrades {
 		}
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(new ItemStack(Items.GOLD_INGOT, this.goldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
@@ -583,7 +584,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
 			return offer(itemstack, new ItemStack(Items.NETHERITE_SCRAP), this.maxUses, this.Xp, this.priceMultiplier);
 		}
@@ -606,7 +607,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
 			return offer(itemstack, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
 		}
@@ -632,7 +633,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			return offer(
 					new ItemStack(Items.ANCIENT_DEBRIS, this.debrisCost),
 					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
@@ -658,7 +659,7 @@ public class ECTrades {
 
 
 		@Override @Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			ItemStack itemstack1 = new ItemStack(this.item1);
 			ItemStack itemstack2 = new ItemStack(this.item2);
 			return offer(itemstack1, itemstack2, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
@@ -685,7 +686,7 @@ public class ECTrades {
 		}
 
 		@Nullable
-		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
+		public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
 			if (trader.level() instanceof ServerLevel serverlevel) {
 				ServerLevel dimensionLevel = serverlevel.getServer().getLevel(Level.NETHER);
 				if(dimensionLevel == null) {

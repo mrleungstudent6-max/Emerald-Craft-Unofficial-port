@@ -18,6 +18,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -147,20 +149,20 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	protected void loadAdditional(ValueInput nbt) {
+		super.loadAdditional(nbt);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items, registries);
-		this.setFluidLevel(nbt.getInt("Fluid"));
-		this.mineTime = nbt.getInt("MineTime");
+		ContainerHelper.loadAllItems(nbt, this.items);
+		this.setFluidLevel(nbt.getIntOr("Fluid", 0));
+		this.mineTime = nbt.getIntOr("MineTime", 0);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	protected void saveAdditional(ValueOutput nbt) {
+		super.saveAdditional(nbt);
 		nbt.putInt("Fluid", this.tank.amount);
 		nbt.putInt("MineTime", this.mineTime);
-		ContainerHelper.saveAllItems(nbt, this.items, registries);
+		ContainerHelper.saveAllItems(nbt, this.items);
 	}
 
 	public static List<ItemStack> byState(BlockState blockState, ServerLevel level, RandomSource random) {

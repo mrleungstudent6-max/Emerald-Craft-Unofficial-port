@@ -1,5 +1,10 @@
 package com.hexagram2021.emeraldcraft.common.entities.mobs;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.util.profiling.Profiler;
 import com.google.common.collect.ImmutableList;
@@ -131,7 +136,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 
 	@Override
 	public void travel(Vec3 vec) {
-		if (this.isControlledByLocalInstance()) {
+		if (this.canSimulateMovement()) {
 			if (this.isInWater()) {
 				this.moveRelative(0.02F, vec);
 				this.move(MoverType.SELF, this.getDeltaMovement());
@@ -210,7 +215,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (!this.level().isClientSide && this.isAlive() && this.tickCount % 20 == 0) {
+		if (!this.level().isClientSide() && this.isAlive() && this.tickCount % 20 == 0) {
 			this.heal(1.0F);
 		}
 
@@ -230,7 +235,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	@Override
 	public void tick() {
 		super.tick();
-		if (this.level().isClientSide) {
+		if (this.level().isClientSide()) {
 			this.holdingItemAnimationTicks0 = this.holdingItemAnimationTicks;
 			if (this.hasTorchInHand()) {
 				this.holdingItemAnimationTicks = Mth.clamp(this.holdingItemAnimationTicks + 1.0F, 0.0F, 5.0F);
@@ -348,13 +353,19 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	public void setDancing(boolean dancing) {
-		if (!this.level().isClientSide && this.isEffectiveAi() && (!dancing || !this.isPanicking())) {
+		if (!this.level().isClientSide() && this.isEffectiveAi() && (!dancing || !this.isPanicking())) {
 			this.entityData.set(DATA_DANCING, dancing);
 		}
 	}
 
 	private boolean shouldDance() {
-		return this.level().isNight() && this.level().getBrightness(LightLayer.BLOCK, this.blockPosition()) >= Mth.floor(14.25F - 4.0F * this.level().getMoonBrightness());
+		if(!this.level().isDarkOutside()) {
+			return false;
+		}
+		float moonBrightness = DimensionType.MOON_BRIGHTNESS_PER_PHASE[
+				this.level().environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, this.blockPosition()).index()
+		];
+		return this.level().getBrightness(LightLayer.BLOCK, this.blockPosition()) >= Mth.floor(14.25F - 4.0F * moonBrightness);
 	}
 
 	public float getHoldingItemAnimationProgress(float progress) {
@@ -387,19 +398,19 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag nbt) {
+	public void addAdditionalSaveData(ValueOutput nbt) {
 		super.addAdditionalSaveData(nbt);
-		this.writeInventoryToTag(nbt, this.registryAccess());
+		this.writeInventoryToTag(nbt);
 		nbt.putInt("DuplicationCooldown", this.duplicationCooldown);
 		nbt.putBoolean("CanDuplicate", this.canDuplicate());
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag nbt) {
+	public void readAdditionalSaveData(ValueInput nbt) {
 		super.readAdditionalSaveData(nbt);
-		this.readInventoryFromTag(nbt, this.registryAccess());
-		this.duplicationCooldown = nbt.getInt("DuplicationCooldown");
-		this.entityData.set(DATA_CAN_DUPLICATE, nbt.getBoolean("CanDuplicate"));
+		this.readInventoryFromTag(nbt);
+		this.duplicationCooldown = nbt.getIntOr("DuplicationCooldown", 0);
+		this.entityData.set(DATA_CAN_DUPLICATE, nbt.getBooleanOr("CanDuplicate", false));
 	}
 
 	@Override
@@ -428,7 +439,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	private void duplicateLumine() {
 		LumineEntity lumine = ECEntities.LUMINE.create(this.level(), EntitySpawnReason.BREEDING);
 		if (lumine != null) {
-			lumine.moveTo(this.position());
+			lumine.snapTo(this.position());
 			lumine.setPersistenceRequired();
 			lumine.resetDuplicationCooldown();
 			this.resetDuplicationCooldown();

@@ -1,7 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.compat;
 
 import com.hexagram2021.emeraldcraft.common.crafting.compat.example.EmeraldCraftContinuousMinerBlocks;
-import com.hexagram2021.emeraldcraft.common.world.compat.TerraBlenderUtils;
 import net.minecraftforge.fml.ModList;
 
 public class ModsLoadedEventSubscriber {
@@ -27,8 +26,6 @@ public class ModsLoadedEventSubscriber {
 	}
 	
 	public static void solveTerraBlender() {
-		if(TERRABLENDER) {
-			TerraBlenderUtils.init();
-		}
+		// TerraBlender integration is not available for this port (no 1.21.11 TerraBlender build); biomes are not injected.
 	}
 }

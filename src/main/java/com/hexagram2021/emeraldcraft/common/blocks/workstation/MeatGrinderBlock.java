@@ -55,7 +55,7 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	@Override
 	protected InteractionResult useItemOn(ItemStack handItem, BlockState blockState, Level level, BlockPos blockPos, Player player,
 											  InteractionHand hand, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		BlockEntity blockEntity = level.getBlockEntity(blockPos);

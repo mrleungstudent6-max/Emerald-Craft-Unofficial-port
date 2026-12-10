@@ -11,7 +11,6 @@ import com.mojang.serialization.Dynamic;
 import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.protocol.game.DebugPackets;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -83,6 +82,12 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	}
 
 	@Override @Nullable
+	public EntityReference<LivingEntity> getOwnerReference() {
+		UUID uuid = this.getOwnerUUID();
+		return uuid == null ? null : EntityReference.of(uuid);
+	}
+
+	@Nullable
 	public UUID getOwnerUUID() {
 		Optional<UUID> player = this.getBrain().getMemory(MemoryModuleType.LIKED_PLAYER);
 		return player.orElse(null);
@@ -140,7 +145,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 
 	@Override
 	public void travel(Vec3 velo) {
-		if (this.isAlive() && this.isControlledByLocalInstance()) {
+		if (this.isAlive() && this.canSimulateMovement()) {
 			if(this.onGround()) {
 				this.moveRelative(0.02F, Vec3Util.UP);
 			}
@@ -230,7 +235,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (!this.level().isClientSide && this.isAlive() && this.tickCount % 20 == 0) {
+		if (!this.level().isClientSide() && this.isAlive() && this.tickCount % 20 == 0) {
 			this.heal(1.0F);
 		}
 	}
@@ -251,7 +256,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	public void tick() {
 		super.tick();
 
-		if (this.level().isClientSide) {
+		if (this.level().isClientSide()) {
 			float f = Mth.cos((float) (this.getUniqueFlapTickOffset() + this.tickCount) * 0.1F + (float) Math.PI);
 
 			this.level().addParticle(ParticleTypes.FIREWORK,
@@ -280,19 +285,13 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 			}
 		}
 
-		if (!this.level().isClientSide) {
+		if (!this.level().isClientSide()) {
 			player.setYRot(this.getYRot());
 			player.setXRot(this.getXRot());
 			player.startRiding(this);
 		}
 
 		return InteractionResult.SUCCESS;
-	}
-
-	@Override
-	protected void sendDebugPackets() {
-		super.sendDebugPackets();
-		DebugPackets.sendEntityBrain(this);
 	}
 
 	@Override

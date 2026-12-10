@@ -49,7 +49,7 @@ public class CrystalballTableBlock extends Block {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		int i = blockState.getValue(EXP_COUNT);

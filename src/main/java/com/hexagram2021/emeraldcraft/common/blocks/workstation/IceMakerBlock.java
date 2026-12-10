@@ -53,7 +53,7 @@ public class IceMakerBlock extends AbstractFurnaceBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		this.openContainer(level, blockPos, player);
@@ -118,6 +118,6 @@ public class IceMakerBlock extends AbstractFurnaceBlock {
 
 	@Nullable
 	protected static <T extends BlockEntity> BlockEntityTicker<T> createIceMakerTicker(Level level, BlockEntityType<T> type, BlockEntityType<? extends IceMakerBlockEntity> blockEntityType) {
-		return level.isClientSide ? null : createTickerHelper(type, blockEntityType, IceMakerBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, blockEntityType, IceMakerBlockEntity::serverTick);
 	}
 }

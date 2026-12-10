@@ -1,10 +1,10 @@
 package com.hexagram2021.emeraldcraft.gametest;
 
+import net.minecraftforge.gametest.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +36,7 @@ public final class ECSmokeTests {
 	public static void blocks(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		for(Map.Entry<net.minecraft.resources.ResourceKey<Block>, Block> entry : BuiltInRegistries.BLOCK.entrySet()) {
-			Identifier id = entry.getKey().location();
+			Identifier id = entry.getKey().identifier();
 			if(!id.getNamespace().equals(MODID)) {
 				continue;
 			}
@@ -63,7 +63,7 @@ public final class ECSmokeTests {
 	public static void items(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		for(Map.Entry<net.minecraft.resources.ResourceKey<Item>, Item> entry : BuiltInRegistries.ITEM.entrySet()) {
-			Identifier id = entry.getKey().location();
+			Identifier id = entry.getKey().identifier();
 			if(!id.getNamespace().equals(MODID)) {
 				continue;
 			}
@@ -84,7 +84,7 @@ public final class ECSmokeTests {
 		List<String> failures = new ArrayList<>();
 		List<Entity> spawned = new ArrayList<>();
 		for(Map.Entry<net.minecraft.resources.ResourceKey<EntityType<?>>, EntityType<?>> entry : BuiltInRegistries.ENTITY_TYPE.entrySet()) {
-			Identifier id = entry.getKey().location();
+			Identifier id = entry.getKey().identifier();
 			if(!id.getNamespace().equals(MODID)) {
 				continue;
 			}
@@ -119,7 +119,7 @@ public final class ECSmokeTests {
 		ServerLevel level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(POS).offset(64, 0, 64);
 		level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).listElements().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> holder) -> {
-			Identifier id = holder.key().location();
+			Identifier id = holder.key().identifier();
 			if(!id.getNamespace().equals(MODID)) {
 				return;
 			}

@@ -18,6 +18,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -101,6 +103,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 			return NUM_DATA_VALUES;
 		}
 	};
+	private static final com.mojang.serialization.Codec<java.util.Map<ResourceKey<Recipe<?>>, Integer>> RECIPES_USED_CODEC = com.mojang.serialization.Codec.unboundedMap(Recipe.KEY_CODEC, com.mojang.serialization.Codec.INT);
 	private final Reference2IntOpenHashMap<ResourceKey<Recipe<?>>> recipesUsed = new Reference2IntOpenHashMap<>();
 	private final RecipeManager.CachedCheck<ContainerRecipeInput, RabbleFurnaceRecipe> quickCheck;
 	private final PartialRecipeCachedCheck<Container, RabbleFurnaceRecipe> partialQuickCheck;
@@ -137,33 +140,28 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	protected void loadAdditional(ValueInput nbt) {
+		super.loadAdditional(nbt);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items, registries);
-		this.litTime = nbt.getInt("BurnTime");
-		this.cookingProgress = nbt.getInt("CookTime");
-		this.cookingTotalTime = nbt.getInt("CookTimeTotal");
+		ContainerHelper.loadAllItems(nbt, this.items);
+		this.litTime = nbt.getIntOr("BurnTime", 0);
+		this.cookingProgress = nbt.getIntOr("CookTime", 0);
+		this.cookingTotalTime = nbt.getIntOr("CookTimeTotal", 0);
 		// The level (and with it the fuel values) is not known yet when loading, so the total burn time is saved like vanilla furnaces do since 1.21.2.
-		this.litDuration = nbt.contains("BurnTimeTotal") ? nbt.getInt("BurnTimeTotal") : Math.max(this.litTime, this.getBurnDuration(this.items.get(SLOT_FUEL)));
-		CompoundTag compoundtag = nbt.getCompound("RecipesUsed");
-
-		for(String s : compoundtag.getAllKeys()) {
-			this.recipesUsed.put(ResourceKey.create(Registries.RECIPE, Identifier.parse(s)), compoundtag.getInt(s));
-		}
+		this.litDuration = nbt.getInt("BurnTimeTotal").orElseGet(() -> Math.max(this.litTime, this.getBurnDuration(this.items.get(SLOT_FUEL))));
+		this.recipesUsed.clear();
+		this.recipesUsed.putAll(nbt.read("RecipesUsed", RECIPES_USED_CODEC).orElse(java.util.Map.of()));
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	protected void saveAdditional(ValueOutput nbt) {
+		super.saveAdditional(nbt);
 		nbt.putInt("BurnTime", this.litTime);
 		nbt.putInt("BurnTimeTotal", this.litDuration);
 		nbt.putInt("CookTime", this.cookingProgress);
 		nbt.putInt("CookTimeTotal", this.cookingTotalTime);
-		ContainerHelper.saveAllItems(nbt, this.items, registries);
-		CompoundTag compoundtag = new CompoundTag();
-		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.location().toString(), value));
-		nbt.put("RecipesUsed", compoundtag);
+		ContainerHelper.saveAllItems(nbt, this.items);
+		nbt.store("RecipesUsed", RECIPES_USED_CODEC, new java.util.HashMap<>(this.recipesUsed));
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState blockState, RabbleFurnaceBlockEntity blockEntity) {
@@ -404,7 +402,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	}
 
 	public void awardUsedRecipesAndPopExperience(ServerPlayer player) {
-		List<RecipeHolder<?>> list = this.getRecipesToAwardAndPopExperience(player.serverLevel(), player.position());
+		List<RecipeHolder<?>> list = this.getRecipesToAwardAndPopExperience(player.level(), player.position());
 		player.awardRecipes(list);
 		this.recipesUsed.clear();
 	}

@@ -66,7 +66,7 @@ public class BiomeUtil {
 
 	@Nullable
 	public static Biome getBiome(ResourceKey<Biome> key) {
-		Biome biome = getRegistryEntry(ForgeRegistries.BIOMES, key.location(), null);
+		Biome biome = getRegistryEntry(ForgeRegistries.BIOMES, key.identifier(), null);
 		if (biome == null) {
 			if (FMLEnvironment.dist == Dist.CLIENT) {
 				try {
@@ -117,7 +117,7 @@ public class BiomeUtil {
 	}
 
 	public static boolean exists(ResourceKey<Biome> key) {
-		return ForgeRegistries.BIOMES.containsKey(key.location());
+		return ForgeRegistries.BIOMES.containsKey(key.identifier());
 	}
 
 	public static boolean exists(int id) {
@@ -145,7 +145,7 @@ public class BiomeUtil {
 		static Biome getClientBiome(ResourceKey<Biome> key) {
 			Biome biome = getClientBiomeRegistry().getValue(key);
 			if (biome == null) {
-				throw new RuntimeException("Failed to get client biome for registry key " + key.location() + "!");
+				throw new RuntimeException("Failed to get client biome for registry key " + key.identifier() + "!");
 			}
 
 			return biome;
@@ -158,7 +158,7 @@ public class BiomeUtil {
 		Biome biome;
 		do {
 			if (!var1.hasNext()) {
-				throw new RuntimeException("Failed to get biome for registry key " + key.location() + " !");
+				throw new RuntimeException("Failed to get biome for registry key " + key.identifier() + " !");
 			}
 
 			Level world = var1.next();

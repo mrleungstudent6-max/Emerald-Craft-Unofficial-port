@@ -9,7 +9,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -59,7 +59,7 @@ public class ECRecipes {
 			"rabble_furnace", () -> RabbleFurnaceRecipeDisplay.TYPE
 	);
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 		CATEGORY_REGISTER.register(bus);
 		DISPLAY_REGISTER.register(bus);

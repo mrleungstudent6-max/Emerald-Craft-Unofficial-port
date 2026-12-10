@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.common.register;
 import java.util.Set;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -55,7 +55,7 @@ public final class ECBlockEntity {
 			)
 	);
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 	}
 }

@@ -85,7 +85,7 @@ public class FarciFoodStorage implements IFoodStorage {
 					}
 				}
 				FarciFoodComputeNutritionEvent event = new FarciFoodComputeNutritionEvent(item, cooked, nutritionAdder, newEffects);
-				MinecraftForge.EVENT_BUS.post(event);
+				FarciFoodComputeNutritionEvent.BUS.post(event);
 				nutrition += event.getNutritionAdder();
 			}
 		}

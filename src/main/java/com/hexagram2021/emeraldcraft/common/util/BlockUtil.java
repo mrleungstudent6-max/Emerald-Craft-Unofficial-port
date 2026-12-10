@@ -34,23 +34,23 @@ public class BlockUtil {
 			return false;
 		}
 		if (player.isCreative()) {
-			removeBlock(player.serverLevel(), player, pos, false);
+			removeBlock(player.level(), player, pos, false);
 		} else {
 			ItemStack itemstack = player.getMainHandItem();
 			ItemStack itemstack1 = itemstack.copy();
-			boolean flag1 = blockState.canHarvestBlock(player.serverLevel(), pos, player);
-			itemstack.mineBlock(player.serverLevel(), blockState, pos, player);
+			boolean flag1 = blockState.canHarvestBlock(player.level(), pos, player);
+			itemstack.mineBlock(player.level(), blockState, pos, player);
 			if (itemstack.isEmpty() && !itemstack1.isEmpty()) {
 				ForgeEventFactory.onPlayerDestroyItem(player, itemstack1, InteractionHand.MAIN_HAND);
 			}
-			boolean flag = removeBlock(player.serverLevel(), player, pos, flag1);
+			boolean flag = removeBlock(player.level(), player, pos, flag1);
 
 			if (flag && flag1) {
-				block.playerDestroy(player.serverLevel(), player, pos, blockState, blockEntity, itemstack1);
+				block.playerDestroy(player.level(), player, pos, blockState, blockEntity, itemstack1);
 			}
 
 			if (flag && exp > 0) {
-				block.popExperience(player.serverLevel(), pos, exp);
+				block.popExperience(player.level(), pos, exp);
 			}
 		}
 		return true;

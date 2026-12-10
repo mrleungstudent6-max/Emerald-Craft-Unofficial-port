@@ -3,7 +3,8 @@ package com.hexagram2021.emeraldcraft.api.events;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.bus.EventBus;
+import net.minecraftforge.eventbus.api.event.MutableEvent;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -11,7 +12,9 @@ import java.util.function.Supplier;
 /**
  * Fires in Forge bus, and is not cancelable.
  */
-public class FarciFoodComputeNutritionEvent extends Event {
+public class FarciFoodComputeNutritionEvent extends MutableEvent {
+	public static final EventBus<FarciFoodComputeNutritionEvent> BUS = EventBus.create(FarciFoodComputeNutritionEvent.class);
+
 	private final Item item;
 	private final boolean cooked;
 	private int nutritionAdder;

@@ -57,7 +57,7 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		this.openContainer(level, blockPos, player);
@@ -124,6 +124,6 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 
 	@Nullable
 	protected static <T extends BlockEntity> BlockEntityTicker<T> createMineralTableTicker(Level level, BlockEntityType<T> type, BlockEntityType<? extends MineralTableBlockEntity> blockEntityType) {
-		return level.isClientSide ? null : createTickerHelper(type, blockEntityType, MineralTableBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, blockEntityType, MineralTableBlockEntity::serverTick);
 	}
 }

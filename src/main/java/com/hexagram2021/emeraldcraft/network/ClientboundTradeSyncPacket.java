@@ -30,9 +30,9 @@ public class ClientboundTradeSyncPacket implements IECPacket {
 		this.jobsites = Maps.newIdentityHashMap();
 		int professionSize = buf.readVarInt();
 		for(int i = 0; i < professionSize; ++i) {
-			VillagerProfession profession = getRegistryEntry(ForgeRegistries.VILLAGER_PROFESSIONS, buf.readResourceLocation());
+			VillagerProfession profession = getRegistryEntry(ForgeRegistries.VILLAGER_PROFESSIONS, buf.readIdentifier());
 			List<Block> blocks = buf.readCollection(Lists::newArrayListWithCapacity, friendlyByteBuf -> {
-				Identifier id = friendlyByteBuf.readResourceLocation();
+				Identifier id = friendlyByteBuf.readIdentifier();
 				return getRegistryEntry(ForgeRegistries.BLOCKS, id);
 			});
 			this.jobsites.put(profession, blocks);
@@ -44,8 +44,8 @@ public class ClientboundTradeSyncPacket implements IECPacket {
 	public void write(RegistryFriendlyByteBuf buf) {
 		buf.writeVarInt(this.jobsites.size());
 		this.jobsites.forEach((profession, blocks) -> {
-			buf.writeResourceLocation(getRegistryName(profession));
-			buf.writeCollection(blocks, (friendlyByteBuf, block) -> friendlyByteBuf.writeResourceLocation(getRegistryName(block)));
+			buf.writeIdentifier(getRegistryName(profession));
+			buf.writeCollection(blocks, (friendlyByteBuf, block) -> friendlyByteBuf.writeIdentifier(getRegistryName(block)));
 		});
 		buf.writeCollection(this.recipes, (friendlyByteBuf, recipe) -> ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get().streamCodec().encode(buf, recipe));
 	}

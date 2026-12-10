@@ -15,6 +15,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -273,55 +275,41 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	protected void loadAdditional(ValueInput nbt) {
+		super.loadAdditional(nbt);
 		this.items.clear();
-		ContainerHelper.loadAllItems(nbt, this.items, registries);
+		ContainerHelper.loadAllItems(nbt, this.items);
 		this.copyItemsToShadowedContainer();
-		Tag containerTag = nbt.get("container");
-		this.container = containerTag == null ? Optional.empty() :
-				CodecUtil.INGREDIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), containerTag).resultOrPartial(ECLogger::error);
-		if(nbt.contains("display", Tag.TAG_COMPOUND)) {
-			this.display = ICookstoveDisplay.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), nbt.getCompound("display")).getOrThrow(CookstoveBlockEntity::logAndCreateException);
-		} else {
-			this.display = null;
-		}
-		if(nbt.contains("result", Tag.TAG_COMPOUND)) {
-			this.result = ItemStack.parseOptional(registries, nbt.getCompound("result"));
-		} else {
-			this.result = ItemStack.EMPTY;
-		}
+		this.container = nbt.read("container", CodecUtil.INGREDIENT_CODEC);
+		this.display = nbt.read("display", ICookstoveDisplay.CODEC).orElse(null);
+		this.result = nbt.read("result", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 		if(this.result.isEmpty()) {
 			this.container = null;
 		}
-		this.fuel = nbt.getInt("fuel");
-		this.tank.readFromNBT(nbt);
-		int totalTicks = nbt.getInt("totalTicks");
+		this.fuel = nbt.getIntOr("fuel", 0);
+		this.tank.readFrom(nbt);
+		int totalTicks = nbt.getIntOr("totalTicks", 0);
 		if(totalTicks != this.totalTicks) {
 			// Cooking has started or stopped.
 			this.animateTick = 0;
 		}
-		this.progressTicks = nbt.getInt("progressTicks");
+		this.progressTicks = nbt.getIntOr("progressTicks", 0);
 		this.totalTicks = totalTicks;
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
-		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
+	protected void saveAdditional(ValueOutput nbt) {
+		super.saveAdditional(nbt);
+		ContainerHelper.saveAllItems(nbt, this.items, true);
 		if(this.container != null && this.container.isPresent()) {
-			CodecUtil.INGREDIENT_CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.container.get())
-					.resultOrPartial(ECLogger::error)
-					.ifPresent(tag -> nbt.put("container", tag));
+			nbt.store("container", CodecUtil.INGREDIENT_CODEC, this.container.get());
 		}
 		if(this.display != null) {
-			ICookstoveDisplay.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.display)
-					.resultOrPartial(ECLogger::error)
-					.ifPresent(tag -> nbt.put("display", tag));
+			nbt.store("display", ICookstoveDisplay.CODEC, this.display);
 		}
-		nbt.put("result", this.result.saveOptional(registries));
+		nbt.store("result", ItemStack.OPTIONAL_CODEC, this.result);
 		nbt.putInt("fuel", this.fuel);
-		this.tank.writeToNBT(nbt);
+		this.tank.writeTo(nbt);
 		nbt.putInt("progressTicks", this.progressTicks);
 		nbt.putInt("totalTicks", this.totalTicks);
 	}

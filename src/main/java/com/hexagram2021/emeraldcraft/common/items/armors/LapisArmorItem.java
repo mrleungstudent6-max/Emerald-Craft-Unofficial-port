@@ -5,7 +5,7 @@ import net.minecraft.util.Util;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -15,7 +15,7 @@ import java.util.EnumMap;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-public class LapisArmorItem extends ArmorItem {
+public class LapisArmorItem extends Item {
 	private static final String name = "lapis";
 	private static final int durabilityMultiplier = 6;
 	private static final int enchantmentValue = 40;
@@ -42,6 +42,6 @@ public class LapisArmorItem extends ArmorItem {
 	);
 
 	public LapisArmorItem(ArmorType type, Properties properties) {
-		super(mat, type, properties);
+		super(properties.humanoidArmor(mat, type));
 	}
 }

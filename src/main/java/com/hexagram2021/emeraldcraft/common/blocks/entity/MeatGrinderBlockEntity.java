@@ -13,6 +13,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -165,19 +167,19 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	protected void loadAdditional(ValueInput nbt) {
+		super.loadAdditional(nbt);
 		this.items.clear();
-		ContainerHelper.loadAllItems(nbt, this.items, registries);
-		this.progressTicks = nbt.getInt("progressTicks");
-		this.totalTicks = nbt.getInt("totalTicks");
-		this.grinding = nbt.getBoolean("grinding");
+		ContainerHelper.loadAllItems(nbt, this.items);
+		this.progressTicks = nbt.getIntOr("progressTicks", 0);
+		this.totalTicks = nbt.getIntOr("totalTicks", 0);
+		this.grinding = nbt.getBooleanOr("grinding", false);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
-		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
+	protected void saveAdditional(ValueOutput nbt) {
+		super.saveAdditional(nbt);
+		ContainerHelper.saveAllItems(nbt, this.items, true);
 		nbt.putInt("progressTicks", this.progressTicks);
 		nbt.putInt("totalTicks", this.totalTicks);
 		nbt.putBoolean("grinding", this.grinding);

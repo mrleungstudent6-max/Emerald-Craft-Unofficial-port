@@ -87,7 +87,7 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		player.openMenu(blockState.getMenuProvider(level, blockPos));
@@ -158,6 +158,6 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 
 	@Nullable
 	protected static <T extends BlockEntity> BlockEntityTicker<T> createContinuousMinerTicker(Level level, BlockEntityType<T> type, BlockEntityType<? extends ContinuousMinerBlockEntity> blockEntityType) {
-		return level.isClientSide ? null : createTickerHelper(type, blockEntityType, ContinuousMinerBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, blockEntityType, ContinuousMinerBlockEntity::serverTick);
 	}
 }

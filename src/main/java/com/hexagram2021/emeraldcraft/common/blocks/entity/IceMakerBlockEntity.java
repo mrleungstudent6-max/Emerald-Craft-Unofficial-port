@@ -17,6 +17,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -282,28 +284,24 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	private static final String INPUT_FLUID_TAG = "Input";
 	private static final String CONDENSATE_FLUID_TAG = "Condensate";
 	@Override
-	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	protected void loadAdditional(ValueInput nbt) {
+		super.loadAdditional(nbt);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items, registries);
-		if(nbt.contains(INPUT_FLUID_TAG, Tag.TAG_COMPOUND)) {
-			this.tank.readFromNBT(nbt.getCompound(INPUT_FLUID_TAG));
-		}
-		this.freezingProgress = nbt.getInt("FreezingProgress");
-		this.freezingTotalTime = nbt.getInt("FreezingTimeTotal");
-		if(nbt.contains(CONDENSATE_FLUID_TAG, Tag.TAG_COMPOUND)) {
-			this.tank.readFromNBT(nbt.getCompound(CONDENSATE_FLUID_TAG));
-		}
+		ContainerHelper.loadAllItems(nbt, this.items);
+		nbt.child(INPUT_FLUID_TAG).ifPresent(this.tank::readFrom);
+		this.freezingProgress = nbt.getIntOr("FreezingProgress", 0);
+		this.freezingTotalTime = nbt.getIntOr("FreezingTimeTotal", 0);
+		nbt.child(CONDENSATE_FLUID_TAG).ifPresent(this.tankCondensate::readFrom);
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
-		nbt.put(INPUT_FLUID_TAG, this.tank.writeToNBT(new CompoundTag()));
+	protected void saveAdditional(ValueOutput nbt) {
+		super.saveAdditional(nbt);
+		this.tank.writeTo(nbt.child(INPUT_FLUID_TAG));
 		nbt.putInt("FreezingProgress", this.freezingProgress);
 		nbt.putInt("FreezingTimeTotal", this.freezingTotalTime);
-		nbt.put(CONDENSATE_FLUID_TAG, this.tankCondensate.writeToNBT(new CompoundTag()));
-		ContainerHelper.saveAllItems(nbt, this.items, registries);
+		this.tankCondensate.writeTo(nbt.child(CONDENSATE_FLUID_TAG));
+		ContainerHelper.saveAllItems(nbt, this.items);
 	}
 
 	@Override

@@ -4,11 +4,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.BannerPatternItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.entity.BannerPattern;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,15 +24,15 @@ public class ECBannerPatterns {
 	public static final BannerEntry BOTTLE = addBanner("bottle", "btl");
 	public static final BannerEntry POTION = addBanner("potion", "ptn");
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 	}
 
 	@SuppressWarnings("unused")
 	private static BannerEntry addBanner(String name, String hashName) {
 		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath(MODID, name));
-		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.location());
-		ECItems.ItemEntry<BannerPatternItem> item = ECItems.ItemEntry.register(name + "_banner_pattern", props -> new BannerPatternItem(
-				tag, props.stacksTo(1)
+		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.identifier());
+		ECItems.ItemEntry<Item> item = ECItems.ItemEntry.register(name + "_banner_pattern", props -> new Item(
+				props.stacksTo(1).component(DataComponents.PROVIDES_BANNER_PATTERNS, tag)
 		), ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS);
 		BannerEntry result = new BannerEntry(pattern, tag, item);
 		ALL_BANNERS.add(result);
@@ -42,7 +42,7 @@ public class ECBannerPatterns {
 	public record BannerEntry(
 			ResourceKey<BannerPattern> pattern,
 			TagKey<BannerPattern> tag,
-			ECItems.ItemEntry<BannerPatternItem> item
+			ECItems.ItemEntry<Item> item
 	) implements ItemLike {
 		@Override
 		public Item asItem() {

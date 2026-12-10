@@ -13,7 +13,7 @@ import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.registries.RegisterEvent;
@@ -25,7 +25,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD)
 public class ECContent {
-	public static void modConstruction(IEventBus bus, Consumer<Runnable> runLater) {
+	public static void modConstruction(BusGroup bus, Consumer<Runnable> runLater) {
 		ModsLoadedEventSubscriber.compatModLoaded();
 
 		CookstoveDisplayTypes.init();

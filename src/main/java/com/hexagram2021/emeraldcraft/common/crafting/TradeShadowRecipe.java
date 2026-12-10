@@ -1,5 +1,10 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
+import net.minecraft.world.entity.npc.villager.VillagerType;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.VillagerData;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import java.util.Optional;
@@ -77,8 +82,12 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		if (ECCommonConfig.ENABLE_JEI_TRADING_SHADOW_RECIPE.get()) {
 			Set<String> names = Sets.newHashSet();
 
-			VillagerTrades.TRADES.forEach((profession, trades) ->
-					TradeUtil.addTradeShadowRecipesFromListingMap(trades, EntityType.VILLAGER, profession, world, names, shadows));
+			VillagerTrades.TRADES.forEach((professionKey, trades) -> {
+				VillagerProfession profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(professionKey.identifier());
+				if(profession != null) {
+					TradeUtil.addTradeShadowRecipesFromListingMap(trades, EntityType.VILLAGER, profession, world, names, shadows);
+				}
+			});
 			TradeListingUtils.ADDITIONAL_TRADE_LISTINGS.forEach(tradeListing ->
 					TradeUtil.addTradeShadowRecipesFromListingMap(tradeListing.listings(), tradeListing.entityType(), tradeListing.profession(), world, names, shadows));
 		}
@@ -139,7 +148,11 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 					Villager villager = EntityType.VILLAGER.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
 					assert villager != null;
 					villager.setNoAi(true);
-					villager.setVillagerData(new VillagerData(VillagerType.PLAINS, this.profession, this.villagerLevel));
+					villager.setVillagerData(new VillagerData(
+							villager.level().registryAccess().getOrThrow(VillagerType.PLAINS),
+							ForgeRegistries.VILLAGER_PROFESSIONS.getHolder(this.profession).orElseThrow(),
+							this.villagerLevel
+					));
 					return villager;
 				});
 	}

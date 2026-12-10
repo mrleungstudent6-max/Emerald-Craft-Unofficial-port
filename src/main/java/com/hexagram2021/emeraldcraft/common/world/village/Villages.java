@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffects;
@@ -215,7 +216,7 @@ public class Villages {
 		private static VillagerProfession createProf(Identifier name, Supplier<ResourceKey<PoiType>> poi, SoundEvent sound) {
 			ResourceKey<PoiType> poiName = poi.get();
 			return new VillagerProfession(
-					name.toString(),
+					Component.translatable("entity.minecraft.villager." + name.getNamespace() + "." + name.getPath()),
 					(p) -> p.is(poiName),
 					(p) -> p.is(poiName),
 					ImmutableSet.of(),
@@ -231,7 +232,7 @@ public class Villages {
 		public static void registerTrades(VillagerTradesEvent event) {
 			Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
 
-			Identifier currentVillagerProfession = getRegistryName(event.getType());
+			Identifier currentVillagerProfession = event.getType().identifier();
 			if(CARPENTER.equals(currentVillagerProfession)) {
 				trades.get(1).add(new ECTrades.EmeraldForItems(Items.STICK, 32, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_BUY));
 				trades.get(1).add(new ECTrades.EmeraldsForVillagerTypeItem(8, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_SELL,
@@ -424,10 +425,10 @@ public class Villages {
 				trades.get(5).add(new ECTrades.EmeraldForRandomItems(CHEF_LEVEL_5_MINCES.build(), 15, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.DumplingsForEmeralds(ECItems.COOKED_DUMPLING, 20, 30, 45, 15, 1, 9, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.DumplingsForEmeralds(ECItems.COOKED_DUMPLING, 45, 45, 15, 30, 1, 9, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
-			} else if(Identifier.parse(VillagerProfession.FARMER.name()).equals(currentVillagerProfession)) {
+			} else if(VillagerProfession.FARMER.identifier().equals(currentVillagerProfession)) {
 				trades.get(1).add(new ECTrades.ItemsForEmeralds(ECItems.CHILI_SEED, 1, 2, ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_1_SELL));
 				trades.get(2).add(new ECTrades.ItemsForEmeralds(ECItems.PEACH, 3, 1, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_2_SELL));
-			} else if(Identifier.parse(VillagerProfession.CARTOGRAPHER.name()).equals(currentVillagerProfession)) {
+			} else if(VillagerProfession.CARTOGRAPHER.identifier().equals(currentVillagerProfession)) {
 				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(12, 2, ECStructureTags.ON_SAR_EXPLORER_MAPS, "filled_map.shelter", ECMapDecorationTypes.holder(ECMapDecorationTypes.SHELTER), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(14, 2, ECStructureTags.ON_GEOCENTER_EXPLORER_MAPS, "filled_map.entrenchment", ECMapDecorationTypes.holder(ECMapDecorationTypes.ENTRENCHMENT), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 			}
@@ -435,8 +436,13 @@ public class Villages {
 
 		@SubscribeEvent
 		public static void registerWandererTrades(WandererTradesEvent event) {
-			List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
-			List<VillagerTrades.ItemListing> rareTrades = event.getRareTrades();
+			// Since 1.21.5 the wandering trader has three pools: [0] items bought from players, [1] rare offers, [2] generic offers.
+			List<WandererTradesEvent.Pool> pools = event.getPools();
+			if(pools.size() < 3) {
+				return;
+			}
+			List<VillagerTrades.ItemListing> genericTrades = pools.get(2).getEntries();
+			List<VillagerTrades.ItemListing> rareTrades = pools.get(1).getEntries();
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.CHILI, 3, 1, 5, ECTrades.XP_LEVEL_1_SELL));
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.CABBAGE, 3, 1, 5, ECTrades.XP_LEVEL_1_SELL));
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.PEACH, 4, 1, 5, ECTrades.XP_LEVEL_1_SELL));

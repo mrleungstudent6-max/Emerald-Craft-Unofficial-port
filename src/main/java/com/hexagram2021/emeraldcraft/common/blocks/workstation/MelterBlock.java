@@ -54,7 +54,7 @@ public class MelterBlock extends AbstractFurnaceBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-		if (level.isClientSide) {
+		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		this.openContainer(level, blockPos, player);
@@ -119,6 +119,6 @@ public class MelterBlock extends AbstractFurnaceBlock {
 
 	@Nullable
 	protected static <T extends BlockEntity> BlockEntityTicker<T> createMelterTicker(Level level, BlockEntityType<T> type, BlockEntityType<? extends MelterBlockEntity> blockEntityType) {
-		return level.isClientSide ? null : createTickerHelper(type, blockEntityType, MelterBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(type, blockEntityType, MelterBlockEntity::serverTick);
 	}
 }

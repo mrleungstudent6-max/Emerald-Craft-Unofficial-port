@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 
 public class WarpedWartBlock extends NetherWartBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().mapColor(MapColor.COLOR_CYAN)
-			.noCollission().randomTicks().sound(SoundType.NETHER_WART).pushReaction(PushReaction.DESTROY);
+			.noCollision().randomTicks().sound(SoundType.NETHER_WART).pushReaction(PushReaction.DESTROY);
 
 	public static final MapCodec<NetherWartBlock> CODEC = simpleCodec(WarpedWartBlock::new);
 

@@ -22,7 +22,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -79,34 +79,34 @@ public class ECItems {
 			"cabbage_seed", props -> new BlockItem(ECBlocks.Plant.CABBAGE.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<SpawnEggItem> PIGLIN_CUTEY_SPAWN_EGG = ItemEntry.register(
-			"piglin_cutey_spawn_egg", props -> new SpawnEggItem(ECEntities.PIGLIN_CUTEY, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"piglin_cutey_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.PIGLIN_CUTEY)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_PIGMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_pigman_spawn_egg", props -> new SpawnEggItem(ECEntities.NETHER_PIGMAN, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_pigman_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.NETHER_PIGMAN)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_LAMBMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_lambman_spawn_egg", props -> new SpawnEggItem(ECEntities.NETHER_LAMBMAN, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_lambman_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.NETHER_LAMBMAN)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> BIGEYE_SPAWN_EGG = ItemEntry.register(
-			"bigeye_spawn_egg", props -> new SpawnEggItem(ECEntities.PURPLE_SPOTTED_BIGEYE, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"bigeye_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> HERRING_SPAWN_EGG = ItemEntry.register(
-			"herring_spawn_egg", props -> new SpawnEggItem(ECEntities.HERRING, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"herring_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.HERRING)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> SNAKEHEAD_SPAWN_EGG = ItemEntry.register(
-			"snakehead_spawn_egg", props -> new SpawnEggItem(ECEntities.SNAKEHEAD, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"snakehead_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.SNAKEHEAD)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WRAITH_SPAWN_EGG = ItemEntry.register(
-			"wraith_spawn_egg", props -> new SpawnEggItem(ECEntities.WRAITH, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wraith_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.WRAITH)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> MANTA_SPAWN_EGG = ItemEntry.register(
-			"manta_spawn_egg", props -> new SpawnEggItem(ECEntities.MANTA, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"manta_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.MANTA)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> LUMINE_SPAWN_EGG = ItemEntry.register(
-			"lumine_spawn_egg", props -> new SpawnEggItem(ECEntities.LUMINE, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"lumine_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.LUMINE)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WOMBAT_SPAWN_EGG = ItemEntry.register(
-			"wombat_spawn_egg", props -> new SpawnEggItem(ECEntities.WOMBAT, props), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wombat_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.WOMBAT)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<Item> AGATE_APPLE = ItemEntry.register(
@@ -198,7 +198,7 @@ public class ECItems {
 			"carrot_juice", props -> new BottleFoodItem(20, props.food(ECFoods.CARROT_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
-					if(!level.isClientSide) {
+					if(!level.isClientSide()) {
 						entity.removeEffect(MobEffects.BLINDNESS);
 						entity.removeEffect(MobEffects.DARKNESS);
 					}
@@ -209,7 +209,7 @@ public class ECItems {
 			"melon_juice", props -> new BottleFoodItem(20, props.food(ECFoods.MELON_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
-					if(!level.isClientSide) {
+					if(!level.isClientSide()) {
 						if(entity.isOnFire()) {
 							entity.clearFire();
 						}
@@ -224,7 +224,7 @@ public class ECItems {
 			"pumpkin_juice", props -> new BottleFoodItem(20, props.food(ECFoods.PUMPKIN_JUICE, ECFoods.drink(20)).usingConvertsTo(Items.GLASS_BOTTLE)) {
 				@Override
 				protected void additionalEffects(Level level, LivingEntity entity) {
-					if(!level.isClientSide) {
+					if(!level.isClientSide()) {
 						entity.removeEffect(MobEffects.WITHER);
 					}
 				}
@@ -407,7 +407,7 @@ public class ECItems {
 
 	private ECItems() { }
 
-	public static void init(IEventBus bus) {
+	public static void init(BusGroup bus) {
 		REGISTER.register(bus);
 
 		for(ArmorType type : ArmorType.values()) {

@@ -30,7 +30,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.apache.logging.log4j.util.TriConsumer;
@@ -67,7 +67,7 @@ public class ForgeServerEventHandler {
 		}
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
+	@SubscribeEvent(priority = Priority.LOWEST)
 	public static void onToolUse(BlockEvent.BlockToolModificationEvent event) {
 		if(event.isSimulated() || event.getLevel().isClientSide()) {
 			return;
