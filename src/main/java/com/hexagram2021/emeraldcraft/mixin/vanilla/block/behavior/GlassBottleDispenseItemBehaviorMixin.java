@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "net.minecraft.core.dispenser.DispenseItemBehavior$10")
+@Mixin(targets = "net.minecraft.core.dispenser.DispenseItemBehavior$9")
 public abstract class GlassBottleDispenseItemBehaviorMixin {
 	@Shadow
 	private ItemStack takeLiquid(BlockSource blockSource, ItemStack itemStack, ItemStack result) {

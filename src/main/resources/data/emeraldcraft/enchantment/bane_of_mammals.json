@@ -18,7 +18,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "type": "#emeraldcraft:sensitive_to_bane_of_mammals"
+            "minecraft:entity_type": "#emeraldcraft:sensitive_to_bane_of_mammals"
           }
         }
       }
