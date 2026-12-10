@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[66,)"
+loaderVersion="[67,)"
 license="MIT"
 issueTrackerURL="https://github.com/Viola-Siemens/EmeraldCraftMod/issues"
 
@@ -23,13 +23,13 @@ You can also do the emerald craft, the gold craft, and even craft some "trash" i
 [[dependencies.emeraldcraft]]
     modId="forge"
     mandatory=true
-    versionRange="[66.1,)"
+    versionRange="[67,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.emeraldcraft]]
     modId="minecraft"
     mandatory=true
-    versionRange="[26.3,26.4)"
+    versionRange="[26.4,26.5)"
     ordering="NONE"
     side="BOTH"

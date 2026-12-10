@@ -22,6 +22,6 @@ public class NetherPigmanModel extends PlayerModel {
 	}
 
 	public static LayerDefinition createBabyBodyLayer() {
-		return createBodyLayer().apply(HumanoidModel.BABY_TRANSFORMER);
+		return createBodyLayer().apply(BabyModelTransform.HUMANOID);
 	}
 }

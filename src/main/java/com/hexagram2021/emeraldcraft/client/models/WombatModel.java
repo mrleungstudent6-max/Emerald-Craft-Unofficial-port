@@ -1,6 +1,5 @@
 package com.hexagram2021.emeraldcraft.client.models;
 
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.QuadrupedModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

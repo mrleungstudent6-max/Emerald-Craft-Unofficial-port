@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -62,6 +63,10 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 				POSSIBILITY_VEGETARIAN_DUMPLINGS_EGG, POSSIBILITY_SECONDARY_VEGETABLE, POSSIBILITY_MEATY_DUMPLINGS_VEGETABLE, POSSIBILITY_MEATY_DUMPLINGS_EGG,
 				() -> ECLogger.warn("Couldn't find a compatible filling for %s from loot table %s.".formatted(itemStack, lootContext.getQueriedLootTableId()))
 		);
+	}
+
+	@Override
+	protected void validateCustom(ValidationContext context) {
 	}
 
 	@Override

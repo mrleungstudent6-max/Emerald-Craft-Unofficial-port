@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,7 +33,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("deprecation")
 public class MelterBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
-			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
+			.requiresCorrectToolForDrops().strength(3.5F).sound(BlockSoundSets.METAL);
 
 
 	public MelterBlock(Properties properties) {

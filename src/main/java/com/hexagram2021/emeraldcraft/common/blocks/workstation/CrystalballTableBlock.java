@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -32,7 +32,7 @@ public class CrystalballTableBlock extends Block {
 	public static final IntegerProperty EXP_COUNT = ECProperties.EXP_COUNT;
 
 	protected static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 14.0D, 14.0D);
-	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).strength(3.5F).randomTicks().lightLevel((bs) -> 7);
+	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.AMETHYST_BLOCK).strength(3.5F).randomTicks().lightLevel((bs) -> 7);
 
 
 	public CrystalballTableBlock(BlockBehaviour.Properties properties) {

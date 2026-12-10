@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import com.hexagram2021.emeraldcraft.common.util.FluidUtil;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MelterBlockEntity;
@@ -28,26 +29,30 @@ public class MelterScreen extends AbstractContainerScreen<MelterMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
-		super.extractBackground(transform, x, y, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor transform) {
+		super.extractBackground(transform);
+		int x = transform.mouseX();
+		int y = transform.mouseY();
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		if (this.menu.isLit()) {
 			int litProgress = this.menu.getLitProgress();
-			transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left + 41, top + 36 + 12 - litProgress, 176, 12 - litProgress, 14, litProgress + 1, 256, 256);
+			transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left + 41, top + 36 + 12 - litProgress, 176, 12 - litProgress, 14, litProgress + 1, 256, 256);
 		}
 
 		int progress = this.menu.getBurnProgress();
-		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left + 64, top + 34, 176, 14, progress + 1, 16, 256, 256);
+		transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left + 64, top + 34, 176, 14, progress + 1, 16, 256, 256);
 
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 105, top + 18, 12, 50, MelterBlockEntity.MAX_FLUID_LEVEL);
 	}
 
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor transform, int x, int y) {
-		super.extractTooltip(transform, x, y);
-		if(this.menu.getCarried().isEmpty() && this.hoveredSlot == null && this.isHovering(105, 18, 12, 49, x, y)) {
+	public void extractRenderState(GuiGraphicsExtractor transform) {
+		super.extractRenderState(transform);
+		int x = transform.mouseX();
+		int y = transform.mouseY();
+		if(this.menu.getCarried().isEmpty() && this.getHoveredSlot() == null && this.isHovering(105, 18, 12, 49, x, y)) {
 			if(this.menu.getContainer() instanceof Tank tank) {
 				FluidStack fluidStack = tank.getFluidStack(0);
 				if(!fluidStack.isEmpty()) {
@@ -60,7 +65,7 @@ public class MelterScreen extends AbstractContainerScreen<MelterMenu> {
 	private List<Component> getFluidTypeToolTips(FluidStack fluidStack) {
 		List<Component> ret = Lists.newArrayList(fluidStack.getFluid().getFluidType().getDescription());
 		if(this.minecraft != null && this.minecraft.options.advancedItemTooltips) {
-			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), fluidStack.getFluid().getBucket().getName(new net.minecraft.world.item.ItemStack(fluidStack.getFluid().getBucket()))));
+			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidStack.getAmount() / (float)FluidType.BUCKET_VOLUME), FluidUtil.getBucketItem(fluidStack.getFluid()).getName(new net.minecraft.world.item.ItemStack(FluidUtil.getBucketItem(fluidStack.getFluid())))));
 		}
 		return ret;
 	}

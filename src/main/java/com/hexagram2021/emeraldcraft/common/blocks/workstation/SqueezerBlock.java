@@ -15,7 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -35,7 +35,7 @@ public class SqueezerBlock extends Block {
 	public static final IntegerProperty HONEY_COUNT = ECProperties.HONEY_COUNT;
 
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
-			.mapColor(MapColor.SAND).sound(SoundType.WOOD).strength(0.6F);
+			.mapColor(MapColor.SAND).sound(BlockSoundSets.WOOD).strength(0.6F);
 
 
 	public SqueezerBlock(BlockBehaviour.Properties properties) {

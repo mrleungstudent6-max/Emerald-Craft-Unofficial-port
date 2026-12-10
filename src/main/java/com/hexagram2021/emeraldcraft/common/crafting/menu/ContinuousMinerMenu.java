@@ -43,7 +43,7 @@ public class ContinuousMinerMenu extends AbstractContainerMenu implements IFluid
 		this.continuousMiner = container;
 		this.continuousMinerData = data;
 
-		this.inputSlot = this.addSlot(new Slot(container, INPUT_SLOT, 43, 19) {
+		this.inputSlot = this.addSlot(new Slot(container, INPUT_SLOT, 43, 19, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.is(Items.BUCKET) || itemStack.is(ECFluids.MELTED_EMERALD.getBucket());
@@ -54,7 +54,7 @@ public class ContinuousMinerMenu extends AbstractContainerMenu implements IFluid
 				return 16;
 			}
 		});
-		this.addSlot(new Slot(container, RESULT_SLOT, 43, 53) {
+		this.addSlot(new Slot(container, RESULT_SLOT, 43, 53, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.is(Items.BUCKET) || itemStack.is(ECFluids.MELTED_EMERALD.getBucket());
@@ -69,12 +69,12 @@ public class ContinuousMinerMenu extends AbstractContainerMenu implements IFluid
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 	}
 

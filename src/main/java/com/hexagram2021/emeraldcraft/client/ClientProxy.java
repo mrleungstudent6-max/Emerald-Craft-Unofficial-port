@@ -40,21 +40,10 @@ public class ClientProxy extends CommonProxy {
 	@SubscribeEvent
 	public static void setup(final FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
-			registerContainersAndScreens();
 			registerTradableMobDataFactories();
 		});
 	}
 
-	private static void registerContainersAndScreens() {
-		MenuScreens.register(ECContainerTypes.CARPENTRY_TABLE_MENU.get(), CarpentryTableScreen::new);
-		MenuScreens.register(ECContainerTypes.GLASS_KILN_MENU.get(), GlassKilnScreen::new);
-		MenuScreens.register(ECContainerTypes.MINERAL_TABLE_MENU.get(), MineralTableScreen::new);
-		MenuScreens.register(ECContainerTypes.CONTINUOUS_MINER_MENU.get(), ContinuousMinerScreen::new);
-		MenuScreens.register(ECContainerTypes.ICE_MAKER_MENU.get(), IceMakerScreen::new);
-		MenuScreens.register(ECContainerTypes.MELTER_MENU.get(), MelterScreen::new);
-		MenuScreens.register(ECContainerTypes.RABBLE_FURNACE_MENU.get(), RabbleFurnaceScreen::new);
-		MenuScreens.register(ECContainerTypes.PIGLIN_CUTEY_MERCHANT_MENU.get(), PiglinCuteyMerchantScreen::new);
-	}
 
 
 	private static void registerTradableMobDataFactories() {

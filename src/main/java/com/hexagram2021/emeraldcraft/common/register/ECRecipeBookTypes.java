@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.ExtendedRecipeBookCategory;
@@ -37,7 +38,7 @@ public class ECRecipeBookTypes {
 
 	public static List<RecipeBookComponent.TabInfo> glassKilnTabs() {
 		return List.of(
-				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), GLASS_KILN_SEARCH),
+				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), GLASS_KILN_SEARCH, Component.translatable("gui.recipebook.tab.all")),
 				new RecipeBookComponent.TabInfo(Items.SAND, ECRecipes.GLASS_KILN_SAND.get()),
 				new RecipeBookComponent.TabInfo(Items.CLAY, ECRecipes.GLASS_KILN_CLAY.get()),
 				new RecipeBookComponent.TabInfo(Items.GLAZED_TERRACOTTA.cyan(), Items.GLAZED_TERRACOTTA.magenta(), ECRecipes.GLASS_KILN_TERRACOTTA.get())
@@ -46,7 +47,7 @@ public class ECRecipeBookTypes {
 
 	public static List<RecipeBookComponent.TabInfo> rabbleFurnaceTabs() {
 		return List.of(
-				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), RABBLE_FURNACE_SEARCH),
+				new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), RABBLE_FURNACE_SEARCH, Component.translatable("gui.recipebook.tab.all")),
 				new RecipeBookComponent.TabInfo(ECBlocks.Decoration.RESIN_BLOCK.asItem(), ECRecipes.RABBLE_FURNACE_RESIN.get()),
 				new RecipeBookComponent.TabInfo(Items.PAPER, ECRecipes.RABBLE_FURNACE_PAPER.get())
 		);

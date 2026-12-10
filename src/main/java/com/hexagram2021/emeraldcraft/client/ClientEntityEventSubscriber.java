@@ -40,28 +40,4 @@ public class ClientEntityEventSubscriber {
 			event.registerLayerDefinition(ECBoatRenderer.createChestBoatModelName(type), BoatModel::createChestBoatModel);
 		}
 	}
-
-	@SubscribeEvent
-	public static void onRegisterRenderer(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(ECEntities.PIGLIN_CUTEY, PiglinCuteyRenderer::new);
-		event.registerEntityRenderer(ECEntities.NETHER_PIGMAN, NetherPigmanRenderer::new);
-		event.registerEntityRenderer(ECEntities.NETHER_LAMBMAN, NetherLambmanRenderer::new);
-		event.registerEntityRenderer(ECEntities.HERRING, HerringRenderer::new);
-		event.registerEntityRenderer(ECEntities.PURPLE_SPOTTED_BIGEYE, PurpleSpottedBigeyeRenderer::new);
-		event.registerEntityRenderer(ECEntities.SNAKEHEAD, SnakeheadRenderer::new);
-		event.registerEntityRenderer(ECEntities.WRAITH, WraithRenderer::new);
-		event.registerEntityRenderer(ECEntities.MANTA, MantaRenderer::new);
-		event.registerEntityRenderer(ECEntities.LUMINE, LumineRenderer::new);
-		event.registerEntityRenderer(ECEntities.WOMBAT, WombatRenderer::new);
-		for(ECBoat.ECBoatType type: ECBoat.ECBoatType.values()) {
-			event.registerEntityRenderer(type.getBoat(), context -> new ECBoatRenderer(context, type, false));
-			event.registerEntityRenderer(type.getChestBoat(), context -> new ECBoatRenderer(context, type, true));
-		}
-		// Legacy boat entities only exist until their first server tick.
-		event.registerEntityRenderer(ECEntities.BOAT, NoopRenderer::new);
-		event.registerEntityRenderer(ECEntities.CHEST_BOAT, NoopRenderer::new);
-
-		event.registerBlockEntityRenderer(ECBlockEntity.MEAT_GRINDER.get(), MeatGrinderRenderer::new);
-		event.registerBlockEntityRenderer(ECBlockEntity.COOKSTOVE.get(), CookstoveRenderer::new);
-	}
 }

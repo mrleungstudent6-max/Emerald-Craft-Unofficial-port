@@ -64,7 +64,7 @@ public final class ECSmokeTests {
 					state.randomTick(level, abs, level.getRandom());
 					state.tick(level, abs, level.getRandom());
 					state.getShape(level, abs);
-					Block.getDrops(state, level, abs, level.getBlockEntity(abs));
+					Block.getDrops(state, level, abs, level.getBlockEntity(abs), null, ItemStack.EMPTY);
 				}
 				new ItemStack(entry.getValue()).getHoverName();
 			} catch(Throwable t) {

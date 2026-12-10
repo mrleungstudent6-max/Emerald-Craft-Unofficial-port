@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.core.Direction;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.CarpentryTableMenu;
 import net.minecraft.core.BlockPos;
@@ -34,7 +35,7 @@ public class CarpentryTableBlock extends Block {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
-			.sound(SoundType.WOOD).strength(2.5F);
+			.sound(BlockSoundSets.WOOD).strength(2.5F);
 
 
 	public CarpentryTableBlock(BlockBehaviour.Properties properties) {

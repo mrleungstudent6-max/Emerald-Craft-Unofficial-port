@@ -37,7 +37,7 @@ public class CampFeature extends Structure {
 		BlockPos centerOfChunk = new BlockPos(context.chunkPos().getMinBlockX() + 7, 0, context.chunkPos().getMinBlockZ() + 7);
 		BlockPos blockpos = new BlockPos(
 				context.chunkPos().getMinBlockX(),
-				context.chunkGenerator().getBaseHeight(
+				context.chunkGenerator().getFirstFreeHeight(
 						centerOfChunk.getX(), centerOfChunk.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()
 				),
 				context.chunkPos().getMinBlockZ()

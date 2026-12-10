@@ -49,7 +49,7 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 		checkContainerDataCount(data, DATA_COUNT);
 		this.iceMaker = container;
 		this.iceMakerData = data;
-		this.ingredientInputSlot = this.addSlot(new Slot(container, INGREDIENT_INPUT_SLOT, 50, 18) {
+		this.ingredientInputSlot = this.addSlot(new Slot(container, INGREDIENT_INPUT_SLOT, 50, 18, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent();
@@ -60,7 +60,7 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 				return 16;
 			}
 		});
-		this.addSlot(new Slot(container, INGREDIENT_OUTPUT_SLOT, 50, 52) {
+		this.addSlot(new Slot(container, INGREDIENT_OUTPUT_SLOT, 50, 52, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent();
@@ -71,7 +71,7 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 				return 16;
 			}
 		});
-		this.condensateSlot = this.addSlot(new Slot(container, CONDENSATE_SLOT, 16, 26) {
+		this.condensateSlot = this.addSlot(new Slot(container, CONDENSATE_SLOT, 16, 26, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.is(Items.WATER_BUCKET);
@@ -87,12 +87,12 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 	}
 
@@ -197,7 +197,7 @@ public class IceMakerMenu extends AbstractContainerMenu implements IFluidSyncMen
 		private int removeCount;
 
 		public IceMakerResultSlot(Player player, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.RESULT);
 			this.player = player;
 		}
 

@@ -16,6 +16,7 @@ import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -170,7 +171,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 				blockEntity.meltingProgress = 0;
 			}
 		} else if (!blockEntity.isLit() && blockEntity.meltingProgress > 0) {
-			blockEntity.meltingProgress = Mth.clamp(blockEntity.meltingProgress - 2, 0, blockEntity.meltingTotalTime);
+			blockEntity.meltingProgress = Math.clamp(blockEntity.meltingProgress - 2, 0, blockEntity.meltingTotalTime);
 		}
 
 		if (isBurning != blockEntity.isLit()) {
@@ -182,7 +183,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 		ItemStack resultInput = blockEntity.items.get(MelterMenu.RESULT_INPUT_SLOT);
 		ItemStack resultOutput = blockEntity.items.get(MelterMenu.RESULT_OUTPUT_SLOT);
 		FluidStack fluidStack = blockEntity.tank.getFluid();
-		Item bucket = fluidStack.getFluid().getBucket();
+		Item bucket = com.hexagram2021.emeraldcraft.common.util.FluidUtil.getBucketItem(fluidStack.getFluid());
 		if(!resultInput.isEmpty()) {
 			if(resultInput.is(bucket)) {
 				if(fluidStack.getAmount() <= MAX_FLUID_LEVEL - FluidType.BUCKET_VOLUME) {
@@ -291,7 +292,7 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return this.saveWithoutMetadata(registries);
 	}
 

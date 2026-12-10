@@ -1,6 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.MineralTableMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -27,27 +27,29 @@ public class MineralTableScreen extends AbstractContainerScreen<MineralTableMenu
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
-		super.extractBackground(transform, x, y, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor transform) {
+		super.extractBackground(transform);
+		int x = transform.mouseX();
+		int y = transform.mouseY();
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		int litProgress = this.menu.getLitProgress();
-		int length = Mth.clamp((18 * litProgress + 20 - 1) / 20, 0, 18);
+		int length = Math.clamp((18 * litProgress + 20 - 1) / 20, 0, 18);
 		if (length > 0) {
-			transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left + 60, top + 44, 176, 29, length, 4, 256, 256);
+			transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left + 60, top + 44, 176, 29, length, 4, 256, 256);
 		}
 
 		int burnProgress = this.menu.getBurnProgress();
 		if (burnProgress > 0) {
 			int progress = (int)(28.0F * (1.0F - (float)burnProgress / 400.0F));
 			if (progress > 0) {
-				transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left + 97, top + 16, 176, 0, 9, progress, 256, 256);
+				transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left + 97, top + 16, 176, 0, 9, progress, 256, 256);
 			}
 
 			progress = BUBBLELENGTHS[burnProgress / 2 % 7];
 			if (progress > 0) {
-				transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left + 63, top + 14 + 29 - progress, 185, 29 - progress, 12, progress, 256, 256);
+				transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left + 63, top + 14 + 29 - progress, 185, 29 - progress, 12, progress, 256, 256);
 			}
 		}
 	}

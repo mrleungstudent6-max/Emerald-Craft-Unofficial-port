@@ -1,6 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
@@ -29,18 +29,22 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
-		super.extractBackground(transform, x, y, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor transform) {
+		super.extractBackground(transform);
+		int x = transform.mouseX();
+		int y = transform.mouseY();
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
-		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		transform.blit(GuiPipeline.TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		ScreenUtils.renderFluidFromContainer(transform, this.menu.getContainer(), 0, left + 119, top + 20, 12, 50, ContinuousMinerBlockEntity.MAX_FLUID_LEVEL);
 	}
 
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor transform, int x, int y) {
-		super.extractTooltip(transform, x, y);
-		if(this.menu.getCarried().isEmpty() && this.hoveredSlot == null && this.isHovering(119, 20, 12, 49, x, y)) {
+	public void extractRenderState(GuiGraphicsExtractor transform) {
+		super.extractRenderState(transform);
+		int x = transform.mouseX();
+		int y = transform.mouseY();
+		if(this.menu.getCarried().isEmpty() && this.getHoveredSlot() == null && this.isHovering(119, 20, 12, 49, x, y)) {
 			if(this.menu.getContainer() instanceof Tank tank) {
 				FluidStack fluidStack = tank.getFluidStack(0);
 				if(!fluidStack.isEmpty()) {

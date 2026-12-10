@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.core.Direction;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MeatGrinderBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
@@ -33,7 +34,7 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
-			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
+			.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).strength(5.0F, 6.0F);
 
 
 	public MeatGrinderBlock(Properties properties) {

@@ -58,8 +58,8 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 		super(ECContainerTypes.CARPENTRY_TABLE_MENU.get(), id);
 		this.access = access;
 		this.level = inventory.player.level();
-		this.inputSlot = this.addSlot(new Slot(this.container, 0, 20, 33));
-		this.resultSlot = this.addSlot(new Slot(this.resultContainer, 1, 143, 33) {
+		this.inputSlot = this.addSlot(new Slot(this.container, 0, 20, 33, Slot.Section.INPUT));
+		this.resultSlot = this.addSlot(new Slot(this.resultContainer, 1, 143, 33, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return false;
@@ -92,12 +92,12 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlot(this.selectedRecipeIndex);

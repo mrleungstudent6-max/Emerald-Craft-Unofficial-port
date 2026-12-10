@@ -1,6 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.items;
 
-import com.hexagram2021.emeraldcraft.common.dispenser.ECBoatDispenseItemBehaviour;
+import com.hexagram2021.emeraldcraft.common.dispenser.ECBoatDispenseBehavior;
 import com.hexagram2021.emeraldcraft.common.entities.ECBoat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
@@ -16,7 +16,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -34,10 +33,9 @@ public class ECBoatItem extends Item {
 	private final boolean hasChest;
 
 	public ECBoatItem(boolean hasChest, ECBoat.ECBoatType type, Item.Properties properties) {
-		super(properties);
+		super(properties.dispensed(ECBoatDispenseBehavior.BOAT));
 		this.hasChest = hasChest;
 		this.type = type;
-		DispenserBlock.registerBehavior(this, new ECBoatDispenseItemBehaviour(type, hasChest));
 	}
 
 	public EntityType<? extends AbstractBoat> getBoatEntityType() {

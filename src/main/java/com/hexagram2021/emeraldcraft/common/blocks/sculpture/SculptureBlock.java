@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.sculpture;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -16,7 +17,7 @@ import java.util.function.Supplier;
 @SuppressWarnings({"unused", "deprecation"})
 public class SculptureBlock extends Block {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
-			.strength(2.0F).sound(SoundType.WOOD);
+			.strength(2.0F).sound(BlockSoundSets.WOOD);
 
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 

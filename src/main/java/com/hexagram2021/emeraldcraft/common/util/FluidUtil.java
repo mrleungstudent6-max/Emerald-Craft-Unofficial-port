@@ -138,7 +138,7 @@ public final class FluidUtil {
 		}
 
 		if (tank instanceof FluidBucketWrapper) {
-			Item filledBucket = availableFluid.getFluid().getBucket();
+			Item filledBucket = getBucketItem(availableFluid.getFluid());
 			if (filledBucket == null || filledBucket == Items.AIR) {
 				return 0;
 			}
@@ -160,7 +160,7 @@ public final class FluidUtil {
 		if (itemStack.getItem() == Items.GLASS_BOTTLE) {
 			ItemStack fillBottle;
 			Fluid fluid = toFill.getFluid();
-			if (fluid.is(FluidTags.WATER)) {
+			if (fluid.defaultFluidState().is(FluidTags.WATER)) {
 				fillBottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
 			} else {
 				fillBottle = fillBottle(itemStack, toFill);
@@ -189,5 +189,12 @@ public final class FluidUtil {
 	}
 
 	private FluidUtil() {
+	}
+
+	/**
+	 * Since 26.4, {@link Fluid#getBucket()} returns the key of the bucket item.
+	 */
+	public static Item getBucketItem(Fluid fluid) {
+		return net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(fluid.getBucket());
 	}
 }

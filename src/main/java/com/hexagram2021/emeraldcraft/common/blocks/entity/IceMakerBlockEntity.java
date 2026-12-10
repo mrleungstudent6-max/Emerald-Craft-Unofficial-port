@@ -12,6 +12,7 @@ import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -172,7 +173,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 				blockEntity.freezingProgress = 0;
 			}
 		} else if (!blockEntity.isLit() && blockEntity.freezingProgress > 0) {
-			blockEntity.freezingProgress = Mth.clamp(blockEntity.freezingProgress - 2, 0, blockEntity.freezingTotalTime);
+			blockEntity.freezingProgress = Math.clamp(blockEntity.freezingProgress - 2, 0, blockEntity.freezingTotalTime);
 		}
 
 		boolean nextFlag = blockEntity.isLit() && blockEntity.hasInput();
@@ -186,7 +187,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 		ItemStack ingredientOutput = blockEntity.items.get(IceMakerMenu.INGREDIENT_OUTPUT_SLOT);
 		if(!ingredientInput.isEmpty()) {
 			FluidStack inputFluidStack = blockEntity.tank.getFluid();
-			Item inputBucketItem = inputFluidStack.getFluid().getBucket();
+			Item inputBucketItem = com.hexagram2021.emeraldcraft.common.util.FluidUtil.getBucketItem(inputFluidStack.getFluid());
 			if(ingredientInput.is(inputBucketItem)) {
 				if(inputFluidStack.getAmount() <= MAX_INGREDIENT_FLUID_LEVEL - FluidType.BUCKET_VOLUME) {
 					if(ingredientOutput.isEmpty()) {
@@ -305,7 +306,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return this.saveWithoutMetadata(registries);
 	}
 

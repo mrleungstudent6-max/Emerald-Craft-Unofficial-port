@@ -7,7 +7,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NetherWartBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 public class WarpedWartBlock extends NetherWartBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().mapColor(MapColor.COLOR_CYAN)
-			.noCollision().randomTicks().sound(SoundType.NETHER_WART).pushReaction(PushReaction.POPPED);
+			.noCollision().randomTicks().sound(BlockSoundSets.NETHER_WART).pushReaction(PushReaction.POPPED);
 
 
 	public WarpedWartBlock(Properties props) {

@@ -26,7 +26,7 @@ public class ServerPlayNetHandlerMixin {
 	public void emeraldcraft$handleMantaCommand(ServerboundPlayerCommandPacket packet, CallbackInfo ci) {
 		if(packet.getAction() == RIDING_FLY) {
 			if (this.player.getVehicle() instanceof PlayerRideableFlying flyable) {
-				flyable.fly(Mth.clamp(packet.getData(), 0, 40));
+				flyable.fly(Math.clamp(packet.getData(), 0, 40));
 			}
 			ci.cancel();
 		}

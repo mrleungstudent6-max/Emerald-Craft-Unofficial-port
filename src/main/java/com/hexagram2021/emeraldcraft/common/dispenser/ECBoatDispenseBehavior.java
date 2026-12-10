@@ -1,10 +1,14 @@
 package com.hexagram2021.emeraldcraft.common.dispenser;
 
-import com.hexagram2021.emeraldcraft.common.entities.ECBoat;
+import com.hexagram2021.emeraldcraft.common.items.ECBoatItem;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -13,27 +17,32 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
+import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+
 /**
- * Same as vanilla {@link net.minecraft.core.dispenser.BoatDispenseItemBehavior}, but the entity type is looked up lazily.
+ * Same as vanilla {@link net.minecraft.core.dispenser.PlaceBoatDispenseBehavior}, but the entity type is taken from the
+ * {@link ECBoatItem} (looked up lazily) instead of the item's entity data component.
  */
-public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
-	private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-	private final ECBoat.ECBoatType type;
-	private final boolean isChestBoat;
+public final class ECBoatDispenseBehavior implements DispenseBehavior {
+	public static final ECBoatDispenseBehavior INSTANCE = new ECBoatDispenseBehavior();
+	public static final MapCodec<ECBoatDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
 
-	@SuppressWarnings("unused")
-	public ECBoatDispenseItemBehaviour(ECBoat.ECBoatType type) {
-		this(type, false);
-	}
+	/**
+	 * Behavior list defined in {@code data/emeraldcraft/dispense_behavior/boat.json}.
+	 */
+	public static final ResourceKey<List<DispenseBehavior>> BOAT = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath(MODID, "boat"));
 
-	public ECBoatDispenseItemBehaviour(ECBoat.ECBoatType type, boolean withChest) {
-		this.type = type;
-		this.isChestBoat = withChest;
+	private ECBoatDispenseBehavior() {
 	}
 
 	@Override
-	public ItemStack execute(BlockSource block, ItemStack itemStack) {
-		EntityType<? extends AbstractBoat> entityType = this.type.getEntityType(this.isChestBoat);
+	public DispenseResult execute(BlockSource block, ItemStack itemStack) {
+		if(!(itemStack.getItem() instanceof ECBoatItem boatItem)) {
+			return DispenseResult.failure();
+		}
+		EntityType<? extends AbstractBoat> entityType = boatItem.getBoatEntityType();
 		Direction direction = block.state().getValue(DispenserBlock.FACING);
 		ServerLevel level = block.level();
 		Vec3 center = block.center();
@@ -45,7 +54,7 @@ public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
 
 		AbstractBoat boat = entityType.create(level, EntitySpawnReason.DISPENSER);
 		if (boat == null) {
-			return this.defaultDispenseItemBehavior.dispense(block, itemStack);
+			return DispenseResult.failure();
 		}
 		boat.setYRot(direction.toYRot());
 
@@ -54,7 +63,7 @@ public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
 			deltaY = 1.0D;
 		} else {
 			if (!level.getBlockState(blockpos).isAir() || !boat.canBoatInFluid(level.getFluidState(blockpos.below()))) {
-				return this.defaultDispenseItemBehavior.dispense(block, itemStack);
+				return DispenseResult.failure();
 			}
 
 			deltaY = 0.0D;
@@ -65,11 +74,11 @@ public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
 		boat.setYRot(direction.toYRot());
 		level.addFreshEntity(boat);
 		itemStack.shrink(1);
-		return itemStack;
+		return DispenseResult.success(itemStack);
 	}
 
 	@Override
-	protected void playSound(BlockSource block) {
-		block.level().levelEvent(1000, block.pos(), 0);
+	public MapCodec<ECBoatDispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 }

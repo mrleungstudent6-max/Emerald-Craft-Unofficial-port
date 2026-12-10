@@ -27,7 +27,7 @@ public class HollowTreeFeature extends Structure {
 		BlockPos centerOfChunk = new BlockPos(context.chunkPos().getBlockX(5), 0, context.chunkPos().getBlockZ(5));
 		BlockPos blockpos = new BlockPos(
 				centerOfChunk.getX(),
-				context.chunkGenerator().getBaseHeight(
+				context.chunkGenerator().getFirstFreeHeight(
 						centerOfChunk.getX(), centerOfChunk.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()
 				),
 				centerOfChunk.getZ()

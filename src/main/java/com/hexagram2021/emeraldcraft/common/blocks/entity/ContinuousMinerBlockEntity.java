@@ -497,7 +497,7 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 
 		@Override
 		public boolean isFluidValid(FluidStack stack) {
-			return stack.getFluid().isSame(ECFluids.MELTED_EMERALD.getStill());
+			return stack.getFluid() == ECFluids.MELTED_EMERALD.getStill();
 		}
 
 		@Override

@@ -211,7 +211,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity.maxCrossbowChargeDuration, entity.ticksUsingItem, true);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.RightArm, this.LeftArm, this.head, true);
 			case SPYGLASS -> {
-				this.RightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				this.RightArm.xRot = Math.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.RightArm.yRot = this.head.yRot - 0.2617994F;
 			}
 		}
@@ -242,7 +242,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.RightArm, this.LeftArm, entity.maxCrossbowChargeDuration, entity.ticksUsingItem, false);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.RightArm, this.LeftArm, this.head, false);
 			case SPYGLASS -> {
-				this.LeftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				this.LeftArm.xRot = Math.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.LeftArm.yRot = this.head.yRot + 0.2617994F;
 			}
 		}

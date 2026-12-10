@@ -95,7 +95,7 @@ public class ForgeServerEventHandler {
 			ItemStack handItem = player.getItemInHand(InteractionHand.MAIN_HAND);
 			int lvl = ECEnchantments.getEnchantmentLevel(player.level().registryAccess(), ECEnchantments.VEIN_MINING, handItem);
 			if(VeinMiningEnchantment.canWorkWhenHolding(handItem) && lvl > 0) {
-				lvl = Mth.clamp(lvl, 1, 32);
+				lvl = Math.clamp(lvl, 1, 32);
 				int flag = lvl % 3;
 				int radius = (lvl + 2) / 3;
 

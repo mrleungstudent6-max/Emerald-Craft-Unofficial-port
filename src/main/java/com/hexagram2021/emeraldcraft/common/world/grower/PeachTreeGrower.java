@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 
 public final class PeachTreeGrower {
 	public static final TreeGrower INSTANCE = new TreeGrower(
-			"ec_peach",
 			WeightedList.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH),
 			WeightedList.of(),
 			WeightedList.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH_BEES),

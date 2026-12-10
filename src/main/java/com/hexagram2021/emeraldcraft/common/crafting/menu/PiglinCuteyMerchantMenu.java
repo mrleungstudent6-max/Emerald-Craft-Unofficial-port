@@ -40,18 +40,18 @@ public class PiglinCuteyMerchantMenu extends AbstractContainerMenu {
 		super(ECContainerTypes.PIGLIN_CUTEY_MERCHANT_MENU.get(), id);
 		this.trader = merchant;
 		this.tradeContainer = new MerchantContainer(merchant);
-		this.addSlot(new Slot(this.tradeContainer, PAYMENT1_SLOT, SELL_SLOT1_X, ROW_Y));
-		this.addSlot(new Slot(this.tradeContainer, PAYMENT2_SLOT, SELL_SLOT2_X, ROW_Y));
+		this.addSlot(new Slot(this.tradeContainer, PAYMENT1_SLOT, SELL_SLOT1_X, ROW_Y, Slot.Section.INPUT));
+		this.addSlot(new Slot(this.tradeContainer, PAYMENT2_SLOT, SELL_SLOT2_X, ROW_Y, Slot.Section.INPUT));
 		this.addSlot(new MerchantResultSlot(inventory.player, merchant, this.tradeContainer, RESULT_SLOT, BUY_SLOT_X, ROW_Y));
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 108 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 108 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 108 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 108 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 
 	}

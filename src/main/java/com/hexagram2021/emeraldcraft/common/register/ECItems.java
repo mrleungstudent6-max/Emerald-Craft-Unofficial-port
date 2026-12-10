@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -75,34 +76,34 @@ public class ECItems {
 			"cabbage_seed", props -> new BlockItem(ECBlocks.Plant.CABBAGE.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<SpawnEggItem> PIGLIN_CUTEY_SPAWN_EGG = ItemEntry.register(
-			"piglin_cutey_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.PIGLIN_CUTEY)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"piglin_cutey_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.PIGLIN_CUTEY).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_PIGMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_pigman_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.NETHER_PIGMAN)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_pigman_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.NETHER_PIGMAN).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> NETHER_LAMBMAN_SPAWN_EGG = ItemEntry.register(
-			"nether_lambman_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.NETHER_LAMBMAN)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"nether_lambman_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.NETHER_LAMBMAN).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> BIGEYE_SPAWN_EGG = ItemEntry.register(
-			"bigeye_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.PURPLE_SPOTTED_BIGEYE)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"bigeye_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.PURPLE_SPOTTED_BIGEYE).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> HERRING_SPAWN_EGG = ItemEntry.register(
-			"herring_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.HERRING)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"herring_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.HERRING).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> SNAKEHEAD_SPAWN_EGG = ItemEntry.register(
-			"snakehead_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.SNAKEHEAD)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"snakehead_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.SNAKEHEAD).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WRAITH_SPAWN_EGG = ItemEntry.register(
-			"wraith_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.WRAITH)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wraith_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.WRAITH).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> MANTA_SPAWN_EGG = ItemEntry.register(
-			"manta_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.MANTA)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"manta_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.MANTA).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> LUMINE_SPAWN_EGG = ItemEntry.register(
-			"lumine_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.LUMINE)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"lumine_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.LUMINE).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 	public static final ItemEntry<SpawnEggItem> WOMBAT_SPAWN_EGG = ItemEntry.register(
-			"wombat_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ECEntities.WOMBAT)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
+			"wombat_spawn_egg", props -> new SpawnEggItem(props.spawns(ECEntities.WOMBAT).dispensed(DispenseBehaviorIds.SPAWN_EGG)), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 	);
 
 	public static final ItemEntry<Item> AGATE_APPLE = ItemEntry.register(

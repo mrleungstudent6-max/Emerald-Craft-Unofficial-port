@@ -1,6 +1,6 @@
 package com.hexagram2021.emeraldcraft.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
@@ -29,7 +29,7 @@ public final class ScreenUtils {
 		Identifier fluidTexture = extensions.getStillTexture();
 		TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(fluidTexture);
 		int tintColor = extensions.getTintColor();
-		int remaining = Mth.clamp((maxTankCapability - fluidStack.getAmount()) * maxTankHeight / maxTankCapability, 0, maxTankHeight - 1);
+		int remaining = Math.clamp((maxTankCapability - fluidStack.getAmount()) * maxTankHeight / maxTankCapability, 0, maxTankHeight - 1);
 		int fluidHeight = maxTankHeight - remaining - 1;
 		if(fluidWidth <= 0 || fluidHeight <= 0) {
 			return;
@@ -40,7 +40,7 @@ public final class ScreenUtils {
 		transform.enableScissor(left, top, left + fluidWidth, top + fluidHeight);
 		for(int i = 0; i * TEXTURE_SIZE < fluidWidth; ++i) {
 			for(int j = 0; j * TEXTURE_SIZE < fluidHeight; ++j) {
-				transform.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, left + i * TEXTURE_SIZE, top + j * TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, tintColor);
+				transform.blitSprite(GuiPipeline.TEXTURED, sprite, left + i * TEXTURE_SIZE, top + j * TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, tintColor);
 			}
 		}
 		transform.disableScissor();

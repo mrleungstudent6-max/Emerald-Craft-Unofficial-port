@@ -48,20 +48,20 @@ public class RabbleFurnaceMenu extends RecipeBookMenu {
 		this.level = inventory.player.level();
 		this.partialQuickCheck = partialQuickCheck;
 
-		this.addSlot(new Slot(this.container, SLOT_INPUT, 56, 17));
-		this.addSlot(new Slot(this.container, SLOT_MIX1, 18, 21));
-		this.addSlot(new Slot(this.container, SLOT_MIX2, 18, 39));
+		this.addSlot(new Slot(this.container, SLOT_INPUT, 56, 17, Slot.Section.INPUT));
+		this.addSlot(new Slot(this.container, SLOT_MIX1, 18, 21, Slot.Section.SECOND_INPUT));
+		this.addSlot(new Slot(this.container, SLOT_MIX2, 18, 39, Slot.Section.SECOND_INPUT));
 		this.addSlot(new RabbleFurnaceMenu.RabbleFurnaceFuelSlot(this, this.container, SLOT_FUEL, 56, 53));
 		this.addSlot(new RabbleFurnaceMenu.RabbleFurnaceResultSlot(inventory.player, this.container, SLOT_RESULT, 116, 35));
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlots(this.data);
@@ -214,7 +214,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu {
 		private final RabbleFurnaceMenu menu;
 
 		public RabbleFurnaceFuelSlot(RabbleFurnaceMenu menu, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.FUEL);
 			this.menu = menu;
 		}
 
@@ -232,7 +232,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu {
 		private int removeCount;
 
 		public RabbleFurnaceResultSlot(Player player, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.RESULT);
 			this.player = player;
 		}
 

@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -46,7 +47,7 @@ public class CookstoveBlock extends BaseEntityBlock {
 			BooleanOp.ONLY_FIRST
 	);
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
-			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
+			.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).strength(5.0F, 6.0F);
 
 
 	public CookstoveBlock(Properties properties) {

@@ -213,7 +213,7 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	}
 
 	@Override
-	protected void checkFallDamage(double velo, boolean onGround, BlockState blockState, BlockPos blockPos) {
+	protected void checkFallDamage(boolean onGround, BlockState blockState, BlockPos blockPos) {
 	}
 
 	@Override

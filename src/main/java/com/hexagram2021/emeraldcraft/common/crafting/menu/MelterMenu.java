@@ -60,7 +60,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 		this.ingredientSlot = this.addSlot(new MelterMenu.IngredientSlot(this, container, INGREDIENT_SLOT, 41, 17));
 		this.addSlot(new MelterMenu.MelterFuelSlot(this, container, FUEL_SLOT, 41, 53));
 
-		this.resultInputSlot = this.addSlot(new Slot(container, RESULT_INPUT_SLOT, 132, 18) {
+		this.resultInputSlot = this.addSlot(new Slot(container, RESULT_INPUT_SLOT, 132, 18, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent();
@@ -71,7 +71,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 				return 16;
 			}
 		});
-		this.addSlot(new Slot(container, RESULT_OUTPUT_SLOT, 132, 52) {
+		this.addSlot(new Slot(container, RESULT_OUTPUT_SLOT, 132, 52, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack itemStack) {
 				return itemStack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent();
@@ -86,12 +86,12 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 	}
 
@@ -219,7 +219,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 	static class IngredientSlot extends Slot {
 		private final MelterMenu menu;
 		public IngredientSlot(MelterMenu menu, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.INPUT);
 			this.menu = menu;
 		}
 
@@ -239,7 +239,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 		private final MelterMenu menu;
 
 		public MelterFuelSlot(MelterMenu menu, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.FUEL);
 			this.menu = menu;
 		}
 

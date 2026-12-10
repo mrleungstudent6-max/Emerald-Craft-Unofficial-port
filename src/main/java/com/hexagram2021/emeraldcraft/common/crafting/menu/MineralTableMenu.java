@@ -49,12 +49,12 @@ public class MineralTableMenu extends AbstractContainerMenu {
 
 		for(int i = 0; i < 3; ++i) {
 			for(int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for(int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+			this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
 		}
 	}
 
@@ -130,7 +130,7 @@ public class MineralTableMenu extends AbstractContainerMenu {
 
 	static class FuelSlot extends Slot {
 		public FuelSlot(Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.FUEL);
 		}
 
 		@Override
@@ -151,7 +151,7 @@ public class MineralTableMenu extends AbstractContainerMenu {
 	static class IngredientSlot extends Slot {
 		private final MineralTableMenu menu;
 		public IngredientSlot(MineralTableMenu menu, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.INPUT);
 			this.menu = menu;
 		}
 
@@ -172,7 +172,7 @@ public class MineralTableMenu extends AbstractContainerMenu {
 		private int removeCount;
 
 		public MineralResultSlot(Player player, Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.RESULT);
 			this.player = player;
 		}
 

@@ -10,8 +10,8 @@
     "accessor.StructureTemplatePoolAccess",
     "accessor.VillagerTypeAccess",
     "vanilla.block.NetherPortalBlockMixin",
-    "vanilla.block.behavior.GlassBottleDispenseItemBehaviorMixin",
-    "vanilla.block.behavior.ShearsDispenseItemBehaviorMixin",
+    "vanilla.block.behavior.FillBottleDispenseBehaviorMixin",
+    "vanilla.block.behavior.ShearDispenseBehaviorMixin",
     "vanilla.entity.AbstractPiglinEntityMixin",
     "vanilla.entity.AbstractSkeletonMixin",
     "vanilla.entity.IronGolemEntityMixin",
@@ -30,6 +30,9 @@
   ],
   "minVersion": "0.8",
   "client": [
+    "vanilla.client.BlockEntityRenderersMixin",
+    "vanilla.client.EntityRenderersMixin",
+    "vanilla.client.MenuScreensMixin",
     "vanilla.entity.LocalPlayerMixin",
     "vanilla.network.ClientPacketListenerMixin",
     "vanilla.registry.AtlasManagerMixin"

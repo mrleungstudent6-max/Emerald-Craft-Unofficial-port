@@ -47,6 +47,7 @@ public class ECContent {
 		ECBlockEntity.init(bus);
 		ECCreativeModeTabs.init(bus);
 		ECPlacementModifierType.init(bus);
+		ECDispenseBehaviorTypes.init(bus);
 		ECEnchantments.init(bus);
 		ECConfiguredFeatureKeys.init();
 		ECPlacedFeatureKeys.init();

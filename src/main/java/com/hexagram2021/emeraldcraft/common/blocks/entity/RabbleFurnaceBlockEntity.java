@@ -218,7 +218,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 				blockEntity.cookingProgress = 0;
 			}
 		} else if (!blockEntity.isLit() && blockEntity.cookingProgress > 0) {
-			blockEntity.cookingProgress = Mth.clamp(blockEntity.cookingProgress - BURN_COOL_SPEED, 0, blockEntity.cookingTotalTime);
+			blockEntity.cookingProgress = Math.clamp(blockEntity.cookingProgress - BURN_COOL_SPEED, 0, blockEntity.cookingTotalTime);
 		}
 
 		if (isBurning != blockEntity.isLit()) {

@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.blocks.nylium.PurpuraceusNyliumBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.CabbageBlock;
@@ -241,11 +242,11 @@ public final class ECBlocks {
 		String name2 = changeNameTo(fullBlock.getId().getPath(), "_wall_sign");
 		TO_SIGN.put(fullBlock.getId(), new Tuple<>(new BlockEntry<>(
 				name1,
-				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
+				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(BlockSoundSets.WOOD).mapColor(fullBlock.get().defaultMapColor()),
 				(props) -> new StandingSignBlock(woodType, props)
 		), new BlockEntry<>(
 				name2,
-				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
+				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(BlockSoundSets.WOOD).mapColor(fullBlock.get().defaultMapColor()),
 				(props) -> new WallSignBlock(woodType, props)
 		)));
 	}
@@ -394,112 +395,112 @@ public final class ECBlocks {
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
 					"aluminum_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_aluminum"),
 					"aluminum_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
 					"lead_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_lead"),
 					"lead_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
 					"silver_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_silver"),
 					"silver_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
 					"nickel_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_nickel"),
 					"nickel_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
 					"uranium_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_uranium"),
 					"uranium_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
 					"constantan_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_constantan"),
 					"constantan_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
 					"electrum_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_electrum"),
 					"electrum_block",
-					BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 
 			registerStairs(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
 					"steel_block",
-					BlockBehaviour.Properties.of().sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					Blocks.AIR::defaultBlockState,
 					ieCompatPredicate
 			);
 			registerWall(
 					Identifier.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
 					"steel_block",
-					BlockBehaviour.Properties.of().sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
+					BlockBehaviour.Properties.of().sound(BlockSoundSets.NETHERITE_BLOCK).strength(5.0F, 10.0F).requiresCorrectToolForDrops(),
 					ieCompatPredicate
 			);
 		}
@@ -658,16 +659,16 @@ public final class ECBlocks {
 	public static final class Decoration {
 		public static final Supplier<BlockBehaviour.Properties> AZURE_SAND_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.SNARE).mapColor(MapColor.COLOR_LIGHT_BLUE)
-						.strength(0.5F).sound(SoundType.SAND);
+						.strength(0.5F).sound(BlockSoundSets.SAND);
 		public static final Supplier<BlockBehaviour.Properties> QUARTZ_SAND_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.SNARE).mapColor(MapColor.COLOR_LIGHT_GRAY)
-						.strength(0.5F).sound(SoundType.SAND);
+						.strength(0.5F).sound(BlockSoundSets.SAND);
 		public static final Supplier<BlockBehaviour.Properties> JADEITE_SAND_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.SNARE).mapColor(MapColor.COLOR_LIGHT_GREEN)
-						.strength(0.5F).sound(SoundType.SAND);
+						.strength(0.5F).sound(BlockSoundSets.SAND);
 		public static final Supplier<BlockBehaviour.Properties> EMERY_SAND_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.SNARE).mapColor(MapColor.COLOR_BLACK)
-						.strength(0.5F).sound(SoundType.SAND);
+						.strength(0.5F).sound(BlockSoundSets.SAND);
 		public static final Supplier<BlockBehaviour.Properties> DARK_SAND_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.COLOR_BROWN)
 						.strength(0.8F);
@@ -691,16 +692,16 @@ public final class ECBlocks {
 						.strength(0.8F);
 		public static final Supplier<BlockBehaviour.Properties> BLUE_NETHER_BRICKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.COLOR_CYAN)
-						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.NETHER_BRICKS);
+						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.NETHER_BRICKS);
 		public static final Supplier<BlockBehaviour.Properties> PURPLE_NETHER_BRICKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.COLOR_PURPLE)
-						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.NETHER_BRICKS);
+						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.NETHER_BRICKS);
 		public static final Supplier<BlockBehaviour.Properties> CRIMSON_STONE_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.CRIMSON_NYLIUM)
-						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.STONE);
+						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
 		public static final Supplier<BlockBehaviour.Properties> WARPED_STONE_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.WARPED_NYLIUM)
-						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.STONE);
+						.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(BlockSoundSets.STONE);
 
 		public static final Supplier<BlockBehaviour.Properties> STONE_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.STONE)
@@ -708,10 +709,10 @@ public final class ECBlocks {
 
 		public static final Supplier<BlockBehaviour.Properties> RESIN_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW)
-						.strength(0.5F).noOcclusion().sound(SoundType.FROGLIGHT);
+						.strength(0.5F).noOcclusion().sound(BlockSoundSets.FROGLIGHT);
 		public static final Supplier<BlockBehaviour.Properties> REINFORCED_RESIN_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE)
-						.requiresCorrectToolForDrops().strength(30.0F, 600.0F).sound(SoundType.FROGLIGHT);
+						.requiresCorrectToolForDrops().strength(30.0F, 600.0F).sound(BlockSoundSets.FROGLIGHT);
 
 		public static final Supplier<BlockBehaviour.Properties> RAW_BERYL_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN)
@@ -719,11 +720,11 @@ public final class ECBlocks {
 
 		public static final Supplier<BlockBehaviour.Properties> PAPER_BLOCK_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.SNOW)
-						.strength(0.2F).instabreak().sound(SoundType.WOOL);
+						.strength(0.2F).instabreak().sound(BlockSoundSets.WOOL);
 
 		public static final Function<DyeColor, Supplier<BlockBehaviour.Properties>> COLORED_REINFORCED_RESIN_PROPERTIES = (color) ->
-				() -> BlockBehaviour.Properties.of().mapColor(color)
-						.requiresCorrectToolForDrops().strength(30.0F, 600.0F).sound(SoundType.FROGLIGHT);
+				() -> BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
+						.requiresCorrectToolForDrops().strength(30.0F, 600.0F).sound(BlockSoundSets.FROGLIGHT);
 
 		public static final BlockEntry<Block> VITRIFIED_SAND = new BlockEntry<>(
 				"vitrified_sand", SANDSTONE_PROPERTIES, Block::new
@@ -939,62 +940,62 @@ public final class ECBlocks {
 
 	public static final class Plant {
 		public static final Supplier<BlockBehaviour.Properties> FLOWER_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> HIGAN_BANA_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().randomTicks().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().randomTicks().sound(BlockSoundSets.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> SAPLING_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS);
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> POTTED_FLOWER_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.POPPED);
 		public static final Supplier<BlockBehaviour.Properties> GINKGO_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor((blockState) ->
 								blockState.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ?
 										MapColor.TERRACOTTA_ORANGE : MapColor.TERRACOTTA_BROWN)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> STRIPPED_GINKGO_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_ORANGE)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> GINKGO_WOOD_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_BROWN)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PALM_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor((blockState) ->
 								blockState.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ?
 										MapColor.TERRACOTTA_BROWN : MapColor.COLOR_BLACK)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> STRIPPED_PALM_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_BROWN)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PALM_WOOD_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_BLACK)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 
 		public static final Supplier<BlockBehaviour.Properties> PEACH_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor((blockState) ->
 								blockState.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ?
 										MapColor.COLOR_MAGENTA : MapColor.TERRACOTTA_YELLOW)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> STRIPPED_PEACH_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_MAGENTA)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PEACH_WOOD_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_YELLOW)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 
 		public static final Supplier<BlockBehaviour.Properties> PURPURACEUS_STEM_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor((blockState) ->
 								blockState.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ?
 										MapColor.COLOR_PURPLE : MapColor.TERRACOTTA_PURPLE)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> STRIPPED_PURPURACEUS_STEM_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_PURPLE)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PURPURACEUS_HYPHAE_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_PURPLE)
-						.strength(2.0F).sound(SoundType.WOOD);
+						.strength(2.0F).sound(BlockSoundSets.WOOD);
 
 		public static final Supplier<BlockBehaviour.Properties> LEAVES_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()
+				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(BlockSoundSets.GRASS).noOcclusion()
 						.isValidSpawn((blockState, level, pos, entityType) -> entityType == EntityTypes.OCELOT || entityType == EntityTypes.PARROT)
 						.isSuffocating((blockState, level, pos) -> false)
 						.isViewBlocking((blockState, level, pos, nearPlaneBox) -> false)
@@ -1002,26 +1003,26 @@ public final class ECBlocks {
 						.ignitedByLava().pushReaction(PushReaction.POPPED);
 
 		public static final Supplier<BlockBehaviour.Properties> PURPURACEUS_WART_BLOCKS_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WART_BLOCK);
+				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(BlockSoundSets.WART_BLOCK);
 
 		public static final Supplier<BlockBehaviour.Properties> GINKGO_PLANKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.TERRACOTTA_ORANGE)
-						.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+						.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PALM_PLANKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_BROWN)
-						.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+						.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PEACH_PLANKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_MAGENTA)
-						.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+						.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> PURPURACEUS_PLANKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.COLOR_PURPLE)
-						.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+						.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD);
 		public static final Supplier<BlockBehaviour.Properties> CROP_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks()
-						.instabreak().sound(SoundType.CROP);
+						.instabreak().sound(BlockSoundSets.CROP);
 		public static final Supplier<BlockBehaviour.Properties> WILD_CROP_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision()
-						.instabreak().sound(SoundType.CROP);
+						.instabreak().sound(BlockSoundSets.CROP);
 
 
 		public static final BlockEntry<WarpedWartBlock> WARPED_WART = new BlockEntry<>(
@@ -1152,13 +1153,13 @@ public final class ECBlocks {
 		public static final BlockEntry<Block> PURPURACEUS_NYLIUM = new BlockEntry<>(
 				"purpuraceus_nylium",
 				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.COLOR_PURPLE)
-						.requiresCorrectToolForDrops().strength(0.4F).sound(SoundType.NYLIUM).randomTicks(),
+						.requiresCorrectToolForDrops().strength(0.4F).sound(BlockSoundSets.NYLIUM).randomTicks(),
 				PurpuraceusNyliumBlock::new
 		);
 
 		public static final BlockEntry<NetherFungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"purpuraceus_fungus",
-				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(SoundType.FUNGUS).pushReaction(PushReaction.POPPED),
+				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(BlockSoundSets.FUNGUS).pushReaction(PushReaction.POPPED),
 				(props) -> new NetherFungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), ECBlockTags.SUPPORTS_PURPURACEUS_FUNGUS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_FUNGUS = new BlockEntry<>(
@@ -1188,7 +1189,7 @@ public final class ECBlocks {
 		public static final BlockEntry<Block> PURPURACEUS_ROOTS = new BlockEntry<>(
 				"purpuraceus_roots",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().instabreak()
-						.noCollision().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED),
+						.noCollision().sound(BlockSoundSets.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED),
 				props -> new NetherRootsBlock(ECBlockTags.SUPPORTS_PURPURACEUS_ROOTS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_ROOTS = new BlockEntry<>(

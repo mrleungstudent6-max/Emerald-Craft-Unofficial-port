@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.redstone.Orientation;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
@@ -54,7 +55,7 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	));
 
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of()
-			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
+			.requiresCorrectToolForDrops().strength(3.5F).sound(BlockSoundSets.METAL);
 
 
 	public ContinuousMinerBlock(BlockBehaviour.Properties properties) {

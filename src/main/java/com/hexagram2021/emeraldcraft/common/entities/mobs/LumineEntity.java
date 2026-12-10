@@ -175,7 +175,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	protected void checkFallDamage(double fallDistance, boolean onGround, BlockState blockState, BlockPos blockPos) {
+	protected void checkFallDamage(boolean onGround, BlockState blockState, BlockPos blockPos) {
 	}
 
 	@Override
@@ -236,9 +236,9 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 		if (this.level().isClientSide()) {
 			this.holdingItemAnimationTicks0 = this.holdingItemAnimationTicks;
 			if (this.hasTorchInHand()) {
-				this.holdingItemAnimationTicks = Mth.clamp(this.holdingItemAnimationTicks + 1.0F, 0.0F, 5.0F);
+				this.holdingItemAnimationTicks = Math.clamp(this.holdingItemAnimationTicks + 1.0F, 0.0F, 5.0F);
 			} else {
-				this.holdingItemAnimationTicks = Mth.clamp(this.holdingItemAnimationTicks - 1.0F, 0.0F, 5.0F);
+				this.holdingItemAnimationTicks = Math.clamp(this.holdingItemAnimationTicks - 1.0F, 0.0F, 5.0F);
 			}
 
 			if (this.isDancing()) {
@@ -250,7 +250,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 					--this.spinningAnimationTicks;
 				}
 
-				this.spinningAnimationTicks = Mth.clamp(this.spinningAnimationTicks, 0.0F, 15.0F);
+				this.spinningAnimationTicks = Math.clamp(this.spinningAnimationTicks, 0.0F, 15.0F);
 			} else {
 				this.dancingAnimationTicks = 0.0F;
 				this.spinningAnimationTicks = 0.0F;
