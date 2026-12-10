@@ -261,6 +261,43 @@ public final class ECSmokeTests {
 		} catch(Throwable t) {
 			failures.add("axe stripping: " + t);
 		}
+		try {
+			// Dispenser behaviors are data-driven since 26.4: check the squeezer hooks and the boat behavior.
+			BlockPos pos = helper.absolutePos(POS);
+			BlockPos front = pos.east();
+			BlockState dispenser = Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, net.minecraft.core.Direction.EAST);
+			level.setBlockAndUpdate(pos, dispenser);
+			BlockState squeezer = com.hexagram2021.emeraldcraft.common.register.ECBlocks.WorkStation.SQUEEZER.defaultBlockState()
+					.setValue(com.hexagram2021.emeraldcraft.common.register.ECProperties.HONEY_COUNT, 7);
+			if(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity blockEntity) {
+				net.minecraft.core.dispenser.BlockSource source = new net.minecraft.core.dispenser.BlockSource(level, pos, dispenser, blockEntity);
+				level.setBlockAndUpdate(front, squeezer);
+				ItemStack shears = new ItemStack(net.minecraft.world.item.Items.SHEARS);
+				net.minecraft.core.dispenser.DispenseBehavior.dispense(shears.get(net.minecraft.core.component.DataComponents.DISPENSE_BEHAVIOR).value(), source, shears);
+				if(level.getBlockState(front).getValue(com.hexagram2021.emeraldcraft.common.register.ECProperties.HONEY_COUNT) != 6) {
+					failures.add("dispensed shears did not harvest the squeezer");
+				}
+				level.setBlockAndUpdate(front, squeezer);
+				ItemStack bottles = new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE, 2);
+				ItemStack rest = net.minecraft.core.dispenser.DispenseBehavior.dispense(bottles.get(net.minecraft.core.component.DataComponents.DISPENSE_BEHAVIOR).value(), source, bottles);
+				if(level.getBlockState(front).getValue(com.hexagram2021.emeraldcraft.common.register.ECProperties.HONEY_COUNT) != 6 || rest.getCount() != 1) {
+					failures.add("dispensed glass bottle did not take honey from the squeezer");
+				}
+				blockEntity.clearContent();
+			} else {
+				failures.add("no dispenser block entity");
+			}
+			level.setBlockAndUpdate(front, Blocks.AIR.defaultBlockState());
+			level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+			Holder<List<net.minecraft.core.dispenser.DispenseBehavior>> boat = com.hexagram2021.emeraldcraft.common.register.ECItems.GINKGO_BOAT.get().getDefaultInstance().get(
+					net.minecraft.core.component.DataComponents.DISPENSE_BEHAVIOR
+			);
+			if(boat == null || boat.value().isEmpty() || !(boat.value().getFirst() instanceof com.hexagram2021.emeraldcraft.common.dispenser.ECBoatDispenseBehavior)) {
+				failures.add("boat dispense behavior not loaded: " + (boat == null ? null : boat.value()));
+			}
+		} catch(Throwable t) {
+			failures.add("dispenser: " + t);
+		}
 		finish(helper, failures);
 	}
 
