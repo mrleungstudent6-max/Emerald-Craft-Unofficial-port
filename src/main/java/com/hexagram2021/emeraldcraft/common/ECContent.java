@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = MODID)
 public class ECContent {
 	public static void modConstruction(BusGroup bus, Consumer<Runnable> runLater) {
 		ModsLoadedEventSubscriber.compatModLoaded();

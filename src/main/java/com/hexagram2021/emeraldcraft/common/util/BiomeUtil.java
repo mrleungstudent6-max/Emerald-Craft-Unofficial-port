@@ -26,7 +26,7 @@ import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegist
 import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegistryName;
 
 @SuppressWarnings("unused")
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, modid = MODID)
+@Mod.EventBusSubscriber(modid = MODID)
 public class BiomeUtil {
 	private static final List<Level> worldList = Lists.newArrayList();
 

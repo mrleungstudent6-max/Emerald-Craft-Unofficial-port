@@ -25,7 +25,7 @@ import java.util.Objects;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = MODID)
 public class ClientProxy extends CommonProxy {
 	@SuppressWarnings("ConstantValue")
 	public static void modConstruction() {

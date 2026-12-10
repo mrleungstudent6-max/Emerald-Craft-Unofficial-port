@@ -17,8 +17,12 @@ import net.minecraftforge.registries.RegistryObject;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class ECRecipes {
-	public static final RecipeBookType GLASS_KILN = RecipeBookType.create("GLASS_KILN");
-	public static final RecipeBookType RABBLE_FURNACE = RecipeBookType.create("RABBLE_FURNACE");
+	/**
+	 * Forge 61 does not support extending {@link RecipeBookType} (RecipeBookSettings#register throws), so the glass kiln
+	 * and the rabble furnace share the open/filter settings of the vanilla furnace recipe book.
+	 */
+	public static final RecipeBookType GLASS_KILN = RecipeBookType.FURNACE;
+	public static final RecipeBookType RABBLE_FURNACE = RecipeBookType.FURNACE;
 
 	private static final DeferredRegister<RecipeType<?>> REGISTER = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, MODID);
 

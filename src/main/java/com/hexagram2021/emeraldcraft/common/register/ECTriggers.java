@@ -9,7 +9,7 @@ import net.minecraftforge.registries.RegisterEvent;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = MODID)
+@Mod.EventBusSubscriber(modid = MODID)
 public class ECTriggers {
 	public static final PiglinCuteyTrigger PIGLIN_CUTEY = new PiglinCuteyTrigger();
 	public static final CuredZombifiedPiglinTrigger CURED_ZOMBIFIED_PIGLIN = new CuredZombifiedPiglinTrigger();

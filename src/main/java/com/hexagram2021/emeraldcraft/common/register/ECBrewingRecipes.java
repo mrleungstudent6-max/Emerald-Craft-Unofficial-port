@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, modid = MODID)
+@Mod.EventBusSubscriber(modid = MODID)
 public class ECBrewingRecipes {
 	/**
 	 * Brewing recipes are registered when {@link BrewingRecipeRegisterEvent} is fired (Forge bus) since 1.20.5.

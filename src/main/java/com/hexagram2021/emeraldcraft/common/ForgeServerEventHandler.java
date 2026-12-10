@@ -37,7 +37,7 @@ import org.apache.logging.log4j.util.TriConsumer;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, modid = MODID)
+@Mod.EventBusSubscriber(modid = MODID)
 public class ForgeServerEventHandler {
 	@SubscribeEvent
 	public static void onContainerOpened(PlayerContainerEvent.Open event) {

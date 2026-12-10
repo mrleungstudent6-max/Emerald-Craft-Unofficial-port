@@ -14,7 +14,7 @@ import java.util.List;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = MODID)
+@Mod.EventBusSubscriber(modid = MODID)
 public final class ECDataComponents {
 	/**
 	 * Fillings of farci foods (dumplings). It was the NBT tag "emeraldcraft:fillings" (a list of item ids) before 1.20.5.

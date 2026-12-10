@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
-@Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = MODID)
 public class MobAttributeEventSubscriber {
 	@SubscribeEvent
 	public static void onAttributeCreate(EntityAttributeCreationEvent event) {
