@@ -10,7 +10,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -55,7 +54,7 @@ public class BiomeUtil {
 			ResourceLocation name = ForgeRegistries.BIOMES.getKey(biome);
 			if (name == null) {
 				if (FMLEnvironment.dist == Dist.CLIENT) {
-					return getClientKey(biome);
+					return ClientAccess.getClientKey(biome);
 				} else {
 					throw new RuntimeException("Failed to get registry key for biome!");
 				}
@@ -71,7 +70,7 @@ public class BiomeUtil {
 		if (biome == null) {
 			if (FMLEnvironment.dist == Dist.CLIENT) {
 				try {
-					biome = getClientBiome(key);
+					biome = ClientAccess.getClientBiome(key);
 				} catch (Exception var3) {
 					ECLogger.error(var3.getMessage());
 				}
@@ -125,32 +124,32 @@ public class BiomeUtil {
 		return getBiome(id) != null;
 	}
 
-	@OnlyIn(Dist.CLIENT)
-	private static Registry<Biome> getClientBiomeRegistry() {
-		Minecraft minecraft = Minecraft.getInstance();
-		Level world = minecraft.level;
-		if (world == null) {
-			throw new RuntimeException("Cannot acquire biome registry when the world is null.");
-		} else {
-			return world.registryAccess().registryOrThrow(Registries.BIOME);
-		}
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	private static ResourceKey<Biome> getClientKey(Biome biome) {
-		return getClientBiomeRegistry().getResourceKey(biome).orElseThrow(
-				() -> new RuntimeException("Failed to get client registry key for biome!")
-		);
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	private static Biome getClientBiome(ResourceKey<Biome> key) {
-		Biome biome = getClientBiomeRegistry().get(key);
-		if (biome == null) {
-			throw new RuntimeException("Failed to get client biome for registry key " + key.location() + "!");
+	// Kept in a nested class so that client-only classes are never linked on a dedicated server.
+	static final class ClientAccess {
+		static Registry<Biome> getClientBiomeRegistry() {
+			Minecraft minecraft = Minecraft.getInstance();
+			Level world = minecraft.level;
+			if (world == null) {
+				throw new RuntimeException("Cannot acquire biome registry when the world is null.");
+			} else {
+				return world.registryAccess().registryOrThrow(Registries.BIOME);
+			}
 		}
 
-		return biome;
+		static ResourceKey<Biome> getClientKey(Biome biome) {
+			return getClientBiomeRegistry().getResourceKey(biome).orElseThrow(
+					() -> new RuntimeException("Failed to get client registry key for biome!")
+			);
+		}
+
+		static Biome getClientBiome(ResourceKey<Biome> key) {
+			Biome biome = getClientBiomeRegistry().get(key);
+			if (biome == null) {
+				throw new RuntimeException("Failed to get client biome for registry key " + key.location() + "!");
+			}
+
+			return biome;
+		}
 	}
 
 	private static Biome getBiomeFromWorlds(ResourceKey<Biome> key) {

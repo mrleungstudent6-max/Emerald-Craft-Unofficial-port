@@ -30,6 +30,8 @@ minecraft {
             workingDirectory project.file("run/${it.name}")
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            // The MixinConfigs manifest entry only exists in the built jar; the dev runs need the argument.
+            arg '-mixin.config=emeraldcraft.mixins.json'
             mods {
                 emeraldcraft {
                     source sourceSets.main
@@ -44,6 +46,10 @@ minecraft {
         server {
             property 'forge.enabledGameTestNamespaces', 'emeraldcraft'
             args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'emeraldcraft'
         }
 
         data {
