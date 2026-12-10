@@ -174,7 +174,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 		// On clients the recipe is absent: the result slot is filled by the server.
 		optional.ifPresentOrElse(recipe -> {
 			this.resultContainer.setRecipeUsed(recipe);
-			this.resultSlot.set(recipe.value().assemble(new SingleRecipeInput(this.container.getItem(0)), this.level.registryAccess()));
+			this.resultSlot.set(recipe.value().assemble(new SingleRecipeInput(this.container.getItem(0))));
 		}, () -> {
 			this.resultSlot.set(ItemStack.EMPTY);
 			this.resultContainer.setRecipeUsed(null);

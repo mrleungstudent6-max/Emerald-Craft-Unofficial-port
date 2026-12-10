@@ -25,7 +25,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -44,6 +44,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.Channel;
@@ -62,13 +63,19 @@ import java.util.function.Supplier;
 public class EmeraldCraft {
 	public static final String MODID = "emeraldcraft";
 	public static final String MODNAME = "Emerald Craft";
-	public static final String VERSION = ModList.get().getModFileById(MODID).versionString();
+	public static final String VERSION = ModList.getModFileById(MODID).versionString();
 	public static final int CHANNEL_VERSION = 1;
 
-	public static final CommonProxy proxy = DistExecutor.safeRunForDist(
-			bootstrapErrorToXCPInDev(() -> ClientProxy::new),
-			bootstrapErrorToXCPInDev(() -> CommonProxy::new)
-	);
+	public static final CommonProxy proxy = FMLEnvironment.dist == Dist.CLIENT ? createClientProxy() : new CommonProxy();
+
+	// Loaded reflectively so that the dedicated server never links client-only classes (DistExecutor was removed in Forge 64).
+	private static CommonProxy createClientProxy() {
+		try {
+			return (CommonProxy)Class.forName("com.hexagram2021.emeraldcraft.client.ClientProxy").getDeclaredConstructor().newInstance();
+		} catch(ReflectiveOperationException e) {
+			throw new RuntimeException(e);
+		}
+	}
 
 	public static final SimpleChannel packetHandler = ChannelBuilder
 			.named(Identifier.fromNamespaceAndPath(MODID, "main"))
@@ -116,7 +123,9 @@ public class EmeraldCraft {
 				context.getContainer(), job
 		);
 		ECContent.modConstruction(bus, runLater);
-		DistExecutor.safeRunWhenOn(Dist.CLIENT, bootstrapErrorToXCPInDev(() -> ClientProxy::modConstruction));
+		if(FMLEnvironment.dist == Dist.CLIENT) {
+			ClientProxy.modConstruction();
+		}
 
 		context.registerConfig(ModConfig.Type.COMMON, ECCommonConfig.SPEC);
 
@@ -144,10 +153,10 @@ public class EmeraldCraft {
 			ModVanillaCompat.setup();
 		});
 
-		it.unimi.dsi.fastutil.ints.Int2ObjectMap<VillagerTrades.ItemListing[]> wanderingTraderTrades = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
-		for(int i = 0; i < VillagerTrades.WANDERING_TRADER_TRADES.size(); ++i) {
-			wanderingTraderTrades.put(i + 1, VillagerTrades.WANDERING_TRADER_TRADES.get(i).getLeft());
-		}
+		Villages.Trades.init();
+		it.unimi.dsi.fastutil.ints.Int2ObjectMap<ItemListing[]> wanderingTraderTrades = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+		wanderingTraderTrades.put(1, Villages.Trades.WANDERER_GENERIC.toArray(ItemListing[]::new));
+		wanderingTraderTrades.put(2, Villages.Trades.WANDERER_RARE.toArray(ItemListing[]::new));
 		TradeListingUtils.registerTradeListing(wanderingTraderTrades, EntityType.WANDERING_TRADER, null);
 		TradeListingUtils.registerTradeListing(ECTrades.PIGLIN_CUTEY_TRADES, ECEntities.PIGLIN_CUTEY, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_LAMBMAN_TRADES, ECEntities.NETHER_LAMBMAN, null);
@@ -155,7 +164,7 @@ public class EmeraldCraft {
 	}
 
 	private void enqueueIMC(final InterModEnqueueEvent event) {
-		if(ModList.get().isLoaded("diet")) {
+		if(ModList.isLoaded("diet")) {
 			//I'm waiting for your migration!
 			ECFoods.compatDiet(ECItems.CHILI.get(), ECFoods.CHILI);
 			ECFoods.compatDiet(ECItems.CABBAGE.get(), ECFoods.CABBAGE);

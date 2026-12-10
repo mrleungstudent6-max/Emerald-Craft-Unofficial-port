@@ -59,7 +59,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 		super(entityType, level);
 		this.setTame(false, false);
 		this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
-		this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
+		this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
 	}
 
 	@Override

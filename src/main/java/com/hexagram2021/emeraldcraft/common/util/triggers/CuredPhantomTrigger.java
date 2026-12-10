@@ -4,7 +4,8 @@ import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.CriterionValidator;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.advancements.criterion.EntityPredicate;
 import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,10 +45,10 @@ public class CuredPhantomTrigger extends SimpleCriterionTrigger<CuredPhantomTrig
 		}
 
 		@Override
-		public void validate(CriterionValidator validator) {
+		public void validate(ValidationContextSource validator) {
 			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
-			validator.validateEntity(this.phantom, ".phantom");
-			validator.validateEntity(this.manta, ".manta");
+			Validatable.validate(validator.entityContext(), "phantom", this.phantom);
+			Validatable.validate(validator.entityContext(), "manta", this.manta);
 		}
 	}
 }

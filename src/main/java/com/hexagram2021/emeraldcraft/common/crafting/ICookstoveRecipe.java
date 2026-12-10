@@ -17,6 +17,16 @@ public interface ICookstoveRecipe extends Recipe<ContainerRecipeInput>, IPartial
 	int cookTime();
 
 	@Override
+	default boolean showNotification() {
+		return true;
+	}
+
+	@Override
+	default String group() {
+		return "";
+	}
+
+	@Override
 	default RecipeBookCategory recipeBookCategory() {
 		return ECRecipes.COOKSTOVE_CATEGORY.get();
 	}

@@ -58,8 +58,8 @@ public final class ECSmokeTests {
 					helper.setBlock(POS, state);
 					ServerLevel level = helper.getLevel();
 					BlockPos abs = helper.absolutePos(POS);
-					state.randomTick(level, abs, level.random);
-					state.tick(level, abs, level.random);
+					state.randomTick(level, abs, level.getRandom());
+					state.tick(level, abs, level.getRandom());
 					state.getShape(level, abs);
 					Block.getDrops(state, level, abs, level.getBlockEntity(abs));
 				}
@@ -140,7 +140,7 @@ public final class ECSmokeTests {
 				return;
 			}
 			try {
-				holder.value().place(level, level.getChunkSource().getGenerator(), level.random, origin);
+				holder.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), origin);
 			} catch(Throwable t) {
 				failures.add(id + ": " + t);
 			}

@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.mixin.vanilla.registry;
 
 import com.google.common.collect.ImmutableList;
 import com.hexagram2021.emeraldcraft.common.crafting.display.CookstoveItemsDisplay;
-import net.minecraft.client.resources.model.AtlasManager;
+import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

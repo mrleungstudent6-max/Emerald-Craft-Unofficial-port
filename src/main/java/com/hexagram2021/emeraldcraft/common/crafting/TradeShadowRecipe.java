@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.crafting;
 
 import net.minecraft.world.entity.npc.villager.VillagerType;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.villager.VillagerData;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -14,6 +14,7 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.hexagram2021.emeraldcraft.api.tradable.ITradableDataFactory;
 import com.hexagram2021.emeraldcraft.api.tradable.TradeListingUtils;
+import com.hexagram2021.emeraldcraft.common.world.village.Villages;
 import com.hexagram2021.emeraldcraft.common.config.ECCommonConfig;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
@@ -82,10 +83,13 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 		if (ECCommonConfig.ENABLE_JEI_TRADING_SHADOW_RECIPE.get()) {
 			Set<String> names = Sets.newHashSet();
 
-			VillagerTrades.TRADES.forEach((professionKey, trades) -> {
-				VillagerProfession profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(professionKey.identifier());
+			// Vanilla trades are data-driven trade sets since 26.1; only Emerald Craft's code-driven trades are listed here.
+			Villages.Trades.professionTrades().forEach((professionKey, trades) -> {
+				VillagerProfession profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(professionKey);
 				if(profession != null) {
-					TradeUtil.addTradeShadowRecipesFromListingMap(trades, EntityType.VILLAGER, profession, world, names, shadows);
+					it.unimi.dsi.fastutil.ints.Int2ObjectMap<ItemListing[]> arrays = new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>();
+					trades.forEach((level, list) -> arrays.put(level, list.toArray(ItemListing[]::new)));
+					TradeUtil.addTradeShadowRecipesFromListingMap(arrays, EntityType.VILLAGER, profession, world, names, shadows);
 				}
 			});
 			TradeListingUtils.ADDITIONAL_TRADE_LISTINGS.forEach(tradeListing ->
@@ -115,7 +119,17 @@ public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack resu
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public boolean showNotification() {
+		return true;
+	}
+
+	@Override
+	public String group() {
+		return "";
+	}
+
+	@Override
+	public ItemStack assemble(ContainerRecipeInput input) {
 		return this.result.copy();
 	}
 

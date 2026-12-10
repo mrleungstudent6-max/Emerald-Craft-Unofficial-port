@@ -37,6 +37,7 @@ public record CookstoveBlockDisplay(Block block) implements ICookstoveDisplay {
 	@Override @OnlyIn(Dist.CLIENT)
 	public void extractRenderState(CookstoveRenderer renderer, CookstoveBlockEntity blockEntity, CookstoveRenderState state) {
 		state.displayBlock = this.block.defaultBlockState();
+		renderer.getBlockModelResolver().update(state.displayBlockModel, state.displayBlock, CookstoveRenderer.BLOCK_DISPLAY_CONTEXT);
 	}
 
 	@Override @OnlyIn(Dist.CLIENT)
@@ -46,7 +47,7 @@ public record CookstoveBlockDisplay(Block block) implements ICookstoveDisplay {
 		}
 		transform.pushPose();
 		transform.translate(0.0D, 0.575F, 0.0D);
-		collector.submitBlock(transform, state.displayBlock, state.lightAbove, OverlayTexture.NO_OVERLAY, 0);
+		state.displayBlockModel.submit(transform, collector, state.lightAbove, OverlayTexture.NO_OVERLAY, 0);
 		transform.popPose();
 	}
 }

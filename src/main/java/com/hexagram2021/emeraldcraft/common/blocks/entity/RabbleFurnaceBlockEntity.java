@@ -191,12 +191,12 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 				blockEntity.litDuration = blockEntity.litTime;
 				if (blockEntity.isLit()) {
 					changed = true;
-					if (!fuelItemStack.getCraftingRemainder().isEmpty()) {
-						blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
+					if (fuelItemStack.getCraftingRemainder() != null) {
+						blockEntity.items.set(SLOT_FUEL, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 					} else if (!fuelItemStack.isEmpty()) {
 						fuelItemStack.shrink(1);
 						if (fuelItemStack.isEmpty()) {
-							blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
+							blockEntity.items.set(SLOT_FUEL, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 						}
 					}
 				}
@@ -234,7 +234,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 
 	private boolean canBurn(RegistryAccess registryAccess, @Nullable RabbleFurnaceRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (!container.get(SLOT_INPUT).isEmpty() && recipe != null) {
-			ItemStack itemstack = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
+			ItemStack itemstack = recipe.assemble(new ContainerRecipeInput(this));
 			if (itemstack.isEmpty()) {
 				return false;
 			}
@@ -258,7 +258,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 			ItemStack input = container.get(SLOT_INPUT);
 			ItemStack mix1 = container.get(SLOT_MIX1);
 			ItemStack mix2 = container.get(SLOT_MIX2);
-			ItemStack result = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
+			ItemStack result = recipe.assemble(new ContainerRecipeInput(this));
 			ItemStack resultSlot = container.get(SLOT_RESULT);
 			if (resultSlot.isEmpty()) {
 				container.set(SLOT_RESULT, result.copy());

@@ -103,7 +103,7 @@ public record SyncedRecipeData(Map<InputSet, Set<Holder<Item>>> inputs, Selectab
 	}
 
 	public boolean acceptsInput(InputSet inputSet, ItemStack itemStack) {
-		return this.inputs.getOrDefault(inputSet, Set.of()).contains(itemStack.getItemHolder());
+		return this.inputs.getOrDefault(inputSet, Set.of()).contains(itemStack.typeHolder());
 	}
 
 	@SuppressWarnings("unchecked")

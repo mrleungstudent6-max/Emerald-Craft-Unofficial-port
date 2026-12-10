@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.client.screens;
 import net.minecraft.client.renderer.RenderPipelines;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.RabbleFurnaceMenu;
 import com.hexagram2021.emeraldcraft.common.crafting.recipebook.RabbleFurnaceRecipeBookComponent;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -35,7 +35,8 @@ public class RabbleFurnaceScreen extends AbstractRecipeBookScreen<RabbleFurnaceM
 	}
 
 	@Override
-	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
+	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractBackground(transform, x, y, partialTicks);
 		int left = this.leftPos;
 		int top = this.topPos;
 		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);

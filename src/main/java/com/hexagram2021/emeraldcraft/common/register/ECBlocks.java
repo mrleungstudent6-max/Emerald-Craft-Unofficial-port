@@ -1155,10 +1155,10 @@ public final class ECBlocks {
 				PurpuraceusNyliumBlock::new
 		);
 
-		public static final BlockEntry<FungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
+		public static final BlockEntry<NetherFungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"purpuraceus_fungus",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY),
-				(props) -> new FungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), props)
+				(props) -> new NetherFungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), ECBlockTags.SUPPORTS_PURPURACEUS_FUNGUS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"potted_purpuraceus_fungus", POTTED_FLOWER_PROPERTIES,
@@ -1188,7 +1188,7 @@ public final class ECBlocks {
 				"purpuraceus_roots",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().instabreak()
 						.noCollision().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY),
-				RootsBlock::new
+				props -> new NetherRootsBlock(ECBlockTags.SUPPORTS_PURPURACEUS_ROOTS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_ROOTS = new BlockEntry<>(
 				"potted_purpuraceus_roots", POTTED_FLOWER_PROPERTIES,

@@ -3,7 +3,8 @@ package com.hexagram2021.emeraldcraft.common.util.triggers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.criterion.ContextAwarePredicate;
-import net.minecraft.advancements.criterion.CriterionValidator;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.advancements.criterion.EntityPredicate;
 import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,10 +45,10 @@ public class CuredZombifiedPiglinTrigger extends SimpleCriterionTrigger<CuredZom
 		}
 
 		@Override
-		public void validate(CriterionValidator validator) {
+		public void validate(ValidationContextSource validator) {
 			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
-			validator.validateEntity(this.zombifiedPiglin, ".zombified_piglin");
-			validator.validateEntity(this.piglin, ".piglin");
+			Validatable.validate(validator.entityContext(), "zombified_piglin", this.zombifiedPiglin);
+			Validatable.validate(validator.entityContext(), "piglin", this.piglin);
 		}
 	}
 }

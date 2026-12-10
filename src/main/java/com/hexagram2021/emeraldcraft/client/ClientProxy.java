@@ -92,8 +92,7 @@ public class ClientProxy extends CommonProxy {
 	@SubscribeEvent
 	public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
 		// Item tints of the leaves are described in assets/emeraldcraft/items/*_leaves.json since 1.21.4.
-		event.register((state, world, pos, tintIndex) ->
-						world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.get(0.5D, 1.0D),
+		event.register(java.util.List.of(net.minecraft.client.color.block.BlockTintSources.foliage()),
 				ECBlocks.Plant.GINKGO_LEAVES.get(), ECBlocks.Plant.PALM_LEAVES.get(), ECBlocks.Plant.PEACH_LEAVES.get());
 	}
 }

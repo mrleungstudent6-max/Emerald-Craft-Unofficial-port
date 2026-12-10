@@ -5,6 +5,8 @@ import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -17,13 +19,16 @@ import net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay;
 import java.util.List;
 
 public class CarpentryTableRecipe extends SingleItemRecipe {
+	private final String group;
+
 	public static final CachedRecipeList<CarpentryTableRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.CARPENTRY_TABLE_TYPE,
 			CarpentryTableRecipe.class
 	);
 
 	public CarpentryTableRecipe(String group, Ingredient ingredient, ItemStack result) {
-		super(group, ingredient, result);
+		super(new Recipe.CommonInfo(true), ingredient, ItemStackTemplate.fromNonEmptyStack(result));
+		this.group = group;
 	}
 
 	@Override
@@ -50,11 +55,16 @@ public class CarpentryTableRecipe extends SingleItemRecipe {
 		return ECRecipes.CARPENTRY_TABLE_CATEGORY.get();
 	}
 
+	@Override
+	public String group() {
+		return this.group;
+	}
+
 	public Ingredient getIngredient() {
 		return this.input();
 	}
 
 	public ItemStack getResult() {
-		return this.result();
+		return this.result().create();
 	}
 }

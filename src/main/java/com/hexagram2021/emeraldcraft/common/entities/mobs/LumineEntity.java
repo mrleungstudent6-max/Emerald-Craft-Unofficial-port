@@ -100,14 +100,12 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 		this.moveControl = new FlyingMoveControl(this, 20, true);
 	}
 
-	@Override
-	protected Brain.Provider<LumineEntity> brainProvider() {
-		return Brain.provider(MEMORY_TYPES, SENSOR_TYPES);
-	}
+	@SuppressWarnings("deprecation")
+	private static final Brain.Provider<LumineEntity> BRAIN_PROVIDER = Brain.provider(MEMORY_TYPES, SENSOR_TYPES, entity -> LumineAi.getActivities());
 
 	@Override
-	protected Brain<?> makeBrain(Dynamic<?> dynamic) {
-		return LumineAi.makeBrain(this.brainProvider().makeBrain(dynamic));
+	protected Brain<LumineEntity> makeBrain(Brain.Packed packedBrain) {
+		return BRAIN_PROVIDER.makeBrain(this, packedBrain);
 	}
 
 	@Override @SuppressWarnings("unchecked")

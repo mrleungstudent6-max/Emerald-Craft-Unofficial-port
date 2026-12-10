@@ -28,7 +28,12 @@ public record IceMakerRecipe(String group, FluidStack inputFluid, ItemStack resu
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public boolean showNotification() {
+		return true;
+	}
+
+	@Override
+	public ItemStack assemble(ContainerRecipeInput input) {
 		return this.result.copy();
 	}
 

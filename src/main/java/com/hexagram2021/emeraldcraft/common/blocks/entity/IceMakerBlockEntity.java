@@ -242,7 +242,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 		if (recipe == null) {
 			return false;
 		}
-		ItemStack result = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
+		ItemStack result = recipe.assemble(new ContainerRecipeInput(this));
 		if (result.isEmpty()) {
 			return false;
 		}
@@ -262,7 +262,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	@SuppressWarnings("UnusedReturnValue")
 	private boolean freeze(RegistryAccess registryAccess, @Nullable IceMakerRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (this.canFreeze(registryAccess, recipe, container, maxCount)) {
-			ItemStack result = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
+			ItemStack result = recipe.assemble(new ContainerRecipeInput(this));
 			ItemStack itemstack = container.get(IceMakerMenu.RESULT_SLOT);
 			if(itemstack.isEmpty()) {
 				container.set(IceMakerMenu.RESULT_SLOT, result.copy());

@@ -84,7 +84,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 			}
 			return;
 		}
-		ItemStack target = recipe.assemble(new SingleRecipeInput(input), level.registryAccess());
+		ItemStack target = recipe.assemble(new SingleRecipeInput(input));
 		int maxBound = target.getCount() + Mth.ceil(recipe.getBonusChance());
 		boolean emptyResult = result.isEmpty();
 		boolean sameResult = ItemStack.isSameItemSameComponents(target, result) && maxBound + result.getCount() <= Math.min(target.getMaxStackSize(), blockEntity.getMaxStackSize());
@@ -102,7 +102,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 			if(blockEntity.progressTicks >= blockEntity.totalTicks) {
 				int additionalCount = Mth.floor(recipe.getBonusChance());
 				float chance = recipe.getBonusChance() - (float)additionalCount;
-				if(level.random.nextFloat() < chance) {
+				if(level.getRandom().nextFloat() < chance) {
 					additionalCount += 1;
 				}
 				target.setCount(target.getCount() + additionalCount);
@@ -134,26 +134,26 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 		if(blockEntity.progressTicks < blockEntity.totalTicks) {
 			blockEntity.progressTicks += 1;
 		}
-		blockEntity.spawnItemParticles(input, blockPos, level.random);
+		blockEntity.spawnItemParticles(input, blockPos, level.getRandom());
 	}
 
 	private static final int ITEM_PARTICLE_AMOUNT = 4;
 	private void spawnItemParticles(ItemStack itemStack, BlockPos blockPos, RandomSource random) {
-		if(this.level != null) {
+		if(this.level != null && !itemStack.isEmpty()) {
 			int bound = random.nextInt(ITEM_PARTICLE_AMOUNT) + 1;
 			for (int i = 0; i < bound; ++i) {
 				Vec3 speed = new Vec3(
-						((double) this.level.random.nextFloat() - 0.5D) * 0.1D,
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.1D,
 						Math.random() * 0.15D + 0.1D,
-						((double) this.level.random.nextFloat() - 0.5D) * 0.1D
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.1D
 				);
-				double y = (double)this.level.random.nextFloat() * 0.4D + 0.1D;
+				double y = (double)this.level.getRandom().nextFloat() * 0.4D + 0.1D;
 				Vec3 position = new Vec3(
-						((double) this.level.random.nextFloat() - 0.5D) * 0.3D + blockPos.getX() + 0.5D,
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.3D + blockPos.getX() + 0.5D,
 						y + blockPos.getY(),
-						((double) this.level.random.nextFloat() - 0.5D) * 0.3D + blockPos.getZ() + 0.5D
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.3D + blockPos.getZ() + 0.5D
 				);
-				this.level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, itemStack), position.x, position.y, position.z, speed.x, speed.y + 0.05D, speed.z);
+				this.level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(itemStack)), position.x, position.y, position.z, speed.x, speed.y + 0.05D, speed.z);
 			}
 		}
 	}

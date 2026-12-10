@@ -17,7 +17,7 @@ import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -82,7 +82,7 @@ public record CookstoveItemsDisplay(Background background, Ingredient ingredient
 		// shape
 		transform.pushPose();
 		transform.translate(0.5D, 0.575F, 0.5D);
-		Material shape = new Material(COOKSTOVE_ATLAS, this.background().shape());
+		SpriteId shape = new SpriteId(COOKSTOVE_ATLAS, this.background().shape());
 		int backgroundColor = this.background().color();
 		int r = (backgroundColor >> 16) & 0xff;
 		int g = (backgroundColor >> 8) & 0xff;

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.CarpentryTableRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.CarpentryTableMenu;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -40,13 +40,8 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 	}
 
 	@Override
-	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		super.render(transform, x, y, partialTicks);
-		this.renderTooltip(transform, x, y);
-	}
-
-	@Override
-	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
+	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractBackground(transform, x, y, partialTicks);
 		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 		int k = (int)(41.0F * this.scrollOffs);
 		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, this.leftPos + 119, this.topPos + 15 + k, 176 + (this.isScrollBarActive() ? 0 : 12), 0, 12, 15, 256, 256);
@@ -58,8 +53,8 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 	}
 
 	@Override
-	protected void renderTooltip(GuiGraphics transform, int x, int y) {
-		super.renderTooltip(transform, x, y);
+	protected void extractTooltip(GuiGraphicsExtractor transform, int x, int y) {
+		super.extractTooltip(transform, x, y);
 		if (this.displayRecipes) {
 			int left = this.leftPos + 52;
 			int top = this.topPos + 14;
@@ -80,7 +75,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 
 	}
 
-	private void renderButtons(GuiGraphics transform, int x, int y, int recipeX, int recipeY, int endIndex) {
+	private void renderButtons(GuiGraphicsExtractor transform, int x, int y, int recipeX, int recipeY, int endIndex) {
 		for(int i = this.startIndex; i < endIndex && i < this.menu.getNumRecipes(); ++i) {
 			int line = i - this.startIndex;
 			int buttonX = recipeX + line % 4 * 16;
@@ -98,7 +93,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 
 	}
 
-	private void renderRecipes(GuiGraphics transform, int x, int y, int endIndex) {
+	private void renderRecipes(GuiGraphicsExtractor transform, int x, int y, int endIndex) {
 		SelectableRecipe.SingleInputSet<CarpentryTableRecipe> list = this.menu.getVisibleRecipes();
 		ContextMap context = SlotDisplayContext.fromLevel(this.minecraft.level);
 
@@ -108,7 +103,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 			int lineY = line / 4;
 			int itemY = y + lineY * 18 + 2;
 			SlotDisplay display = list.entries().get(i).recipe().optionDisplay();
-			transform.renderItem(display.resolveForFirstStack(context), itemX, itemY);
+			transform.item(display.resolveForFirstStack(context), itemX, itemY);
 		}
 	}
 

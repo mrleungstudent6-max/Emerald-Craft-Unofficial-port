@@ -3,7 +3,6 @@ package com.hexagram2021.emeraldcraft.common.util.loot_function;
 import com.google.common.collect.Lists;
 import com.hexagram2021.emeraldcraft.common.items.capabilities.FarciFoodStorage;
 import com.hexagram2021.emeraldcraft.common.register.ECItemTags;
-import com.hexagram2021.emeraldcraft.common.register.ECLootItemFunctions;
 import com.hexagram2021.emeraldcraft.common.util.ECLogger;
 import com.hexagram2021.emeraldcraft.common.util.RegistryHelper;
 import com.mojang.serialization.Codec;
@@ -18,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -67,8 +65,8 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 	}
 
 	@Override
-	public LootItemFunctionType<DumplingsRandomFillingFunction> getType() {
-		return ECLootItemFunctions.DUMPLINGS_RANDOM_FILLINGS;
+	public MapCodec<DumplingsRandomFillingFunction> codec() {
+		return CODEC;
 	}
 
 	private static <T> T getRandomElement(RandomSource random, List<? extends T> list) {

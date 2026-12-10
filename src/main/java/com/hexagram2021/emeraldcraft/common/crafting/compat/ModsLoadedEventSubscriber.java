@@ -9,14 +9,13 @@ public class ModsLoadedEventSubscriber {
 	public static boolean TERRABLENDER = false;
 
 	public static void compatModLoaded() {
-		ModList modList = ModList.get();
-		if(modList.isLoaded("create")) {
+		if(ModList.isLoaded("create")) {
 			CREATE = true;
 		}
-		if(modList.isLoaded( "immersiveengineering")) {
+		if(ModList.isLoaded( "immersiveengineering")) {
 			IE = true;
 		}
-		if(modList.isLoaded("terrablender")) {
+		if(ModList.isLoaded("terrablender")) {
 			TERRABLENDER = true;
 		}
 	}
@@ -26,6 +25,6 @@ public class ModsLoadedEventSubscriber {
 	}
 	
 	public static void solveTerraBlender() {
-		// TerraBlender integration is not available for this port (no 1.21.11 TerraBlender build); biomes are not injected.
+		// TerraBlender integration is not available for this port (no TerraBlender build for this Minecraft version); biomes are not injected.
 	}
 }

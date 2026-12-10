@@ -108,7 +108,7 @@ public class ModVanillaCompat {
 
 	private static final FireBlock fireblock = (FireBlock)Blocks.FIRE;
 	public static void registerFlammable(Block blockIn, int encouragement, int flammability) {
-		fireblock.setFlammable(blockIn, encouragement, flammability);
+		((com.hexagram2021.emeraldcraft.mixin.accessor.FireBlockAccess)fireblock).emeraldcraft$setFlammable(blockIn, encouragement, flammability);
 	}
 
 	private static final FlowerPotBlock flowerpotblock = (FlowerPotBlock)Blocks.FLOWER_POT;

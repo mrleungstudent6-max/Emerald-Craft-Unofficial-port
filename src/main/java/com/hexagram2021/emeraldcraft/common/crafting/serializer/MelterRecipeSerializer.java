@@ -12,7 +12,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
 
-public class MelterRecipeSerializer<T extends MelterRecipe> implements RecipeSerializer<T> {
+public class MelterRecipeSerializer<T extends MelterRecipe> {
 	private final int defaultMeltingTime;
 	private final MelterRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
@@ -36,14 +36,16 @@ public class MelterRecipeSerializer<T extends MelterRecipe> implements RecipeSer
 		);
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends MelterRecipe> {

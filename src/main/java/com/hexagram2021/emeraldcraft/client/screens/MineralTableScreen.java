@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.client.screens;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.MineralTableMenu;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,13 +27,8 @@ public class MineralTableScreen extends AbstractContainerScreen<MineralTableMenu
 	}
 
 	@Override
-	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		super.render(transform, x, y, partialTicks);
-		this.renderTooltip(transform, x, y);
-	}
-
-	@Override
-	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
+	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractBackground(transform, x, y, partialTicks);
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
 		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);

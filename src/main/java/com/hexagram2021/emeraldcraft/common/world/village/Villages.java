@@ -8,6 +8,7 @@ import com.hexagram2021.emeraldcraft.mixin.accessor.HeroGiftsTaskAccess;
 import com.hexagram2021.emeraldcraft.mixin.accessor.StructureTemplatePoolAccess;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +19,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -26,18 +27,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraftforge.event.village.VillagerTradesEvent;
-import net.minecraftforge.event.village.WandererTradesEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -220,18 +219,57 @@ public class Villages {
 					(p) -> p.is(poiName),
 					ImmutableSet.of(),
 					ImmutableSet.of(),
-					sound
+					sound,
+					new Int2ObjectOpenHashMap<>()
 			);
 		}
 	}
 
-	@Mod.EventBusSubscriber(modid = MODID)
-	public static class Events {
-		@SubscribeEvent
-		public static void registerTrades(VillagerTradesEvent event) {
-			Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
+	/**
+	 * Code-driven trades added on top of the data-driven vanilla trade sets (26.1 removed VillagerTradesEvent/WandererTradesEvent).
+	 * Applied by {@code VillagerMixin} and {@code WanderingTraderMixin}.
+	 */
+	public static final class Trades {
+		private static final Map<Identifier, Int2ObjectMap<List<ItemListing>>> PROFESSION_TRADES = new HashMap<>();
+		public static final List<ItemListing> WANDERER_GENERIC = new ArrayList<>();
+		public static final List<ItemListing> WANDERER_RARE = new ArrayList<>();
+		private static boolean initialized = false;
 
-			Identifier currentVillagerProfession = event.getType().identifier();
+		public static synchronized void init() {
+			if(initialized) {
+				return;
+			}
+			initialized = true;
+			for(Identifier id: List.of(
+					CARPENTER, GLAZIER, MINER, ASTROLOGIST, GROWER, BEEKEEPER, GEOLOGIST, ICER, CHEMICAL_ENGINEER, PAPERHANGER, HUNTER, CHEF,
+					VillagerProfession.FARMER.identifier(), VillagerProfession.CARTOGRAPHER.identifier()
+			)) {
+				Int2ObjectMap<List<ItemListing>> trades = new Int2ObjectOpenHashMap<>();
+				for(int i = 1; i <= 5; ++i) {
+					trades.put(i, new ArrayList<>());
+				}
+				registerTrades(id, trades);
+				PROFESSION_TRADES.put(id, trades);
+			}
+			registerWandererTrades(WANDERER_GENERIC, WANDERER_RARE);
+		}
+
+		public static Map<Identifier, Int2ObjectMap<List<ItemListing>>> professionTrades() {
+			init();
+			return PROFESSION_TRADES;
+		}
+
+		@Nullable
+		public static List<ItemListing> getTrades(Identifier profession, int level) {
+			Int2ObjectMap<List<ItemListing>> trades = professionTrades().get(profession);
+			return trades == null ? null : trades.get(level);
+		}
+
+		public static boolean isModProfession(Identifier profession) {
+			return MODID.equals(profession.getNamespace());
+		}
+
+		private static void registerTrades(Identifier currentVillagerProfession, Int2ObjectMap<List<ItemListing>> trades) {
 			if(CARPENTER.equals(currentVillagerProfession)) {
 				trades.get(1).add(new ECTrades.EmeraldForItems(Items.STICK, 32, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_BUY));
 				trades.get(1).add(new ECTrades.EmeraldsForVillagerTypeItem(8, 1, ECTrades.COMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_1_SELL,
@@ -433,15 +471,7 @@ public class Villages {
 			}
 		}
 
-		@SubscribeEvent
-		public static void registerWandererTrades(WandererTradesEvent event) {
-			// Since 1.21.5 the wandering trader has three pools: [0] items bought from players, [1] rare offers, [2] generic offers.
-			List<WandererTradesEvent.Pool> pools = event.getPools();
-			if(pools.size() < 3) {
-				return;
-			}
-			List<VillagerTrades.ItemListing> genericTrades = pools.get(2).getEntries();
-			List<VillagerTrades.ItemListing> rareTrades = pools.get(1).getEntries();
+		private static void registerWandererTrades(List<ItemListing> genericTrades, List<ItemListing> rareTrades) {
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.CHILI, 3, 1, 5, ECTrades.XP_LEVEL_1_SELL));
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.CABBAGE, 3, 1, 5, ECTrades.XP_LEVEL_1_SELL));
 			genericTrades.add(new ECTrades.ItemsForEmeralds(ECItems.PEACH, 4, 1, 5, ECTrades.XP_LEVEL_1_SELL));

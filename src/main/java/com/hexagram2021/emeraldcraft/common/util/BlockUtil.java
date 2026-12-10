@@ -72,6 +72,14 @@ public class BlockUtil {
 		HolderLookup<Enchantment> lookup = player.level().holderLookup(Registries.ENCHANTMENT);
 		int fortuneLevel = EnchantmentHelper.getItemEnchantmentLevel(lookup.getOrThrow(Enchantments.FORTUNE), player.getMainHandItem());
 		int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(lookup.getOrThrow(Enchantments.SILK_TOUCH), player.getMainHandItem());
-		return blockState.getExpDrop(player.level(), player.level().random, blockPos, fortuneLevel, silkTouchLevel);
+		return blockState.getExpDrop(player.level(), player.level().getRandom(), blockPos, fortuneLevel, silkTouchLevel);
+	}
+
+	/**
+	 * {@code ItemStack#getCraftingRemainder} returns a nullable {@code ItemStackTemplate} since 26.1.
+	 */
+	public static net.minecraft.world.item.ItemStack remainderOf(net.minecraft.world.item.ItemStack itemStack) {
+		net.minecraft.world.item.ItemStackTemplate remainder = itemStack.isEmpty() ? null : itemStack.getCraftingRemainder();
+		return remainder == null ? net.minecraft.world.item.ItemStack.EMPTY : remainder.create();
 	}
 }

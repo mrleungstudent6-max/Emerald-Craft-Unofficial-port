@@ -16,6 +16,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -106,7 +107,7 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input) {
 		Container container = input.container();
 		ItemStack result = this.result.copy();
 
@@ -125,7 +126,7 @@ public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	}
 
 	@Override
-	public SuspiciousStewCookstoveRecipeSerializer<SuspiciousStewCookstoveRecipe> getSerializer() {
+	public RecipeSerializer<SuspiciousStewCookstoveRecipe> getSerializer() {
 		return ECRecipeSerializer.SUSPICIOUS_STEW_COOKSTOVE_SERIALIZER.get();
 	}
 

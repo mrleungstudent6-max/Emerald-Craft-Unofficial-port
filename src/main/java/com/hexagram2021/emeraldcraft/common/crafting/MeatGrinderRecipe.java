@@ -6,6 +6,8 @@ import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -21,7 +23,7 @@ public class MeatGrinderRecipe extends AbstractCookingRecipe {
 	public static final int GRIND_TIME = 120;
 
 	public MeatGrinderRecipe(String group, Ingredient ingredient, ItemStack result, float experience, int cookingTime, float bonusChance) {
-		super(group, CookingBookCategory.MISC, ingredient, result, experience, cookingTime);
+		super(new Recipe.CommonInfo(true), new AbstractCookingRecipe.CookingBookInfo(CookingBookCategory.MISC, group), ingredient, ItemStackTemplate.fromNonEmptyStack(result), experience, cookingTime);
 		this.bonusChance = bonusChance;
 	}
 
@@ -50,7 +52,7 @@ public class MeatGrinderRecipe extends AbstractCookingRecipe {
 	}
 
 	public ItemStack getResult() {
-		return this.result();
+		return this.result().create();
 	}
 
 	public String getGroup() {

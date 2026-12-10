@@ -16,6 +16,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -74,7 +75,7 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input) {
 		Container container = input.container();
 		ItemStack result = RESULT.copy();
 		boolean tag = false;
@@ -101,7 +102,7 @@ public record CookedDumplingCookstoveRecipe(FluidStack fluidStack, Optional<Ingr
 	}
 
 	@Override
-	public CookedDumplingCookstoveRecipeSerializer<CookedDumplingCookstoveRecipe> getSerializer() {
+	public RecipeSerializer<CookedDumplingCookstoveRecipe> getSerializer() {
 		return ECRecipeSerializer.COOKED_DUMPLING_COOKSTOVE_SERIALIZER.get();
 	}
 

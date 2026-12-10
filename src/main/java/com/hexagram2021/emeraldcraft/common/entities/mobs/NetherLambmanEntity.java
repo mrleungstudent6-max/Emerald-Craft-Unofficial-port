@@ -27,7 +27,7 @@ import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -121,16 +121,16 @@ public class NetherLambmanEntity extends AbstractVillager {
 
 	@Override
 	protected void updateTrades(ServerLevel level) {
-		VillagerTrades.ItemListing[] list1 = ECTrades.NETHER_LAMBMAN_TRADES.get(1);
-		VillagerTrades.ItemListing[] list2 = ECTrades.NETHER_LAMBMAN_TRADES.get(2);
-		VillagerTrades.ItemListing[] list3 = ECTrades.NETHER_LAMBMAN_TRADES.get(3);
+		ItemListing[] list1 = ECTrades.NETHER_LAMBMAN_TRADES.get(1);
+		ItemListing[] list2 = ECTrades.NETHER_LAMBMAN_TRADES.get(2);
+		ItemListing[] list3 = ECTrades.NETHER_LAMBMAN_TRADES.get(3);
 		if (list1 != null && list2 != null) {
 			MerchantOffers merchantoffers = this.getOffers();
-			this.addOffersFromItemListings(level, merchantoffers, list1, NUMBER_OF_TRADE_OFFERS);
+			ItemListing.addOffersFromItemListings(level, this, merchantoffers, list1, NUMBER_OF_TRADE_OFFERS);
 			int i = this.random.nextInt(list2.length);
-			VillagerTrades.ItemListing itemListing1 = list2[i];
+			ItemListing itemListing1 = list2[i];
 			int j = this.random.nextInt(list3.length);
-			VillagerTrades.ItemListing itemListing2 = list3[j];
+			ItemListing itemListing2 = list3[j];
 			MerchantOffer merchantoffer1 = itemListing1.getOffer(level, this, this.random);
 			if (merchantoffer1 != null) {
 				merchantoffers.add(merchantoffer1);

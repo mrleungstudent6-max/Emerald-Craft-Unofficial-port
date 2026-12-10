@@ -16,7 +16,7 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class TradeShadowRecipeSerializer<T extends TradeShadowRecipe> implements RecipeSerializer<T> {
+public class TradeShadowRecipeSerializer<T extends TradeShadowRecipe> {
 	private final TradeShadowRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
 	private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
@@ -57,14 +57,16 @@ public class TradeShadowRecipeSerializer<T extends TradeShadowRecipe> implements
 		buf.writeVarInt(recipe.xp());
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends TradeShadowRecipe> {

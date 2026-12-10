@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.ActivityData;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.behavior.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -22,17 +23,12 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 public class LumineAi {
-	public static Brain<?> makeBrain(Brain<LumineEntity> brain) {
-		initCoreActivity(brain);
-		initIdleActivity(brain);
-		brain.setCoreActivities(ImmutableSet.of(Activity.CORE));
-		brain.setDefaultActivity(Activity.IDLE);
-		brain.useDefaultActivity();
-		return brain;
+	public static java.util.List<ActivityData<LumineEntity>> getActivities() {
+		return java.util.List.of(initCoreActivity(), initIdleActivity());
 	}
 
-	private static void initCoreActivity(Brain<LumineEntity> brain) {
-		brain.addActivity(Activity.CORE, 0, ImmutableList.of(
+	private static ActivityData<LumineEntity> initCoreActivity() {
+		return ActivityData.<LumineEntity>create(Activity.CORE, 0, ImmutableList.of(
 				new Swim<>(0.8F),
 				new AnimalPanic<LumineEntity>(2.5F),
 				new LookAtTargetSink(45, 90),
@@ -43,8 +39,8 @@ public class LumineAi {
 	}
 
 	@SuppressWarnings("deprecation")
-	private static void initIdleActivity(Brain<LumineEntity> brain) {
-		brain.addActivityWithConditions(Activity.IDLE, ImmutableList.of(
+	private static ActivityData<LumineEntity> initIdleActivity() {
+		return ActivityData.<LumineEntity>create(Activity.IDLE, ImmutableList.<Pair<Integer, ? extends BehaviorControl<? super LumineEntity>>>of(
 				Pair.of(0, new GoToNearestDarkPosition<>(1.25F, true, 32)),
 				Pair.of(1, GoToWantedItem.create(lumine -> true, 1.75F, true, 32)),
 				Pair.of(2, StayCloseToTarget.create(LumineAi::getLikedPlayerPositionTracker, Predicate.not(LumineAi::hasPlaceToGo), 4, 16, 2.25F)),

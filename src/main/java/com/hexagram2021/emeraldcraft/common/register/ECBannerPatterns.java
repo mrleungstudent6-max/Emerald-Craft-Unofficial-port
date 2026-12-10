@@ -32,7 +32,7 @@ public class ECBannerPatterns {
 		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath(MODID, name));
 		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.identifier());
 		ECItems.ItemEntry<Item> item = ECItems.ItemEntry.register(name + "_banner_pattern", props -> new Item(
-				props.stacksTo(1).component(DataComponents.PROVIDES_BANNER_PATTERNS, tag)
+				props.stacksTo(1).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(tag))
 		), ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS);
 		BannerEntry result = new BannerEntry(pattern, tag, item);
 		ALL_BANNERS.add(result);

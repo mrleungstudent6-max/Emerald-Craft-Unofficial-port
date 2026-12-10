@@ -4,11 +4,12 @@ import com.hexagram2021.emeraldcraft.common.items.capabilities.FarciFoodStorage;
 import com.hexagram2021.emeraldcraft.common.register.ECItemTags;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
-import net.minecraft.core.HolderLookup;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -19,8 +20,12 @@ import java.util.List;
 public class DumplingRecipe extends CustomRecipe {
 	private static final int MAX_VEGETABLE_FILLINGS = 3;
 
-	public DumplingRecipe(CraftingBookCategory category) {
-		super(category);
+	public static final DumplingRecipe INSTANCE = new DumplingRecipe();
+	public static final MapCodec<DumplingRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+	public static final StreamCodec<RegistryFriendlyByteBuf, DumplingRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
+	public static final RecipeSerializer<DumplingRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+
+	public DumplingRecipe() {
 	}
 
 	@Override
@@ -47,7 +52,7 @@ public class DumplingRecipe extends CustomRecipe {
 	}
 
 	@Override
-	public ItemStack assemble(CraftingInput craftingContainer, HolderLookup.Provider registryAccess) {
+	public ItemStack assemble(CraftingInput craftingContainer) {
 		ItemStack ret = new ItemStack(ECItems.RAW_DUMPLING.get(), 4);
 
 		List<Item> fillings = new ArrayList<>();

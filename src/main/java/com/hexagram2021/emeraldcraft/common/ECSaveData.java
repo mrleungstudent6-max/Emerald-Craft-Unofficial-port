@@ -18,7 +18,7 @@ public class ECSaveData extends SavedData {
 
 	// This save data carries no fields (yet), so it is (de)serialized as an empty compound.
 	public static final Codec<ECSaveData> CODEC = MapCodec.unitCodec(ECSaveData::new);
-	public static final SavedDataType<ECSaveData> TYPE = new SavedDataType<>(dataName, ECSaveData::new, CODEC, null);
+	public static final SavedDataType<ECSaveData> TYPE = new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(com.hexagram2021.emeraldcraft.EmeraldCraft.MODID, "save_data"), ECSaveData::new, CODEC, null);
 
 	public static void markInstanceDirty() {
 		if(INSTANCE != null) {

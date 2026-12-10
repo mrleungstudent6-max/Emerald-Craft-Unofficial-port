@@ -14,41 +14,41 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 public class ECRecipeSerializer {
 	public static final DeferredRegister<RecipeSerializer<?>> REGISTER = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, MODID);
 
-	public static final RegistryObject<CarpentryTableRecipeSerializer<CarpentryTableRecipe>> CARPENTRY_SERIALIZER = REGISTER.register(
-			"carpentry", () -> new CarpentryTableRecipeSerializer<>(CarpentryTableRecipe::new)
+	public static final RegistryObject<RecipeSerializer<CarpentryTableRecipe>> CARPENTRY_SERIALIZER = REGISTER.register(
+			"carpentry", () -> new CarpentryTableRecipeSerializer<>(CarpentryTableRecipe::new).toSerializer()
 	);
-	public static final RegistryObject<GlassKilnRecipeSerializer<GlassKilnRecipe>> GLASS_KILN_SERIALIZER = REGISTER.register(
-			"glass_kiln", () -> new GlassKilnRecipeSerializer<>(GlassKilnRecipe::new, 100)
+	public static final RegistryObject<RecipeSerializer<GlassKilnRecipe>> GLASS_KILN_SERIALIZER = REGISTER.register(
+			"glass_kiln", () -> new GlassKilnRecipeSerializer<>(GlassKilnRecipe::new, 100).toSerializer()
 	);
-	public static final RegistryObject<MineralTableRecipeSerializer<MineralTableRecipe>> MINERAL_TABLE_SERIALIZER = REGISTER.register(
-			"mineral_table", () -> new MineralTableRecipeSerializer<>(MineralTableRecipe::new, MineralTableRecipe.BURN_TIME)
+	public static final RegistryObject<RecipeSerializer<MineralTableRecipe>> MINERAL_TABLE_SERIALIZER = REGISTER.register(
+			"mineral_table", () -> new MineralTableRecipeSerializer<>(MineralTableRecipe::new, MineralTableRecipe.BURN_TIME).toSerializer()
 	);
-	public static final RegistryObject<IceMakerRecipeSerializer<IceMakerRecipe>> ICE_MAKER_SERIALIZER = REGISTER.register(
-			"ice_maker", () -> new IceMakerRecipeSerializer<>(IceMakerRecipe::new, IceMakerRecipe.FREEZING_TIME)
+	public static final RegistryObject<RecipeSerializer<IceMakerRecipe>> ICE_MAKER_SERIALIZER = REGISTER.register(
+			"ice_maker", () -> new IceMakerRecipeSerializer<>(IceMakerRecipe::new, IceMakerRecipe.FREEZING_TIME).toSerializer()
 	);
-	public static final RegistryObject<MelterRecipeSerializer<MelterRecipe>> MELTER_SERIALIZER = REGISTER.register(
-			"melter", () -> new MelterRecipeSerializer<>(MelterRecipe::new, MelterRecipe.MELTING_TIME)
+	public static final RegistryObject<RecipeSerializer<MelterRecipe>> MELTER_SERIALIZER = REGISTER.register(
+			"melter", () -> new MelterRecipeSerializer<>(MelterRecipe::new, MelterRecipe.MELTING_TIME).toSerializer()
 	);
-	public static final RegistryObject<RabbleFurnaceRecipeSerializer<RabbleFurnaceRecipe>> RABBLE_FURNACE_SERIALIZER = REGISTER.register(
-			"rabble_furnace", () -> new RabbleFurnaceRecipeSerializer<>(RabbleFurnaceRecipe::new, RabbleFurnaceRecipe.RABBLING_TIME)
+	public static final RegistryObject<RecipeSerializer<RabbleFurnaceRecipe>> RABBLE_FURNACE_SERIALIZER = REGISTER.register(
+			"rabble_furnace", () -> new RabbleFurnaceRecipeSerializer<>(RabbleFurnaceRecipe::new, RabbleFurnaceRecipe.RABBLING_TIME).toSerializer()
 	);
-	public static final RegistryObject<MeatGrinderRecipeSerializer<MeatGrinderRecipe>> MEAT_GRINDER_SERIALIZER = REGISTER.register(
-			"meat_grinder", () -> new MeatGrinderRecipeSerializer<>(MeatGrinderRecipe::new, MeatGrinderRecipe.GRIND_TIME)
+	public static final RegistryObject<RecipeSerializer<MeatGrinderRecipe>> MEAT_GRINDER_SERIALIZER = REGISTER.register(
+			"meat_grinder", () -> new MeatGrinderRecipeSerializer<>(MeatGrinderRecipe::new, MeatGrinderRecipe.GRIND_TIME).toSerializer()
 	);
-	public static final RegistryObject<CookstoveRecipeSerializer<CookstoveRecipe>> COOKSTOVE_SERIALIZER = REGISTER.register(
-			"cookstove", () -> new CookstoveRecipeSerializer<>(CookstoveRecipe::new, CookstoveRecipe.COOK_TIME)
+	public static final RegistryObject<RecipeSerializer<CookstoveRecipe>> COOKSTOVE_SERIALIZER = REGISTER.register(
+			"cookstove", () -> new CookstoveRecipeSerializer<>(CookstoveRecipe::new, CookstoveRecipe.COOK_TIME).toSerializer()
 	);
-	public static final RegistryObject<SuspiciousStewCookstoveRecipeSerializer<SuspiciousStewCookstoveRecipe>> SUSPICIOUS_STEW_COOKSTOVE_SERIALIZER = REGISTER.register(
-			"suspicious_stew_cookstove", () -> new SuspiciousStewCookstoveRecipeSerializer<>(SuspiciousStewCookstoveRecipe::new, SuspiciousStewCookstoveRecipe.COOK_TIME)
+	public static final RegistryObject<RecipeSerializer<SuspiciousStewCookstoveRecipe>> SUSPICIOUS_STEW_COOKSTOVE_SERIALIZER = REGISTER.register(
+			"suspicious_stew_cookstove", () -> new SuspiciousStewCookstoveRecipeSerializer<>(SuspiciousStewCookstoveRecipe::new, SuspiciousStewCookstoveRecipe.COOK_TIME).toSerializer()
 	);
-	public static final RegistryObject<CookedDumplingCookstoveRecipeSerializer<CookedDumplingCookstoveRecipe>> COOKED_DUMPLING_COOKSTOVE_SERIALIZER = REGISTER.register(
-			"cooked_dumpling_cookstove", () -> new CookedDumplingCookstoveRecipeSerializer<>(CookedDumplingCookstoveRecipe::new, CookedDumplingCookstoveRecipe.COOK_TIME)
+	public static final RegistryObject<RecipeSerializer<CookedDumplingCookstoveRecipe>> COOKED_DUMPLING_COOKSTOVE_SERIALIZER = REGISTER.register(
+			"cooked_dumpling_cookstove", () -> new CookedDumplingCookstoveRecipeSerializer<>(CookedDumplingCookstoveRecipe::new, CookedDumplingCookstoveRecipe.COOK_TIME).toSerializer()
 	);
-	public static final RegistryObject<CustomRecipe.Serializer<DumplingRecipe>> CRAFTING_DUMPLING_SERIALIZER = REGISTER.register(
-			"crafting_dumpling", () -> new CustomRecipe.Serializer<>(DumplingRecipe::new)
+	public static final RegistryObject<RecipeSerializer<DumplingRecipe>> CRAFTING_DUMPLING_SERIALIZER = REGISTER.register(
+			"crafting_dumpling", () -> DumplingRecipe.SERIALIZER
 	);
-	public static final RegistryObject<TradeShadowRecipeSerializer<TradeShadowRecipe>> TRADE_SHADOW_SERIALIZER = REGISTER.register(
-			"trade_shadow", () -> new TradeShadowRecipeSerializer<>(TradeShadowRecipe::new)
+	public static final RegistryObject<RecipeSerializer<TradeShadowRecipe>> TRADE_SHADOW_SERIALIZER = REGISTER.register(
+			"trade_shadow", () -> new TradeShadowRecipeSerializer<>(TradeShadowRecipe::new).toSerializer()
 	);
 
 	public static void init(BusGroup bus) {

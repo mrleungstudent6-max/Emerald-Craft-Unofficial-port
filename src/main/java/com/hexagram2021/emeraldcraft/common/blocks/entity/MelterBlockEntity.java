@@ -145,12 +145,12 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 				blockEntity.litDuration = blockEntity.litTime;
 				if (blockEntity.isLit()) {
 					changed = true;
-					if (!fuelItemStack.getCraftingRemainder().isEmpty()) {
-						blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainder());
+					if (fuelItemStack.getCraftingRemainder() != null) {
+						blockEntity.items.set(MelterMenu.FUEL_SLOT, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 					} else if (!fuelItemStack.isEmpty()) {
 						fuelItemStack.shrink(1);
 						if (fuelItemStack.isEmpty()) {
-							blockEntity.items.set(MelterMenu.FUEL_SLOT, fuelItemStack.getCraftingRemainder());
+							blockEntity.items.set(MelterMenu.FUEL_SLOT, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 						}
 					}
 				}

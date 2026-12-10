@@ -8,7 +8,7 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.ISynchronizableContain
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.IFluidSyncMenu;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
@@ -24,7 +24,7 @@ import java.util.List;
 public final class ScreenUtils {
 	private static final int TEXTURE_SIZE = 16;
 
-	public static void renderFluid(GuiGraphics transform, FluidStack fluidStack, int tankX, int tankY, int fluidWidth, int maxTankHeight, int maxTankCapability) {
+	public static void renderFluid(GuiGraphicsExtractor transform, FluidStack fluidStack, int tankX, int tankY, int fluidWidth, int maxTankHeight, int maxTankCapability) {
 		if(fluidStack.isEmpty()) {
 			return;
 		}
@@ -49,7 +49,7 @@ public final class ScreenUtils {
 		transform.disableScissor();
 	}
 
-	public static void renderFluidFromContainer(GuiGraphics transform, Container container, int tankIndex, int tankX, int tankY, int fluidWidth, int maxTankHeight, int maxTankCapability) {
+	public static void renderFluidFromContainer(GuiGraphicsExtractor transform, Container container, int tankIndex, int tankX, int tankY, int fluidWidth, int maxTankHeight, int maxTankCapability) {
 		if(container instanceof Tank tank) {
 			renderFluid(transform, tank.getFluidStack(tankIndex), tankX, tankY, fluidWidth, maxTankHeight, maxTankCapability);
 		}

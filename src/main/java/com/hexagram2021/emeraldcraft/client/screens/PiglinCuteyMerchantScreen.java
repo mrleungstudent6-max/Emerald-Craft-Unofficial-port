@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.PiglinCuteyMerchantMenu;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PiglinCuteyData;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -60,8 +60,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	private boolean isDragging;
 
 	public PiglinCuteyMerchantScreen(PiglinCuteyMerchantMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title);
-		this.imageWidth = 276;
+		super(menu, inventory, title, 276, 166);
 		this.inventoryLabelX = 107;
 	}
 
@@ -92,24 +91,25 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	}
 
 	@Override
-	protected void renderLabels(GuiGraphics transform, int x, int y) {
+	protected void extractLabels(GuiGraphicsExtractor transform, int x, int y) {
 		int level = this.menu.getTraderLevel();
 		if (level > 0 && level <= 5 && this.menu.showProgressBar()) {
 			Component component = this.title.copy().append(LEVEL_SEPARATOR).append(Component.translatable("merchant.level." + level));
 			int fontWidth = this.font.width(component);
 			int k = 49 + this.imageWidth / 2 - fontWidth / 2;
-			transform.drawString(this.font, component, k, 6, 0x404040, false);
+			transform.text(this.font, component, k, 6, 0x404040, false);
 		} else {
-			transform.drawString(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 0x404040, false);
+			transform.text(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 0x404040, false);
 		}
 
-		transform.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+		transform.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
 		int l = this.font.width(TRADES_LABEL);
-		transform.drawString(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 0x404040, false);
+		transform.text(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 0x404040, false);
 	}
 
 	@Override
-	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
+	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractBackground(transform, x, y, partialTicks);
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
 		transform.blit(RenderPipelines.GUI_TEXTURED, VILLAGER_LOCATION, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT);
@@ -127,7 +127,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		}
 	}
 
-	private void renderProgressBar(GuiGraphics transform, int x, int y) {
+	private void renderProgressBar(GuiGraphicsExtractor transform, int x, int y) {
 		int level = this.menu.getTraderLevel();
 		int xp = this.menu.getTraderXp();
 		if (level < 5) {
@@ -146,7 +146,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		}
 	}
 
-	private void renderScroller(GuiGraphics transform, int x, int y, MerchantOffers offers) {
+	private void renderScroller(GuiGraphicsExtractor transform, int x, int y, MerchantOffers offers) {
 		int overSize = offers.size() + 1 - NUMBER_OF_OFFER_BUTTONS;
 		if (overSize > 1) {
 			int overHeight = SCROLL_BAR_HEIGHT - (27 + (overSize - 1) * SCROLL_BAR_HEIGHT / overSize);
@@ -164,8 +164,8 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 	}
 
 	@Override
-	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		super.render(transform, x, y, partialTicks);
+	public void extractContents(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractContents(transform, x, y, partialTicks);
 		MerchantOffers merchantoffers = this.menu.getOffers();
 		if (!merchantoffers.isEmpty()) {
 			int left = (this.width - this.imageWidth) / 2;
@@ -184,13 +184,13 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 					int itemY = merchantY + 2;
 					this.renderAndDecorateCostA(transform, costA, baseCostA, costAX, itemY);
 					if (!costB.isEmpty()) {
-						transform.renderFakeItem(costB, left + SELL_ITEM_1_X + SELL_ITEM_2_X, itemY);
-						transform.renderItemDecorations(this.font, costB, left + SELL_ITEM_1_X + SELL_ITEM_2_X, itemY);
+						transform.fakeItem(costB, left + SELL_ITEM_1_X + SELL_ITEM_2_X, itemY);
+						transform.itemDecorations(this.font, costB, left + SELL_ITEM_1_X + SELL_ITEM_2_X, itemY);
 					}
 
 					this.renderButtonArrows(transform, merchantoffer, left, itemY);
-					transform.renderFakeItem(result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
-					transform.renderItemDecorations(this.font, result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
+					transform.fakeItem(result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
+					transform.itemDecorations(this.font, result, left + SELL_ITEM_1_X + BUY_ITEM_X, itemY);
 					merchantY += TRADE_BUTTON_HEIGHT;
 				}
 				++index;
@@ -214,11 +214,9 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			}
 
 		}
-
-		this.renderTooltip(transform, x, y);
 	}
 
-	private void renderButtonArrows(GuiGraphics transform, MerchantOffer offer, int x, int y) {
+	private void renderButtonArrows(GuiGraphicsExtractor transform, MerchantOffer offer, int x, int y) {
 		if (offer.isOutOfStock()) {
 			transform.blitSprite(RenderPipelines.GUI_TEXTURED, TRADE_ARROW_OUT_OF_STOCK_SPRITE, x + SELL_ITEM_1_X + SELL_ITEM_2_X + 20, y + 3, 10, 9);
 		} else {
@@ -226,13 +224,13 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 		}
 	}
 
-	private void renderAndDecorateCostA(GuiGraphics transform, ItemStack baseCostA, ItemStack costA, int x, int y) {
-		transform.renderFakeItem(baseCostA, x, y);
+	private void renderAndDecorateCostA(GuiGraphicsExtractor transform, ItemStack baseCostA, ItemStack costA, int x, int y) {
+		transform.fakeItem(baseCostA, x, y);
 		if (costA.getCount() == baseCostA.getCount()) {
-			transform.renderItemDecorations(this.font, baseCostA, x, y);
+			transform.itemDecorations(this.font, baseCostA, x, y);
 		} else {
-			transform.renderItemDecorations(this.font, costA, x, y, costA.getCount() == 1 ? "1" : null);
-			transform.renderItemDecorations(this.font, baseCostA, x + 14, y, baseCostA.getCount() == 1 ? "1" : null);
+			transform.itemDecorations(this.font, costA, x, y, costA.getCount() == 1 ? "1" : null);
+			transform.itemDecorations(this.font, baseCostA, x + 14, y, baseCostA.getCount() == 1 ? "1" : null);
 			transform.blitSprite(RenderPipelines.GUI_TEXTURED, DISCOUNT_STRIKETHROUGH_SPRITE, x + 7, y + 12, 9, 2);
 		}
 	}
@@ -297,7 +295,7 @@ public class PiglinCuteyMerchantScreen extends AbstractContainerScreen<PiglinCut
 			return this.index;
 		}
 
-		public void renderToolTip(GuiGraphics transform, int x, int y) {
+		public void renderToolTip(GuiGraphicsExtractor transform, int x, int y) {
 			if (this.isHovered && PiglinCuteyMerchantScreen.this.menu.getOffers().size() > this.index + PiglinCuteyMerchantScreen.this.scrollOff) {
 				if (x < this.getX() + 20) {
 					ItemStack itemstack = PiglinCuteyMerchantScreen.this.menu.getOffers().get(this.index + PiglinCuteyMerchantScreen.this.scrollOff).getCostA();

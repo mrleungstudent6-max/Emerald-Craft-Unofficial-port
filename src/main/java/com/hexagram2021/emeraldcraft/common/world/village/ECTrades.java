@@ -27,8 +27,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.VillagerDataHolder;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
-import net.minecraft.world.entity.npc.villager.VillagerTrades.ItemListing;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.entity.player.Player;
@@ -66,7 +65,7 @@ public class ECTrades {
 	public static final float LOW_TIER_PRICE_MULTIPLIER = 0.05F;
 	public static final float HIGH_TIER_PRICE_MULTIPLIER = 0.2F;
 
-	public static final Int2ObjectMap<VillagerTrades.ItemListing[]> PIGLIN_CUTEY_TRADES =  new Int2ObjectOpenHashMap<>(ImmutableMap.of(
+	public static final Int2ObjectMap<ItemListing[]> PIGLIN_CUTEY_TRADES =  new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
 					new ItemsForGolds(new ItemStack(Items.FIRE_CHARGE), 3, 1, DEFAULT_SUPPLY, XP_LEVEL_1_SELL),
 					new ItemsForGolds(new ItemStack(Items.BLAZE_ROD), 8, 1, UNCOMMON_ITEMS_SUPPLY, XP_LEVEL_1_SELL),
@@ -100,7 +99,7 @@ public class ECTrades {
 			}
 	));
 
-	public static final Int2ObjectMap<VillagerTrades.ItemListing[]> NETHER_PIGMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
+	public static final Int2ObjectMap<ItemListing[]> NETHER_PIGMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
 					new ItemsForDebris(new ItemStack(Items.MUSIC_DISC_PIGSTEP), 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
 					new ItemsForDebris(new ItemStack(Items.PIGLIN_BANNER_PATTERN), 1, 1, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
@@ -119,7 +118,7 @@ public class ECTrades {
 			}
 	));
 
-	public static final Int2ObjectMap<VillagerTrades.ItemListing[]> NETHER_LAMBMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
+	public static final Int2ObjectMap<ItemListing[]> NETHER_LAMBMAN_TRADES = new Int2ObjectOpenHashMap<>(ImmutableMap.of(
 			1, new ItemListing[] {
 					new ItemsForDebris(new ItemStack(Items.WHITE_WOOL), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
 					new ItemsForDebris(new ItemStack(Items.BLACK_WOOL), 1, 31, ONLY_SUPPLY_ONCE, XP_LEVEL_1_SELL),
@@ -150,7 +149,7 @@ public class ECTrades {
 		return new MerchantOffer(cost(costA), costB.isEmpty() ? Optional.empty() : Optional.of(cost(costB)), result, maxUses, xp, priceMultiplier);
 	}
 
-	static class WrittenBookForEmerald implements VillagerTrades.ItemListing {
+	static class WrittenBookForEmerald implements ItemListing {
 		private final Component title;
 		private final Component author;
 		private final Component content;
@@ -182,7 +181,7 @@ public class ECTrades {
 		}
 	}
 
-	static class EmeraldForItems implements VillagerTrades.ItemListing {
+	static class EmeraldForItems implements ItemListing {
 		private final Item item;
 		private final int cost;
 		private final int numberOfEmerald;
@@ -206,7 +205,7 @@ public class ECTrades {
 		}
 	}
 
-	static class EmeraldForRandomItems implements VillagerTrades.ItemListing {
+	static class EmeraldForRandomItems implements ItemListing {
 		private final List<Item> items;
 		private final int cost;
 		private final int numberOfEmerald;
@@ -231,7 +230,7 @@ public class ECTrades {
 		}
 	}
 
-	static class ItemsForEmeralds implements VillagerTrades.ItemListing {
+	static class ItemsForEmeralds implements ItemListing {
 		private final ItemStack itemStack;
 		private final int emeraldCost;
 		private final int numberOfItems;
@@ -259,7 +258,7 @@ public class ECTrades {
 	}
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	static class DumplingsForEmeralds implements VillagerTrades.ItemListing {
+	static class DumplingsForEmeralds implements ItemListing {
 		private final Optional<List<Item>> fillings;
 		private final ItemStack itemStack;
 		private final int possibilityVegetarianDumplingsEgg;
@@ -317,7 +316,7 @@ public class ECTrades {
 		}
 	}
 
-	static class TraderHeadForEmeralds implements VillagerTrades.ItemListing {
+	static class TraderHeadForEmeralds implements ItemListing {
 		private final int emeraldCost;
 		private final int maxUses;
 		private final int Xp;
@@ -341,7 +340,7 @@ public class ECTrades {
 		}
 	}
 
-	static class EnchantedItemForEmeralds implements VillagerTrades.ItemListing {
+	static class EnchantedItemForEmeralds implements ItemListing {
 		private final ItemStack itemStack;
 		private final int baseEmeraldCost;
 		private final int maxUses;
@@ -366,7 +365,7 @@ public class ECTrades {
 		}
 	}
 
-	static class ItemsAndEmeraldsToItems implements VillagerTrades.ItemListing {
+	static class ItemsAndEmeraldsToItems implements ItemListing {
 		private final ItemStack fromItem;
 		private final int fromCount;
 		private final int emeraldCost;
@@ -393,7 +392,7 @@ public class ECTrades {
 		}
 	}
 
-	static class SuspisciousStewForEmerald implements VillagerTrades.ItemListing {
+	static class SuspisciousStewForEmerald implements ItemListing {
 		final Holder<MobEffect> effect;
 		final int duration;
 		final int maxUses;
@@ -416,7 +415,7 @@ public class ECTrades {
 		}
 	}
 
-	static class EmeraldsForVillagerTypeItem implements VillagerTrades.ItemListing {
+	static class EmeraldsForVillagerTypeItem implements ItemListing {
 		private final Map<ResourceKey<VillagerType>, Item> trades;
 		private final Item defaultTradeItem;
 		private final int cost;
@@ -452,7 +451,7 @@ public class ECTrades {
 		}
 	}
 
-	static class VillagerTypeItemForEmeralds implements VillagerTrades.ItemListing {
+	static class VillagerTypeItemForEmeralds implements ItemListing {
 		private final Map<ResourceKey<VillagerType>, Item> trades;
 		private final Item defaultTradeItem;
 		private final int numberOfItems;
@@ -488,7 +487,7 @@ public class ECTrades {
 		}
 	}
 
-	static class GoldForItems implements VillagerTrades.ItemListing {
+	static class GoldForItems implements ItemListing {
 		private final Item item;
 		private final int cost;
 		private final int maxUses;
@@ -511,7 +510,7 @@ public class ECTrades {
 		}
 	}
 
-	static class ItemsForGolds implements VillagerTrades.ItemListing {
+	static class ItemsForGolds implements ItemListing {
 		private final ItemStack itemStack;
 		private final int goldCost;
 		private final int numberOfItems;
@@ -540,7 +539,7 @@ public class ECTrades {
 		}
 	}
 
-	static class ItemsAndGoldsToItems implements VillagerTrades.ItemListing {
+	static class ItemsAndGoldsToItems implements ItemListing {
 		private final ItemStack fromItem;
 		private final int fromCount;
 		private final int goldCost;
@@ -567,7 +566,7 @@ public class ECTrades {
 		}
 	}
 
-	static class NetheriteScrapForItems implements VillagerTrades.ItemListing {
+	static class NetheriteScrapForItems implements ItemListing {
 		private final Item item;
 		private final int cost;
 		private final int maxUses;
@@ -590,7 +589,7 @@ public class ECTrades {
 		}
 	}
 
-	static class DebrisForItems implements VillagerTrades.ItemListing {
+	static class DebrisForItems implements ItemListing {
 		private final Item item;
 		private final int cost;
 		private final int maxUses;
@@ -613,7 +612,7 @@ public class ECTrades {
 		}
 	}
 
-	static class ItemsForDebris implements VillagerTrades.ItemListing {
+	static class ItemsForDebris implements ItemListing {
 		private final ItemStack itemStack;
 		private final int debrisCost;
 		private final int numberOfItems;
@@ -642,7 +641,7 @@ public class ECTrades {
 		}
 	}
 
-	static class DebrisForTwoKindsOfItem implements VillagerTrades.ItemListing {
+	static class DebrisForTwoKindsOfItem implements ItemListing {
 		private final Item item1;
 		private final Item item2;
 		private final int maxUses;
@@ -666,7 +665,7 @@ public class ECTrades {
 		}
 	}
 
-	public static class NetherStructureMapForEmeralds implements VillagerTrades.ItemListing {
+	public static class NetherStructureMapForEmeralds implements ItemListing {
 		private final int emeraldCost;
 		private final int scale;
 		private final TagKey<Structure> destination;

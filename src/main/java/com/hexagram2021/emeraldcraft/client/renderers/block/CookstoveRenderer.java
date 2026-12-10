@@ -16,10 +16,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.MaterialSet;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -33,13 +33,16 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEntity, CookstoveRenderState> {
+	public static final net.minecraft.client.renderer.block.model.BlockDisplayContext BLOCK_DISPLAY_CONTEXT = net.minecraft.client.renderer.block.model.BlockDisplayContext.create();
 	private final ItemModelResolver itemModelResolver;
-	private final MaterialSet materials;
+	private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
+	private final SpriteGetter materials;
 	private final CookstoveDisplayModel displayModel;
 
 	public CookstoveRenderer(BlockEntityRendererProvider.Context context) {
 		this.itemModelResolver = context.itemModelResolver();
-		this.materials = context.materials();
+		this.blockModelResolver = context.blockModelResolver();
+		this.materials = context.sprites();
 		this.displayModel = new CookstoveDisplayModel(context.bakeLayer(CookstoveDisplayModel.LAYER_LOCATION));
 	}
 
@@ -53,10 +56,11 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 		BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTick, cameraPos, crumblingOverlay);
 		Level level = blockEntity.getLevel();
 		state.animateTick = blockEntity.animateTick;
-		state.lightAbove = level == null ? state.lightCoords : LevelRenderer.getLightColor(level, blockEntity.getBlockPos().above());
+		state.lightAbove = level == null ? state.lightCoords : LevelRenderer.getLightCoords(level, blockEntity.getBlockPos().above());
 		state.display = blockEntity.getDisplay();
 		state.displayItems.clear();
 		state.displayBlock = null;
+		state.displayBlockModel.clear();
 		state.fluidSprite = null;
 		int seed = (int)blockEntity.getBlockPos().asLong();
 		if(state.display == null) {
@@ -69,7 +73,7 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 				FluidState fluidState = fluid.defaultFluidState();
 				IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid.getFluidType());
 				state.fluidSprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(extensions.getStillTexture());
-				state.fluidTint = extensions.getTintColor(fluidState, level, blockEntity.getBlockPos());
+				state.fluidTint = extensions.getTintColor(fluidStack);
 				state.fluidAmount = fluidStack.getAmount();
 			}
 		} else {
@@ -125,7 +129,10 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 	public ItemModelResolver getItemModelResolver() {
 		return this.itemModelResolver;
 	}
-	public MaterialSet getMaterials() {
+	public net.minecraft.client.renderer.block.BlockModelResolver getBlockModelResolver() {
+		return this.blockModelResolver;
+	}
+	public SpriteGetter getMaterials() {
 		return this.materials;
 	}
 	public CookstoveDisplayModel getDisplayModel() {

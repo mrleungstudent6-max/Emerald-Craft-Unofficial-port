@@ -8,7 +8,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
@@ -24,10 +24,10 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegistryName;
 
 public class TradeUtil {
-	private static void addTradeShadowRecipe(VillagerTrades.ItemListing list, LivingEntity trader, @Nullable VillagerProfession profession, int level,
+	private static void addTradeShadowRecipe(ItemListing list, LivingEntity trader, @Nullable VillagerProfession profession, int level,
 											Set<String> names, List<TradeShadowRecipe> shadows) {
 		MerchantOffer offer;
-		if(list instanceof VillagerTrades.TreasureMapForEmeralds || list instanceof ECTrades.NetherStructureMapForEmeralds) {
+		if(list instanceof ECTrades.NetherStructureMapForEmeralds) {
 			offer = new MerchantOffer(new ItemCost(Items.EMERALD, 13), Optional.of(new ItemCost(Items.COMPASS)), new ItemStack(Items.FILLED_MAP), 12, 5, 0.2F);
 		} else {
 			offer = trader.level() instanceof net.minecraft.server.level.ServerLevel serverLevel ? list.getOffer(serverLevel, trader, trader.getRandom()) : null;
@@ -61,12 +61,12 @@ public class TradeUtil {
 		return itemStack.isEmpty() ? ItemStack.EMPTY : new ItemStack(itemStack.getItem(), itemStack.getCount());
 	}
 
-	public static <T extends LivingEntity> void addTradeShadowRecipesFromListingMap(Int2ObjectMap<VillagerTrades.ItemListing[]> listingMap, EntityType<T> entityType, @Nullable VillagerProfession profession,
+	public static <T extends LivingEntity> void addTradeShadowRecipesFromListingMap(Int2ObjectMap<ItemListing[]> listingMap, EntityType<T> entityType, @Nullable VillagerProfession profession,
 																					Level world, Set<String> names, List<TradeShadowRecipe> shadows) {
 		listingMap.forEach((level, lists) -> {
 			T entity = entityType.create(world, EntitySpawnReason.LOAD);
 			if(entity != null) {
-				for(VillagerTrades.ItemListing list: lists) {
+				for(ItemListing list: lists) {
 					addTradeShadowRecipe(list, entity, profession, level, names, shadows);
 				}
 				entity.discard();

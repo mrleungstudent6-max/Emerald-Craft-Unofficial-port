@@ -146,7 +146,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 					level.setBlock(blockPos, blockState.setValue(CookstoveBlock.LIT, false), Block.UPDATE_ALL);
 				}
 				if (blockEntity.progressTicks >= blockEntity.totalTicks) {
-					ItemStack target = blockEntity.currentRecipe.assemble(new ContainerRecipeInput(blockEntity), level.registryAccess());
+					ItemStack target = blockEntity.currentRecipe.assemble(new ContainerRecipeInput(blockEntity));
 					blockEntity.setResult(target);
 					for (int i = SLOT_INPUT_START; i < COUNT_SLOTS; ++i) {
 						ItemStack input = blockEntity.getItem(i);
@@ -184,18 +184,18 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	private static final int PARTICLE_MAX_AMOUNT = 3;
 	private void spawnItemParticles(BlockPos blockPos) {
 		if(this.level != null) {
-			int bound = this.level.random.nextInt(PARTICLE_MAX_AMOUNT - PARTICLE_MIN_AMOUNT) + PARTICLE_MIN_AMOUNT;
+			int bound = this.level.getRandom().nextInt(PARTICLE_MAX_AMOUNT - PARTICLE_MIN_AMOUNT) + PARTICLE_MIN_AMOUNT;
 			for (int i = 0; i < bound; ++i) {
 				Vec3 speed = new Vec3(
-						((double) this.level.random.nextFloat() - 0.5D) * 0.0625D,
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.0625D,
 						Math.random() * 0.0375D + 0.0625D,
-						((double) this.level.random.nextFloat() - 0.5D) * 0.0625D
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.0625D
 				);
-				double y = (double)this.level.random.nextFloat() * 0.2D + 0.6D;
+				double y = (double)this.level.getRandom().nextFloat() * 0.2D + 0.6D;
 				Vec3 position = new Vec3(
-						((double) this.level.random.nextFloat() - 0.5D) * 0.4D + blockPos.getX() + 0.5D,
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.4D + blockPos.getX() + 0.5D,
 						y + blockPos.getY(),
-						((double) this.level.random.nextFloat() - 0.5D) * 0.4D + blockPos.getZ() + 0.5D
+						((double) this.level.getRandom().nextFloat() - 0.5D) * 0.4D + blockPos.getZ() + 0.5D
 				);
 				this.level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, position.x, position.y, position.z, speed.x, speed.y + 0.05D, speed.z);
 			}

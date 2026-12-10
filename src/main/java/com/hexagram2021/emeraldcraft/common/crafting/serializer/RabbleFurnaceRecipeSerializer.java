@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implements RecipeSerializer<T> {
+public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> {
 	private final int defaultCookingTime;
 	private final RabbleFurnaceRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
@@ -28,7 +28,7 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::ingredient),
 				Ingredient.CODEC.optionalFieldOf("mix1").forGetter(T::mix1),
 				Ingredient.CODEC.optionalFieldOf("mix2").forGetter(T::mix2),
-				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::result),
+				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
 				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::experience),
 				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::rabblingTime)
 		).apply(instance, (group, ingredient, mix1, mix2, result, experience, time) ->
@@ -59,14 +59,16 @@ public class RabbleFurnaceRecipeSerializer<T extends RabbleFurnaceRecipe> implem
 		buf.writeVarInt(recipe.rabblingTime());
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends RabbleFurnaceRecipe> {

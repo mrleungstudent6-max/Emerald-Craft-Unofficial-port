@@ -39,7 +39,12 @@ public record MelterRecipe(String group, Ingredient ingredient, FluidStack resul
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public boolean showNotification() {
+		return true;
+	}
+
+	@Override
+	public ItemStack assemble(ContainerRecipeInput input) {
 		return ItemStack.EMPTY;
 	}
 

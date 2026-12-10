@@ -48,7 +48,12 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public boolean showNotification() {
+		return true;
+	}
+
+	@Override
+	public ItemStack assemble(ContainerRecipeInput input) {
 		return this.result.copy();
 	}
 
@@ -84,7 +89,7 @@ public record RabbleFurnaceRecipe(String group, String category, Ingredient ingr
 				Ingredient.optionalIngredientToDisplay(this.mix1),
 				Ingredient.optionalIngredientToDisplay(this.mix2),
 				SlotDisplay.AnyFuel.INSTANCE,
-				new SlotDisplay.ItemStackSlotDisplay(this.result),
+				(this.result.isEmpty() ? SlotDisplay.Empty.INSTANCE : new SlotDisplay.ItemStackSlotDisplay(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(this.result))),
 				new SlotDisplay.ItemSlotDisplay(ECBlocks.WorkStation.RABBLE_FURNACE.asItem()),
 				this.rabblingTime,
 				this.experience

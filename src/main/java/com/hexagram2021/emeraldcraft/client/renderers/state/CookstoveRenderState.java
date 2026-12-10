@@ -15,6 +15,7 @@ import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class CookstoveRenderState extends BlockEntityRenderState {
+	public final net.minecraft.client.renderer.block.BlockModelRenderState displayBlockModel = new net.minecraft.client.renderer.block.BlockModelRenderState();
 	public final ItemStackRenderState[] ingredients = new ItemStackRenderState[CookstoveBlockEntity.COUNT_SLOTS];
 	public int animateTick;
 	public int lightAbove;

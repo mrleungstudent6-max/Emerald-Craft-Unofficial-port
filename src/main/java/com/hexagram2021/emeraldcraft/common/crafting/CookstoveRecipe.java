@@ -15,6 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -75,12 +76,12 @@ public record CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fl
 	}
 
 	@Override
-	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input) {
 		return this.result.copy();
 	}
 
 	@Override
-	public CookstoveRecipeSerializer<CookstoveRecipe> getSerializer() {
+	public RecipeSerializer<CookstoveRecipe> getSerializer() {
 		return ECRecipeSerializer.COOKSTOVE_SERIALIZER.get();
 	}
 

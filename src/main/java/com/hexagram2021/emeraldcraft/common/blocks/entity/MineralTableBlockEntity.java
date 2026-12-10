@@ -182,12 +182,12 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 				blockEntity.litDuration = blockEntity.litTime;
 				if (blockEntity.isLit()) {
 					changed = true;
-					if (!fuelItemStack.getCraftingRemainder().isEmpty()) {
-						blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
+					if (fuelItemStack.getCraftingRemainder() != null) {
+						blockEntity.items.set(SLOT_FUEL, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 					} else if (fuelExists) {
 						fuelItemStack.shrink(1);
 						if (fuelItemStack.isEmpty()) {
-							blockEntity.items.set(SLOT_FUEL, fuelItemStack.getCraftingRemainder());
+							blockEntity.items.set(SLOT_FUEL, com.hexagram2021.emeraldcraft.common.util.BlockUtil.remainderOf(fuelItemStack));
 						}
 					}
 				}
@@ -226,7 +226,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	@Contract("_,null,_,_->false")
 	private boolean canBurn(RegistryAccess registryAccess, @Nullable MineralTableRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (!container.get(SLOT_INPUT).isEmpty() && recipe != null) {
-			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)), registryAccess);
+			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)));
 			if (result.isEmpty()) {
 				return false;
 			}
@@ -248,7 +248,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	private boolean burn(RegistryAccess registryAccess, @Nullable MineralTableRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (this.canBurn(registryAccess, recipe, container, maxCount)) {
 			ItemStack inputSlot = container.get(SLOT_INPUT);
-			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)), registryAccess);
+			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)));
 			ItemStack resultSlot = container.get(SLOT_RESULT);
 			if (resultSlot.isEmpty()) {
 				container.set(SLOT_RESULT, result.copy());

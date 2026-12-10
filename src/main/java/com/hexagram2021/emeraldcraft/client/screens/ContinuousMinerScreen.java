@@ -7,7 +7,7 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEn
 import com.hexagram2021.emeraldcraft.common.blocks.entity.Tank;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.ContinuousMinerMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECFluids;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -32,13 +32,8 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	}
 
 	@Override
-	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		super.render(transform, x, y, partialTicks);
-		this.renderTooltip(transform, x, y);
-	}
-
-	@Override
-	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
+	public void extractBackground(GuiGraphicsExtractor transform, int x, int y, float partialTicks) {
+		super.extractBackground(transform, x, y, partialTicks);
 		int left = (this.width - this.imageWidth) / 2;
 		int top = (this.height - this.imageHeight) / 2;
 		transform.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
@@ -46,8 +41,8 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	}
 
 	@Override
-	protected void renderTooltip(GuiGraphics transform, int x, int y) {
-		super.renderTooltip(transform, x, y);
+	protected void extractTooltip(GuiGraphicsExtractor transform, int x, int y) {
+		super.extractTooltip(transform, x, y);
 		if(this.menu.getCarried().isEmpty() && this.hoveredSlot == null && this.isHovering(119, 20, 12, 49, x, y)) {
 			if(this.menu.getContainer() instanceof Tank tank) {
 				FluidStack fluidStack = tank.getFluidStack(0);
@@ -61,7 +56,7 @@ public class ContinuousMinerScreen extends AbstractContainerScreen<ContinuousMin
 	private List<Component> getFluidTypeToolTips(int fluidLevel) {
 		List<Component> ret = Lists.newArrayList(ECFluids.MELTED_EMERALD.getStill().getFluidType().getDescription());
 		if(this.minecraft != null && this.minecraft.options.advancedItemTooltips) {
-			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidLevel / (float)FluidType.BUCKET_VOLUME), ECFluids.MELTED_EMERALD.getBucket().getName()));
+			ret.add(Component.translatable("fluids.save.bucket", String.format("%.2f", fluidLevel / (float)FluidType.BUCKET_VOLUME), ECFluids.MELTED_EMERALD.getBucket().getName(new net.minecraft.world.item.ItemStack(ECFluids.MELTED_EMERALD.getBucket()))));
 		}
 		return ret;
 	}

@@ -55,9 +55,13 @@ public class FarciFoodItem extends Item {
 
 	public static void verifyComponents(ItemStack stack) {
 		FarciFoodStorage.fixLegacyFillings(stack);
-		if(stack.has(ECDataComponents.FILLINGS) && (stack.getComponentsPatch().get(DataComponents.FOOD) == null || stack.getComponentsPatch().get(DataComponents.CONSUMABLE) == null)) {
+		if(stack.has(ECDataComponents.FILLINGS) && (!patchContains(stack, DataComponents.FOOD) || !patchContains(stack, DataComponents.CONSUMABLE))) {
 			FarciFoodStorage.updateFoodProperties(stack);
 		}
+	}
+
+	private static boolean patchContains(ItemStack stack, net.minecraft.core.component.DataComponentType<?> type) {
+		return stack.getComponentsPatch().entrySet().stream().anyMatch(entry -> entry.getKey() == type);
 	}
 
 	/**

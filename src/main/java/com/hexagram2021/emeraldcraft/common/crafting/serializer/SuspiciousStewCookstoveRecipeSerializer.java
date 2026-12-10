@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
 
-public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCookstoveRecipe> implements RecipeSerializer<T> {
+public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCookstoveRecipe> {
 	private final int defaultCookingTime;
 	private final SuspiciousStewCookstoveRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
@@ -41,14 +41,16 @@ public class SuspiciousStewCookstoveRecipeSerializer<T extends SuspiciousStewCoo
 		);
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends SuspiciousStewCookstoveRecipe> {

@@ -50,7 +50,7 @@ import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.hexagram2021.emeraldcraft.api.tradable.ItemListing;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.Item;
@@ -226,12 +226,12 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	@Override
 	protected void updateTrades(ServerLevel level) {
 		PiglinCuteyData cuteyData = this.getPiglinCuteyData();
-		Int2ObjectMap<VillagerTrades.ItemListing[]> allTrades = ECTrades.PIGLIN_CUTEY_TRADES;
+		Int2ObjectMap<ItemListing[]> allTrades = ECTrades.PIGLIN_CUTEY_TRADES;
 		if (!allTrades.isEmpty()) {
-			VillagerTrades.ItemListing[] trades = allTrades.get(cuteyData.level());
+			ItemListing[] trades = allTrades.get(cuteyData.level());
 			if (trades != null) {
 				MerchantOffers merchantoffers = this.getOffers();
-				this.addOffersFromItemListings(level, merchantoffers, trades, TRADES_PER_LEVEL);
+				ItemListing.addOffersFromItemListings(level, this, merchantoffers, trades, TRADES_PER_LEVEL);
 			}
 		}
 	}

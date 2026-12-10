@@ -10,6 +10,8 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 @SuppressWarnings("unused")
 public class ECBlockTags {
 	public static final TagKey<Block> GINKGO_LOGS = create("ginkgo_logs");
+	public static final TagKey<Block> SUPPORTS_PURPURACEUS_FUNGUS = create("supports_purpuraceus_fungus");
+	public static final TagKey<Block> SUPPORTS_PURPURACEUS_ROOTS = create("supports_purpuraceus_roots");
 	public static final TagKey<Block> PALM_LOGS = create("palm_logs");
 	public static final TagKey<Block> PEACH_LOGS = create("peach_logs");
 	public static final TagKey<Block> PURPURACEUS_STEMS = create("purpuraceus_stems");

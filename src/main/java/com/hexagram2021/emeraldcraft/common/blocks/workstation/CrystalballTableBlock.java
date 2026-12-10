@@ -62,7 +62,7 @@ public class CrystalballTableBlock extends Block {
 
 	@Override
 	public void randomTick(BlockState blockState, ServerLevel level, BlockPos blockPos, RandomSource random) {
-		if(level.random.nextInt(250) == 0) {
+		if(level.getRandom().nextInt(250) == 0) {
 			int i = blockState.getValue(EXP_COUNT);
 			if(i < 15) {
 				level.playSound(null, blockPos, ECSounds.VILLAGER_WORK_ASTROLOGIST, SoundSource.BLOCKS, 0.6F, 0.9F + random.nextFloat() * 0.2F);

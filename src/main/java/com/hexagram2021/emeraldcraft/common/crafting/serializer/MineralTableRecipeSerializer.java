@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class MineralTableRecipeSerializer<T extends MineralTableRecipe> implements RecipeSerializer<T> {
+public class MineralTableRecipeSerializer<T extends MineralTableRecipe> {
 	private final int defaultCookingTime;
 	private final MineralTableRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
@@ -23,7 +23,7 @@ public class MineralTableRecipeSerializer<T extends MineralTableRecipe> implemen
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
 				Ingredient.CODEC.fieldOf("ingredient").forGetter(T::getIngredient),
-				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult),
+				ItemStack.CODEC.fieldOf("result").forGetter(T::getResult),
 				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::getExperience),
 				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::getCookingTime)
 		).apply(instance, creator::create));
@@ -37,14 +37,16 @@ public class MineralTableRecipeSerializer<T extends MineralTableRecipe> implemen
 		);
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends MineralTableRecipe> {

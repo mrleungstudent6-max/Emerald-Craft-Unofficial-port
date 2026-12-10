@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class CarpentryTableRecipeSerializer<T extends CarpentryTableRecipe> implements RecipeSerializer<T> {
+public class CarpentryTableRecipeSerializer<T extends CarpentryTableRecipe> {
 	private final CarpentryTableRecipeSerializer.Creator<T> factory;
 	private final MapCodec<T> codec;
 	private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
@@ -21,7 +21,7 @@ public class CarpentryTableRecipeSerializer<T extends CarpentryTableRecipe> impl
 		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.STRING.optionalFieldOf("group", "").forGetter(T::group),
 				Ingredient.CODEC.fieldOf("ingredients").forGetter(T::getIngredient),
-				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult)
+				ItemStack.CODEC.fieldOf("result").forGetter(T::getResult)
 		).apply(instance, creator::create));
 		this.streamCodec = StreamCodec.composite(
 				ByteBufCodecs.STRING_UTF8, T::group,
@@ -31,14 +31,16 @@ public class CarpentryTableRecipeSerializer<T extends CarpentryTableRecipe> impl
 		);
 	}
 
-	@Override
 	public MapCodec<T> codec() {
 		return this.codec;
 	}
 
-	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
 		return this.streamCodec;
+	}
+
+	public RecipeSerializer<T> toSerializer() {
+		return new RecipeSerializer<>(this.codec(), this.streamCodec());
 	}
 
 	public interface Creator<T extends CarpentryTableRecipe> {
