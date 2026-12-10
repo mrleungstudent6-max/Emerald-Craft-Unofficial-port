@@ -3,7 +3,9 @@
   "ingredient": {
     "item": "emeraldcraft:vitrified_sand"
   },
-  "result": "minecraft:blaze_powder",
+  "result": {
+    "id": "minecraft:blaze_powder"
+  },
   "experience": 0.1,
   "cookingtime": 500
 }

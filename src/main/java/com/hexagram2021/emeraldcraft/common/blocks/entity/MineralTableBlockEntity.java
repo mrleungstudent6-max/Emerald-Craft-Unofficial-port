@@ -9,6 +9,7 @@ import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -27,11 +28,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.RecipeHolder;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -50,7 +52,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Objects;
 
-public class MineralTableBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, RecipeHolder, StackedContentsCompatible {
+public class MineralTableBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, RecipeCraftingHolder, StackedContentsCompatible {
 	protected static final int SLOT_INPUT = 0;
 	protected static final int SLOT_FUEL = 1;
 	protected static final int SLOT_RESULT = 2;
@@ -95,11 +97,21 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 		}
 	};
 	private final Object2IntOpenHashMap<ResourceLocation> recipesUsed = new Object2IntOpenHashMap<>();
-	private final RecipeManager.CachedCheck<Container, MineralTableRecipe> quickCheck;
+	private final RecipeManager.CachedCheck<SingleRecipeInput, MineralTableRecipe> quickCheck;
 	
 	public MineralTableBlockEntity(BlockPos pos, BlockState state) {
 		super(ECBlockEntity.MINERAL_TABLE.get(), pos, state);
 		this.quickCheck = RecipeManager.createCheck(ECRecipes.MINERAL_TABLE_TYPE.get());
+	}
+
+	@Override
+	protected NonNullList<ItemStack> getItems() {
+		return this.items;
+	}
+
+	@Override
+	protected void setItems(NonNullList<ItemStack> items) {
+		this.items = items;
 	}
 
 	@Override
@@ -113,10 +125,10 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	}
 
 	@Override
-	public void load(CompoundTag nbt) {
-		super.load(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.loadAdditional(nbt, registries);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items);
+		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.litTime = nbt.getInt("BurnTime");
 		this.cookingProgress = nbt.getInt("CookTime");
 		this.cookingTotalTime = nbt.getInt("CookTimeTotal");
@@ -129,12 +141,12 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt) {
-		super.saveAdditional(nbt);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.saveAdditional(nbt, registries);
 		nbt.putInt("BurnTime", this.litTime);
 		nbt.putInt("CookTime", this.cookingProgress);
 		nbt.putInt("CookTimeTotal", this.cookingTotalTime);
-		ContainerHelper.saveAllItems(nbt, this.items);
+		ContainerHelper.saveAllItems(nbt, this.items, registries);
 		CompoundTag compoundtag = new CompoundTag();
 		this.recipesUsed.forEach((id, value) -> compoundtag.putInt(id.toString(), value));
 		nbt.put("RecipesUsed", compoundtag);
@@ -151,12 +163,13 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 		boolean inputExists = !blockEntity.items.get(SLOT_INPUT).isEmpty();
 		boolean fuelExists = !fuelItemStack.isEmpty();
 		if (blockEntity.isLit() || fuelExists && inputExists) {
-			MineralTableRecipe recipe;
+			RecipeHolder<MineralTableRecipe> recipeHolder;
 			if (inputExists) {
-				recipe = blockEntity.quickCheck.getRecipeFor(blockEntity, level).orElse(null);
+				recipeHolder = blockEntity.quickCheck.getRecipeFor(new SingleRecipeInput(blockEntity.items.get(SLOT_INPUT)), level).orElse(null);
 			} else {
-				recipe = null;
+				recipeHolder = null;
 			}
+			MineralTableRecipe recipe = recipeHolder == null ? null : recipeHolder.value();
 			int maxStackSize = blockEntity.getMaxStackSize();
 			if (!blockEntity.isLit() && blockEntity.canBurn(level.registryAccess(), recipe, blockEntity.items, maxStackSize)) {
 				blockEntity.litTime = blockEntity.getBurnDuration(fuelItemStack);
@@ -180,7 +193,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 					blockEntity.cookingProgress = 0;
 					blockEntity.cookingTotalTime = getTotalCookTime(level, blockEntity);
 					if (blockEntity.burn(level.registryAccess(), recipe, blockEntity.items, maxStackSize)) {
-						blockEntity.setRecipeUsed(recipe);
+						blockEntity.setRecipeUsed(recipeHolder);
 					}
 
 					changed = true;
@@ -207,7 +220,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	@Contract("_,null,_,_->false")
 	private boolean canBurn(RegistryAccess registryAccess, @Nullable MineralTableRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (!container.get(SLOT_INPUT).isEmpty() && recipe != null) {
-			ItemStack result = recipe.assemble(this, registryAccess);
+			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)), registryAccess);
 			if (result.isEmpty()) {
 				return false;
 			}
@@ -229,7 +242,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	private boolean burn(RegistryAccess registryAccess, @Nullable MineralTableRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (this.canBurn(registryAccess, recipe, container, maxCount)) {
 			ItemStack inputSlot = container.get(SLOT_INPUT);
-			ItemStack result = recipe.assemble(this, registryAccess);
+			ItemStack result = recipe.assemble(new SingleRecipeInput(this.items.get(SLOT_INPUT)), registryAccess);
 			ItemStack resultSlot = container.get(SLOT_RESULT);
 			if (resultSlot.isEmpty()) {
 				container.set(SLOT_RESULT, result.copy());
@@ -251,7 +264,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	}
 
 	private static int getTotalCookTime(Level level, MineralTableBlockEntity blockEntity) {
-		return blockEntity.quickCheck.getRecipeFor(blockEntity, level).map(MineralTableRecipe::getCookingTime).orElse(MineralTableRecipe.BURN_TIME);
+		return blockEntity.quickCheck.getRecipeFor(new SingleRecipeInput(blockEntity.items.get(SLOT_INPUT)), level).map(holder -> holder.value().getCookingTime()).orElse(MineralTableRecipe.BURN_TIME);
 	}
 
 	@Override
@@ -315,7 +328,7 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	@Override
 	public void setItem(int index, ItemStack itemStack) {
 		ItemStack itemstack = this.items.get(index);
-		boolean flag = !itemStack.isEmpty() && ItemStack.isSameItemSameTags(itemStack, itemstack);
+		boolean flag = !itemStack.isEmpty() && ItemStack.isSameItemSameComponents(itemStack, itemstack);
 		this.items.set(index, itemStack);
 		if (itemStack.getCount() > this.getMaxStackSize()) {
 			itemStack.setCount(this.getMaxStackSize());
@@ -351,15 +364,15 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	}
 
 	@Override
-	public void setRecipeUsed(@Nullable Recipe<?> recipe) {
+	public void setRecipeUsed(@Nullable RecipeHolder<?> recipe) {
 		if (recipe != null) {
-			ResourceLocation resourcelocation = recipe.getId();
+			ResourceLocation resourcelocation = recipe.id();
 			this.recipesUsed.addTo(resourcelocation, 1);
 		}
 	}
 
 	@Override @Nullable
-	public Recipe<?> getRecipeUsed() {
+	public RecipeHolder<?> getRecipeUsed() {
 		return null;
 	}
 
@@ -368,18 +381,18 @@ public class MineralTableBlockEntity extends BaseContainerBlockEntity implements
 	}
 
 	public void awardUsedRecipesAndPopExperience(ServerPlayer player) {
-		List<Recipe<?>> list = this.getRecipesToAwardAndPopExperience(player.serverLevel(), player.position());
+		List<RecipeHolder<?>> list = this.getRecipesToAwardAndPopExperience(player.serverLevel(), player.position());
 		player.awardRecipes(list);
 		this.recipesUsed.clear();
 	}
 
-	public List<Recipe<?>> getRecipesToAwardAndPopExperience(ServerLevel level, Vec3 pos) {
-		List<Recipe<?>> list = Lists.newArrayList();
+	public List<RecipeHolder<?>> getRecipesToAwardAndPopExperience(ServerLevel level, Vec3 pos) {
+		List<RecipeHolder<?>> list = Lists.newArrayList();
 
 		for(Object2IntMap.Entry<ResourceLocation> entry : this.recipesUsed.object2IntEntrySet()) {
 			level.getRecipeManager().byKey(entry.getKey()).ifPresent(recipe -> {
 				list.add(recipe);
-				createExperience(level, pos, entry.getIntValue(), ((MineralTableRecipe)recipe).getExperience());
+				createExperience(level, pos, entry.getIntValue(), ((MineralTableRecipe)recipe.value()).getExperience());
 			});
 		}
 

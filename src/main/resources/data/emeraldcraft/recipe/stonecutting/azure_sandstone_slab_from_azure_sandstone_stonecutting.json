@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:azure_sandstone"
   },
-  "result": "emeraldcraft:azure_sandstone_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:azure_sandstone_slab",
+    "count": 2
+  }
 }

@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:iron_block"
   },
-  "result": "emeraldcraft:iron_wall",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:iron_wall",
+    "count": 1
+  }
 }

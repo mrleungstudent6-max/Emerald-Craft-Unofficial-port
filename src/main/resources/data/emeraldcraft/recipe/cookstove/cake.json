@@ -25,7 +25,7 @@
     "Amount": 3000
   },
   "result": {
-    "item": "minecraft:cake",
+    "id": "minecraft:cake",
     "count": 2
   },
   "display": {

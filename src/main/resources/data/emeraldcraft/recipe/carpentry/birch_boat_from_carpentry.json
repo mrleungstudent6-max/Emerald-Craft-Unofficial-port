@@ -6,6 +6,8 @@
       "tag": "minecraft:birch_logs"
     }
   ],
-  "result": "minecraft:birch_boat",
-  "count": 1
+  "result": {
+    "id": "minecraft:birch_boat",
+    "count": 1
+  }
 }

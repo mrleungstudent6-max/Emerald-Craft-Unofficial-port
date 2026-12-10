@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "immersiveengineering:cloche",
   "input": {
     "item": "emeraldcraft:cabbage_seed"
@@ -16,10 +14,10 @@
   "results": [
     {
       "count": 2,
-      "item": "emeraldcraft:cabbage_seed"
+      "id": "emeraldcraft:cabbage_seed"
     },
     {
-      "item": "emeraldcraft:cabbage"
+      "id": "emeraldcraft:cabbage"
     }
   ],
   "soil": {

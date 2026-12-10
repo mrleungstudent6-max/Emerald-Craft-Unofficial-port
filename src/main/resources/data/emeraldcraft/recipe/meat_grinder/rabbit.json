@@ -3,7 +3,9 @@
   "ingredient": {
     "item": "minecraft:rabbit"
   },
-  "result": "emeraldcraft:minced_rabbit",
-  "count": 3,
+  "result": {
+    "id": "emeraldcraft:minced_rabbit",
+    "count": 3
+  },
   "cookingtime": 120
 }

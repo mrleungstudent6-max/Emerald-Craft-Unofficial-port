@@ -58,18 +58,18 @@ public class Villages {
 	public static final ResourceLocation CHEF = ResourceLocation.fromNamespaceAndPath(MODID, "chef");
 
 	public static void setup() {
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift"));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.get(), ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift"));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.get(), ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift")));
 	}
 
 	public static void addAllStructuresToPool(RegistryAccess registryAccess) {
@@ -424,8 +424,8 @@ public class Villages {
 				trades.get(1).add(new ECTrades.ItemsForEmeralds(ECItems.CHILI_SEED, 1, 2, ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_1_SELL));
 				trades.get(2).add(new ECTrades.ItemsForEmeralds(ECItems.PEACH, 3, 1, ECTrades.UNCOMMON_ITEMS_SUPPLY, ECTrades.XP_LEVEL_2_SELL));
 			} else if(ResourceLocation.parse(VillagerProfession.CARTOGRAPHER.name()).equals(currentVillagerProfession)) {
-				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(12, 2, ECStructureTags.ON_SAR_EXPLORER_MAPS, "filled_map.shelter", ECMapDecorationTypes.SHELTER, ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
-				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(14, 2, ECStructureTags.ON_GEOCENTER_EXPLORER_MAPS, "filled_map.entrenchment", ECMapDecorationTypes.ENTRENCHMENT, ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
+				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(12, 2, ECStructureTags.ON_SAR_EXPLORER_MAPS, "filled_map.shelter", ECMapDecorationTypes.holder(ECMapDecorationTypes.SHELTER), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
+				trades.get(5).add(new ECTrades.NetherStructureMapForEmeralds(14, 2, ECStructureTags.ON_GEOCENTER_EXPLORER_MAPS, "filled_map.entrenchment", ECMapDecorationTypes.holder(ECMapDecorationTypes.ENTRENCHMENT), ECTrades.DEFAULT_SUPPLY, ECTrades.XP_LEVEL_5_TRADE));
 			}
 		}
 

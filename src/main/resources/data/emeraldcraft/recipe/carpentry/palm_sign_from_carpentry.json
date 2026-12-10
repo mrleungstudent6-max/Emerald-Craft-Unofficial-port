@@ -6,6 +6,8 @@
       "item": "emeraldcraft:palm_planks"
     }
   ],
-  "result": "emeraldcraft:palm_sign",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:palm_sign",
+    "count": 1
+  }
 }

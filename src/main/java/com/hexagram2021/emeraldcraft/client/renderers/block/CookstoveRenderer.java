@@ -108,9 +108,9 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 	}
 
 	private static void drawVertex(VertexConsumer builder, PoseStack transform, float x, float y, float z, float u, float v, int rgb, int color) {
-		builder.vertex(transform.last().pose(), x, y, z).color(color)
-				.uv(u, v).uv2(rgb)
-				.normal(1, 0, 0).endVertex();
+		builder.addVertex(transform.last().pose(), x, y, z).setColor(color)
+				.setUv(u, v).setLight(rgb)
+				.setNormal(1, 0, 0);
 	}
 
 	@SuppressWarnings("SameParameterValue")

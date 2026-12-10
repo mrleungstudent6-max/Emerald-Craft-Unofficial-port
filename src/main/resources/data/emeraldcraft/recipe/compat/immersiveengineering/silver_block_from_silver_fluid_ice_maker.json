@@ -1,15 +1,15 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "emeraldcraft:ice_maker",
   "ingredient": {
     "FluidName": "emeraldcraft:melted_silver",
     "Amount": 1000
   },
-  "result": "immersiveengineering:storage_silver",
+  "result": {
+    "id": "immersiveengineering:storage_silver"
+  },
   "freezingtime": 50
 }

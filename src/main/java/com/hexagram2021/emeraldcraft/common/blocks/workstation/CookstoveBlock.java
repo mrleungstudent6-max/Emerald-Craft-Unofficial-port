@@ -2,19 +2,19 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -49,10 +49,17 @@ public class CookstoveBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
 
+	public static final MapCodec<CookstoveBlock> CODEC = simpleCodec(CookstoveBlock::new);
+
 	public CookstoveBlock(Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 		this.registerDefaultState(this.stateDefinition.any().setValue(LIT, Boolean.FALSE));
+	}
+
+	@Override
+	protected MapCodec<CookstoveBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -86,7 +93,7 @@ public class CookstoveBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 
@@ -96,12 +103,12 @@ public class CookstoveBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand hand, BlockHitResult blockHitResult) {
+	protected ItemInteractionResult useItemOn(ItemStack item, BlockState blockState, Level level, BlockPos blockPos, Player player,
+											  InteractionHand hand, BlockHitResult blockHitResult) {
 		BlockEntity blockEntity = level.getBlockEntity(blockPos);
 		if(blockEntity instanceof CookstoveBlockEntity cookstove) {
 			if (level.isClientSide) {
-				return InteractionResult.SUCCESS;
+				return ItemInteractionResult.SUCCESS;
 			}
 
 			Vec3 diff = blockHitResult.getLocation().subtract(blockPos.getCenter()).multiply(1.0D, 0.0D, 1.0D);
@@ -121,12 +128,11 @@ public class CookstoveBlock extends BaseEntityBlock {
 					index -= 8;
 				}
 			}
-			ItemStack item = player.getItemInHand(hand);
 			if(cookstove.interact(player, item, index)) {
-				return InteractionResult.CONSUME;
+				return ItemInteractionResult.CONSUME;
 			}
 		}
-		return InteractionResult.PASS;
+		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override
@@ -147,7 +153,8 @@ public class CookstoveBlock extends BaseEntityBlock {
 
 	@Override
 	public void stepOn(Level level, BlockPos pos, BlockState blockState, Entity entity) {
-		if(blockState.getValue(LIT) && entity instanceof LivingEntity livingEntity && !EnchantmentHelper.hasFrostWalker(livingEntity)) {
+		// Frost Walker immunity is handled by the enchantment's damage immunity effect for hot floor damage in 1.21.
+		if(blockState.getValue(LIT) && entity instanceof LivingEntity) {
 			entity.hurt(level.damageSources().hotFloor(), 1.0F);
 		}
 	}

@@ -155,7 +155,7 @@ public class ECItems {
 	public static final ItemEntry<Item> BOILED_EGG = ItemEntry.register(
 			"boiled_egg", () -> new Item(new Item.Properties().food(ECFoods.BOILED_EGG)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<BowlFoodItem> CHORUS_FLOWER_EGGDROP_SOUP = ItemEntry.register(
+	public static final ItemEntry<Item> CHORUS_FLOWER_EGGDROP_SOUP = ItemEntry.register(
 			"chorus_flower_eggdrop_soup", () -> new ChorusFlowerEggdropSoupItem(new Item.Properties().stacksTo(16).food(ECFoods.CHORUS_FLOWER_EGGDROP_SOUP)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> CARAMELIZED_POTATO = ItemEntry.register(
@@ -164,14 +164,14 @@ public class ECItems {
 	public static final ItemEntry<Item> ROUGAMO = ItemEntry.register(
 			"rougamo", () -> new Item(new Item.Properties().food(ECFoods.ROUGAMO)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<BowlFoodItem> BEEF_AND_POTATO_STEW = ItemEntry.register(
-			"beef_and_potato_stew", () -> new BowlFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.BEEF_AND_POTATO_STEW)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<Item> BEEF_AND_POTATO_STEW = ItemEntry.register(
+			"beef_and_potato_stew", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.BEEF_AND_POTATO_STEW)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<BowlFoodItem> BRAISED_CHICKEN = ItemEntry.register(
-			"braised_chicken", () -> new BowlFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.BRAISED_CHICKEN)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<Item> BRAISED_CHICKEN = ItemEntry.register(
+			"braised_chicken", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.BRAISED_CHICKEN)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<BowlFoodItem> SAUERKRAUT_FISH = ItemEntry.register(
-			"sauerkraut_fish", () -> new BowlFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.SAUERKRAUT_FISH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<Item> SAUERKRAUT_FISH = ItemEntry.register(
+			"sauerkraut_fish", () -> new Item(new Item.Properties().stacksTo(16).food(ECFoods.SAUERKRAUT_FISH)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<StickFoodItem> SAUSAGE = ItemEntry.register(
 			"sausage", () -> new StickFoodItem(new Item.Properties().stacksTo(16).food(ECFoods.SAUSAGE)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
@@ -185,8 +185,8 @@ public class ECItems {
 	public static final ItemEntry<Item> WARDEN_HEART = ItemEntry.register(
 			"warden_heart", () -> new Item(new Item.Properties().rarity(Rarity.EPIC).food(ECFoods.WARDEN_HEART)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
-	public static final ItemEntry<BowlFoodItem> STIR_FRIED_WARDEN_HEART = ItemEntry.register(
-			"stir_fried_warden_heart", () -> new BowlFoodItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).food(ECFoods.STIR_FRIED_WARDEN_HEART)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
+	public static final ItemEntry<Item> STIR_FRIED_WARDEN_HEART = ItemEntry.register(
+			"stir_fried_warden_heart", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).food(ECFoods.STIR_FRIED_WARDEN_HEART)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
 	);
 	public static final ItemEntry<Item> HERRING = ItemEntry.register(
 			"herring", () -> new Item(new Item.Properties().food(ECFoods.HERRING)), ItemEntry.ItemGroupType.FOODS_AND_DRINKS
@@ -429,6 +429,10 @@ public class ECItems {
 		REGISTER.register(bus);
 
 		for(ArmorItem.Type type : ArmorItem.Type.values()) {
+			if(type == ArmorItem.Type.BODY) {
+				// Armors for animals (since 1.20.5).
+				continue;
+			}
 			EMERALD_ARMOR.put(type, ItemEntry.register(
 					"emerald_" + type.getName().toLowerCase(Locale.ENGLISH), () -> new EmeraldArmorItem(type), ItemEntry.ItemGroupType.TOOLS_AND_ARMORS
 			));

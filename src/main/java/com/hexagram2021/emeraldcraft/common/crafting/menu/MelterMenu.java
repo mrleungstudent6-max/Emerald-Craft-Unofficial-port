@@ -6,6 +6,7 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.ISynchronizableContain
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MelterBlockEntity;
 import com.hexagram2021.emeraldcraft.common.crafting.MelterRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
+import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.common.util.SimpleContainerWithTank;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
@@ -219,7 +220,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 
 		@Override
 		public boolean mayPlace(ItemStack itemStack) {
-			return menu.level.getRecipeManager().getRecipeFor(ECRecipes.MELTER_TYPE.get(), new SimpleContainer(itemStack), menu.level).isPresent();
+			return menu.level.getRecipeManager().getRecipeFor(ECRecipes.MELTER_TYPE.get(), new ContainerRecipeInput(new SimpleContainer(itemStack)), menu.level).isPresent();
 		}
 
 		@Override

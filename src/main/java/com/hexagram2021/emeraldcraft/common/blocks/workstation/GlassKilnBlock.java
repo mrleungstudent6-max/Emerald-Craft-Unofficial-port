@@ -2,6 +2,7 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.GlassKilnBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,13 +41,19 @@ public class GlassKilnBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_RED)
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.STONE);
 
+	public static final MapCodec<GlassKilnBlock> CODEC = simpleCodec(GlassKilnBlock::new);
+
 	public GlassKilnBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos,
-								 Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+	protected MapCodec<GlassKilnBlock> codec() {
+		return CODEC;
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
 			return InteractionResult.SUCCESS;
 		} else {
@@ -71,7 +78,7 @@ public class GlassKilnBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 
@@ -79,16 +86,6 @@ public class GlassKilnBlock extends AbstractFurnaceBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new GlassKilnBlockEntity(pos, state);
-	}
-
-	@Override
-	public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity, ItemStack itemStack) {
-		if (itemStack.hasCustomHoverName()) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof GlassKilnBlockEntity glassKilnBlockEntity) {
-				glassKilnBlockEntity.setCustomName(itemStack.getHoverName());
-			}
-		}
 	}
 
 	@Override

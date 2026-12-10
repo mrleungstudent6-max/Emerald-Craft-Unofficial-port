@@ -1,10 +1,13 @@
 package com.hexagram2021.emeraldcraft.common.items.armors;
 
+import com.google.common.base.Suppliers;
 import net.minecraft.Util;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -13,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.EnumMap;
+import java.util.List;
+import java.util.function.Supplier;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
@@ -23,72 +28,37 @@ public class WoodenArmorItem extends ArmorItem {
 	private static final float toughness = 0.5F;
 	private static final float knockbackResistance = 0.0F;
 
-	@SuppressWarnings("deprecation")
-	private static final LazyLoadedValue<Ingredient> repairIngredient = new LazyLoadedValue<>(() -> Ingredient.of(ItemTags.PLANKS));
+	private static final Supplier<Ingredient> repairIngredient = Suppliers.memoize(() -> Ingredient.of(ItemTags.PLANKS));
 
-	public static final ArmorMaterial mat = new WoodenArmorMaterial();
+	private static final EnumMap<Type, Integer> PROTECTIONS_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+		map.put(ArmorItem.Type.BOOTS, 0);
+		map.put(ArmorItem.Type.LEGGINGS, 1);
+		map.put(ArmorItem.Type.CHESTPLATE, 2);
+		map.put(ArmorItem.Type.HELMET, 0);
+	});
+
+	private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MODID, "textures/models/armor_wooden.png");
+	private static final ResourceLocation TEXTURE_LEGS = ResourceLocation.fromNamespaceAndPath(MODID, "textures/models/armor_wooden_legs.png");
+
+	/**
+	 * Armor materials are registry objects since 1.20.5. The registry of items is filled before the registry of armor materials,
+	 * so the material is registered lazily when the first armor item is constructed (all the registries are not frozen at that moment).
+	 */
+	public static final Supplier<Holder<ArmorMaterial>> mat = Suppliers.memoize(() -> Registry.registerForHolder(
+			BuiltInRegistries.ARMOR_MATERIAL, ResourceLocation.fromNamespaceAndPath(MODID, name),
+			new ArmorMaterial(
+					PROTECTIONS_FOR_TYPE, enchantmentValue, SoundEvents.ARMOR_EQUIP_LEATHER, repairIngredient,
+					List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(MODID, name))),
+					toughness, knockbackResistance
+			)
+	));
 
 	public WoodenArmorItem(ArmorItem.Type type) {
-		super(mat, type, new Properties().stacksTo(1));
+		super(mat.get(), type, new Properties().durability(type.getDurability(durabilityMultiplier)));
 	}
 
 	@Override
-	public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-		return MODID+":textures/models/armor_wooden"+(slot==EquipmentSlot.LEGS?"_legs": "")+".png";
-	}
-
-	private static class WoodenArmorMaterial implements ArmorMaterial {
-		private static final EnumMap<Type, Integer> HEALTH_FUNCTION_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-			map.put(ArmorItem.Type.BOOTS, 13);
-			map.put(ArmorItem.Type.LEGGINGS, 15);
-			map.put(ArmorItem.Type.CHESTPLATE, 16);
-			map.put(ArmorItem.Type.HELMET, 11);
-		});
-		private static final EnumMap<Type, Integer> PROTECTIONS_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-			map.put(ArmorItem.Type.BOOTS, 0);
-			map.put(ArmorItem.Type.LEGGINGS, 1);
-			map.put(ArmorItem.Type.CHESTPLATE, 2);
-			map.put(ArmorItem.Type.HELMET, 0);
-		});
-
-		@Override
-		public int getDurabilityForType(ArmorItem.Type type) {
-			return HEALTH_FUNCTION_FOR_TYPE.get(type) * durabilityMultiplier;
-		}
-
-		@Override
-		public int getDefenseForType(ArmorItem.Type type) {
-			return PROTECTIONS_FOR_TYPE.get(type);
-		}
-		
-		@Override
-		public int getEnchantmentValue() {
-			return enchantmentValue;
-		}
-
-		@Override
-		public SoundEvent getEquipSound() {
-			return SoundEvents.ARMOR_EQUIP_LEATHER;
-		}
-		
-		@Override
-		public Ingredient getRepairIngredient() {
-			return repairIngredient.get();
-		}
-		
-		@Override
-		public String getName() {
-			return name;
-		}
-		
-		@Override
-		public float getToughness() {
-			return toughness;
-		}
-		
-		@Override
-		public float getKnockbackResistance() {
-			return knockbackResistance;
-		}
+	public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean inner) {
+		return slot == EquipmentSlot.LEGS ? TEXTURE_LEGS : TEXTURE;
 	}
 }

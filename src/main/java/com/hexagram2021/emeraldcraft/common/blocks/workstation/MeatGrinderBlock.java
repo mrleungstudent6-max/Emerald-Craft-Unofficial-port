@@ -2,11 +2,12 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MeatGrinderBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -34,8 +35,15 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
 
+	public static final MapCodec<MeatGrinderBlock> CODEC = simpleCodec(MeatGrinderBlock::new);
+
 	public MeatGrinderBlock(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	protected MapCodec<MeatGrinderBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -44,20 +52,19 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand hand, BlockHitResult blockHitResult) {
+	protected ItemInteractionResult useItemOn(ItemStack handItem, BlockState blockState, Level level, BlockPos blockPos, Player player,
+											  InteractionHand hand, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
-			return InteractionResult.SUCCESS;
+			return ItemInteractionResult.SUCCESS;
 		}
 		BlockEntity blockEntity = level.getBlockEntity(blockPos);
-		ItemStack handItem = player.getItemInHand(hand);
 		if(blockEntity instanceof MeatGrinderBlockEntity meatGrinderBlockEntity) {
 			ItemStack input = meatGrinderBlockEntity.getItem(MeatGrinderBlockEntity.SLOT_INPUT);
 			ItemStack result = meatGrinderBlockEntity.getItem(MeatGrinderBlockEntity.SLOT_RESULT);
 			if(handItem.isEmpty()) {
 				if(result.isEmpty()) {
 					if(input.isEmpty()) {
-						return InteractionResult.PASS;
+						return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 					}
 					player.setItemInHand(hand, input);
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_INPUT, ItemStack.EMPTY);
@@ -66,9 +73,9 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_RESULT, ItemStack.EMPTY);
 				}
 				meatGrinderBlockEntity.setChanged();
-				return InteractionResult.CONSUME;
+				return ItemInteractionResult.CONSUME;
 			}
-			if(ItemStack.isSameItemSameTags(result, handItem)) {
+			if(ItemStack.isSameItemSameComponents(result, handItem)) {
 				int grow = Math.min(handItem.getMaxStackSize() - handItem.getCount(), result.getCount());
 				handItem.grow(grow);
 				result.shrink(grow);
@@ -76,21 +83,21 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 					meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_RESULT, ItemStack.EMPTY);
 				}
 				meatGrinderBlockEntity.setChanged();
-				return InteractionResult.CONSUME;
+				return ItemInteractionResult.CONSUME;
 			}
 			if (input.isEmpty() && meatGrinderBlockEntity.canPlaceItem(MeatGrinderBlockEntity.SLOT_INPUT, handItem)) {
 				meatGrinderBlockEntity.setItem(MeatGrinderBlockEntity.SLOT_INPUT, handItem.split(1));
 				meatGrinderBlockEntity.setChanged();
-				return InteractionResult.CONSUME;
+				return ItemInteractionResult.CONSUME;
 			}
-			if (ItemStack.isSameItemSameTags(input, handItem)) {
+			if (ItemStack.isSameItemSameComponents(input, handItem)) {
 				input.grow(1);
 				handItem.shrink(1);
 				meatGrinderBlockEntity.setChanged();
-				return InteractionResult.CONSUME;
+				return ItemInteractionResult.CONSUME;
 			}
 		}
-		return InteractionResult.PASS;
+		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override
@@ -124,7 +131,7 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 

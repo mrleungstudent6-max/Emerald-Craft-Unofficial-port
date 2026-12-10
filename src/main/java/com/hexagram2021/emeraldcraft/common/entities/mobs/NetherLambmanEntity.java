@@ -36,7 +36,7 @@ public class NetherLambmanEntity extends AbstractVillager {
 	private static final Set<Item> WANTED_ITEMS = ImmutableSet.of(
 			Items.COOKED_MUTTON, Items.MUTTON,
 			Items.WOODEN_HOE, Items.GOLDEN_HOE, Items.IRON_HOE,
-			Items.GRASS_BLOCK, Items.GRASS, Items.TALL_GRASS,
+			Items.GRASS_BLOCK, Items.SHORT_GRASS, Items.TALL_GRASS,
 			Items.FERN, Items.LARGE_FERN
 	);
 

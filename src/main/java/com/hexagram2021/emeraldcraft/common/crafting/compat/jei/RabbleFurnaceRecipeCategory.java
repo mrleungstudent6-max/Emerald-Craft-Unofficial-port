@@ -16,7 +16,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.library.util.RecipeUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -129,7 +128,7 @@ public class RabbleFurnaceRecipeCategory implements IRecipeCategory<RabbleFurnac
 				builder.addSlot(RecipeIngredientRole.INPUT, 1, 23).addIngredients(list.get(2));
 			}
 		}
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 19).addItemStack(RecipeUtil.getResultItem(recipe));
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 99, 19).addItemStack(JEIHelper.getResultItem(recipe));
 	}
 
 	@Override

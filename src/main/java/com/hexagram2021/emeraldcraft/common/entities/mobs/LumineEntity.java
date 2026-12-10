@@ -41,6 +41,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -121,10 +122,10 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(DATA_DANCING, false);
-		this.entityData.define(DATA_CAN_DUPLICATE, true);
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_DANCING, false);
+		builder.define(DATA_CAN_DUPLICATE, true);
 	}
 
 	@Override
@@ -146,11 +147,6 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 		}
 
 		this.calculateEntityAnimation(false);
-	}
-
-	@Override
-	protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-		return dimensions.height * 0.6F;
 	}
 
 	@Override
@@ -378,7 +374,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 		super.dropEquipment();
 		this.inventory.removeAllItems().forEach(this::spawnAtLocation);
 		ItemStack handItem = this.getItemBySlot(EquipmentSlot.MAINHAND);
-		if (!handItem.isEmpty() && !EnchantmentHelper.hasVanishingCurse(handItem)) {
+		if (!handItem.isEmpty() && !EnchantmentHelper.has(handItem, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
 			this.spawnAtLocation(handItem);
 			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 		}
@@ -392,7 +388,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	@Override
 	public void addAdditionalSaveData(CompoundTag nbt) {
 		super.addAdditionalSaveData(nbt);
-		this.writeInventoryToTag(nbt);
+		this.writeInventoryToTag(nbt, this.registryAccess());
 		nbt.putInt("DuplicationCooldown", this.duplicationCooldown);
 		nbt.putBoolean("CanDuplicate", this.canDuplicate());
 	}
@@ -400,7 +396,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	@Override
 	public void readAdditionalSaveData(CompoundTag nbt) {
 		super.readAdditionalSaveData(nbt);
-		this.readInventoryFromTag(nbt);
+		this.readInventoryFromTag(nbt, this.registryAccess());
 		this.duplicationCooldown = nbt.getInt("DuplicationCooldown");
 		this.entityData.set(DATA_CAN_DUPLICATE, nbt.getBoolean("CanDuplicate"));
 	}
@@ -457,11 +453,6 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 	@Override
 	public Vec3 getLeashOffset() {
 		return new Vec3(0.0D, (double)this.getEyeHeight() * 0.6D, (double)this.getBbWidth() * 0.1D);
-	}
-
-	@Override
-	public double getMyRidingOffset() {
-		return 0.4D;
 	}
 
 	@Override

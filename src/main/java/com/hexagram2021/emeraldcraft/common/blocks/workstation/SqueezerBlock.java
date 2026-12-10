@@ -2,11 +2,13 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.register.ECProperties;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,20 +37,26 @@ public class SqueezerBlock extends Block {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
 			.mapColor(MapColor.SAND).sound(SoundType.WOOD).strength(0.6F);
 
+	public static final MapCodec<SqueezerBlock> CODEC = simpleCodec(SqueezerBlock::new);
+
 	public SqueezerBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(HONEY_COUNT, 0));
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand interactionHand, BlockHitResult blockHitResult) {
-		ItemStack itemstack = player.getItemInHand(interactionHand);
+	protected MapCodec<SqueezerBlock> codec() {
+		return CODEC;
+	}
+
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack itemstack, BlockState blockState, Level level, BlockPos blockPos, Player player,
+											  InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		ItemStack itemstack2 = player.getItemInHand(InteractionHand.OFF_HAND);
 		if (interactionHand == InteractionHand.MAIN_HAND &&
 				!isSqueezable(itemstack) && !isEmptyBottle(itemstack) && !itemstack.canPerformAction(SHEARS_HARVEST) &&
 				(isSqueezable(itemstack2) || isEmptyBottle(itemstack2) || itemstack2.canPerformAction(SHEARS_HARVEST))) {
-			return InteractionResult.PASS;
+			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		if (isSqueezable(itemstack) && canBeCharged(blockState)) {
@@ -57,7 +65,7 @@ public class SqueezerBlock extends Block {
 				itemstack.shrink(1);
 			}
 
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
 		}
 		if (blockState.getValue(HONEY_COUNT) != 0) {
 			if (isEmptyBottle(itemstack)) {
@@ -79,7 +87,7 @@ public class SqueezerBlock extends Block {
 				level.gameEvent(player, GameEvent.FLUID_PICKUP, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);
 
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return ItemInteractionResult.sidedSuccess(level.isClientSide);
 			}
 			if (itemstack.canPerformAction(SHEARS_HARVEST)) {
 				level.playSound(
@@ -92,14 +100,14 @@ public class SqueezerBlock extends Block {
 						1.0F, 1.0F
 				);
 				dropHoneycomb(level, blockPos);
-				itemstack.hurtAndBreak(1, player, (player2) -> player2.broadcastBreakEvent(interactionHand));
+				itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(interactionHand));
 				level.gameEvent(player, GameEvent.SHEAR, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);
 
-				return InteractionResult.sidedSuccess(level.isClientSide);
+				return ItemInteractionResult.sidedSuccess(level.isClientSide);
 			}
 		}
-		return InteractionResult.CONSUME;
+		return ItemInteractionResult.CONSUME;
 	}
 
 	public static void dropHoneycomb(Level level, BlockPos blockPos) {
@@ -151,7 +159,7 @@ public class SqueezerBlock extends Block {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 

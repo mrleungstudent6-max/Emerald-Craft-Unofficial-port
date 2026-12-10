@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:lapis_block"
   },
-  "result": "emeraldcraft:lapis_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:lapis_slab",
+    "count": 2
+  }
 }

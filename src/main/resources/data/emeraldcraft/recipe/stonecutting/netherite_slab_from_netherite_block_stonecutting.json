@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:netherite_block"
   },
-  "result": "emeraldcraft:netherite_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:netherite_slab",
+    "count": 2
+  }
 }

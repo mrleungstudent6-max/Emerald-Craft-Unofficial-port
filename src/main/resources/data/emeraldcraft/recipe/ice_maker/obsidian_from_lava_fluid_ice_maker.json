@@ -4,6 +4,8 @@
     "FluidName": "minecraft:lava",
     "Amount": 1000
   },
-  "result": "minecraft:obsidian",
+  "result": {
+    "id": "minecraft:obsidian"
+  },
   "freezingtime": 50
 }

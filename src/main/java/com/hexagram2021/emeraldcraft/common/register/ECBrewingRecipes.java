@@ -1,98 +1,83 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.brewing.BrewingRecipe;
-import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
+import net.minecraftforge.event.brewing.BrewingRecipeRegisterEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 
+import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, modid = MODID)
 public class ECBrewingRecipes {
+	/**
+	 * Brewing recipes are registered when {@link BrewingRecipeRegisterEvent} is fired (Forge bus) since 1.20.5.
+	 */
 	public static void init() {
-		addFullRecipe(Potions.WEAKNESS, Potions.LONG_WEAKNESS, null, ECItems.WARPED_WART, ECPotions.HUNGER, ECPotions.LONG_HUNGER, ECPotions.STRONG_HUNGER);
-		addFullRecipe(Potions.POISON, Potions.LONG_POISON, Potions.STRONG_POISON, ECItems.WARPED_WART, ECPotions.WITHER, ECPotions.LONG_WITHER, ECPotions.STRONG_WITHER);
-		addFullRecipe(Potions.REGENERATION, Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, ECItems.WARPED_WART, ECPotions.ABSORPTION, ECPotions.LONG_ABSORPTION, ECPotions.STRONG_ABSORPTION);
-		addFullRecipeWithoutStronger(Potions.NIGHT_VISION, Potions.LONG_NIGHT_VISION, ECItems.WARPED_WART, ECPotions.BLINDNESS, ECPotions.LONG_BLINDNESS);
-		addFullRecipeWithoutLonger(Potions.HEALING, Potions.STRONG_HEALING, ECItems.WARPED_WART, ECPotions.SATURATION, ECPotions.STRONG_SATURATION);
-		addFullRecipeWithoutStronger(Potions.AWKWARD, null, Items.GLOW_BERRIES, ECPotions.GLOWING, ECPotions.LONG_GLOWING);
+	}
+
+	@SubscribeEvent
+	public static void onRegisterBrewingRecipes(BrewingRecipeRegisterEvent event) {
+		PotionBrewing.Builder builder = event.getBuilder();
+		addFullRecipe(builder, Potions.WEAKNESS, Potions.LONG_WEAKNESS, null, ECItems.WARPED_WART, ECPotions.HUNGER, ECPotions.LONG_HUNGER, ECPotions.STRONG_HUNGER);
+		addFullRecipe(builder, Potions.POISON, Potions.LONG_POISON, Potions.STRONG_POISON, ECItems.WARPED_WART, ECPotions.WITHER, ECPotions.LONG_WITHER, ECPotions.STRONG_WITHER);
+		addFullRecipe(builder, Potions.REGENERATION, Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, ECItems.WARPED_WART, ECPotions.ABSORPTION, ECPotions.LONG_ABSORPTION, ECPotions.STRONG_ABSORPTION);
+		addFullRecipeWithoutStronger(builder, Potions.NIGHT_VISION, Potions.LONG_NIGHT_VISION, ECItems.WARPED_WART, ECPotions.BLINDNESS, ECPotions.LONG_BLINDNESS);
+		addFullRecipeWithoutLonger(builder, Potions.HEALING, Potions.STRONG_HEALING, ECItems.WARPED_WART, ECPotions.SATURATION, ECPotions.STRONG_SATURATION);
+		addFullRecipeWithoutStronger(builder, Potions.AWKWARD, null, Items.GLOW_BERRIES, ECPotions.GLOWING, ECPotions.LONG_GLOWING);
 	}
 
 	@SuppressWarnings("SameParameterValue")
-	private static void addFullRecipe(Potion input, @Nullable Potion input_longer, @Nullable Potion input_stronger, ItemLike add, Potion origin, Potion longer, Potion stronger) {
-		addRecipe(input, add, origin);
+	private static void addFullRecipe(PotionBrewing.Builder builder, Holder<Potion> input, @Nullable Holder<Potion> input_longer, @Nullable Holder<Potion> input_stronger, ItemLike add, Potion origin, Potion longer, Potion stronger) {
+		addRecipe(builder, input, add, origin);
 		if(input_longer != null) {
-			addRecipe(input_longer, add, longer);
+			addRecipe(builder, input_longer, add, longer);
 		}
 		if(input_stronger != null) {
-			addRecipe(input_stronger, add, stronger);
+			addRecipe(builder, input_stronger, add, stronger);
 		}
-		addProlongRecipe(origin, longer);
-		addStrengthenRecipe(origin, stronger);
+		addProlongRecipe(builder, origin, longer);
+		addStrengthenRecipe(builder, origin, stronger);
 	}
 
 	@SuppressWarnings("SameParameterValue")
-	private static void addFullRecipeWithoutStronger(Potion input, @Nullable Potion input_longer, ItemLike add, Potion origin, Potion longer) {
-		addRecipe(input, add, origin);
+	private static void addFullRecipeWithoutStronger(PotionBrewing.Builder builder, Holder<Potion> input, @Nullable Holder<Potion> input_longer, ItemLike add, Potion origin, Potion longer) {
+		addRecipe(builder, input, add, origin);
 		if(input_longer != null) {
-			addRecipe(input_longer, add, longer);
+			addRecipe(builder, input_longer, add, longer);
 		}
-		addProlongRecipe(origin, longer);
+		addProlongRecipe(builder, origin, longer);
 	}
 
 	@SuppressWarnings("SameParameterValue")
-	private static void addFullRecipeWithoutLonger(Potion input, @Nullable Potion input_stronger, ItemLike add, Potion origin, Potion stronger) {
-		addRecipe(input, add, origin);
+	private static void addFullRecipeWithoutLonger(PotionBrewing.Builder builder, Holder<Potion> input, @Nullable Holder<Potion> input_stronger, ItemLike add, Potion origin, Potion stronger) {
+		addRecipe(builder, input, add, origin);
 		if(input_stronger != null) {
-			addRecipe(input_stronger, add, stronger);
+			addRecipe(builder, input_stronger, add, stronger);
 		}
-		addStrengthenRecipe(origin, stronger);
+		addStrengthenRecipe(builder, origin, stronger);
 	}
 
-	private static void addProlongRecipe(Potion origin, Potion longer) {
-		addRecipe(origin, Items.REDSTONE, longer);
+	private static void addProlongRecipe(PotionBrewing.Builder builder, Potion origin, Potion longer) {
+		addRecipe(builder, origin, Items.REDSTONE, longer);
 	}
 
-	private static void addStrengthenRecipe(Potion origin, Potion stronger) {
-		addRecipe(origin, Items.GLOWSTONE_DUST, stronger);
+	private static void addStrengthenRecipe(PotionBrewing.Builder builder, Potion origin, Potion stronger) {
+		addRecipe(builder, origin, Items.GLOWSTONE_DUST, stronger);
 	}
 
-	private static void addRecipe(Potion input, ItemLike add, Potion output) {
-		BrewingRecipeRegistry.addRecipe(new ECBrewingRecipe(
-				PotionUtils.setPotion(new ItemStack(Items.POTION), input),
-				add,
-				PotionUtils.setPotion(new ItemStack(Items.POTION), output)
-		));
-		BrewingRecipeRegistry.addRecipe(new ECBrewingRecipe(
-				PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), input),
-				add,
-				PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), output)
-		));
-		BrewingRecipeRegistry.addRecipe(new ECBrewingRecipe(
-				PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), input),
-				add,
-				PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), output)
-		));
+	private static void addRecipe(PotionBrewing.Builder builder, Potion input, ItemLike add, Potion output) {
+		addRecipe(builder, ECPotions.holder(input), add, output);
 	}
 
-	private static final class ECBrewingRecipe extends BrewingRecipe {
-		public ECBrewingRecipe(ItemStack input, ItemLike add, ItemStack output) {
-			super(Ingredient.of(input), Ingredient.of(add), output);
-		}
-
-		@Override
-		public boolean isInput(ItemStack input) {
-			ItemStack[] itemStacks = this.getInput().getItems();
-			for(ItemStack itemstack : itemStacks) {
-				if (ItemStack.isSameItem(itemstack, input) && PotionUtils.getPotion(input).equals(PotionUtils.getPotion(itemstack))) {
-					return true;
-				}
-			}
-			return false;
-		}
+	private static void addRecipe(PotionBrewing.Builder builder, Holder<Potion> input, ItemLike add, Potion output) {
+		// Works for all the potion containers (potion, splash potion and lingering potion), and keeps the container.
+		builder.addMix(input, add.asItem(), ECPotions.holder(output));
 	}
 }

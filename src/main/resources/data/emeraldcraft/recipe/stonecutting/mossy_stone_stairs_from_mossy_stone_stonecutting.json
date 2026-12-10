@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:mossy_stone"
   },
-  "result": "emeraldcraft:mossy_stone_stairs",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:mossy_stone_stairs",
+    "count": 1
+  }
 }

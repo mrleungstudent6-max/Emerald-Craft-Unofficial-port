@@ -125,11 +125,6 @@ public class MantaEntity extends PathfinderMob implements PlayerRideableFlying, 
 	}
 
 	@Override
-	protected float getStandingEyeHeight(Pose pose, EntityDimensions dim) {
-		return dim.height * 0.6F;
-	}
-
-	@Override
 	public boolean hurt(DamageSource damageSource, float damage) {
 		Entity entity = damageSource.getEntity();
 		if (entity instanceof Player player) {

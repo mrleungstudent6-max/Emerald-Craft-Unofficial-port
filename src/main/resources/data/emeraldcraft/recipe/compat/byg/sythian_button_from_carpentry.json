@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_button",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "byg:sythian_planks"
     }
   ],
-  "result": "byg:sythian_button",
-  "count": 2
+  "result": {
+    "id": "byg:sythian_button",
+    "count": 2
+  }
 }

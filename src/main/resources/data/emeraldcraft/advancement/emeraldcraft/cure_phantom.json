@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:golden_peach"
+      "id": "emeraldcraft:golden_peach"
     },
     "title": {
       "translate": "advancements.emeraldcraft.cure_phantom.title"

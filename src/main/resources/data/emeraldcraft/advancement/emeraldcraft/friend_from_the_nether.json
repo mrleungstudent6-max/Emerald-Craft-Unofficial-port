@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "minecraft:smooth_basalt"
+      "id": "minecraft:smooth_basalt"
     },
     "title": {
       "translate": "advancements.emeraldcraft.friend_from_the_nether.title"
@@ -25,7 +25,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "emeraldcraft:shelter"
+                "structures": "emeraldcraft:shelter"
               }
             }
           }

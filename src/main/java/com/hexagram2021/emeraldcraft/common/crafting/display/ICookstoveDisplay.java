@@ -5,20 +5,19 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ICookstoveDisplay {
 	Codec<ICookstoveDisplay> CODEC = ICookstoveDisplayType.REGISTRY_CODEC.dispatch(ICookstoveDisplay::type, ICookstoveDisplayType::codec);
 
-	static ICookstoveDisplay fromNetwork(FriendlyByteBuf buf) {
-		return ICookstoveDisplayType.getType(buf.readResourceLocation()).fromNetwork(buf);
-	}
-
-	default void toNetwork(FriendlyByteBuf buf) {
-		buf.writeResourceLocation(ICookstoveDisplayType.getId(this.type()));
-	}
+	StreamCodec<RegistryFriendlyByteBuf, ICookstoveDisplay> STREAM_CODEC = ResourceLocation.STREAM_CODEC
+			.map(ICookstoveDisplayType::getType, ICookstoveDisplayType::getId)
+			.<RegistryFriendlyByteBuf>cast()
+			.dispatch(ICookstoveDisplay::type, ICookstoveDisplayType::streamCodec);
 	ICookstoveDisplayType type();
 
 	@OnlyIn(Dist.CLIENT)

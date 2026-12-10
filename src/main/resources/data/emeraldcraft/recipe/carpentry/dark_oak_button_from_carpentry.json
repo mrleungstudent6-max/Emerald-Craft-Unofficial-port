@@ -6,6 +6,8 @@
       "item": "minecraft:dark_oak_planks"
     }
   ],
-  "result": "minecraft:dark_oak_button",
-  "count": 2
+  "result": {
+    "id": "minecraft:dark_oak_button",
+    "count": 2
+  }
 }

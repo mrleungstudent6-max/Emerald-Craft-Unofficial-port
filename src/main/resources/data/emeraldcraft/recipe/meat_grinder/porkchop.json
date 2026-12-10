@@ -3,7 +3,9 @@
   "ingredient": {
     "item": "minecraft:porkchop"
   },
-  "result": "emeraldcraft:minced_pork",
-  "count": 3,
+  "result": {
+    "id": "emeraldcraft:minced_pork",
+    "count": 3
+  },
   "cookingtime": 120
 }

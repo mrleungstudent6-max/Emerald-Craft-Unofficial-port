@@ -6,6 +6,8 @@
       "item": "minecraft:stripped_warped_stem"
     }
   ],
-  "result": "minecraft:stripped_warped_hyphae",
-  "count": 1
+  "result": {
+    "id": "minecraft:stripped_warped_hyphae",
+    "count": 1
+  }
 }

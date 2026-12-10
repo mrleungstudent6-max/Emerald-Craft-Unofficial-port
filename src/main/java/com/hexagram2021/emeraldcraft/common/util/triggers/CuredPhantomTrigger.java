@@ -1,28 +1,22 @@
 package com.hexagram2021.emeraldcraft.common.util.triggers;
 
-import com.google.gson.JsonObject;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
-import net.minecraft.advancements.critereon.*;
-import net.minecraft.resources.ResourceLocation;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.CriterionValidator;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.level.storage.loot.LootContext;
 
-import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+import java.util.Optional;
 
 public class CuredPhantomTrigger extends SimpleCriterionTrigger<CuredPhantomTrigger.TriggerInstance> {
-	static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MODID, "cured_phantom");
-
 	@Override
-	public ResourceLocation getId() {
-		return ID;
-	}
-
-	@Override
-	public CuredPhantomTrigger.TriggerInstance createInstance(JsonObject json, ContextAwarePredicate entity, DeserializationContext context) {
-		ContextAwarePredicate phantom = EntityPredicate.fromJson(json, "phantom", context);
-		ContextAwarePredicate manta = EntityPredicate.fromJson(json, "manta", context);
-		return new CuredPhantomTrigger.TriggerInstance(entity, phantom, manta);
+	public Codec<CuredPhantomTrigger.TriggerInstance> codec() {
+		return CuredPhantomTrigger.TriggerInstance.CODEC;
 	}
 
 	public void trigger(ServerPlayer player, Phantom phantom, MantaEntity manta) {
@@ -31,29 +25,29 @@ public class CuredPhantomTrigger extends SimpleCriterionTrigger<CuredPhantomTrig
 		this.trigger(player, instance -> instance.matches(phantomContext, mantaContext));
 	}
 
-	public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-		private final ContextAwarePredicate phantom;
-		private final ContextAwarePredicate manta;
-
-		public TriggerInstance(ContextAwarePredicate entity, ContextAwarePredicate phantom, ContextAwarePredicate manta) {
-			super(CuredPhantomTrigger.ID, entity);
-			this.phantom = phantom;
-			this.manta = manta;
-		}
+	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+	public record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> phantom, Optional<ContextAwarePredicate> manta)
+			implements SimpleCriterionTrigger.SimpleInstance {
+		public static final Codec<CuredPhantomTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
+				instance -> instance.group(
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(CuredPhantomTrigger.TriggerInstance::player),
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("phantom").forGetter(CuredPhantomTrigger.TriggerInstance::phantom),
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("manta").forGetter(CuredPhantomTrigger.TriggerInstance::manta)
+				).apply(instance, CuredPhantomTrigger.TriggerInstance::new)
+		);
 
 		public boolean matches(LootContext phantomContext, LootContext mantaContext) {
-			if (!this.phantom.matches(phantomContext)) {
+			if(this.phantom.isPresent() && !this.phantom.get().matches(phantomContext)) {
 				return false;
 			}
-			return this.manta.matches(mantaContext);
+			return this.manta.isEmpty() || this.manta.get().matches(mantaContext);
 		}
 
 		@Override
-		public JsonObject serializeToJson(SerializationContext context) {
-			JsonObject jsonobject = super.serializeToJson(context);
-			jsonobject.add("phantom", this.phantom.toJson(context));
-			jsonobject.add("manta", this.manta.toJson(context));
-			return jsonobject;
+		public void validate(CriterionValidator validator) {
+			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
+			validator.validateEntity(this.phantom, ".phantom");
+			validator.validateEntity(this.manta, ".manta");
 		}
 	}
 }

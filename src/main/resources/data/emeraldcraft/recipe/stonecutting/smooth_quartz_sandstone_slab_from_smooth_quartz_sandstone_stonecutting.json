@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:smooth_quartz_sandstone"
   },
-  "result": "emeraldcraft:smooth_quartz_sandstone_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:smooth_quartz_sandstone_slab",
+    "count": 2
+  }
 }

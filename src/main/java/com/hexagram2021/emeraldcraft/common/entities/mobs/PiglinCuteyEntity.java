@@ -18,7 +18,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializer;
@@ -64,17 +64,9 @@ import java.util.OptionalInt;
 import java.util.Set;
 
 public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDataHolder {
-	public static final EntityDataSerializer<PiglinCuteyData> PIGLIN_CUTEY_DATA = new EntityDataSerializer.ForValueType<>() {
-		@Override
-		public void write(FriendlyByteBuf buf, PiglinCuteyData data) {
-			buf.writeVarInt(data.level());
-		}
-
-		@Override
-		public PiglinCuteyData read(FriendlyByteBuf buf) {
-			return new PiglinCuteyData(buf.readVarInt());
-		}
-	};
+	public static final EntityDataSerializer<PiglinCuteyData> PIGLIN_CUTEY_DATA = EntityDataSerializer.forValueType(
+			ByteBufCodecs.VAR_INT.map(PiglinCuteyData::new, PiglinCuteyData::level)
+	);
 
 	private static final EntityDataAccessor<PiglinCuteyData> DATA_PIGLIN_CUTEY_DATA = SynchedEntityData.defineId(
 			PiglinCuteyEntity.class, PIGLIN_CUTEY_DATA
@@ -99,7 +91,9 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 		this.setCanPickUpLoot(true);
 	}
 
-	@Override
+	/**
+	 * Called from NetherPortalBlockMixin, as entities can no longer override their portal wait time since 1.21.
+	 */
 	public int getPortalWaitTime() {
 		return 40;
 	}
@@ -176,10 +170,10 @@ public class PiglinCuteyEntity extends AbstractVillager implements PiglinCuteyDa
 	public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) { return null; }
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(DATA_PIGLIN_CUTEY_DATA, new PiglinCuteyData(1));
-		this.entityData.define(DATA_IMMUNE_TO_DESPAWN, false);
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_PIGLIN_CUTEY_DATA, new PiglinCuteyData(1));
+		builder.define(DATA_IMMUNE_TO_DESPAWN, false);
 	}
 
 	@Override

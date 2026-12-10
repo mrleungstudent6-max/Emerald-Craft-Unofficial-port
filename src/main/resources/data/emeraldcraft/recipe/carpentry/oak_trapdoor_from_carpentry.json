@@ -6,6 +6,8 @@
       "tag": "minecraft:oak_logs"
     }
   ],
-  "result": "minecraft:oak_trapdoor",
-  "count": 2
+  "result": {
+    "id": "minecraft:oak_trapdoor",
+    "count": 2
+  }
 }

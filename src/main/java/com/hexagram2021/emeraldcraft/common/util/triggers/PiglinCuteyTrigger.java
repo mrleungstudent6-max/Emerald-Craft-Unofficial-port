@@ -1,32 +1,30 @@
 package com.hexagram2021.emeraldcraft.common.util.triggers;
 
-import com.google.gson.JsonObject;
-import net.minecraft.advancements.critereon.*;
-import net.minecraft.resources.ResourceLocation;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 
-import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+import java.util.Optional;
 
 public class PiglinCuteyTrigger extends SimpleCriterionTrigger<PiglinCuteyTrigger.TriggerInstance> {
-	static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MODID, "saved_piglin_cutey");
-
 	@Override
-	public ResourceLocation getId() {
-		return ID;
-	}
-
-	@Override
-	public PiglinCuteyTrigger.TriggerInstance createInstance(JsonObject json, ContextAwarePredicate entity, DeserializationContext context) {
-		return new PiglinCuteyTrigger.TriggerInstance(entity);
+	public Codec<PiglinCuteyTrigger.TriggerInstance> codec() {
+		return PiglinCuteyTrigger.TriggerInstance.CODEC;
 	}
 
 	public void trigger(ServerPlayer player) {
 		this.trigger(player, instance -> true);
 	}
 
-	public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-		public TriggerInstance(ContextAwarePredicate entity) {
-			super(PiglinCuteyTrigger.ID, entity);
-		}
+	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+	public record TriggerInstance(Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance {
+		public static final Codec<PiglinCuteyTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
+				instance -> instance.group(
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(PiglinCuteyTrigger.TriggerInstance::player)
+				).apply(instance, PiglinCuteyTrigger.TriggerInstance::new)
+		);
 	}
 }

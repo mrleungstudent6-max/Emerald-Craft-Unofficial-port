@@ -6,6 +6,8 @@
       "item": "emeraldcraft:peach_log"
     }
   ],
-  "result": "emeraldcraft:stripped_peach_log",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:stripped_peach_log",
+    "count": 1
+  }
 }

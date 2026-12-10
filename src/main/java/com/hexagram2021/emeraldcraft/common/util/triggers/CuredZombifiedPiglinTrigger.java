@@ -1,28 +1,22 @@
 package com.hexagram2021.emeraldcraft.common.util.triggers;
 
-import com.google.gson.JsonObject;
-import net.minecraft.advancements.critereon.*;
-import net.minecraft.resources.ResourceLocation;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.CriterionValidator;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.level.storage.loot.LootContext;
 
-import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
+import java.util.Optional;
 
 public class CuredZombifiedPiglinTrigger extends SimpleCriterionTrigger<CuredZombifiedPiglinTrigger.TriggerInstance> {
-	static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MODID, "cured_zombified_piglin");
-
 	@Override
-	public ResourceLocation getId() {
-		return ID;
-	}
-
-	@Override
-	public CuredZombifiedPiglinTrigger.TriggerInstance createInstance(JsonObject json, ContextAwarePredicate entity, DeserializationContext context) {
-		ContextAwarePredicate zombifiedPiglin = EntityPredicate.fromJson(json, "zombified_piglin", context);
-		ContextAwarePredicate piglin = EntityPredicate.fromJson(json, "piglin", context);
-		return new CuredZombifiedPiglinTrigger.TriggerInstance(entity, zombifiedPiglin, piglin);
+	public Codec<CuredZombifiedPiglinTrigger.TriggerInstance> codec() {
+		return CuredZombifiedPiglinTrigger.TriggerInstance.CODEC;
 	}
 
 	public void trigger(ServerPlayer player, ZombifiedPiglin zombifiedPiglin, AbstractPiglin piglin) {
@@ -31,29 +25,29 @@ public class CuredZombifiedPiglinTrigger extends SimpleCriterionTrigger<CuredZom
 		this.trigger(player, instance -> instance.matches(zombifiedPiglinContext, piglinContext));
 	}
 
-	public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-		private final ContextAwarePredicate zombifiedPiglin;
-		private final ContextAwarePredicate piglin;
-
-		public TriggerInstance(ContextAwarePredicate entity, ContextAwarePredicate zombifiedPiglin, ContextAwarePredicate piglin) {
-			super(CuredZombifiedPiglinTrigger.ID, entity);
-			this.zombifiedPiglin = zombifiedPiglin;
-			this.piglin = piglin;
-		}
+	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+	public record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> zombifiedPiglin, Optional<ContextAwarePredicate> piglin)
+			implements SimpleCriterionTrigger.SimpleInstance {
+		public static final Codec<CuredZombifiedPiglinTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
+				instance -> instance.group(
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::player),
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("zombified_piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::zombifiedPiglin),
+						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::piglin)
+				).apply(instance, CuredZombifiedPiglinTrigger.TriggerInstance::new)
+		);
 
 		public boolean matches(LootContext zombifiedPiglinContext, LootContext piglinContext) {
-			if (!this.zombifiedPiglin.matches(zombifiedPiglinContext)) {
+			if(this.zombifiedPiglin.isPresent() && !this.zombifiedPiglin.get().matches(zombifiedPiglinContext)) {
 				return false;
 			}
-			return this.piglin.matches(piglinContext);
+			return this.piglin.isEmpty() || this.piglin.get().matches(piglinContext);
 		}
 
 		@Override
-		public JsonObject serializeToJson(SerializationContext context) {
-			JsonObject jsonobject = super.serializeToJson(context);
-			jsonobject.add("zombified_piglin", this.zombifiedPiglin.toJson(context));
-			jsonobject.add("piglin", this.piglin.toJson(context));
-			return jsonobject;
+		public void validate(CriterionValidator validator) {
+			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
+			validator.validateEntity(this.zombifiedPiglin, ".zombified_piglin");
+			validator.validateEntity(this.piglin, ".piglin");
 		}
 	}
 }

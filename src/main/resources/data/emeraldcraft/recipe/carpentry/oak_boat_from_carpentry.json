@@ -6,6 +6,8 @@
       "tag": "minecraft:oak_logs"
     }
   ],
-  "result": "minecraft:oak_boat",
-  "count": 1
+  "result": {
+    "id": "minecraft:oak_boat",
+    "count": 1
+  }
 }

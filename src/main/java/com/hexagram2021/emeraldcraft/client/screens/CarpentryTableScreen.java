@@ -40,7 +40,6 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 
 	@Override
 	protected void renderBg(GuiGraphics transform, float partialTicks, int x, int y) {
-		this.renderBackground(transform);
 		transform.blit(BG_LOCATION, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
 		int k = (int)(41.0F * this.scrollOffs);
 		transform.blit(BG_LOCATION, this.leftPos + 119, this.topPos + 15 + k, 176 + (this.isScrollBarActive() ? 0 : 12), 0, 12, 15);
@@ -146,7 +145,7 @@ public class CarpentryTableScreen extends AbstractContainerScreen<CarpentryTable
 	}
 
 	@Override
-	public boolean mouseScrolled(double x, double y, double delta) {
+	public boolean mouseScrolled(double x, double y, double deltaX, double delta) {
 		if (this.isScrollBarActive()) {
 			int i = this.getOffscreenRows();
 			this.scrollOffs = (float)((double)this.scrollOffs - delta / (double)i);

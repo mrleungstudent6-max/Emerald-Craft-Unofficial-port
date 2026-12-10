@@ -31,6 +31,14 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @JeiPlugin
 public class JEIHelper implements IModPlugin {
+	public static net.minecraft.world.item.ItemStack getResultItem(net.minecraft.world.item.crafting.Recipe<?> recipe) {
+		net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
+		if(level == null) {
+			throw new NullPointerException("level must not be null.");
+		}
+		return recipe.getResultItem(level.registryAccess());
+	}
+
 	public interface ECJEIRecipeTypes {
 		RecipeType<CarpentryTableRecipe> CARPENTRY_TABLE = new RecipeType<>(CarpentryTableRecipeCategory.UID, CarpentryTableRecipe.class);
 		RecipeType<GlassKilnRecipe> GLASS_KILN = new RecipeType<>(GlassKilnRecipeCategory.UID, GlassKilnRecipe.class);

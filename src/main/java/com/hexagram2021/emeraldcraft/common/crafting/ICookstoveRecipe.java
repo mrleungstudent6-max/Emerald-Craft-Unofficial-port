@@ -7,7 +7,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.fluids.FluidStack;
 
-public interface ICookstoveRecipe extends Recipe<CookstoveBlockEntity>, IPartialMatchRecipe<Container> {
+public interface ICookstoveRecipe extends Recipe<ContainerRecipeInput>, IPartialMatchRecipe<Container> {
 	FluidStack fluidStack();
 	Ingredient container();
 	ICookstoveDisplay display();

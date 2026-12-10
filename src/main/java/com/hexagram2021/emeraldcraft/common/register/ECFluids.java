@@ -1,7 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import com.hexagram2021.emeraldcraft.common.fluids.ECFluid;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
@@ -22,7 +21,6 @@ import net.minecraftforge.registries.RegistryObject;
 import org.apache.commons.lang3.mutable.Mutable;
 import org.apache.commons.lang3.mutable.MutableObject;
 
-import javax.annotation.Nullable;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
@@ -151,7 +149,7 @@ public final class ECFluids {
 		private static <T extends Fluid> BucketItem makeBucket(RegistryObject<T> still) {
 			return new BucketItem(still, new Item.Properties().stacksTo(16).craftRemainder(Items.BUCKET)) {
 				@Override
-				public ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
+				public ICapabilityProvider getCapabilityProvider(ItemStack stack) {
 					return new FluidBucketWrapper(stack);
 				}
 			};

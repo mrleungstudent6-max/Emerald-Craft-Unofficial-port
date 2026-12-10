@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:palm_logs"
     }
   ],
-  "result": "emeraldcraft:palm_door",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:palm_door",
+    "count": 2
+  }
 }

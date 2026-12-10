@@ -6,6 +6,8 @@
       "item": "emeraldcraft:palm_log"
     }
   ],
-  "result": "emeraldcraft:palm_wood",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:palm_wood",
+    "count": 1
+  }
 }

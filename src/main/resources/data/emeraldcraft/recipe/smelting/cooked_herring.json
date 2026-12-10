@@ -4,7 +4,9 @@
   "ingredient": {
     "item": "emeraldcraft:herring"
   },
-  "result": "emeraldcraft:cooked_herring",
+  "result": {
+    "id": "emeraldcraft:cooked_herring"
+  },
   "experience": 0.35,
   "cookingtime": 200
 }

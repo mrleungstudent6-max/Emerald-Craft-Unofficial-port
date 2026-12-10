@@ -10,7 +10,9 @@
   "mix2": {
     "item": "emeraldcraft:resin_shard"
   },
-  "result": "emeraldcraft:thick_window_film",
+  "result": {
+    "id": "emeraldcraft:thick_window_film"
+  },
   "experience": 0.1,
   "cookingtime": 100
 }

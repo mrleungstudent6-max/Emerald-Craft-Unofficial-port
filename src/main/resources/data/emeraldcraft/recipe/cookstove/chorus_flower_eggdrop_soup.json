@@ -12,7 +12,7 @@
     "item": "minecraft:bowl"
   },
   "result": {
-    "item": "emeraldcraft:chorus_flower_eggdrop_soup",
+    "id": "emeraldcraft:chorus_flower_eggdrop_soup",
     "count": 2
   },
   "display": {

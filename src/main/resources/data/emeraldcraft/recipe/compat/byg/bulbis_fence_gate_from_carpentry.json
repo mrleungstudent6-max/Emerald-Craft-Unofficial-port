@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_fence_gate",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "byg:bulbis_planks"
     }
   ],
-  "result": "byg:bulbis_fence_gate",
-  "count": 1
+  "result": {
+    "id": "byg:bulbis_fence_gate",
+    "count": 1
+  }
 }

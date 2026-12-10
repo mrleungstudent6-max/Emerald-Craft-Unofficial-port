@@ -3,7 +3,9 @@
   "ingredient": {
     "item": "minecraft:chicken"
   },
-  "result": "emeraldcraft:minced_chicken",
-  "count": 3,
+  "result": {
+    "id": "emeraldcraft:minced_chicken",
+    "count": 3
+  },
   "cookingtime": 120
 }

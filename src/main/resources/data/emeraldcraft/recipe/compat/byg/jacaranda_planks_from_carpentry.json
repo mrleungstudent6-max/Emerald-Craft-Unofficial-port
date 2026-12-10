@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "planks",
   "ingredients": [
@@ -12,6 +10,8 @@
       "tag": "byg:jacaranda_logs"
     }
   ],
-  "result": "byg:jacaranda_planks",
-  "count": 4
+  "result": {
+    "id": "byg:jacaranda_planks",
+    "count": 4
+  }
 }

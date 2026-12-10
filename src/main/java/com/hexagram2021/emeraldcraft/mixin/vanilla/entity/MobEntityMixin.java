@@ -1,19 +1,13 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
 import com.hexagram2021.emeraldcraft.common.config.ECCommonConfig;
-import com.hexagram2021.emeraldcraft.common.register.ECEntityTypeTags;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.Convertible;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.PlayerHealable;
-import com.hexagram2021.emeraldcraft.common.register.ECMobTypes;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.piglin.Piglin;
@@ -83,13 +77,5 @@ public class MobEntityMixin {
 			cir.setReturnValue(InteractionResult.PASS);
 			cir.cancel();
 		}
-	}
-
-	@WrapOperation(method = "doHurtTarget", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getMobType()Lnet/minecraft/world/entity/MobType;"))
-	private MobType emeraldcraft$checkIfMammals(LivingEntity instance, Operation<MobType> original) {
-		if(instance.getType().is(ECEntityTypeTags.MAMMALS)) {
-			return ECMobTypes.MAMMAL;
-		}
-		return original.call(instance);
 	}
 }

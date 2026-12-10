@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "farmersdelight"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "farmersdelight"
+  },
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
@@ -13,7 +11,9 @@
   ],
   "result": [
     {
-      "item": "minecraft:stick"
+      "item": {
+        "id": "minecraft:stick"
+      }
     }
   ],
   "sound": "minecraft:item.axe.strip",

@@ -6,6 +6,8 @@
       "tag": "minecraft:jungle_logs"
     }
   ],
-  "result": "minecraft:jungle_boat",
-  "count": 1
+  "result": {
+    "id": "minecraft:jungle_boat",
+    "count": 1
+  }
 }

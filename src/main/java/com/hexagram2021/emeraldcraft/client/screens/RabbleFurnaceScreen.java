@@ -19,7 +19,6 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 public class RabbleFurnaceScreen extends AbstractContainerScreen<RabbleFurnaceMenu> implements RecipeUpdateListener {
-	private static final ResourceLocation RECIPE_BUTTON_LOCATION = ResourceLocation.parse("textures/gui/recipe_button.png");
 	private static final ResourceLocation BG_LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/container/rabble_furnace.png");
 	public final RabbleFurnaceRecipeBookComponent recipeBookComponent = new RabbleFurnaceRecipeBookComponent();
 
@@ -37,7 +36,7 @@ public class RabbleFurnaceScreen extends AbstractContainerScreen<RabbleFurnaceMe
 		this.widthTooNarrow = this.width < 379;
 		this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
 		this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-		this.addRenderableWidget(new ImageButton(this.leftPos + 84, this.height / 2 - 33, 20, 18, 0, 0, 19, RECIPE_BUTTON_LOCATION, button -> {
+		this.addRenderableWidget(new ImageButton(this.leftPos + 84, this.height / 2 - 33, 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, button -> {
 			this.recipeBookComponent.toggleVisibility();
 			this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
 			button.setPosition(this.leftPos + 84, this.height / 2 - 33);
@@ -53,13 +52,12 @@ public class RabbleFurnaceScreen extends AbstractContainerScreen<RabbleFurnaceMe
 
 	@Override
 	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		this.renderBackground(transform);
 		if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-			this.renderBg(transform, partialTicks, x, y);
+			this.renderBackground(transform, x, y, partialTicks);
 			this.recipeBookComponent.render(transform, x, y, partialTicks);
 		} else {
-			this.recipeBookComponent.render(transform, x, y, partialTicks);
 			super.render(transform, x, y, partialTicks);
+			this.recipeBookComponent.render(transform, x, y, partialTicks);
 			this.recipeBookComponent.renderGhostRecipe(transform, this.leftPos, this.topPos, true, partialTicks);
 		}
 

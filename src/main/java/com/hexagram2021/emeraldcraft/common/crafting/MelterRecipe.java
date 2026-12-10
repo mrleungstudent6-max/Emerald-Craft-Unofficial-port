@@ -6,9 +6,7 @@ import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -17,7 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-public record MelterRecipe(ResourceLocation id, String group, Ingredient ingredient, FluidStack resultFluid, int meltingTime) implements Recipe<Container> {
+public record MelterRecipe(String group, Ingredient ingredient, FluidStack resultFluid, int meltingTime) implements Recipe<ContainerRecipeInput> {
 	public static final CachedRecipeList<MelterRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.MELTER_TYPE,
 			MelterRecipe.class
@@ -55,23 +53,18 @@ public record MelterRecipe(ResourceLocation id, String group, Ingredient ingredi
 	}
 
 	@Override
-	public ItemStack assemble(Container container, RegistryAccess registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public boolean matches(Container container, Level level) {
-		return this.ingredient.test(container.getItem(MelterMenu.INGREDIENT_SLOT));
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
+	public boolean matches(ContainerRecipeInput input, Level level) {
+		return this.ingredient.test(input.getItem(MelterMenu.INGREDIENT_SLOT));
 	}
 
 	@Override

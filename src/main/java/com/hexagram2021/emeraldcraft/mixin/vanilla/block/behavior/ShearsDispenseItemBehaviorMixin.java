@@ -3,7 +3,7 @@ package com.hexagram2021.emeraldcraft.mixin.vanilla.block.behavior;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.SqueezerBlock;
 import com.hexagram2021.emeraldcraft.common.register.ECProperties;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
@@ -24,8 +24,8 @@ public class ShearsDispenseItemBehaviorMixin {
 	private void emeraldcraft$tryShearSqueezer(BlockSource blockSource, ItemStack item, CallbackInfoReturnable<ItemStack> cir) {
 		OptionalDispenseItemBehavior current = (OptionalDispenseItemBehavior)(Object)this;
 		if(!current.isSuccess()) {
-			ServerLevel level = blockSource.getLevel();
-			BlockPos blockPos = blockSource.getPos().relative(blockSource.getBlockState().getValue(DispenserBlock.FACING));
+			ServerLevel level = blockSource.level();
+			BlockPos blockPos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
 			BlockState blockState = level.getBlockState(blockPos);
 			if(blockState.hasProperty(ECProperties.HONEY_COUNT)) {
 				int honeyCount = blockState.getValue(ECProperties.HONEY_COUNT);

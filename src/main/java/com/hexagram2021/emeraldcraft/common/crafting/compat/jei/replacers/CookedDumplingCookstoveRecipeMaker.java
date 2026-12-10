@@ -26,7 +26,6 @@ public final class CookedDumplingCookstoveRecipeMaker {
 				inputs.set(i, rawDumpling);
 			}
 			return new CookstoveRecipe(
-					ResourceLocation.fromNamespaceAndPath(MODID, "jei/cookstove/dumpling_" + count),
 					inputs, new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME), Ingredient.EMPTY, new ItemStack(ECItems.COOKED_DUMPLING, count),
 					new CookstoveItemsDisplay(
 							new CookstoveItemsDisplay.Background(0xFCFCFC, ResourceLocation.fromNamespaceAndPath(MODID, "soup")),

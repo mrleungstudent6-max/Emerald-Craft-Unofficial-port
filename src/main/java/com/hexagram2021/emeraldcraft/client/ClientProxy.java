@@ -9,15 +9,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.FoliageColor;
-import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
@@ -46,7 +43,6 @@ public class ClientProxy extends CommonProxy {
 	public static void setup(final FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			registerContainersAndScreens();
-			registerBannerPatterns();
 			registerWoodTypes();
 			registerTradableMobDataFactories();
 		});
@@ -61,14 +57,6 @@ public class ClientProxy extends CommonProxy {
 		MenuScreens.register(ECContainerTypes.MELTER_MENU.get(), MelterScreen::new);
 		MenuScreens.register(ECContainerTypes.RABBLE_FURNACE_MENU.get(), RabbleFurnaceScreen::new);
 		MenuScreens.register(ECContainerTypes.PIGLIN_CUTEY_MERCHANT_MENU.get(), PiglinCuteyMerchantScreen::new);
-	}
-
-	private static void registerBannerPatterns() {
-		ECBannerPatterns.ALL_BANNERS.forEach(entry -> {
-			ResourceKey<BannerPattern> pattern = Objects.requireNonNull(entry.pattern().getKey());
-			Sheets.BANNER_MATERIALS.put(pattern, new Material(Sheets.BANNER_SHEET, BannerPattern.location(pattern, true)));
-			Sheets.SHIELD_MATERIALS.put(pattern, new Material(Sheets.SHIELD_SHEET, BannerPattern.location(pattern, false)));
-		});
 	}
 
 	private static void registerWoodTypes() {

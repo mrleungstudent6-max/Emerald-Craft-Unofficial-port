@@ -11,6 +11,8 @@ base {
     archivesName = 'emeraldcraft'
 }
 
+jarJar.enable()
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
@@ -76,7 +78,9 @@ dependencies {
     compileOnly("mezz.jei:jei-1.21.1-forge-api:19.76.1.484") { transitive = false }
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.1")) {
+        jarJar.ranged(it, "[0.4.1,)")
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

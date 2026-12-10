@@ -4,6 +4,8 @@
     "FluidName": "emeraldcraft:resin",
     "Amount": 1000
   },
-  "result": "emeraldcraft:resin_block",
+  "result": {
+    "id": "emeraldcraft:resin_block"
+  },
   "freezingtime": 50
 }

@@ -1,9 +1,13 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -65,8 +69,9 @@ public class BlockUtil {
 		if (!ForgeHooks.isCorrectToolForDrops(blockState, player)) {
 			return 0;
 		}
-		int fortuneLevel = player.getMainHandItem().getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
-		int silkTouchLevel = player.getMainHandItem().getEnchantmentLevel(Enchantments.SILK_TOUCH);
+		HolderLookup<Enchantment> lookup = player.level().holderLookup(Registries.ENCHANTMENT);
+		int fortuneLevel = EnchantmentHelper.getItemEnchantmentLevel(lookup.getOrThrow(Enchantments.FORTUNE), player.getMainHandItem());
+		int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(lookup.getOrThrow(Enchantments.SILK_TOUCH), player.getMainHandItem());
 		return blockState.getExpDrop(player.level(), player.level().random, blockPos, fortuneLevel, silkTouchLevel);
 	}
 }

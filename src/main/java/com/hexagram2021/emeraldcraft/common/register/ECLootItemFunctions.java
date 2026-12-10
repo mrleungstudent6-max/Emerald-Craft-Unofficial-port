@@ -8,9 +8,9 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public final class ECLootItemFunctions {
-	public static final LootItemFunctionType DUMPLINGS_RANDOM_FILLINGS = new LootItemFunctionType(new DumplingsRandomFillingFunction.Serializer());
+	public static final LootItemFunctionType<DumplingsRandomFillingFunction> DUMPLINGS_RANDOM_FILLINGS = new LootItemFunctionType<>(DumplingsRandomFillingFunction.CODEC);
 
-	public static void init(ECContent.RegisterConsumer<LootItemFunctionType> register) {
+	public static void init(ECContent.RegisterConsumer<LootItemFunctionType<?>> register) {
 		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "dumplings_random_fillings"), DUMPLINGS_RANDOM_FILLINGS);
 	}
 }

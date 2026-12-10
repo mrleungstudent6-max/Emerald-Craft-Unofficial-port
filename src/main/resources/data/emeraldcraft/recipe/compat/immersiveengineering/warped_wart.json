@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "immersiveengineering:cloche",
   "input": {
     "item": "emeraldcraft:warped_wart"
@@ -16,11 +14,11 @@
   "results": [
     {
       "count": 2,
-      "item": "emeraldcraft:warped_wart"
+      "id": "emeraldcraft:warped_wart"
     }
   ],
   "soil": {
     "item": "minecraft:soul_sand"
   },
-  "time":800
+  "time": 800
 }

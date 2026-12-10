@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 public record APIEnumCodec<E extends StringRepresentable>(Codec<E> codec, Function<String, E> resolver) implements Codec<E> {
 	public APIEnumCodec(E[] array, Map<String, Integer> idGetter, Function<String, E> resolver) {
 		this(ExtraCodecs.orCompressed(
-				ExtraCodecs.stringResolverCodec(StringRepresentable::getSerializedName, resolver),
+				Codec.stringResolver(StringRepresentable::getSerializedName, resolver),
 				ExtraCodecs.idResolverCodec((entry) -> idGetter.get(entry.toString()), (id) -> id >= 0 && id < array.length ? array[id] : null, -1)
 		), resolver);
 	}

@@ -6,6 +6,8 @@
       "tag": "minecraft:spruce_logs"
     }
   ],
-  "result": "minecraft:spruce_boat",
-  "count": 1
+  "result": {
+    "id": "minecraft:spruce_boat",
+    "count": 1
+  }
 }

@@ -3,8 +3,10 @@
   "ingredient": {
     "item": "minecraft:wheat"
   },
-  "result": "emeraldcraft:wheat_flour",
-  "count": 1,
+  "result": {
+    "id": "emeraldcraft:wheat_flour",
+    "count": 1
+  },
   "bonus": 0.15,
   "cookingtime": 120
 }

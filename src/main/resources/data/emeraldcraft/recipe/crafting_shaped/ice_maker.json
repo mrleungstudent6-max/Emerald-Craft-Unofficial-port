@@ -20,7 +20,7 @@
     }
   },
   "result": {
-    "item": "emeraldcraft:ice_maker",
+    "id": "emeraldcraft:ice_maker",
     "count": 1
   }
 }

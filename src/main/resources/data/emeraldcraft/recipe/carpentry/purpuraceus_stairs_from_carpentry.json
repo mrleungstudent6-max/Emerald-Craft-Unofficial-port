@@ -6,6 +6,8 @@
       "item": "emeraldcraft:purpuraceus_planks"
     }
   ],
-  "result": "emeraldcraft:purpuraceus_stairs",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:purpuraceus_stairs",
+    "count": 1
+  }
 }

@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:ginkgo_logs"
     }
   ],
-  "result": "emeraldcraft:ginkgo_planks",
-  "count": 4
+  "result": {
+    "id": "emeraldcraft:ginkgo_planks",
+    "count": 4
+  }
 }

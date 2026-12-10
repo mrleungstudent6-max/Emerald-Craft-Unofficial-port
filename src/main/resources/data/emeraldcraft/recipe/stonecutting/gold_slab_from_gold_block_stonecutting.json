@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:gold_block"
   },
-  "result": "emeraldcraft:gold_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:gold_slab",
+    "count": 2
+  }
 }

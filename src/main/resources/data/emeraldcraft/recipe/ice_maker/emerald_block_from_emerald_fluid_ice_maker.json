@@ -4,6 +4,8 @@
     "FluidName": "emeraldcraft:melted_emerald",
     "Amount": 1000
   },
-  "result": "minecraft:emerald_block",
+  "result": {
+    "id": "minecraft:emerald_block"
+  },
   "freezingtime": 50
 }

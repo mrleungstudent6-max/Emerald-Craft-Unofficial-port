@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:ginkgo_logs"
     }
   ],
-  "result": "emeraldcraft:ginkgo_trapdoor",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:ginkgo_trapdoor",
+    "count": 2
+  }
 }

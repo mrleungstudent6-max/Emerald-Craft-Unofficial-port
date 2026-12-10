@@ -63,7 +63,7 @@ public class ForgeServerEventHandler {
 	@SubscribeEvent
 	public static void onBuildFarciFood(FarciFoodComputeNutritionEvent event) {
 		if(event.getItem() == Items.POTATO && event.isCooked()) {
-			event.addNutrition((Foods.BAKED_POTATO.getNutrition() + 1) / 2 - (Foods.POTATO.getNutrition() + 1) / 2);
+			event.addNutrition((Foods.BAKED_POTATO.nutrition() + 1) / 2 - (Foods.POTATO.nutrition() + 1) / 2);
 		}
 	}
 
@@ -98,16 +98,16 @@ public class ForgeServerEventHandler {
 	}
 
 	@SubscribeEvent
-	public static void playerTickEvent(TickEvent.PlayerTickEvent event) {
-		if(event.phase == TickEvent.Phase.END && event.side.isServer() && !event.player.getAbilities().instabuild && event.player.isOnFire()) {
+	public static void playerTickEvent(TickEvent.PlayerTickEvent.Post event) {
+		if(event.side.isServer() && !event.player.getAbilities().instabuild && event.player.isOnFire()) {
 			for(EquipmentSlot slot : EquipmentSlot.values()) {
-				if (slot.getType() == EquipmentSlot.Type.ARMOR) {
+				if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
 					ItemStack itemstack = event.player.getItemBySlot(slot);
 					if (ECItems.WOODEN_ARMOR.values().stream().anyMatch(armor -> itemstack.is(armor.get()))) {
 						if(event.player.tickCount % 10 == 0) {
 							int maxDamage = itemstack.getMaxDamage();
 							if(maxDamage > 0 && event.player.getRandom().nextInt(maxDamage) >= itemstack.getDamageValue() * 9 / 10 - 1) {
-								itemstack.hurtAndBreak(1, event.player, player -> player.broadcastBreakEvent(slot));
+								itemstack.hurtAndBreak(1, event.player, slot);
 							}
 							if(event.player.getRandom().nextInt(4) == 0) {
 								event.player.setRemainingFireTicks(event.player.getRemainingFireTicks() + 4);
@@ -123,7 +123,7 @@ public class ForgeServerEventHandler {
 	public static void blockBreakEvent(final BlockEvent.BreakEvent event) {
 		if (event.getPlayer() instanceof ServerPlayer player && player.isShiftKeyDown()) {
 			ItemStack handItem = player.getItemInHand(InteractionHand.MAIN_HAND);
-			int lvl = handItem.getEnchantmentLevel(ECEnchantments.VEIN_MINING.get());
+			int lvl = ECEnchantments.getEnchantmentLevel(player.level().registryAccess(), ECEnchantments.VEIN_MINING, handItem);
 			if(VeinMiningEnchantment.canWorkWhenHolding(handItem) && lvl > 0) {
 				lvl = Mth.clamp(lvl, 1, 32);
 				int flag = lvl % 3;

@@ -1,7 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.crafting.display;
 
-import com.mojang.serialization.Codec;
-import net.minecraft.network.FriendlyByteBuf;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -10,25 +11,25 @@ public final class CookstoveDisplayTypes {
 	public static final ICookstoveDisplayType ITEMS = register("items",
 			new ICookstoveDisplayType() {
 				@Override
-				public Codec<? extends ICookstoveDisplay> codec() {
+				public MapCodec<? extends ICookstoveDisplay> codec() {
 					return CookstoveItemsDisplay.CODEC;
 				}
 
 				@Override
-				public ICookstoveDisplay fromNetwork(FriendlyByteBuf buf) {
-					return CookstoveItemsDisplay.fromNetwork(buf);
+				public StreamCodec<RegistryFriendlyByteBuf, ? extends ICookstoveDisplay> streamCodec() {
+					return CookstoveItemsDisplay.STREAM_CODEC;
 				}
 			});
 	public static final ICookstoveDisplayType BLOCK = register("block",
 			new ICookstoveDisplayType() {
 				@Override
-				public Codec<? extends ICookstoveDisplay> codec() {
+				public MapCodec<? extends ICookstoveDisplay> codec() {
 					return CookstoveBlockDisplay.CODEC;
 				}
 
 				@Override
-				public ICookstoveDisplay fromNetwork(FriendlyByteBuf buf) {
-					return CookstoveBlockDisplay.fromNetwork(buf);
+				public StreamCodec<RegistryFriendlyByteBuf, ? extends ICookstoveDisplay> streamCodec() {
+					return CookstoveBlockDisplay.STREAM_CODEC;
 				}
 			});
 

@@ -4,6 +4,8 @@
     "FluidName": "emeraldcraft:melted_gold",
     "Amount": 1000
   },
-  "result": "minecraft:gold_block",
+  "result": {
+    "id": "minecraft:gold_block"
+  },
   "freezingtime": 50
 }

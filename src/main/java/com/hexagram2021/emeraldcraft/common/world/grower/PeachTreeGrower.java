@@ -1,14 +1,20 @@
 package com.hexagram2021.emeraldcraft.common.world.grower;
 
 import com.hexagram2021.emeraldcraft.common.register.ECConfiguredFeatureKeys;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.grower.AbstractTreeGrower;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.block.grower.TreeGrower;
 
-public class PeachTreeGrower extends AbstractTreeGrower {
-	@Override
-	protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean bee) {
-		return bee ? ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH_BEES : ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH;
+import java.util.Optional;
+
+public final class PeachTreeGrower {
+	public static final TreeGrower INSTANCE = new TreeGrower(
+			"ec_peach", 0.0F,
+			Optional.empty(), Optional.empty(),
+			Optional.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH),
+			Optional.empty(),
+			Optional.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PEACH_BEES),
+			Optional.empty()
+	);
+
+	private PeachTreeGrower() {
 	}
 }

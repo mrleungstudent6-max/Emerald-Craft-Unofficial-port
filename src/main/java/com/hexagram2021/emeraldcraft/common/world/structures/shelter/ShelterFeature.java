@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.world.structures.shelter;
 
 import com.hexagram2021.emeraldcraft.common.register.ECStructureTypes;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import java.util.Optional;
 
 public class ShelterFeature extends Structure {
-	public static final Codec<ShelterFeature> CODEC = simpleCodec(ShelterFeature::new);
+	public static final MapCodec<ShelterFeature> CODEC = simpleCodec(ShelterFeature::new);
 
 	public ShelterFeature(Structure.StructureSettings settings) {
 		super(settings);

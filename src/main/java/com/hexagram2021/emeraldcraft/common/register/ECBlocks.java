@@ -5,6 +5,7 @@ import com.hexagram2021.emeraldcraft.common.blocks.plant.CabbageBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.ChiliBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.HiganBanaFlowerBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.plant.WarpedWartBlock;
+import com.hexagram2021.emeraldcraft.common.blocks.plant.WildCropBlock;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.*;
 import com.hexagram2021.emeraldcraft.common.crafting.compat.ModsLoadedEventSubscriber;
 import com.hexagram2021.emeraldcraft.common.world.grower.GinkgoTreeGrower;
@@ -16,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -68,8 +70,8 @@ public final class ECBlocks {
 		String name = changeNameTo(Objects.requireNonNull(getRegistryName(fullBlock)).getPath(), "_stairs");
 		TO_STAIRS.put(getRegistryName(fullBlock), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(fullBlock),
-				p -> new StairBlock(fullBlock::defaultBlockState, p)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(fullBlock),
+				p -> new StairBlock(fullBlock.defaultBlockState(), p)
 		));
 	}
 	private static <T extends Block> void registerStairs(BlockEntry<T> fullBlock) {
@@ -77,7 +79,7 @@ public final class ECBlocks {
 		TO_STAIRS.put(fullBlock.getId(), new BlockEntry<>(
 				name,
 				fullBlock::getProperties,
-				p -> new StairBlock(fullBlock::defaultBlockState, p)
+				p -> new StairBlock(fullBlock.defaultBlockState(), p)
 		));
 	}
 	private static void registerStairs(ResourceLocation fullBlockRegistryName, String fullBlockName, BlockBehaviour.Properties props,
@@ -86,7 +88,7 @@ public final class ECBlocks {
 		BlockEntry<StairBlock> blockEntry = new BlockEntry<>(
 				name,
 				() -> props,
-				p -> new StairBlock(defaultBlockState, p)
+				p -> new StairBlock(defaultBlockState.get(), p)
 		);
 		if(addToTab.get()) {
 			TO_STAIRS.put(fullBlockRegistryName, blockEntry);
@@ -99,7 +101,7 @@ public final class ECBlocks {
 		String name = changeNameTo(Objects.requireNonNull(getRegistryName(fullBlock)).getPath(), "_slab");
 		TO_SLAB.put(getRegistryName(fullBlock), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(fullBlock),
+				() -> BlockBehaviour.Properties.ofLegacyCopy(fullBlock),
 				p -> new SlabBlock(p.isSuffocating((state, world, pos) ->
 						fullBlock.defaultBlockState().isSuffocating(world, pos) && state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE
 					).isRedstoneConductor((state, world, pos) ->
@@ -146,7 +148,7 @@ public final class ECBlocks {
 		String name = changeNameTo(Objects.requireNonNull(getRegistryName(fullBlock)).getPath(), "_wall");
 		TO_WALL.put(getRegistryName(fullBlock), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(fullBlock),
+				() -> BlockBehaviour.Properties.ofLegacyCopy(fullBlock),
 				WallBlock::new
 		));
 	}
@@ -176,17 +178,17 @@ public final class ECBlocks {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_fence");
 		TO_FENCE.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).mapColor(fullBlock.get().defaultMapColor()),
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_FENCE).mapColor(fullBlock.get().defaultMapColor()),
 				FenceBlock::new
 		));
 	}
 
-	private static <T extends Block> void registerFenceGate(BlockEntry<T> fullBlock) {
+	private static <T extends Block> void registerFenceGate(BlockEntry<T> fullBlock, WoodType woodType) {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_fence_gate");
 		TO_FENCE_GATE.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new FenceGateBlock(props, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_FENCE_GATE).mapColor(fullBlock.get().defaultMapColor()),
+				(props) -> new FenceGateBlock(woodType, props, SoundEvents.FENCE_GATE_OPEN, SoundEvents.FENCE_GATE_CLOSE)
 		));
 	}
 
@@ -194,8 +196,8 @@ public final class ECBlocks {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_door");
 		TO_DOOR.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new DoorBlock(props, blockSetType)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_DOOR).mapColor(fullBlock.get().defaultMapColor()),
+				(props) -> new DoorBlock(blockSetType, props)
 		));
 	}
 
@@ -203,8 +205,8 @@ public final class ECBlocks {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_trapdoor");
 		TO_TRAPDOOR.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new TrapDoorBlock(props, blockSetType)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_TRAPDOOR).mapColor(fullBlock.get().defaultMapColor()),
+				(props) -> new TrapDoorBlock(blockSetType, props)
 		));
 	}
 
@@ -212,8 +214,8 @@ public final class ECBlocks {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_pressure_plate");
 		TO_PRESSURE_PLATE.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, props, blockSetType)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_PRESSURE_PLATE).mapColor(fullBlock.get().defaultMapColor()),
+				(props) -> new PressurePlateBlock(blockSetType, props)
 		));
 	}
 
@@ -221,8 +223,8 @@ public final class ECBlocks {
 		String name = changeNameTo(fullBlock.getId().getPath(), "_button");
 		TO_BUTTON.put(fullBlock.getId(), new BlockEntry<>(
 				name,
-				() -> BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new ButtonBlock(props, blockSetType, 30, true)
+				() -> BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_BUTTON).mapColor(fullBlock.get().defaultMapColor()),
+				(props) -> new ButtonBlock(blockSetType, 30, props)
 		));
 	}
 
@@ -232,11 +234,11 @@ public final class ECBlocks {
 		TO_SIGN.put(fullBlock.getId(), new Tuple<>(new BlockEntry<>(
 				name1,
 				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new StandingSignBlock(props, woodType)
+				(props) -> new StandingSignBlock(woodType, props)
 		), new BlockEntry<>(
 				name2,
 				() -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).sound(SoundType.WOOD).mapColor(fullBlock.get().defaultMapColor()),
-				(props) -> new WallSignBlock(props, woodType)
+				(props) -> new WallSignBlock(woodType, props)
 		)));
 	}
 
@@ -360,21 +362,21 @@ public final class ECBlocks {
 			registerStairs(
 					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
-					BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
+					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					Blocks.AIR::defaultBlockState,
 					createCompatPredicate
 			);
 			registerSlab(
 					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
-					BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
+					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					Blocks.AIR::defaultBlockState,
 					createCompatPredicate
 			);
 			registerWall(
 					ResourceLocation.fromNamespaceAndPath("create", "zinc_block"),
 					"zinc_block",
-					BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
+					BlockBehaviour.Properties.ofLegacyCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GLOW_LICHEN),
 					createCompatPredicate
 			);
 
@@ -535,7 +537,7 @@ public final class ECBlocks {
 					CARPENTRY_TABLE.getId().getPath(),
 					() -> new BlockItem(CARPENTRY_TABLE.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.carpentry_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -544,7 +546,7 @@ public final class ECBlocks {
 					GLASS_KILN.getId().getPath(),
 					() -> new BlockItem(GLASS_KILN.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.glass_kiln").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -553,7 +555,7 @@ public final class ECBlocks {
 					MINERAL_TABLE.getId().getPath(),
 					() -> new BlockItem(MINERAL_TABLE.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.mineral_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -562,7 +564,7 @@ public final class ECBlocks {
 					CRYSTALBALL_TABLE.getId().getPath(),
 					() -> new BlockItem(CRYSTALBALL_TABLE.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.crystalball_table").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -571,7 +573,7 @@ public final class ECBlocks {
 					SQUEEZER.getId().getPath(),
 					() -> new BlockItem(SQUEEZER.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.squeezer").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -580,7 +582,7 @@ public final class ECBlocks {
 					CONTINUOUS_MINER.getId().getPath(),
 					() -> new BlockItem(CONTINUOUS_MINER.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.continuous_miner").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -589,7 +591,7 @@ public final class ECBlocks {
 					ICE_MAKER.getId().getPath(),
 					() -> new BlockItem(ICE_MAKER.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.ice_maker").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -598,7 +600,7 @@ public final class ECBlocks {
 					MELTER.getId().getPath(),
 					() -> new BlockItem(MELTER.get(), new Item.Properties()) {
 						@Override
-						public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag flag) {
+						public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> components, TooltipFlag flag) {
 							components.add(Component.translatable("desc.emeraldcraft.melter").withStyle(ChatFormatting.GRAY));
 						}
 					}, ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
@@ -719,20 +721,20 @@ public final class ECBlocks {
 				"vitrified_sand", SANDSTONE_PROPERTIES, Block::new
 		);
 
-		public static final BlockEntry<SandBlock> AZURE_SAND = new BlockEntry<>(
-				"azure_sand", AZURE_SAND_PROPERTIES, (p) -> new SandBlock(12308970, p)
+		public static final BlockEntry<ColoredFallingBlock> AZURE_SAND = new BlockEntry<>(
+				"azure_sand", AZURE_SAND_PROPERTIES, (p) -> new ColoredFallingBlock(new ColorRGBA(12308970), p)
 		);
-		public static final BlockEntry<SandBlock> QUARTZ_SAND = new BlockEntry<>(
-				"quartz_sand", QUARTZ_SAND_PROPERTIES, (p) -> new SandBlock(13816276, p)
+		public static final BlockEntry<ColoredFallingBlock> QUARTZ_SAND = new BlockEntry<>(
+				"quartz_sand", QUARTZ_SAND_PROPERTIES, (p) -> new ColoredFallingBlock(new ColorRGBA(13816276), p)
 		);
-		public static final BlockEntry<SandBlock> JADEITE_SAND = new BlockEntry<>(
-				"jadeite_sand", JADEITE_SAND_PROPERTIES, (p) -> new SandBlock(9823911, p)
+		public static final BlockEntry<ColoredFallingBlock> JADEITE_SAND = new BlockEntry<>(
+				"jadeite_sand", JADEITE_SAND_PROPERTIES, (p) -> new ColoredFallingBlock(new ColorRGBA(9823911), p)
 		);
-		public static final BlockEntry<SandBlock> EMERY_SAND = new BlockEntry<>(
-				"emery_sand", EMERY_SAND_PROPERTIES, (p) -> new SandBlock(2500134, p)
+		public static final BlockEntry<ColoredFallingBlock> EMERY_SAND = new BlockEntry<>(
+				"emery_sand", EMERY_SAND_PROPERTIES, (p) -> new ColoredFallingBlock(new ColorRGBA(2500134), p)
 		);
-		public static final BlockEntry<SandBlock> DARK_SAND = new BlockEntry<>(
-				"dark_sand", DARK_SAND_PROPERTIES, (p) -> new SandBlock(10391046, p)
+		public static final BlockEntry<ColoredFallingBlock> DARK_SAND = new BlockEntry<>(
+				"dark_sand", DARK_SAND_PROPERTIES, (p) -> new ColoredFallingBlock(new ColorRGBA(10391046), p)
 		);
 
 		public static final BlockEntry<Block> AZURE_SANDSTONE = new BlockEntry<>(
@@ -1026,20 +1028,20 @@ public final class ECBlocks {
 		);
 
 		public static final BlockEntry<BushBlock> WILD_CHILI = new BlockEntry<>(
-				"wild_chili", WILD_CROP_PROPERTIES, BushBlock::new
+				"wild_chili", WILD_CROP_PROPERTIES, WildCropBlock::new
 		);
 		public static final BlockEntry<Block> WILD_CABBAGE = new BlockEntry<>(
-				"wild_cabbage", WILD_CROP_PROPERTIES, BushBlock::new
+				"wild_cabbage", WILD_CROP_PROPERTIES, WildCropBlock::new
 		);
 
 		public static final BlockEntry<FlowerBlock> CYAN_PETUNIA = new BlockEntry<>(
-				"cyan_petunia", FLOWER_PROPERTIES, (props) -> new FlowerBlock(() -> MobEffects.WATER_BREATHING, 8, props)
+				"cyan_petunia", FLOWER_PROPERTIES, (props) -> new FlowerBlock(MobEffects.WATER_BREATHING, 8.0F, props)
 		);
 		public static final BlockEntry<FlowerBlock> MAGENTA_PETUNIA = new BlockEntry<>(
-				"magenta_petunia", FLOWER_PROPERTIES, (props) -> new FlowerBlock(() -> MobEffects.WATER_BREATHING, 8, props)
+				"magenta_petunia", FLOWER_PROPERTIES, (props) -> new FlowerBlock(MobEffects.WATER_BREATHING, 8.0F, props)
 		);
 		public static final BlockEntry<HiganBanaFlowerBlock> HIGAN_BANA = new BlockEntry<>(
-				"higan_bana", HIGAN_BANA_PROPERTIES, (props) -> new HiganBanaFlowerBlock(MobEffects.LEVITATION, 12, props)
+				"higan_bana", HIGAN_BANA_PROPERTIES, (props) -> new HiganBanaFlowerBlock(MobEffects.LEVITATION, 12.0F, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_CYAN_PETUNIA = new BlockEntry<>(
 				"potted_cyan_petunia", POTTED_FLOWER_PROPERTIES,
@@ -1056,7 +1058,7 @@ public final class ECBlocks {
 
 		//GINKGO
 		public static final BlockEntry<SaplingBlock> GINKGO_SAPLING = new BlockEntry<>(
-				"ginkgo_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(new GinkgoTreeGrower(), props)
+				"ginkgo_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(GinkgoTreeGrower.INSTANCE, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_GINKGO_SAPLING = new BlockEntry<>(
 				"potted_ginkgo_sapling", POTTED_FLOWER_PROPERTIES,
@@ -1084,7 +1086,7 @@ public final class ECBlocks {
 
 		//PALM
 		public static final BlockEntry<SaplingBlock> PALM_SAPLING = new BlockEntry<>(
-				"palm_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(new PalmTreeGrower(), props)
+				"palm_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(PalmTreeGrower.INSTANCE, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PALM_SAPLING = new BlockEntry<>(
 				"potted_palm_sapling", POTTED_FLOWER_PROPERTIES,
@@ -1112,7 +1114,7 @@ public final class ECBlocks {
 
 		//PEACH
 		public static final BlockEntry<SaplingBlock> PEACH_SAPLING = new BlockEntry<>(
-				"peach_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(new PeachTreeGrower(), props)
+				"peach_sapling", SAPLING_PROPERTIES, (props) -> new SaplingBlock(PeachTreeGrower.INSTANCE, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PEACH_SAPLING = new BlockEntry<>(
 				"potted_peach_sapling", POTTED_FLOWER_PROPERTIES,
@@ -1149,7 +1151,7 @@ public final class ECBlocks {
 		public static final BlockEntry<FungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"purpuraceus_fungus",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollission().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY),
-				(props) -> new FungusBlock(props, ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get())
+				(props) -> new FungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"potted_purpuraceus_fungus", POTTED_FLOWER_PROPERTIES,
@@ -1190,7 +1192,7 @@ public final class ECBlocks {
 			registerStairs(planks);
 			registerSlab(planks);
 			registerFence(planks);
-			registerFenceGate(planks);
+			registerFenceGate(planks, woodType);
 			registerDoor(planks, woodType.setType());
 			registerTrapDoor(planks, woodType.setType());
 			registerWoodPressurePlate(planks, woodType.setType());

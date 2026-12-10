@@ -18,7 +18,7 @@ import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
 import com.hexagram2021.emeraldcraft.network.ClientboundTradeSyncPacket;
 import com.hexagram2021.emeraldcraft.network.IECPacket;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,9 +46,10 @@ import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.Channel;
+import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraftforge.network.SimpleChannel;
 
 import java.util.Optional;
 import java.util.Set;
@@ -69,11 +70,10 @@ public class EmeraldCraft {
 			bootstrapErrorToXCPInDev(() -> CommonProxy::new)
 	);
 
-	public static final SimpleChannel packetHandler = NetworkRegistry.ChannelBuilder
+	public static final SimpleChannel packetHandler = ChannelBuilder
 			.named(ResourceLocation.fromNamespaceAndPath(MODID, "main"))
-			.networkProtocolVersion(() -> VERSION)
-			.serverAcceptedVersions(VERSION::equals)
-			.clientAcceptedVersions(VERSION::equals)
+			.networkProtocolVersion(CHANNEL_VERSION)
+			.acceptedVersions(Channel.VersionTest.exact(CHANNEL_VERSION))
 			.simpleChannel();
 
 	public static <T>
@@ -90,32 +90,39 @@ public class EmeraldCraft {
 		};
 	}
 
-	private int messageId = 0;
 	@SuppressWarnings("SameParameterValue")
-	private <T extends IECPacket> void registerMessage(Class<T> packetType,
-													   Function<FriendlyByteBuf, T> constructor,
-													   NetworkDirection direction) {
-		packetHandler.registerMessage(this.messageId++, packetType, IECPacket::write, constructor, (packet, ctx) -> packet.handle(), Optional.of(direction));
+	private static <T extends IECPacket> void registerMessage(Class<T> packetType,
+													   Function<RegistryFriendlyByteBuf, T> constructor,
+													   NetworkDirection<RegistryFriendlyByteBuf> direction) {
+		packetHandler.messageBuilder(packetType, direction)
+				.encoder(IECPacket::write)
+				.decoder(constructor)
+				.consumerMainThread((packet, ctx) -> packet.handle())
+				.add();
 	}
 
 	public static void sendMessageToPlayer(IECPacket packet, ServerPlayer player) {
-		packetHandler.send(PacketDistributor.PLAYER.with(() -> player), packet);
+		packetHandler.send(packet, PacketDistributor.PLAYER.with(player));
 	}
 
-	public EmeraldCraft() {
+	public EmeraldCraft(FMLJavaModLoadingContext context) {
 		ForgeMod.enableMilkFluid();
-		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		IEventBus bus = context.getModEventBus();
 		MinecraftForge.EVENT_BUS.addListener(this::tagsUpdated);
 		MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
 		MinecraftForge.EVENT_BUS.addListener(this::datapackSync);
 		DeferredWorkQueue queue = DeferredWorkQueue.lookup(Optional.of(ModLoadingStage.CONSTRUCT)).orElseThrow();
 		Consumer<Runnable> runLater = job -> queue.enqueueWork(
-				ModLoadingContext.get().getActiveContainer(), job
+				context.getContainer(), job
 		);
 		ECContent.modConstruction(bus, runLater);
 		DistExecutor.safeRunWhenOn(Dist.CLIENT, bootstrapErrorToXCPInDev(() -> ClientProxy::modConstruction));
 
-		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ECCommonConfig.SPEC);
+		context.registerConfig(ModConfig.Type.COMMON, ECCommonConfig.SPEC);
+
+		registerMessage(ClientboundTradeSyncPacket.class, ClientboundTradeSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+		registerMessage(ClientboundFluidSyncPacket.class, ClientboundFluidSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
+		packetHandler.build();
 
 		bus.addListener(this::setup);
 		bus.addListener(this::enqueueIMC);
@@ -141,9 +148,6 @@ public class EmeraldCraft {
 		TradeListingUtils.registerTradeListing(ECTrades.PIGLIN_CUTEY_TRADES, ECEntities.PIGLIN_CUTEY, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_LAMBMAN_TRADES, ECEntities.NETHER_LAMBMAN, null);
 		TradeListingUtils.registerTradeListing(ECTrades.NETHER_PIGMAN_TRADES, ECEntities.NETHER_PIGMAN, null);
-
-		registerMessage(ClientboundTradeSyncPacket.class, ClientboundTradeSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
-		registerMessage(ClientboundFluidSyncPacket.class, ClientboundFluidSyncPacket::new, NetworkDirection.PLAY_TO_CLIENT);
 	}
 
 	private void enqueueIMC(final InterModEnqueueEvent event) {
@@ -199,7 +203,7 @@ public class EmeraldCraft {
 		ServerLevel world = event.getServer().getLevel(Level.OVERWORLD);
 		assert world != null;
 		if(!world.isClientSide) {
-			ECSaveData worldData = world.getDataStorage().computeIfAbsent(ECSaveData::new, ECSaveData::new, ECSaveData.dataName);
+			ECSaveData worldData = world.getDataStorage().computeIfAbsent(ECSaveData.FACTORY, ECSaveData.dataName);
 			ECSaveData.setInstance(worldData);
 		}
 		// // Run these checks when debugging:
@@ -211,9 +215,9 @@ public class EmeraldCraft {
 		ServerPlayer player = event.getPlayer();
 		IECPacket packet = new ClientboundTradeSyncPacket(TradeShadowRecipe.getAllJobsites(), TradeShadowRecipe.getTradeRecipes(event.getPlayerList().getServer().overworld()));
 		if(player == null) {
-			packetHandler.send(PacketDistributor.ALL.noArg(), packet);
+			packetHandler.send(packet, PacketDistributor.ALL.noArg());
 		} else {
-			packetHandler.send(PacketDistributor.PLAYER.with(() -> player), packet);
+			packetHandler.send(packet, PacketDistributor.PLAYER.with(player));
 		}
 	}
 

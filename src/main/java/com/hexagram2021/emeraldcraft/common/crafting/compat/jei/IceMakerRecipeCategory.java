@@ -16,7 +16,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.library.util.RecipeUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -99,7 +98,7 @@ public class IceMakerRecipeCategory implements IRecipeCategory<IceMakerRecipe> {
 		builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 1, 47)
 				.setFluidRenderer(IceMakerBlockEntity.MAX_CONDENSATE_FLUID_LEVEL, false, 32, 8)
 				.addFluidStack(Fluids.WATER, IceMakerBlockEntity.MAX_CONDENSATE_FLUID_LEVEL);
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 19).addItemStack(RecipeUtil.getResultItem(recipe));
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 19).addItemStack(JEIHelper.getResultItem(recipe));
 		builder.addSlot(RecipeIngredientRole.INPUT, 72, 1)
 				.setFluidRenderer(IceMakerBlockEntity.MAX_INGREDIENT_FLUID_LEVEL, false, 12, 50)
 				.addFluidStack(recipe.inputFluid().getFluid(), recipe.inputFluid().getAmount());

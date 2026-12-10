@@ -1,97 +1,79 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.hexagram2021.emeraldcraft.common.crafting.CookstoveRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
-import com.hexagram2021.emeraldcraft.common.util.ECLogger;
-import com.mojang.serialization.JsonOps;
+import com.hexagram2021.emeraldcraft.common.util.FluidUtil;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.fluids.FluidStack;
 
 public class CookstoveRecipeSerializer<T extends CookstoveRecipe> implements RecipeSerializer<T> {
 	private final int defaultCookingTime;
 	private final CookstoveRecipeSerializer.Creator<T> factory;
+	private final MapCodec<T> codec;
+	private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
 
 	public CookstoveRecipeSerializer(CookstoveRecipeSerializer.Creator<T> factory, int cookingTime) {
 		this.defaultCookingTime = cookingTime;
 		this.factory = factory;
+		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").forGetter(recipe -> recipe.ingredients()),
+				FluidStack.CODEC.optionalFieldOf("fluid", FluidStack.EMPTY).forGetter(T::fluidStack),
+				Ingredient.CODEC.optionalFieldOf("container", Ingredient.EMPTY).forGetter(T::container),
+				ItemStack.CODEC.fieldOf("result").forGetter(T::result),
+				ICookstoveDisplay.CODEC.fieldOf("display").forGetter(T::display),
+				Codec.INT.optionalFieldOf("cookTime", cookingTime).forGetter(T::cookTime)
+		).apply(instance, (ingredients, fluidStack, container, result, display, cookTime) -> {
+			NonNullList<Ingredient> list = NonNullList.create();
+			list.addAll(ingredients);
+			return factory.create(list, fluidStack, container, result, display, cookTime);
+		}));
+		this.streamCodec = StreamCodec.of(this::toNetwork, this::fromNetwork);
 	}
 
-	@Override
-	public T fromJson(ResourceLocation id, JsonObject json) {
-		if(!json.has("ingredients")) {
-			throw new com.google.gson.JsonSyntaxException("Missing ingredients, expected to find an array");
-		}
-		if(!json.get("ingredients").isJsonArray()) {
-			throw new IllegalStateException("ingredients is not a Json object");
-		}
-		JsonArray ingredientsArray = GsonHelper.getAsJsonArray(json, "ingredients");
-		NonNullList<Ingredient> ingredients = NonNullList.withSize(ingredientsArray.size(), Ingredient.EMPTY);
-		for(int i = 0; i < ingredientsArray.size(); ++i) {
-			ingredients.set(i, Ingredient.fromJson(ingredientsArray.get(i), false));
-		}
-		FluidStack fluidStack;
-		if (!json.has("fluid")) {
-			fluidStack = FluidStack.EMPTY;
-		} else if (json.get("fluid").isJsonObject()) {
-			fluidStack = FluidStack.CODEC.parse(JsonOps.INSTANCE, GsonHelper.getAsJsonObject(json, "fluid")).getOrThrow(false, ECLogger::error);
-		} else {
-			throw new IllegalStateException("fluid is not a Json object");
-		}
-		Ingredient container;
-		if(!json.has("container")) {
-			container = Ingredient.EMPTY;
-		} else if (GsonHelper.isArrayNode(json, "container")) {
-			container = Ingredient.fromJson(GsonHelper.getAsJsonArray(json, "container"));
-		} else {
-			container = Ingredient.fromJson(GsonHelper.getAsJsonObject(json, "container"));
-		}
-		ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-		ICookstoveDisplay display;
-		if (json.get("display").isJsonObject()) {
-			display = ICookstoveDisplay.CODEC.parse(JsonOps.INSTANCE, GsonHelper.getAsJsonObject(json, "display")).getOrThrow(false, ECLogger::error);
-		} else {
-			throw new IllegalStateException("display is not a Json object");
-		}
-		int time = GsonHelper.getAsInt(json, "cookTime", this.defaultCookingTime);
-		return this.factory.create(id, ingredients, fluidStack, container, result, display, time);
-	}
-
-	@Override
-	public T fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+	private T fromNetwork(RegistryFriendlyByteBuf buf) {
 		int size = buf.readVarInt();
 		NonNullList<Ingredient> ingredients = NonNullList.withSize(size, Ingredient.EMPTY);
-		ingredients.replaceAll(ignored -> Ingredient.fromNetwork(buf));
-
-		FluidStack fluidStack = FluidStack.readFromPacket(buf);
-		Ingredient container = Ingredient.fromNetwork(buf);
-		ItemStack result = buf.readItem();
-		ICookstoveDisplay display = ICookstoveDisplay.fromNetwork(buf);
+		ingredients.replaceAll(ignored -> Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
+		FluidStack fluidStack = FluidUtil.FLUID_STACK_STREAM_CODEC.decode(buf);
+		Ingredient container = Ingredient.CONTENTS_STREAM_CODEC.decode(buf);
+		ItemStack result = ItemStack.STREAM_CODEC.decode(buf);
+		ICookstoveDisplay display = ICookstoveDisplay.STREAM_CODEC.decode(buf);
 		int cookTime = buf.readVarInt();
-		return this.factory.create(id, ingredients, fluidStack, container, result, display, cookTime);
+		return this.factory.create(ingredients, fluidStack, container, result, display, cookTime);
 	}
 
-	@Override
-	public void toNetwork(FriendlyByteBuf buf, CookstoveRecipe recipe) {
+	private void toNetwork(RegistryFriendlyByteBuf buf, T recipe) {
 		buf.writeVarInt(recipe.getIngredients().size());
 		for(Ingredient ingredient: recipe.getIngredients()) {
-			ingredient.toNetwork(buf);
+			Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ingredient);
 		}
-
-		recipe.fluidStack().writeToPacket(buf);
-		recipe.container().toNetwork(buf);
-		buf.writeItem(recipe.result());
-		recipe.display().toNetwork(buf);
+		FluidUtil.FLUID_STACK_STREAM_CODEC.encode(buf, recipe.fluidStack());
+		Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.container());
+		ItemStack.STREAM_CODEC.encode(buf, recipe.result());
+		ICookstoveDisplay.STREAM_CODEC.encode(buf, recipe.display());
 		buf.writeVarInt(recipe.cookTime());
 	}
 
+	@Override
+	public MapCodec<T> codec() {
+		return this.codec;
+	}
+
+	@Override
+	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+		return this.streamCodec;
+	}
+
 	public interface Creator<T extends CookstoveRecipe> {
-		T create(ResourceLocation id, NonNullList<Ingredient> ingredients, FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime);
+		T create(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime);
 	}
 }

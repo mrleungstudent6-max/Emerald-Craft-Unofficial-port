@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "byg:holly_log"
     }
   ],
-  "result": "byg:holly_wood",
-  "count": 1
+  "result": {
+    "id": "byg:holly_wood",
+    "count": 1
+  }
 }

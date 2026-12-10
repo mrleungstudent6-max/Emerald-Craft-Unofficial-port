@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:blue_nether_bricks"
   },
-  "result": "emeraldcraft:blue_nether_brick_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:blue_nether_brick_slab",
+    "count": 2
+  }
 }

@@ -35,8 +35,8 @@ public class AbstractPiglinEntityMixin extends Monster implements PlayerHealable
 	}
 
 	@Inject(method = "defineSynchedData", at = @At(value = "TAIL"))
-	protected void emeraldcraft$defineFlagsData(CallbackInfo ci) {
-		this.getEntityData().define(DATA_FLAGS_ID, (byte)0);
+	protected void emeraldcraft$defineFlagsData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+		builder.define(DATA_FLAGS_ID, (byte)0);
 	}
 
 	@Inject(method = "addAdditionalSaveData", at = @At(value = "TAIL"))

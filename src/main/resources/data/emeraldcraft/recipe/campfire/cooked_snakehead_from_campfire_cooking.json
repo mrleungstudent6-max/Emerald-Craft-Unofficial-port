@@ -4,7 +4,9 @@
   "ingredient": {
     "item": "emeraldcraft:snakehead"
   },
-  "result": "emeraldcraft:cooked_snakehead",
+  "result": {
+    "id": "emeraldcraft:cooked_snakehead"
+  },
   "experience": 0.35,
   "cookingtime": 600
 }

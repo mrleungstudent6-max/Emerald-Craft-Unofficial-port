@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -14,12 +15,14 @@ public class ECSaveData extends SavedData {
 		super();
 	}
 
-	public ECSaveData(CompoundTag nbt) {
+	public static final Factory<ECSaveData> FACTORY = new Factory<>(ECSaveData::new, ECSaveData::new, null);
+
+	public ECSaveData(CompoundTag nbt, HolderLookup.Provider registries) {
 		this();
 	}
 
 	@Override
-	public CompoundTag save(CompoundTag nbt) {
+	public CompoundTag save(CompoundTag nbt, HolderLookup.Provider registries) {
 		return nbt;
 	}
 

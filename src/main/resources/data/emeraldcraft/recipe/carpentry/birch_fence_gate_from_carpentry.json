@@ -6,6 +6,8 @@
       "item": "minecraft:birch_planks"
     }
   ],
-  "result": "minecraft:birch_fence_gate",
-  "count": 1
+  "result": {
+    "id": "minecraft:birch_fence_gate",
+    "count": 1
+  }
 }

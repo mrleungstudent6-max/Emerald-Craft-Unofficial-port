@@ -12,7 +12,10 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -26,7 +29,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @SuppressWarnings("deprecation")
 public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration> {
-	private static final ResourceLocation ZOMBIE_VILLAGER_ROOM_CHEST = ResourceLocation.fromNamespaceAndPath(MODID, "chests/zombie_villager_room");
+	private static final ResourceKey<LootTable> ZOMBIE_VILLAGER_ROOM_CHEST = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/zombie_villager_room"));
 
 	private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();
 	private static final BlockState MOSSY_COBBLESTONE = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
@@ -109,7 +112,7 @@ public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration>
 
 						if (solidCount == 1) {
 							this.safeSetBlock(worldgenlevel, current, StructurePiece.reorient(worldgenlevel, current, Blocks.CHEST.defaultBlockState()), predicate);
-							RandomizableContainerBlockEntity.setLootTable(worldgenlevel, random, current, ZOMBIE_VILLAGER_ROOM_CHEST);
+							RandomizableContainer.setBlockEntityLootTable(worldgenlevel, random, current, ZOMBIE_VILLAGER_ROOM_CHEST);
 							break;
 						}
 					}

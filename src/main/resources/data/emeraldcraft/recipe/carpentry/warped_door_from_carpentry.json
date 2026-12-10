@@ -6,6 +6,8 @@
       "tag": "minecraft:warped_stems"
     }
   ],
-  "result": "minecraft:warped_door",
-  "count": 2
+  "result": {
+    "id": "minecraft:warped_door",
+    "count": 2
+  }
 }

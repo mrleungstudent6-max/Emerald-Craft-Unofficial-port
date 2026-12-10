@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:gold_block"
   },
-  "result": "emeraldcraft:gold_wall",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:gold_wall",
+    "count": 1
+  }
 }

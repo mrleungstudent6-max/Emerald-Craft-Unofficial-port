@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "immersiveengineering:cloche",
   "input": {
     "item": "emeraldcraft:chili_seed"
@@ -16,10 +14,10 @@
   "results": [
     {
       "count": 2,
-      "item": "emeraldcraft:chili"
+      "id": "emeraldcraft:chili"
     },
     {
-      "item": "emeraldcraft:chili_seed"
+      "id": "emeraldcraft:chili_seed"
     }
   ],
   "soil": {

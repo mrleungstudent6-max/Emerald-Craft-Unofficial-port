@@ -1,6 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import com.hexagram2021.emeraldcraft.common.ECContent;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -27,6 +29,14 @@ public class ECPotions {
 
 
 	private ECPotions() {}
+
+	/**
+	 * @return	The registry holder of a potion registered by this mod. Only available after registration.
+	 */
+	@SuppressWarnings("deprecation")
+	public static Holder<Potion> holder(Potion potion) {
+		return BuiltInRegistries.POTION.wrapAsHolder(potion);
+	}
 
 	public static void init(ECContent.RegisterConsumer<Potion> register) {
 		register.accept(ResourceLocation.fromNamespaceAndPath(MODID, "hunger"), HUNGER);

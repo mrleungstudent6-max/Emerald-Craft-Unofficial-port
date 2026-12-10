@@ -6,6 +6,8 @@
       "item": "minecraft:acacia_planks"
     }
   ],
-  "result": "minecraft:acacia_button",
-  "count": 2
+  "result": {
+    "id": "minecraft:acacia_button",
+    "count": 2
+  }
 }

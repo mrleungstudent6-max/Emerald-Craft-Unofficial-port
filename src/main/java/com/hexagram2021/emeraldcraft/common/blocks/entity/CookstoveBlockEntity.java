@@ -1,12 +1,14 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.CookstoveBlock;
+import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.ICookstoveRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.display.ICookstoveDisplay;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.common.util.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,6 +25,7 @@ import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -68,7 +71,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	int progressTicks = 0;
 	int totalTicks = 0;
 
-	private final MultipleRecipeCachedCheck<CookstoveBlockEntity, ICookstoveRecipe> quickCheck;
+	private final MultipleRecipeCachedCheck<ContainerRecipeInput, ICookstoveRecipe> quickCheck;
 	private final MultiplePartialRecipeCachedCheck<Container, ICookstoveRecipe> partialQuickCheck;
 
 	@Nullable
@@ -84,7 +87,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 		ItemStack result = blockEntity.getResult();
 		if(blockEntity.currentRecipe == null) {
 			if(blockEntity.result.isEmpty()) {
-				ICookstoveRecipe recipe = blockEntity.quickCheck.getRecipeFor(blockEntity, level).orElse(null);
+				ICookstoveRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(RecipeHolder::value).orElse(null);
 				if (recipe == null) {
 					return;
 				}
@@ -92,7 +95,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 				blockEntity.display = null;
 				blockEntity.currentRecipe = recipe;
 			}
-		} else if(!blockEntity.currentRecipe.matches(blockEntity, level)) {
+		} else if(!blockEntity.currentRecipe.matches(new ContainerRecipeInput(blockEntity), level)) {
 			if (blockEntity.progressTicks != 0 || blockEntity.totalTicks != 0) {
 				blockEntity.progressTicks = 0;
 				blockEntity.totalTicks = 0;
@@ -142,7 +145,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 					if (level.isClientSide) {
 						blockEntity.animateTick = 0;
 					} else {
-						ItemStack target = blockEntity.currentRecipe.assemble(blockEntity, level.registryAccess());
+						ItemStack target = blockEntity.currentRecipe.assemble(new ContainerRecipeInput(blockEntity), level.registryAccess());
 						blockEntity.setResult(target);
 						for (int i = SLOT_INPUT_START; i < COUNT_SLOTS; ++i) {
 							ItemStack input = blockEntity.getItem(i);
@@ -252,24 +255,29 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 		return false;
 	}
 
+	private static IllegalStateException logAndCreateException(String message) {
+		ECLogger.error(message);
+		return new IllegalStateException(message);
+	}
+
 	@Override
-	public void load(CompoundTag nbt) {
-		super.load(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.loadAdditional(nbt, registries);
 		this.items.clear();
-		ContainerHelper.loadAllItems(nbt, this.items);
+		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.copyItemsToShadowedContainer();
 		if(nbt.contains("container", Tag.TAG_COMPOUND)) {
-			this.container = CodecUtil.INGREDIENT_CODEC.parse(NbtOps.INSTANCE, nbt.getCompound("container")).getOrThrow(false, ECLogger::error);
+			this.container = CodecUtil.INGREDIENT_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), nbt.getCompound("container")).getOrThrow(CookstoveBlockEntity::logAndCreateException);
 		} else {
 			this.container = null;
 		}
 		if(nbt.contains("display", Tag.TAG_COMPOUND)) {
-			this.display = ICookstoveDisplay.CODEC.parse(NbtOps.INSTANCE, nbt.getCompound("display")).getOrThrow(false, ECLogger::error);
+			this.display = ICookstoveDisplay.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), nbt.getCompound("display")).getOrThrow(CookstoveBlockEntity::logAndCreateException);
 		} else {
 			this.display = null;
 		}
 		if(nbt.contains("result", Tag.TAG_COMPOUND)) {
-			this.result = ItemStack.of(nbt.getCompound("result"));
+			this.result = ItemStack.parseOptional(registries, nbt.getCompound("result"));
 		} else {
 			this.result = ItemStack.EMPTY;
 		}
@@ -280,21 +288,20 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt) {
-		super.saveAdditional(nbt);
-		ContainerHelper.saveAllItems(nbt, this.items, true);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.saveAdditional(nbt, registries);
+		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
 		if(this.container != null) {
-			CodecUtil.INGREDIENT_CODEC.encodeStart(NbtOps.INSTANCE, this.container)
+			CodecUtil.INGREDIENT_CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.container)
 					.resultOrPartial(ECLogger::error)
 					.ifPresent(tag -> nbt.put("container", tag));
 		}
 		if(this.display != null) {
-			ICookstoveDisplay.CODEC.encodeStart(NbtOps.INSTANCE, this.display)
+			ICookstoveDisplay.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.display)
 					.resultOrPartial(ECLogger::error)
 					.ifPresent(tag -> nbt.put("display", tag));
 		}
-		CompoundTag resultTag = new CompoundTag();
-		nbt.put("result", this.result.save(resultTag));
+		nbt.put("result", this.result.saveOptional(registries));
 		nbt.putInt("fuel", this.fuel);
 		this.tank.writeToNBT(nbt);
 		nbt.putInt("progressTicks", this.progressTicks);
@@ -302,8 +309,8 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
-		return this.saveWithoutMetadata();
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return this.saveWithoutMetadata(registries);
 	}
 
 	@Override

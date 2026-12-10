@@ -1,14 +1,14 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,8 +16,7 @@ import java.util.List;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class ECBannerPatterns {
-	public static final DeferredRegister<BannerPattern> REGISTER = DeferredRegister.create(Registries.BANNER_PATTERN, MODID);
-
+	// Banner patterns are data-driven since 1.21, see data/emeraldcraft/banner_pattern/*.json.
 	public static final List<BannerEntry> ALL_BANNERS = new ArrayList<>();
 
 	public static final BannerEntry BEE = addBanner("bee", "bee");
@@ -26,12 +25,12 @@ public class ECBannerPatterns {
 	public static final BannerEntry POTION = addBanner("potion", "ptn");
 
 	public static void init(IEventBus bus) {
-		REGISTER.register(bus);
 	}
 
+	@SuppressWarnings("unused")
 	private static BannerEntry addBanner(String name, String hashName) {
-		RegistryObject<BannerPattern> pattern = REGISTER.register(name, () -> new BannerPattern("ec_"+hashName));
-		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.getId());
+		ResourceKey<BannerPattern> pattern = ResourceKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath(MODID, name));
+		TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN, pattern.location());
 		ECItems.ItemEntry<BannerPatternItem> item = ECItems.ItemEntry.register(name + "_banner_pattern", () -> new BannerPatternItem(
 				tag, new Item.Properties().stacksTo(1)
 		), ECItems.ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS);
@@ -41,7 +40,7 @@ public class ECBannerPatterns {
 	}
 
 	public record BannerEntry(
-			RegistryObject<BannerPattern> pattern,
+			ResourceKey<BannerPattern> pattern,
 			TagKey<BannerPattern> tag,
 			ECItems.ItemEntry<BannerPatternItem> item
 	) implements ItemLike {

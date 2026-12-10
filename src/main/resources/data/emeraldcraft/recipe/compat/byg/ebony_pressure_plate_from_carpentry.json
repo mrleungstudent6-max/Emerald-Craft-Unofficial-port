@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_pressure_plate",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "byg:ebony_planks"
     }
   ],
-  "result": "byg:ebony_pressure_plate",
-  "count": 1
+  "result": {
+    "id": "byg:ebony_pressure_plate",
+    "count": 1
+  }
 }

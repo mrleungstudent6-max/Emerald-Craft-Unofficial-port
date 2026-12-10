@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "sticks",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "immersiveengineering:treated_wood_vertical"
     }
   ],
-  "result": "immersiveengineering:stick_treated",
-  "count": 3
+  "result": {
+    "id": "immersiveengineering:stick_treated",
+    "count": 3
+  }
 }

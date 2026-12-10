@@ -2,6 +2,7 @@ package com.hexagram2021.emeraldcraft.common.crafting.cache;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -30,7 +31,7 @@ public class CachedRecipeList<R extends Recipe<?>> {
 	private final Supplier<RecipeType<R>> type;
 	private final Class<R> recipeClass;
 	@Nullable
-	private Map<ResourceLocation, R> recipes;
+	private Map<ResourceLocation, RecipeHolder<R>> recipes;
 	private boolean cachedDataIsClient;
 	private int cachedAtReloadCount = INVALID_RELOAD_COUNT;
 
@@ -55,6 +56,11 @@ public class CachedRecipeList<R extends Recipe<?>> {
 
 	public Collection<R> getRecipes(Level level) {
 		updateCache(level.getRecipeManager(), level.isClientSide());
+		return Objects.requireNonNull(this.recipes).values().stream().map(RecipeHolder::value).toList();
+	}
+
+	public Collection<RecipeHolder<R>> getRecipeHolders(Level level) {
+		updateCache(level.getRecipeManager(), level.isClientSide());
 		return Objects.requireNonNull(this.recipes).values();
 	}
 
@@ -63,7 +69,14 @@ public class CachedRecipeList<R extends Recipe<?>> {
 		return Objects.requireNonNull(this.recipes).keySet();
 	}
 
+	@Nullable
 	public R getById(Level level, ResourceLocation name) {
+		RecipeHolder<R> holder = this.getHolderById(level, name);
+		return holder == null ? null : holder.value();
+	}
+
+	@Nullable
+	public RecipeHolder<R> getHolderById(Level level, ResourceLocation name) {
 		updateCache(level.getRecipeManager(), level.isClientSide());
 		return Objects.requireNonNull(this.recipes).get(name);
 	}
@@ -73,15 +86,15 @@ public class CachedRecipeList<R extends Recipe<?>> {
 			return;
 		}
 		this.recipes = manager.getRecipes().stream()
-				.filter(iRecipe -> iRecipe.getType()==type.get())
-				.flatMap(r -> {
-					if(r instanceof IListRecipe listRecipe) {
+				.filter(holder -> holder.value().getType() == this.type.get())
+				.flatMap(holder -> {
+					if(holder.value() instanceof IListRecipe listRecipe) {
 						return listRecipe.getSubRecipes().stream();
 					}
-					return Stream.of(r);
+					return Stream.of(holder);
 				})
-				.map(this.recipeClass::cast)
-				.collect(Collectors.toMap(R::getId, Function.identity()));
+				.map(holder -> new RecipeHolder<>(holder.id(), this.recipeClass.cast(holder.value())))
+				.collect(Collectors.toMap(RecipeHolder::id, Function.identity()));
 		this.cachedDataIsClient = isClient;
 		this.cachedAtReloadCount = reloadCount;
 	}

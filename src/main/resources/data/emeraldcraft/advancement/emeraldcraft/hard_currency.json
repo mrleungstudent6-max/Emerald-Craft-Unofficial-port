@@ -2,8 +2,10 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:emerald_chestplate",
-      "nbt": "{Damage:0}"
+      "id": "emeraldcraft:emerald_chestplate",
+      "components": {
+        "minecraft:damage": 0
+      }
     },
     "title": {
       "translate": "advancements.emeraldcraft.hard_currency.title"
@@ -22,9 +24,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:emerald_helmet"
-            ]
+            "items": "emeraldcraft:emerald_helmet"
           }
         ]
       }
@@ -34,9 +34,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:emerald_chestplate"
-            ]
+            "items": "emeraldcraft:emerald_chestplate"
           }
         ]
       }
@@ -46,9 +44,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:emerald_leggings"
-            ]
+            "items": "emeraldcraft:emerald_leggings"
           }
         ]
       }
@@ -58,9 +54,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:emerald_boots"
-            ]
+            "items": "emeraldcraft:emerald_boots"
           }
         ]
       }

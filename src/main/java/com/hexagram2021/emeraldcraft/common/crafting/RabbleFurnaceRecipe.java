@@ -5,8 +5,7 @@ import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -15,8 +14,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public record RabbleFurnaceRecipe(ResourceLocation id, String group, String category, Ingredient ingredient, Ingredient mix1, Ingredient mix2,
-								  ItemStack result, float experience, int rabblingTime) implements Recipe<Container>, IPartialMatchRecipe<Container> {
+public record RabbleFurnaceRecipe(String group, String category, Ingredient ingredient, Ingredient mix1, Ingredient mix2,
+								  ItemStack result, float experience, int rabblingTime) implements Recipe<ContainerRecipeInput>, IPartialMatchRecipe<Container> {
 	public static final CachedRecipeList<RabbleFurnaceRecipe> recipeList = new CachedRecipeList<>(
 			ECRecipes.RABBLE_FURNACE_TYPE,
 			RabbleFurnaceRecipe.class
@@ -25,7 +24,7 @@ public record RabbleFurnaceRecipe(ResourceLocation id, String group, String cate
 	public static final int RABBLING_TIME = 100;
 
 	@Override
-	public boolean matches(Container container, Level level) {
+	public boolean matches(ContainerRecipeInput container, Level level) {
 		return this.ingredient.test(container.getItem(0)) && (
 				(this.mix1.test(container.getItem(1)) && this.mix2.test(container.getItem(2))) ||
 						(this.mix1.test(container.getItem(2)) && this.mix2.test(container.getItem(1)))
@@ -42,7 +41,7 @@ public record RabbleFurnaceRecipe(ResourceLocation id, String group, String cate
 	}
 
 	@Override
-	public ItemStack assemble(Container container, RegistryAccess registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
 		return this.result.copy();
 	}
 
@@ -71,18 +70,13 @@ public record RabbleFurnaceRecipe(ResourceLocation id, String group, String cate
 	}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return this.result;
 	}
 
 	@Override
 	public String getGroup() {
 		return this.group;
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
 	}
 
 	@Override

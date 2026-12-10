@@ -31,7 +31,7 @@ public class MantaAi {
 	private static void initCoreActivity(Brain<MantaEntity> brain) {
 		brain.addActivity(Activity.CORE, 0, ImmutableList.of(
 				new Swim(0.8F),
-				new AnimalPanic(2.5F),
+				new AnimalPanic<>(2.5F),
 				new LookAtTargetSink(45, 90),
 				new MoveToTargetSink()
 		));

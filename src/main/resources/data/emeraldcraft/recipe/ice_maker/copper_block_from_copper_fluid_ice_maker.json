@@ -4,6 +4,8 @@
     "FluidName": "emeraldcraft:melted_copper",
     "Amount": 1000
   },
-  "result": "minecraft:copper_block",
+  "result": {
+    "id": "minecraft:copper_block"
+  },
   "freezingtime": 50
 }

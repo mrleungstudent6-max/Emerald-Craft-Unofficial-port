@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "#  ",
@@ -19,7 +17,7 @@
     ]
   },
   "result": {
-    "item": "emeraldcraft:aluminum_stairs",
+    "id": "emeraldcraft:aluminum_stairs",
     "count": 4
   }
 }

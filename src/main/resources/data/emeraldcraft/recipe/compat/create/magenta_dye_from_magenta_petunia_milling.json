@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "create"
+  },
   "type": "create:milling",
   "ingredients": [
     {
@@ -13,11 +11,11 @@
   ],
   "results": [
     {
-      "item": "minecraft:magenta_dye",
+      "id": "minecraft:magenta_dye",
       "count": 2
     },
     {
-      "item": "minecraft:green_dye",
+      "id": "minecraft:green_dye",
       "chance": 0.05
     }
   ],

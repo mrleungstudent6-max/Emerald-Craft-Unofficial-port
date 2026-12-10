@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "boat",
   "ingredients": [
@@ -12,6 +10,8 @@
       "tag": "byg:ebony_logs"
     }
   ],
-  "result": "byg:ebony_boat",
-  "count": 1
+  "result": {
+    "id": "byg:ebony_boat",
+    "count": 1
+  }
 }

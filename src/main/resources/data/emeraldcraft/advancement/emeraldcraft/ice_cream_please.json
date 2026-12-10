@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:ice_maker"
+      "id": "emeraldcraft:ice_maker"
     },
     "title": {
       "translate": "advancements.emeraldcraft.ice_cream_please.title"
@@ -21,9 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:ice_maker"
-            ]
+            "items": "emeraldcraft:ice_maker"
           }
         ]
       }

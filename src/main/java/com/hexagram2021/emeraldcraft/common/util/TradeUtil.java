@@ -10,11 +10,13 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
@@ -25,17 +27,14 @@ public class TradeUtil {
 											Set<String> names, List<TradeShadowRecipe> shadows) {
 		MerchantOffer offer;
 		if(list instanceof VillagerTrades.TreasureMapForEmeralds || list instanceof ECTrades.NetherStructureMapForEmeralds) {
-			offer = new MerchantOffer(new ItemStack(Items.EMERALD, 13), new ItemStack(Items.COMPASS), new ItemStack(Items.FILLED_MAP), 12, 5, 0.2F);
+			offer = new MerchantOffer(new ItemCost(Items.EMERALD, 13), Optional.of(new ItemCost(Items.COMPASS)), new ItemStack(Items.FILLED_MAP), 12, 5, 0.2F);
 		} else {
 			offer = list.getOffer(trader, trader.getRandom());
 		}
 		if(offer != null) {
-			ItemStack costAItem = offer.getBaseCostA();
-			ItemStack costBItem = offer.getCostB();
-			ItemStack resultItem = offer.getResult();
-			costAItem.setTag(null);
-			costBItem.setTag(null);
-			resultItem.setTag(null);
+			ItemStack costAItem = withoutComponents(offer.getBaseCostA());
+			ItemStack costBItem = withoutComponents(offer.getCostB());
+			ItemStack resultItem = withoutComponents(offer.getResult());
 			String costA = getRegistryName(costAItem.getItem()).toString().replace(':', '_') + "_" + costAItem.getCount();
 			String costB = getRegistryName(costBItem.getItem()).toString().replace(':', '_') + "_" + costBItem.getCount();
 			String result = getRegistryName(resultItem.getItem()).toString().replace(':', '_') + "_" + resultItem.getCount();
@@ -52,10 +51,13 @@ public class TradeUtil {
 				ECLogger.warn("Duplicated trade entry: " + name);
 			} else {
 				names.add(name);
-				ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MODID, "trade_shadow/" + name);
-				shadows.add(new TradeShadowRecipe(id, costAItem, costBItem, resultItem, trader.getType(), profession, level, offer.getXp()));
+				shadows.add(new TradeShadowRecipe(costAItem, costBItem, resultItem, trader.getType(), profession, level, offer.getXp()));
 			}
 		}
+	}
+
+	private static ItemStack withoutComponents(ItemStack itemStack) {
+		return itemStack.isEmpty() ? ItemStack.EMPTY : new ItemStack(itemStack.getItem(), itemStack.getCount());
 	}
 
 	public static <T extends LivingEntity> void addTradeShadowRecipesFromListingMap(Int2ObjectMap<VillagerTrades.ItemListing[]> listingMap, EntityType<T> entityType, @Nullable VillagerProfession profession,

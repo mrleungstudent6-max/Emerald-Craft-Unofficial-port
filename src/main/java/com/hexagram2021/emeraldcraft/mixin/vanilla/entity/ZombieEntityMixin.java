@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.mixin.vanilla.entity;
 
 import com.hexagram2021.emeraldcraft.common.entities.mobs.Convertible;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
@@ -14,10 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Zombie.class)
 public class ZombieEntityMixin {
 	@Inject(method = "defineSynchedData", at = @At(value = "TAIL"))
-	public void emeraldcraft$defineZombifiedPiglinData(CallbackInfo ci) {
+	public void emeraldcraft$defineZombifiedPiglinData(SynchedEntityData.Builder builder, CallbackInfo ci) {
 		Zombie current = (Zombie)(Object)this;
-		if(current instanceof ZombifiedPiglin zombifiedPiglin) {
-			zombifiedPiglin.getEntityData().define(Convertible.Ids.DATA_PIGLIN_CONVERTING_ID, false);
+		if(current instanceof ZombifiedPiglin) {
+			builder.define(Convertible.Ids.DATA_PIGLIN_CONVERTING_ID, false);
 		}
 	}
 

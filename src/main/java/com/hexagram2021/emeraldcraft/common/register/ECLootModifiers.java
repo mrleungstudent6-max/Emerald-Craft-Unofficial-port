@@ -1,6 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.register;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +17,10 @@ import org.jetbrains.annotations.NotNull;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 public class ECLootModifiers {
-	private static final DeferredRegister<Codec<? extends IGlobalLootModifier>> REGISTER = DeferredRegister.create(
+	private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> REGISTER = DeferredRegister.create(
 			ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID
 	);
-	private static final RegistryObject<Codec<WardenDropModifier>> WARDEN_DROP_HEART = REGISTER.register(
+	private static final RegistryObject<MapCodec<WardenDropModifier>> WARDEN_DROP_HEART = REGISTER.register(
 			"warden_drop_heart", WardenDropModifier::factory
 	);
 
@@ -32,7 +32,7 @@ public class ECLootModifiers {
 		}
 
 		@Override
-		public Codec<? extends IGlobalLootModifier> codec() {
+		public MapCodec<? extends IGlobalLootModifier> codec() {
 			return WARDEN_DROP_HEART.get();
 		}
 
@@ -42,8 +42,8 @@ public class ECLootModifiers {
 			return generatedLoot;
 		}
 
-		public static Codec<WardenDropModifier> factory() {
-			return RecordCodecBuilder.create(inst -> LootModifier.codecStart(inst).apply(inst, WardenDropModifier::new));
+		public static MapCodec<WardenDropModifier> factory() {
+			return RecordCodecBuilder.mapCodec(inst -> LootModifier.codecStart(inst).apply(inst, WardenDropModifier::new));
 		}
 	}
 

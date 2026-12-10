@@ -5,6 +5,7 @@ import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -16,13 +17,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,7 +52,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	int progressTicks = 0;
 	int totalTicks = 0;
 
-	private final RecipeManager.CachedCheck<Container, MeatGrinderRecipe> quickCheck;
+	private final RecipeManager.CachedCheck<SingleRecipeInput, MeatGrinderRecipe> quickCheck;
 
 	public MeatGrinderBlockEntity(BlockPos pos, BlockState state) {
 		super(ECBlockEntity.MEAT_GRINDER.get(), pos, state);
@@ -60,7 +62,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	public static void tick(Level level, BlockPos blockPos, @SuppressWarnings("unused") BlockState blockState, MeatGrinderBlockEntity blockEntity) {
 		ItemStack input = blockEntity.getItem(SLOT_INPUT);
 		ItemStack result = blockEntity.getItem(SLOT_RESULT);
-		MeatGrinderRecipe recipe = input.isEmpty() ? null : blockEntity.quickCheck.getRecipeFor(blockEntity, level).orElse(null);
+		MeatGrinderRecipe recipe = input.isEmpty() ? null : blockEntity.quickCheck.getRecipeFor(new SingleRecipeInput(input), level).map(RecipeHolder::value).orElse(null);
 		if (recipe == null || input.isEmpty()) {
 			if(blockEntity.progressTicks != 0 || blockEntity.totalTicks != 0) {
 				blockEntity.progressTicks = 0;
@@ -71,10 +73,10 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 			}
 			return;
 		}
-		ItemStack target = recipe.assemble(blockEntity, level.registryAccess());
+		ItemStack target = recipe.assemble(new SingleRecipeInput(input), level.registryAccess());
 		int maxBound = target.getCount() + Mth.ceil(recipe.getBonusChance());
 		boolean emptyResult = result.isEmpty();
-		boolean sameResult = ItemStack.isSameItemSameTags(target, result) && maxBound + result.getCount() <= Math.min(target.getMaxStackSize(), blockEntity.getMaxStackSize());
+		boolean sameResult = ItemStack.isSameItemSameComponents(target, result) && maxBound + result.getCount() <= Math.min(target.getMaxStackSize(), blockEntity.getMaxStackSize());
 		if(emptyResult || sameResult) {
 			if(blockEntity.totalTicks != recipe.getCookingTime()) {
 				blockEntity.totalTicks = recipe.getCookingTime();
@@ -139,25 +141,25 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 	}
 
 	@Override
-	public void load(CompoundTag nbt) {
-		super.load(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.loadAdditional(nbt, registries);
 		this.items.clear();
-		ContainerHelper.loadAllItems(nbt, this.items);
+		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.progressTicks = nbt.getInt("progressTicks");
 		this.totalTicks = nbt.getInt("totalTicks");
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag nbt) {
-		super.saveAdditional(nbt);
-		ContainerHelper.saveAllItems(nbt, this.items, true);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.saveAdditional(nbt, registries);
+		ContainerHelper.saveAllItems(nbt, this.items, true, registries);
 		nbt.putInt("progressTicks", this.progressTicks);
 		nbt.putInt("totalTicks", this.totalTicks);
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
-		return this.saveWithoutMetadata();
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return this.saveWithoutMetadata(registries);
 	}
 
 	@Override
@@ -228,7 +230,7 @@ public class MeatGrinderBlockEntity extends BlockEntity implements Container, Wo
 
 	@Override
 	public boolean canPlaceItem(int index, ItemStack itemStack) {
-		return index == SLOT_INPUT && this.level != null && this.quickCheck.getRecipeFor(new SimpleContainer(itemStack), this.level).isPresent();
+		return index == SLOT_INPUT && this.level != null && this.quickCheck.getRecipeFor(new SingleRecipeInput(itemStack), this.level).isPresent();
 	}
 
 	@Override

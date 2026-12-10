@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:continuous_miner"
+      "id": "emeraldcraft:continuous_miner"
     },
     "title": {
       "translate": "advancements.emeraldcraft.noisy_guy.title"
@@ -21,9 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:continuous_miner"
-            ]
+            "items": "emeraldcraft:continuous_miner"
           }
         ]
       }

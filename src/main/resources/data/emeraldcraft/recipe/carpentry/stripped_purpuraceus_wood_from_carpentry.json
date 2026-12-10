@@ -6,6 +6,8 @@
       "item": "emeraldcraft:stripped_purpuraceus_stem"
     }
   ],
-  "result": "emeraldcraft:stripped_purpuraceus_hyphae",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:stripped_purpuraceus_hyphae",
+    "count": 1
+  }
 }

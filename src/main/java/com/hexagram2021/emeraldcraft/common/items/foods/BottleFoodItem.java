@@ -41,7 +41,7 @@ public class BottleFoodItem extends Item {
 	}
 
 	@Override
-	public int getUseDuration(ItemStack itemStack) {
+	public int getUseDuration(ItemStack itemStack, LivingEntity entity) {
 		return drinkDuration;
 	}
 

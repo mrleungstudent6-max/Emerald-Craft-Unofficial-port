@@ -6,6 +6,8 @@
       "tag": "minecraft:oak_logs"
     }
   ],
-  "result": "minecraft:oak_planks",
-  "count": 4
+  "result": {
+    "id": "minecraft:oak_planks",
+    "count": 4
+  }
 }

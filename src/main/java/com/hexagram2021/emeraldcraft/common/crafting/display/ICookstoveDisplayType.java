@@ -3,9 +3,11 @@ package com.hexagram2021.emeraldcraft.common.crafting.display;
 import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
@@ -40,8 +42,8 @@ public interface ICookstoveDisplayType {
 		}
 	};
 
-	Codec<? extends ICookstoveDisplay> codec();
-	ICookstoveDisplay fromNetwork(FriendlyByteBuf buf);
+	MapCodec<? extends ICookstoveDisplay> codec();
+	StreamCodec<RegistryFriendlyByteBuf, ? extends ICookstoveDisplay> streamCodec();
 
 	static ResourceLocation getId(ICookstoveDisplayType type) {
 		return COOKSTOVE_DISPLAY_IDS.get(type);

@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "quark"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "quark"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "bark",
   "ingredients": [
@@ -12,6 +10,8 @@
       "item": "quark:ancient_log"
     }
   ],
-  "result": "quark:ancient_wood",
-  "count": 1
+  "result": {
+    "id": "quark:ancient_wood",
+    "count": 1
+  }
 }

@@ -8,9 +8,18 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.item.component.SuspiciousStewEffects;
+import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -28,7 +37,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 import javax.annotation.Nullable;
@@ -128,6 +137,18 @@ public class ECTrades {
 			}
 	));
 
+	private static ItemCost cost(ItemStack itemStack) {
+		return new ItemCost(itemStack.getItem(), itemStack.getCount());
+	}
+
+	private static MerchantOffer offer(ItemStack costA, ItemStack result, int maxUses, int xp, float priceMultiplier) {
+		return new MerchantOffer(cost(costA), result, maxUses, xp, priceMultiplier);
+	}
+
+	private static MerchantOffer offer(ItemStack costA, ItemStack costB, ItemStack result, int maxUses, int xp, float priceMultiplier) {
+		return new MerchantOffer(cost(costA), costB.isEmpty() ? Optional.empty() : Optional.of(cost(costB)), result, maxUses, xp, priceMultiplier);
+	}
+
 	static class WrittenBookForEmerald implements VillagerTrades.ItemListing {
 		private final Component title;
 		private final Component author;
@@ -148,14 +169,15 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(Items.WRITTEN_BOOK);
-			CompoundTag compoundtag = new CompoundTag();
-			compoundtag.putString(WrittenBookItem.TAG_TITLE, title.getString());
-			compoundtag.putString(WrittenBookItem.TAG_AUTHOR, author.getString());
-			ListTag pages = new ListTag();
-			pages.add(StringTag.valueOf("{\"text\":\"" + content.getString() + "\"}"));
-			compoundtag.put(WrittenBookItem.TAG_PAGES, pages);
-			itemstack.setTag(compoundtag);
-			return new MerchantOffer(new ItemStack(Items.EMERALD), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
+			String titleString = this.title.getString();
+			if(titleString.length() > WrittenBookContent.TITLE_MAX_LENGTH) {
+				titleString = titleString.substring(0, WrittenBookContent.TITLE_MAX_LENGTH);
+			}
+			itemstack.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+					Filterable.passThrough(titleString), this.author.getString(), 0,
+					List.of(Filterable.passThrough(Component.literal(this.content.getString()))), true
+			));
+			return offer(new ItemStack(Items.EMERALD), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -179,7 +201,7 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
-			return new MerchantOffer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -204,7 +226,7 @@ public class ECTrades {
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			Item item = this.items.get(rand.nextInt(this.items.size()));
 			ItemStack itemstack = new ItemStack(item, this.cost);
-			return new MerchantOffer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack, new ItemStack(Items.EMERALD, this.numberOfEmerald), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -231,7 +253,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
-			return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.itemStack.getItem(), this.numberOfItems), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.itemStack.getItem(), this.numberOfItems), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -281,7 +303,7 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemStack = new ItemStack(this.itemStack.getItem(), this.numberOfItems);
-			return new MerchantOffer(
+			return offer(
 					new ItemStack(Items.EMERALD, this.emeraldCost),
 					DumplingsRandomFillingFunction.buildFillings(
 							itemStack, rand, this.fillings,
@@ -312,11 +334,9 @@ public class ECTrades {
 			ItemStack itemstack = new ItemStack(Items.PLAYER_HEAD);
 			Player lastTradedPlayer = trader.level().getNearestPlayer(trader, 12.0D);
 			if(lastTradedPlayer != null) {
-				CompoundTag tag = itemstack.getOrCreateTag();
-				tag.putString("SkullOwner", lastTradedPlayer.getDisplayName().getString());
-				itemstack.setTag(tag);
+				itemstack.set(DataComponents.PROFILE, new ResolvableProfile(lastTradedPlayer.getGameProfile()));
 			}
-			return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -337,9 +357,11 @@ public class ECTrades {
 
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			int i = 5 + rand.nextInt(15);
-			ItemStack itemstack = EnchantmentHelper.enchantItem(rand, new ItemStack(this.itemStack.getItem()), i, false);
+			RegistryAccess registryAccess = trader.level().registryAccess();
+			Optional<HolderSet.Named<Enchantment>> enchantments = registryAccess.registryOrThrow(Registries.ENCHANTMENT).getTag(EnchantmentTags.ON_TRADED_EQUIPMENT);
+			ItemStack itemstack = EnchantmentHelper.enchantItem(rand, new ItemStack(this.itemStack.getItem()), i, registryAccess, enchantments);
 			int j = Math.min(this.baseEmeraldCost + i, 64);
-			return new MerchantOffer(new ItemStack(Items.EMERALD, j), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, j), itemstack, this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -366,18 +388,18 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
-			return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
 	static class SuspisciousStewForEmerald implements VillagerTrades.ItemListing {
-		final MobEffect effect;
+		final Holder<MobEffect> effect;
 		final int duration;
 		final int maxUses;
 		final int xp;
 		private final float priceMultiplier;
 
-		public SuspisciousStewForEmerald(MobEffect effect, int duration, int maxUses, int xp) {
+		public SuspisciousStewForEmerald(Holder<MobEffect> effect, int duration, int maxUses, int xp) {
 			this.effect = effect;
 			this.duration = duration;
 			this.maxUses = maxUses;
@@ -388,8 +410,8 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(Items.SUSPICIOUS_STEW, 1);
-			SuspiciousStewItem.saveMobEffect(itemstack, this.effect, this.duration);
-			return new MerchantOffer(new ItemStack(Items.EMERALD, 1), itemstack, this.maxUses, this.xp, this.priceMultiplier);
+			itemstack.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, new SuspiciousStewEffects(List.of(new SuspiciousStewEffects.Entry(this.effect, this.duration))));
+			return offer(new ItemStack(Items.EMERALD, 1), itemstack, this.maxUses, this.xp, this.priceMultiplier);
 		}
 	}
 
@@ -422,7 +444,7 @@ public class ECTrades {
 					item = this.defaultTradeItem;
 				}
 				ItemStack itemstack = new ItemStack(item, this.cost);
-				return new MerchantOffer(itemstack, new ItemStack(Items.EMERALD, this.emeraldCost), this.maxUses, this.Xp, priceMultiplier);
+				return offer(itemstack, new ItemStack(Items.EMERALD, this.emeraldCost), this.maxUses, this.Xp, priceMultiplier);
 			} else {
 				return null;
 			}
@@ -458,7 +480,7 @@ public class ECTrades {
 					item = this.defaultTradeItem;
 				}
 				ItemStack itemstack = new ItemStack(item, this.numberOfItems);
-				return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), itemstack, this.maxUses, this.Xp, priceMultiplier);
+				return offer(new ItemStack(Items.EMERALD, this.emeraldCost), itemstack, this.maxUses, this.Xp, priceMultiplier);
 			} else {
 				return null;
 			}
@@ -484,7 +506,7 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
-			return new MerchantOffer(itemstack, new ItemStack(Items.GOLD_INGOT), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack, new ItemStack(Items.GOLD_INGOT), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -509,7 +531,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
-			return new MerchantOffer(
+			return offer(
 					new ItemStack(Items.GOLD_INGOT, this.goldCost),
 					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
 					this.maxUses, this.Xp, this.priceMultiplier
@@ -540,7 +562,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
-			return new MerchantOffer(new ItemStack(Items.GOLD_INGOT, this.goldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(new ItemStack(Items.GOLD_INGOT, this.goldCost), new ItemStack(this.fromItem.getItem(), this.fromCount), new ItemStack(this.toItem.getItem(), this.toCount), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -563,7 +585,7 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
-			return new MerchantOffer(itemstack, new ItemStack(Items.NETHERITE_SCRAP), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack, new ItemStack(Items.NETHERITE_SCRAP), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -586,7 +608,7 @@ public class ECTrades {
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack = new ItemStack(this.item, this.cost);
-			return new MerchantOffer(itemstack, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -611,7 +633,7 @@ public class ECTrades {
 
 		@Override @Nullable
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
-			return new MerchantOffer(
+			return offer(
 					new ItemStack(Items.ANCIENT_DEBRIS, this.debrisCost),
 					new ItemStack(this.itemStack.getItem(), this.numberOfItems),
 					this.maxUses, this.Xp, this.priceMultiplier
@@ -639,7 +661,7 @@ public class ECTrades {
 		public MerchantOffer getOffer(Entity trader, RandomSource rand) {
 			ItemStack itemstack1 = new ItemStack(this.item1);
 			ItemStack itemstack2 = new ItemStack(this.item2);
-			return new MerchantOffer(itemstack1, itemstack2, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
+			return offer(itemstack1, itemstack2, new ItemStack(Items.ANCIENT_DEBRIS), this.maxUses, this.Xp, this.priceMultiplier);
 		}
 	}
 
@@ -648,11 +670,11 @@ public class ECTrades {
 		private final int scale;
 		private final TagKey<Structure> destination;
 		private final String displayName;
-		private final MapDecoration.Type destinationType;
+		private final Holder<MapDecorationType> destinationType;
 		private final int maxUses;
 		private final int villagerXp;
 
-		public NetherStructureMapForEmeralds(int emeraldCost, int scale, TagKey<Structure> destination, String displayName, MapDecoration.Type destinationType, int maxUses, int xp) {
+		public NetherStructureMapForEmeralds(int emeraldCost, int scale, TagKey<Structure> destination, String displayName, Holder<MapDecorationType> destinationType, int maxUses, int xp) {
 			this.emeraldCost = emeraldCost;
 			this.scale = scale;
 			this.destination = destination;
@@ -678,8 +700,8 @@ public class ECTrades {
 					ItemStack itemstack = MapItem.create(dimensionLevel, blockpos.getX(), blockpos.getZ(), (byte)this.scale, true, true);
 					MapItem.renderBiomePreviewMap(dimensionLevel, itemstack);
 					MapItemSavedData.addTargetDecoration(itemstack, blockpos, "+", this.destinationType);
-					itemstack.setHoverName(Component.translatable(this.displayName));
-					return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(Items.COMPASS), itemstack, this.maxUses, this.villagerXp, HIGH_TIER_PRICE_MULTIPLIER);
+					itemstack.set(DataComponents.ITEM_NAME, Component.translatable(this.displayName));
+					return offer(new ItemStack(Items.EMERALD, this.emeraldCost), new ItemStack(Items.COMPASS), itemstack, this.maxUses, this.villagerXp, HIGH_TIER_PRICE_MULTIPLIER);
 				}
 			}
 			return null;

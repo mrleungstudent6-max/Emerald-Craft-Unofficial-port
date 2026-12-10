@@ -25,8 +25,8 @@ public class SnakeheadRenderer extends MobRenderer<SnakeheadEntity, SnakeheadMod
 	public ResourceLocation getTextureLocation(SnakeheadEntity entity) { return TEXTURE; }
 
 	@Override
-	protected void setupRotations(SnakeheadEntity entity, PoseStack transform, float bob, float yRot, float xRot) {
-		super.setupRotations(entity, transform, bob, yRot, xRot);
+	protected void setupRotations(SnakeheadEntity entity, PoseStack transform, float bob, float yRot, float xRot, float scale) {
+		super.setupRotations(entity, transform, bob, yRot, xRot, scale);
 		float f = 1.0F;
 		float f1 = 1.0F;
 		if (!entity.isInWater()) {

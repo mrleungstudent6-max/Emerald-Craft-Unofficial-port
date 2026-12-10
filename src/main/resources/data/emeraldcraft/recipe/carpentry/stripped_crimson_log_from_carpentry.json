@@ -6,6 +6,8 @@
       "item": "minecraft:crimson_stem"
     }
   ],
-  "result": "minecraft:stripped_crimson_stem",
-  "count": 1
+  "result": {
+    "id": "minecraft:stripped_crimson_stem",
+    "count": 1
+  }
 }

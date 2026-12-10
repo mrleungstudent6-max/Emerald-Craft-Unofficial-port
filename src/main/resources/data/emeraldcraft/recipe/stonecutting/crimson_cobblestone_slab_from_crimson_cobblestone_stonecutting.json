@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:crimson_cobblestone"
   },
-  "result": "emeraldcraft:crimson_cobblestone_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:crimson_cobblestone_slab",
+    "count": 2
+  }
 }

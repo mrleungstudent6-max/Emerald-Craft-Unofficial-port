@@ -2,6 +2,7 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MelterBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,8 +36,15 @@ public class MelterBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
 
+	public static final MapCodec<MelterBlock> CODEC = simpleCodec(MelterBlock::new);
+
 	public MelterBlock(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	protected MapCodec<MelterBlock> codec() {
+		return CODEC;
 	}
 
 	@Override @Nullable
@@ -45,8 +53,7 @@ public class MelterBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand interactionHand, BlockHitResult blockHitResult) {
+	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
 			return InteractionResult.SUCCESS;
 		}
@@ -63,7 +70,7 @@ public class MelterBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 
@@ -71,16 +78,6 @@ public class MelterBlock extends AbstractFurnaceBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
 		return new MelterBlockEntity(blockPos, blockState);
-	}
-
-	@Override
-	public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity, ItemStack itemStack) {
-		if (itemStack.hasCustomHoverName()) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof MelterBlockEntity melterBlockEntity) {
-				melterBlockEntity.setCustomName(itemStack.getHoverName());
-			}
-		}
 	}
 
 	@Override

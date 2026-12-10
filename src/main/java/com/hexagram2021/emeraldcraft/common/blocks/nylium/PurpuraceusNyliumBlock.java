@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.blocks.nylium;
 
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -17,8 +18,15 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import static com.hexagram2021.emeraldcraft.common.register.ECConfiguredFeatureKeys.VegetationConfiguredFeatures.PURPURACEUS_SWAMP_VEGETATION_BONEMEAL;
 
 public class PurpuraceusNyliumBlock extends NyliumBlock {
+	public static final MapCodec<NyliumBlock> CODEC = simpleCodec(PurpuraceusNyliumBlock::new);
+
 	public PurpuraceusNyliumBlock(Properties props) {
 		super(props);
+	}
+
+	@Override
+	public MapCodec<NyliumBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

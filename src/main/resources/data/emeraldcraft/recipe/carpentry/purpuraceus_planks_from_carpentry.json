@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:purpuraceus_stems"
     }
   ],
-  "result": "emeraldcraft:purpuraceus_planks",
-  "count": 4
+  "result": {
+    "id": "emeraldcraft:purpuraceus_planks",
+    "count": 4
+  }
 }

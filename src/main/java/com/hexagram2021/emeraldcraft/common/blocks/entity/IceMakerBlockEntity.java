@@ -1,12 +1,14 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.IceMakerBlock;
+import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.IceMakerRecipe;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.IceMakerMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -27,6 +29,7 @@ import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -97,11 +100,21 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 			return IceMakerMenu.DATA_COUNT;
 		}
 	};
-	private final RecipeManager.CachedCheck<Container, IceMakerRecipe> quickCheck;
+	private final RecipeManager.CachedCheck<ContainerRecipeInput, IceMakerRecipe> quickCheck;
 
 	public IceMakerBlockEntity(BlockPos pos, BlockState state) {
 		super(ECBlockEntity.ICE_MAKER.get(), pos, state);
 		this.quickCheck = RecipeManager.createCheck(ECRecipes.ICE_MAKER_TYPE.get());
+	}
+
+	@Override
+	protected NonNullList<ItemStack> getItems() {
+		return this.items;
+	}
+
+	@Override
+	protected void setItems(NonNullList<ItemStack> items) {
+		this.items = items;
 	}
 
 	@Override
@@ -134,7 +147,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 
 		boolean inputExists = blockEntity.hasInput();
 		if (blockEntity.isLit() && inputExists) {
-			IceMakerRecipe recipe = blockEntity.quickCheck.getRecipeFor(blockEntity, level).orElse(null);
+			IceMakerRecipe recipe = blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(RecipeHolder::value).orElse(null);
 
 			if (blockEntity.canFreeze(level.registryAccess(), recipe, blockEntity.items, blockEntity.getMaxStackSize())) {
 				++blockEntity.freezingProgress;
@@ -220,7 +233,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 		if (recipe == null) {
 			return false;
 		}
-		ItemStack result = recipe.assemble(this, registryAccess);
+		ItemStack result = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
 		if (result.isEmpty()) {
 			return false;
 		}
@@ -240,7 +253,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	@SuppressWarnings("UnusedReturnValue")
 	private boolean freeze(RegistryAccess registryAccess, @Nullable IceMakerRecipe recipe, NonNullList<ItemStack> container, int maxCount) {
 		if (this.canFreeze(registryAccess, recipe, container, maxCount)) {
-			ItemStack result = recipe.assemble(this, registryAccess);
+			ItemStack result = recipe.assemble(new ContainerRecipeInput(this), registryAccess);
 			ItemStack itemstack = container.get(IceMakerMenu.RESULT_SLOT);
 			if(itemstack.isEmpty()) {
 				container.set(IceMakerMenu.RESULT_SLOT, result.copy());
@@ -262,10 +275,10 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	private static final String INPUT_FLUID_TAG = "Input";
 	private static final String CONDENSATE_FLUID_TAG = "Condensate";
 	@Override
-	public void load(CompoundTag nbt) {
-		super.load(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.loadAdditional(nbt, registries);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items);
+		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		if(nbt.contains(INPUT_FLUID_TAG, Tag.TAG_COMPOUND)) {
 			this.tank.readFromNBT(nbt.getCompound(INPUT_FLUID_TAG));
 		}
@@ -277,18 +290,18 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt) {
-		super.saveAdditional(nbt);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.saveAdditional(nbt, registries);
 		nbt.put(INPUT_FLUID_TAG, this.tank.writeToNBT(new CompoundTag()));
 		nbt.putInt("FreezingProgress", this.freezingProgress);
 		nbt.putInt("FreezingTimeTotal", this.freezingTotalTime);
 		nbt.put(CONDENSATE_FLUID_TAG, this.tankCondensate.writeToNBT(new CompoundTag()));
-		ContainerHelper.saveAllItems(nbt, this.items);
+		ContainerHelper.saveAllItems(nbt, this.items, registries);
 	}
 
 	@Override
-	public CompoundTag getUpdateTag() {
-		return this.saveWithoutMetadata();
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return this.saveWithoutMetadata(registries);
 	}
 
 	@Override
@@ -354,7 +367,7 @@ public class IceMakerBlockEntity extends BaseContainerBlockEntity implements Wor
 	}
 
 	private static int getTotalFreezeTime(Level level, IceMakerBlockEntity blockEntity) {
-		return blockEntity.quickCheck.getRecipeFor(blockEntity, level).map(IceMakerRecipe::freezingTime).orElse(IceMakerRecipe.FREEZING_TIME);
+		return blockEntity.quickCheck.getRecipeFor(new ContainerRecipeInput(blockEntity), level).map(holder -> holder.value().freezingTime()).orElse(IceMakerRecipe.FREEZING_TIME);
 	}
 
 	@Override

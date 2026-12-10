@@ -12,7 +12,7 @@ import com.hexagram2021.emeraldcraft.common.util.TradeUtil;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -34,8 +34,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public record TradeShadowRecipe(ResourceLocation id, ItemStack costA, ItemStack costB, ItemStack result, EntityType<?> entityType,
-								@Nullable VillagerProfession profession, int villagerLevel, int xp) implements Recipe<Container> {
+public record TradeShadowRecipe(ItemStack costA, ItemStack costB, ItemStack result, EntityType<?> entityType,
+								@Nullable VillagerProfession profession, int villagerLevel, int xp) implements Recipe<ContainerRecipeInput> {
 	private static final Map<VillagerProfession, Int2ObjectMap<Villager>> LAZY_RENDER_VILLAGERS = Maps.newHashMap();
 	private static final Map<EntityType<?>, Int2ObjectMap<LivingEntity>> LAZY_RENDER_TRADERS = Maps.newHashMap();
 
@@ -97,12 +97,12 @@ public record TradeShadowRecipe(ResourceLocation id, ItemStack costA, ItemStack 
 	}
 
 	@Override
-	public boolean matches(Container container, Level level) {
+	public boolean matches(ContainerRecipeInput container, Level level) {
 		return ItemStack.isSameItem(this.costA, container.getItem(0)) && ItemStack.isSameItem(this.costB, container.getItem(1));
 	}
 
 	@Override
-	public ItemStack assemble(Container container, RegistryAccess registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
 		return this.result.copy();
 	}
 
@@ -112,13 +112,8 @@ public record TradeShadowRecipe(ResourceLocation id, ItemStack costA, ItemStack 
 	}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return this.result;
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
 	}
 
 	@Override

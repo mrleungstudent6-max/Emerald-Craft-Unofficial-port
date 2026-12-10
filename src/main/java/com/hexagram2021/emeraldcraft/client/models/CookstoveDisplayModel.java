@@ -32,7 +32,7 @@ public class CookstoveDisplayModel extends Model {
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack transform, VertexConsumer buffer, int color, int uv, float r, float g, float b, float a) {
-		this.root.render(transform, buffer, color, uv, r, g, b, a);
+	public void renderToBuffer(PoseStack transform, VertexConsumer buffer, int light, int overlay, int color) {
+		this.root.render(transform, buffer, light, overlay, color);
 	}
 }

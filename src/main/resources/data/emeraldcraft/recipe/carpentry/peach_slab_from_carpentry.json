@@ -6,6 +6,8 @@
       "item": "emeraldcraft:peach_planks"
     }
   ],
-  "result": "emeraldcraft:peach_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:peach_slab",
+    "count": 2
+  }
 }

@@ -5,6 +5,8 @@
       "tag": "minecraft:planks"
     }
   ],
-  "result": "minecraft:bowl",
-  "count": 2
+  "result": {
+    "id": "minecraft:bowl",
+    "count": 2
+  }
 }

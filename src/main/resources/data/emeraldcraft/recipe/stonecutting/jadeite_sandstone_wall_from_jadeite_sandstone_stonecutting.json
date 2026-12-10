@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:jadeite_sandstone"
   },
-  "result": "emeraldcraft:jadeite_sandstone_wall",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:jadeite_sandstone_wall",
+    "count": 1
+  }
 }

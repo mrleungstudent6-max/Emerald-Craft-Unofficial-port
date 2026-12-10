@@ -12,7 +12,7 @@
     }
   ],
   "result": {
-    "item": "minecraft:cookie",
+    "id": "minecraft:cookie",
     "count": 16
   },
   "display": {

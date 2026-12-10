@@ -5,9 +5,6 @@ import com.hexagram2021.emeraldcraft.common.register.ECItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -37,20 +34,15 @@ public class ECChestBoat extends ChestBoat implements IECBoat {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(DATA_ID_ECTYPE, ECBoat.ECBoatType.GINKGO.ordinal());
-	}
-
-	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket() {
-		return new ClientboundAddEntityPacket(this);
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_ID_ECTYPE, ECBoat.ECBoatType.GINKGO.ordinal());
 	}
 
 	@Override
 	protected void addAdditionalSaveData(CompoundTag nbt) {
 		nbt.putString("Type", this.getECBoatType().getName());
-		this.addChestVehicleSaveData(nbt);
+		this.addChestVehicleSaveData(nbt, this.registryAccess());
 	}
 
 	@Override
@@ -58,7 +50,7 @@ public class ECChestBoat extends ChestBoat implements IECBoat {
 		if (nbt.contains("Type", Tag.TAG_STRING)) {
 			this.entityData.set(DATA_ID_ECTYPE, ECBoat.ECBoatType.byName(nbt.getString("Type")).ordinal());
 		}
-		this.readChestVehicleSaveData(nbt);
+		this.readChestVehicleSaveData(nbt, this.registryAccess());
 	}
 
 	@Override

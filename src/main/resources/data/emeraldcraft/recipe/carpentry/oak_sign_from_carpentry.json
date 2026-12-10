@@ -6,6 +6,8 @@
       "item": "minecraft:oak_planks"
     }
   ],
-  "result": "minecraft:oak_sign",
-  "count": 1
+  "result": {
+    "id": "minecraft:oak_sign",
+    "count": 1
+  }
 }

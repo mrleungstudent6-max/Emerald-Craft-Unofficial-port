@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "emeraldcraft:raw_beryl_block"
   },
-  "result": "minecraft:emerald"
+  "result": {
+    "id": "minecraft:emerald"
+  }
 }

@@ -4,7 +4,7 @@
     "item": "minecraft:bowl"
   },
   "result": {
-    "item": "minecraft:suspicious_stew",
+    "id": "minecraft:suspicious_stew",
     "count": 2
   },
   "display": {

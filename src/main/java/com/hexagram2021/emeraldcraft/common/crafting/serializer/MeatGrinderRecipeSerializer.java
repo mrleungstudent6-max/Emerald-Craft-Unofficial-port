@@ -1,70 +1,55 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
-import com.google.gson.JsonObject;
 import com.hexagram2021.emeraldcraft.common.crafting.MeatGrinderRecipe;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.item.Item;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraftforge.registries.ForgeRegistries;
 
 public class MeatGrinderRecipeSerializer<T extends MeatGrinderRecipe> implements RecipeSerializer<T> {
 	private final int defaultCookingTime;
 	private final MeatGrinderRecipeSerializer.Creator<T> factory;
+	private final MapCodec<T> codec;
+	private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
 
 	public MeatGrinderRecipeSerializer(MeatGrinderRecipeSerializer.Creator<T> creator, int cookingTime) {
 		this.defaultCookingTime = cookingTime;
 		this.factory = creator;
+		// Faithful to the 1.20.1 serializer: the bonus chance was read from the "experience" key (the "bonus" key in data files was never read).
+		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
+				Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(T::getIngredient),
+				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult),
+				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::getExperience),
+				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::getCookingTime)
+		).apply(instance, (group, ingredient, result, experience, time) -> creator.create(group, ingredient, result, experience, time, experience)));
+		this.streamCodec = StreamCodec.composite(
+				ByteBufCodecs.STRING_UTF8, T::getGroup,
+				Ingredient.CONTENTS_STREAM_CODEC, T::getIngredient,
+				ItemStack.STREAM_CODEC, T::getResult,
+				ByteBufCodecs.FLOAT, T::getExperience,
+				ByteBufCodecs.VAR_INT, T::getCookingTime,
+				ByteBufCodecs.FLOAT, T::getBonusChance,
+				creator::create
+		);
 	}
 
 	@Override
-	public T fromJson(ResourceLocation id, JsonObject json) {
-		String group = GsonHelper.getAsString(json, "group", "");
-		Ingredient ingredient;
-		if (GsonHelper.isArrayNode(json, "ingredient")) {
-			ingredient = Ingredient.fromJson(GsonHelper.getAsJsonArray(json, "ingredient"), false);
-		} else {
-			ingredient = Ingredient.fromJson(GsonHelper.getAsJsonObject(json, "ingredient"), false);
-		}
-
-		String resultId = GsonHelper.getAsString(json, "result");
-		int count = GsonHelper.getAsInt(json, "count");
-		Item resultItem = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(resultId));
-		if(resultItem == null) {
-			throw new IllegalStateException("Item: " + resultId + " does not exist");
-		}
-		ItemStack result = new ItemStack(resultItem, count);
-		float experience = GsonHelper.getAsFloat(json, "experience", 0.0F);
-		int time = GsonHelper.getAsInt(json, "cookingtime", this.defaultCookingTime);
-		float bonus = GsonHelper.getAsFloat(json, "experience", 0.0F);
-		return this.factory.create(id, group, ingredient, result, experience, time, bonus);
+	public MapCodec<T> codec() {
+		return this.codec;
 	}
 
 	@Override
-	public T fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-		String group = buf.readUtf();
-		Ingredient ingredient = Ingredient.fromNetwork(buf);
-		ItemStack itemstack = buf.readItem();
-		float xp = buf.readFloat();
-		int time = buf.readVarInt();
-		float bonusChance = buf.readFloat();
-		return this.factory.create(id, group, ingredient, itemstack, xp, time, bonusChance);
-	}
-
-	@Override
-	public void toNetwork(FriendlyByteBuf buf, T recipe) {
-		buf.writeUtf(recipe.getGroup());
-		recipe.getIngredient().toNetwork(buf);
-		buf.writeItem(recipe.getResult());
-		buf.writeFloat(recipe.getExperience());
-		buf.writeVarInt(recipe.getCookingTime());
-		buf.writeFloat(recipe.getBonusChance());
+	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+		return this.streamCodec;
 	}
 
 	public interface Creator<T extends MeatGrinderRecipe> {
-		T create(ResourceLocation id, String group, Ingredient ingredient, ItemStack result, float experience, int cookingtime, float bonusChance);
+		T create(String group, Ingredient ingredient, ItemStack result, float experience, int cookingtime, float bonusChance);
 	}
 }

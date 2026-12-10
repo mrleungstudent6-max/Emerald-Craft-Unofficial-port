@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:palm_logs"
     }
   ],
-  "result": "emeraldcraft:palm_planks",
-  "count": 4
+  "result": {
+    "id": "emeraldcraft:palm_planks",
+    "count": 4
+  }
 }

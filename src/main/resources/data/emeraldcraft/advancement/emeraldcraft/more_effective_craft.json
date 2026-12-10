@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/hotter_topic",
   "display": {
     "icon": {
-      "item": "emeraldcraft:melted_gold_bucket"
+      "id": "emeraldcraft:melted_gold_bucket"
     },
     "title": {
       "translate": "advancements.emeraldcraft.more_effective_craft.title"
@@ -24,9 +24,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:iron_concentrate"
-            ]
+            "items": "emeraldcraft:iron_concentrate"
           }
         ]
       }
@@ -36,9 +34,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:gold_concentrate"
-            ]
+            "items": "emeraldcraft:gold_concentrate"
           }
         ]
       }
@@ -48,9 +44,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:copper_concentrate"
-            ]
+            "items": "emeraldcraft:copper_concentrate"
           }
         ]
       }

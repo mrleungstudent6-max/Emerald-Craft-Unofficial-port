@@ -6,6 +6,8 @@
       "item": "emeraldcraft:ginkgo_log"
     }
   ],
-  "result": "emeraldcraft:stripped_ginkgo_log",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:stripped_ginkgo_log",
+    "count": 1
+  }
 }

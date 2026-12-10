@@ -6,6 +6,8 @@
       "item": "emeraldcraft:ginkgo_planks"
     }
   ],
-  "result": "emeraldcraft:ginkgo_stairs",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:ginkgo_stairs",
+    "count": 1
+  }
 }

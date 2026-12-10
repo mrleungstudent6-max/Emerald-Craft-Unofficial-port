@@ -4,7 +4,9 @@
   "ingredient": {
     "item": "emeraldcraft:sausage"
   },
-  "result": "emeraldcraft:cooked_sausage",
+  "result": {
+    "id": "emeraldcraft:cooked_sausage"
+  },
   "experience": 0.35,
   "cookingtime": 200
 }

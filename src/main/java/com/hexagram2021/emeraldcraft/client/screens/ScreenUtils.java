@@ -108,14 +108,13 @@ public final class ScreenUtils {
 		maxV = maxV - ((TEXTURE_SIZE - height) / (float)TEXTURE_SIZE * (maxV - minV));
 		RenderSystem.setShader(GameRenderer::getPositionTexShader);
 		Matrix4f matrix4f = transform.pose().last().pose();
-		BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
-		bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		int x2 = xCoord + width, y2 = yCoord + height;
-		bufferbuilder.vertex(matrix4f, xCoord, yCoord, blitOffset).uv(minU, minV).endVertex();
-		bufferbuilder.vertex(matrix4f, xCoord, y2, blitOffset).uv(minU, maxV).endVertex();
-		bufferbuilder.vertex(matrix4f, x2, y2, blitOffset).uv(maxU, maxV).endVertex();
-		bufferbuilder.vertex(matrix4f, x2, yCoord, blitOffset).uv(maxU, minV).endVertex();
-		BufferUploader.drawWithShader(bufferbuilder.end());
+		bufferbuilder.addVertex(matrix4f, xCoord, yCoord, blitOffset).setUv(minU, minV);
+		bufferbuilder.addVertex(matrix4f, xCoord, y2, blitOffset).setUv(minU, maxV);
+		bufferbuilder.addVertex(matrix4f, x2, y2, blitOffset).setUv(maxU, maxV);
+		bufferbuilder.addVertex(matrix4f, x2, yCoord, blitOffset).setUv(maxU, minV);
+		BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
 	}
 
 	private ScreenUtils() {

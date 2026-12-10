@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -55,10 +56,17 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
 
+	public static final MapCodec<ContinuousMinerBlock> CODEC = simpleCodec(ContinuousMinerBlock::new);
+
 	public ContinuousMinerBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 		this.registerDefaultState(this.stateDefinition.any().setValue(TRIGGERED, Boolean.FALSE));
+	}
+
+	@Override
+	protected MapCodec<ContinuousMinerBlock> codec() {
+		return CODEC;
 	}
 
 	@Override @Nullable
@@ -77,8 +85,7 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand interactionHand, BlockHitResult blockHitResult) {
+	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
 			return InteractionResult.SUCCESS;
 		}
@@ -144,7 +151,7 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter getter, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 

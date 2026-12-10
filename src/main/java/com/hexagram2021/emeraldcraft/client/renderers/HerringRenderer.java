@@ -25,8 +25,8 @@ public class HerringRenderer extends MobRenderer<HerringEntity, HerringModel<Her
 	public ResourceLocation getTextureLocation(HerringEntity entity) { return TEXTURE; }
 
 	@Override
-	protected void setupRotations(HerringEntity entity, PoseStack transform, float bob, float yRot, float xRot) {
-		super.setupRotations(entity, transform, bob, yRot, xRot);
+	protected void setupRotations(HerringEntity entity, PoseStack transform, float bob, float yRot, float xRot, float scale) {
+		super.setupRotations(entity, transform, bob, yRot, xRot, scale);
 		float f = 1.0F;
 		float f1 = 1.0F;
 		if (!entity.isInWater()) {

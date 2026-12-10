@@ -5,6 +5,8 @@ import com.hexagram2021.emeraldcraft.common.crafting.CarpentryTableRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECBlocks;
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -29,7 +31,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 	private final ContainerLevelAccess access;
 	private final DataSlot selectedRecipeIndex = DataSlot.standalone();
 	private final Level level;
-	private List<CarpentryTableRecipe> recipes = Lists.newArrayList();
+	private List<RecipeHolder<CarpentryTableRecipe>> recipes = Lists.newArrayList();
 	private ItemStack input = ItemStack.EMPTY;
 	long lastSoundTime;
 	final Slot inputSlot;
@@ -103,6 +105,10 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 	}
 
 	public List<CarpentryTableRecipe> getRecipes() {
+		return this.recipes.stream().map(RecipeHolder::value).toList();
+	}
+
+	public List<RecipeHolder<CarpentryTableRecipe>> getRecipeHolders() {
 		return this.recipes;
 	}
 
@@ -148,15 +154,15 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 		this.selectedRecipeIndex.set(-1);
 		this.resultSlot.set(ItemStack.EMPTY);
 		if (!itemStack.isEmpty()) {
-			this.recipes = this.level.getRecipeManager().getRecipesFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), container, this.level);
+			this.recipes = this.level.getRecipeManager().getRecipesFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), new SingleRecipeInput(container.getItem(0)), this.level);
 		}
 	}
 
 	void setupResultSlot() {
 		if (!this.recipes.isEmpty() && this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
-			CarpentryTableRecipe carpentrytableRecipe = this.recipes.get(this.selectedRecipeIndex.get());
+			RecipeHolder<CarpentryTableRecipe> carpentrytableRecipe = this.recipes.get(this.selectedRecipeIndex.get());
 			this.resultContainer.setRecipeUsed(carpentrytableRecipe);
-			this.resultSlot.set(carpentrytableRecipe.assemble(this.container, this.level.registryAccess()));
+			this.resultSlot.set(carpentrytableRecipe.value().assemble(new SingleRecipeInput(this.container.getItem(0)), this.level.registryAccess()));
 		} else {
 			this.resultSlot.set(ItemStack.EMPTY);
 		}
@@ -198,7 +204,7 @@ public class CarpentryTableMenu extends AbstractContainerMenu {
 					return ItemStack.EMPTY;
 				}
 			} else if (this.level.getRecipeManager()
-					.getRecipeFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), new SimpleContainer(itemstack1), this.level)
+					.getRecipeFor(ECRecipes.CARPENTRY_TABLE_TYPE.get(), new SingleRecipeInput(itemstack1), this.level)
 					.isPresent()) {
 				if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
 					return ItemStack.EMPTY;

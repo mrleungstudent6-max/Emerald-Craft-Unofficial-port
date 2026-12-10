@@ -1,28 +1,23 @@
 {
   "required": true,
   "package": "com.hexagram2021.emeraldcraft.mixin",
-  "compatibilityLevel": "JAVA_17",
-  "refmap": "emeraldcraft.refmap.json",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "accessor.BlockEntityTypeAccess",
     "accessor.HeroGiftsTaskAccess",
     "accessor.StructureTemplatePoolAccess",
+    "vanilla.block.NetherPortalBlockMixin",
     "vanilla.block.behavior.GlassBottleDispenseItemBehaviorMixin",
     "vanilla.block.behavior.ShearsDispenseItemBehaviorMixin",
     "vanilla.entity.AbstractPiglinEntityMixin",
     "vanilla.entity.AbstractSkeletonMixin",
-    "vanilla.entity.CatEntityMixin",
-    "vanilla.entity.ChickenEntityMixin",
     "vanilla.entity.IronGolemEntityMixin",
     "vanilla.entity.MobEntityMixin",
     "vanilla.entity.PhantomEntityMixin",
-    "vanilla.entity.PlayerEntityMixin",
     "vanilla.entity.ServerPlayerMixin",
     "vanilla.entity.ZombieEntityMixin",
     "vanilla.entity.ZombifiedPiglinEntityMixin",
     "vanilla.entity.behavior.WorkAtPoiMixin",
-    "vanilla.map.MapDecorationTypeMixin",
-    "vanilla.map.MapItemSavedDataMixin",
     "vanilla.network.ServerboundPlayerCommandPacketActionMixin",
     "vanilla.network.ServerPlayNetHandlerMixin",
     "vanilla.registry.StructureSetMixin",
@@ -31,7 +26,6 @@
   "minVersion": "0.8",
   "client": [
     "vanilla.entity.LocalPlayerMixin",
-    "vanilla.map.MapInstanceMixin",
     "vanilla.network.ClientPacketListenerMixin",
     "vanilla.registry.ModelManagerMixin"
   ]

@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_trapdoor",
   "ingredients": [
@@ -12,6 +10,8 @@
       "tag": "byg:green_enchanted_logs"
     }
   ],
-  "result": "byg:green_enchanted_trapdoor",
-  "count": 2
+  "result": {
+    "id": "byg:green_enchanted_trapdoor",
+    "count": 2
+  }
 }

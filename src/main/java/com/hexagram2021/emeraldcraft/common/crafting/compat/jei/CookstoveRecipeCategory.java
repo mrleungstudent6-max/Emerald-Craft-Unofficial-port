@@ -17,7 +17,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.library.util.RecipeUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -127,7 +126,7 @@ public class CookstoveRecipeCategory implements IRecipeCategory<CookstoveRecipe>
 					.setOverlay(this.tankOverlay, 0, 0);
 		}
 		builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 97, 37).addIngredients(recipe.container());
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 125, 14).addItemStack(RecipeUtil.getResultItem(recipe));
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 125, 14).addItemStack(JEIHelper.getResultItem(recipe));
 	}
 
 	@Override

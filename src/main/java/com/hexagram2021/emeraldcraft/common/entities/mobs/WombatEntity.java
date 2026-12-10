@@ -36,7 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
 
@@ -52,9 +52,9 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 
 	public WombatEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
 		super(entityType, level);
-		this.setTame(false);
-		this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, -1.0F);
-		this.setPathfindingMalus(BlockPathTypes.DANGER_POWDER_SNOW, -1.0F);
+		this.setTame(false, false);
+		this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
+		this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
 	}
 
 	@Override
@@ -74,7 +74,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 				}
 			}
 		});
-		this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F, false));
+		this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
 		this.goalSelector.addGoal(6, new BreedGoal(this, 0.75D));
 		this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.5D));
 		this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -93,9 +93,9 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(DATA_REMAINING_ANGER_TIME, 0);
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_REMAINING_ANGER_TIME, 0);
 	}
 
 	@Override
@@ -163,10 +163,9 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@Override
-	public void setTame(boolean tamed) {
-		super.setTame(tamed);
+	protected void applyTamingSideEffects() {
 		AttributeInstance attribute = Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH));
-		if(tamed) {
+		if(this.isTame()) {
 			attribute.setBaseValue(30.0D);
 			this.setHealth(30.0F);
 		} else {
@@ -216,7 +215,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 			UUID uuid = this.getOwnerUUID();
 			if (uuid != null) {
 				ret.setOwnerUUID(uuid);
-				ret.setTame(true);
+				ret.setTame(true, true);
 			}
 		}
 		return ret;
@@ -234,8 +233,8 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 	}
 
 	@Override
-	public boolean canBeLeashed(Player player) {
-		return !this.isAngry() && super.canBeLeashed(player);
+	public boolean canBeLeashed() {
+		return !this.isAngry() && super.canBeLeashed();
 	}
 
 	@Override
@@ -243,6 +242,7 @@ public class WombatEntity extends TamableAnimal implements NeutralMob {
 		return new Vec3(0.0D, 0.6D * this.getEyeHeight(), 0.4D * this.getBbWidth());
 	}
 
+	@Override
 	public boolean isFood(ItemStack itemStack) {
 		return itemStack.is(ECItemTags.WOMBAT_FOOD);
 	}

@@ -1,8 +1,8 @@
 package com.hexagram2021.emeraldcraft.network;
 
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public interface IECPacket {
-	void write(FriendlyByteBuf buf);
+	void write(RegistryFriendlyByteBuf buf);
 	void handle();
 }

@@ -1,18 +1,22 @@
 package com.hexagram2021.emeraldcraft.common.world.grower;
 
 import com.hexagram2021.emeraldcraft.common.register.ECConfiguredFeatureKeys;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.grower.AbstractTreeGrower;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.block.grower.TreeGrower;
 
-public class GinkgoTreeGrower extends AbstractTreeGrower {
-	@Override
-	protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean bee) {
-		return switch (random.nextInt(3)) {
-			case 0, 2 -> ECConfiguredFeatureKeys.TreeConfiguredFeatures.GINKGO;
-			case 1 -> ECConfiguredFeatureKeys.TreeConfiguredFeatures.GINKGO_TALL;
-			default -> throw new AssertionError();
-		};
+import java.util.Optional;
+
+public final class GinkgoTreeGrower {
+	/**
+	 * 1.20.1: random.nextInt(3) == 1 -> tall variant, i.e. 1/3 chance for the secondary tree.
+	 */
+	public static final TreeGrower INSTANCE = new TreeGrower(
+			"ec_ginkgo", 1.0F / 3.0F,
+			Optional.empty(), Optional.empty(),
+			Optional.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.GINKGO),
+			Optional.of(ECConfiguredFeatureKeys.TreeConfiguredFeatures.GINKGO_TALL),
+			Optional.empty(), Optional.empty()
+	);
+
+	private GinkgoTreeGrower() {
 	}
 }

@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.RabbleFurnaceBlockEntity;
+import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.RabbleFurnaceRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
@@ -13,13 +14,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeHooks;
 
 import static com.hexagram2021.emeraldcraft.common.blocks.entity.RabbleFurnaceBlockEntity.*;
 
-public class RabbleFurnaceMenu extends RecipeBookMenu<Container> {
+public class RabbleFurnaceMenu extends RecipeBookMenu<ContainerRecipeInput, RabbleFurnaceRecipe> {
 	public static final int INV_SLOT_START = 5;
 	private static final int INV_SLOT_END = 32;
 	private static final int USE_ROW_SLOT_START = 32;
@@ -128,7 +129,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu<Container> {
 				this.slots.get(2).getItem()
 		);
 		ItemStack exist = simple.getItem(index);
-		if(!exist.isEmpty() && !ItemStack.isSameItemSameTags(exist, itemStack)) {
+		if(!exist.isEmpty() && !ItemStack.isSameItemSameComponents(exist, itemStack)) {
 			return false;
 		}
 		simple.setItem(index, itemStack);
@@ -179,8 +180,8 @@ public class RabbleFurnaceMenu extends RecipeBookMenu<Container> {
 	}
 
 	@Override
-	public boolean recipeMatches(Recipe<? super Container> recipe) {
-		return recipe.matches(this.container, this.level);
+	public boolean recipeMatches(RecipeHolder<RabbleFurnaceRecipe> recipe) {
+		return recipe.value().matches(new ContainerRecipeInput(this.container), this.level);
 	}
 
 	@Override

@@ -6,6 +6,8 @@
       "tag": "minecraft:acacia_logs"
     }
   ],
-  "result": "minecraft:acacia_boat",
-  "count": 1
+  "result": {
+    "id": "minecraft:acacia_boat",
+    "count": 1
+  }
 }

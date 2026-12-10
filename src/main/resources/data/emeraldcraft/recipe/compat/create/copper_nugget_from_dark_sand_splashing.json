@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "create"
+  },
   "type": "create:splashing",
   "ingredients": [
     {
@@ -13,12 +11,12 @@
   ],
   "results": [
     {
-      "item": "create:copper_nugget",
+      "id": "create:copper_nugget",
       "count": 3,
       "chance": 0.125
     },
     {
-      "item": "minecraft:dead_bush",
+      "id": "minecraft:dead_bush",
       "chance": 0.05
     }
   ]

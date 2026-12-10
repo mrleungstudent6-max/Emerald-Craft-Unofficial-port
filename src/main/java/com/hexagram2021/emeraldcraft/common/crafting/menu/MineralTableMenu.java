@@ -4,6 +4,7 @@ import com.hexagram2021.emeraldcraft.common.blocks.entity.MineralTableBlockEntit
 import com.hexagram2021.emeraldcraft.common.crafting.MineralTableRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -155,7 +156,7 @@ public class MineralTableMenu extends AbstractContainerMenu {
 
 		@Override
 		public boolean mayPlace(ItemStack itemStack) {
-			return this.menu.level.getRecipeManager().getRecipeFor(ECRecipes.MINERAL_TABLE_TYPE.get(), new SimpleContainer(itemStack), menu.level).isPresent();
+			return this.menu.level.getRecipeManager().getRecipeFor(ECRecipes.MINERAL_TABLE_TYPE.get(), new SingleRecipeInput(itemStack), menu.level).isPresent();
 		}
 
 		@Override

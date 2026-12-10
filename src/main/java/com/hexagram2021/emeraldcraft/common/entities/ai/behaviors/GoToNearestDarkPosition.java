@@ -72,7 +72,7 @@ public class GoToNearestDarkPosition<E extends LivingEntity & InventoryCarrier> 
 		if(pos.closerToCenterThan(entity.position(), 1.0D)) {
 			if(isBlockItemInHand && ForgeEventFactory.getMobGriefingEvent(level, entity)) {
 				Block torch = ((BlockItem) (entity.getMainHandItem().getItem())).getBlock();
-				if (level.getBlockState(pos).isAir() && torch.canSurvive(torch.defaultBlockState(), level, pos) && !entity.getInventory().getItem(0).isEmpty()) {
+				if (level.getBlockState(pos).isAir() && torch.defaultBlockState().canSurvive(level, pos) && !entity.getInventory().getItem(0).isEmpty()) {
 					level.setBlock(pos, torch.defaultBlockState(), Block.UPDATE_ALL);
 					if (ItemStack.isSameItem(entity.getInventory().getItem(0), entity.getMainHandItem())) {
 						entity.getInventory().getItem(0).shrink(1);
@@ -140,7 +140,7 @@ public class GoToNearestDarkPosition<E extends LivingEntity & InventoryCarrier> 
 			BlockPos pos = current.below(h);
 			if(level.getBlockState(pos).isAir()) {
 				if(level.getBrightness(LightLayer.BLOCK, pos) < 3) {
-					if(torch.canSurvive(torch.defaultBlockState(), level, pos)) {
+					if(torch.defaultBlockState().canSurvive(level, pos)) {
 						return pos;
 					}
 				}

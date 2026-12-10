@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:peach_logs"
     }
   ],
-  "result": "emeraldcraft:peach_boat",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:peach_boat",
+    "count": 1
+  }
 }

@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
@@ -19,7 +20,6 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @OnlyIn(Dist.CLIENT)
 public class GlassKilnScreen extends AbstractContainerScreen<GlassKilnMenu> implements RecipeUpdateListener {
-	private static final ResourceLocation RECIPE_BUTTON_LOCATION = ResourceLocation.parse("textures/gui/recipe_button.png");
 	private static final ResourceLocation BG_LOCATION = ResourceLocation.fromNamespaceAndPath(MODID, "textures/gui/container/glass_kiln.png");
 	public final GlassKilnRecipeBookComponent recipeBookComponent = new GlassKilnRecipeBookComponent();
 
@@ -37,7 +37,7 @@ public class GlassKilnScreen extends AbstractContainerScreen<GlassKilnMenu> impl
 		this.widthTooNarrow = this.width < 379;
 		this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
 		this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-		this.addRenderableWidget(new ImageButton(this.leftPos + 20, this.height / 2 - 49, 20, 18, 0, 0, 19, RECIPE_BUTTON_LOCATION, button -> {
+		this.addRenderableWidget(new ImageButton(this.leftPos + 20, this.height / 2 - 49, 20, 18, RecipeBookComponent.RECIPE_BUTTON_SPRITES, button -> {
 			this.recipeBookComponent.toggleVisibility();
 			this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
 			button.setPosition(this.leftPos + 20, this.height / 2 - 49);
@@ -53,13 +53,12 @@ public class GlassKilnScreen extends AbstractContainerScreen<GlassKilnMenu> impl
 
 	@Override
 	public void render(GuiGraphics transform, int x, int y, float partialTicks) {
-		this.renderBackground(transform);
 		if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-			this.renderBg(transform, partialTicks, x, y);
+			this.renderBackground(transform, x, y, partialTicks);
 			this.recipeBookComponent.render(transform, x, y, partialTicks);
 		} else {
-			this.recipeBookComponent.render(transform, x, y, partialTicks);
 			super.render(transform, x, y, partialTicks);
+			this.recipeBookComponent.render(transform, x, y, partialTicks);
 			this.recipeBookComponent.renderGhostRecipe(transform, this.leftPos, this.topPos, true, partialTicks);
 		}
 
@@ -73,11 +72,11 @@ public class GlassKilnScreen extends AbstractContainerScreen<GlassKilnMenu> impl
 		int j = this.topPos;
 		transform.blit(BG_LOCATION, i, j, 0, 0, this.imageWidth, this.imageHeight);
 		if (this.menu.isLit()) {
-			int k = this.menu.getLitProgress();
+			int k = Mth.floor(this.menu.getLitProgress() * 13.0F);
 			transform.blit(BG_LOCATION, i + 56, j + 36 + 12 - k, 176, 12 - k, 14, k + 1);
 		}
 
-		int l = this.menu.getBurnProgress();
+		int l = Mth.floor(this.menu.getBurnProgress() * 24.0F);
 		transform.blit(BG_LOCATION, i + 79, j + 34, 176, 14, l + 1, 16);
 	}
 

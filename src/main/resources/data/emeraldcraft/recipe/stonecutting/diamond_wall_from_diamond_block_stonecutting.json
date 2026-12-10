@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "minecraft:diamond_block"
   },
-  "result": "emeraldcraft:diamond_wall",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:diamond_wall",
+    "count": 1
+  }
 }

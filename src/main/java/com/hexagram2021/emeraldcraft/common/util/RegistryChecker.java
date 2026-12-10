@@ -21,6 +21,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,13 +29,19 @@ import net.minecraft.world.level.block.ConcretePowderBlock;
 import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.LootDataManager;
-import net.minecraft.world.level.storage.loot.LootDataType;
+import net.minecraft.server.ReloadableServerRegistries;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.CompositeEntryBase;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.world.level.storage.loot.entries.LootTableReference;
+import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import com.mojang.datafixers.util.Either;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
+import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.api.distmarker.Dist;
@@ -70,7 +77,7 @@ public interface RegistryChecker {
 			Blocks.CANDLE_CAKE, Blocks.END_GATEWAY, Blocks.FROSTED_ICE, Blocks.BUBBLE_COLUMN
 	);
 
-	static void registryCheck(LootDataManager lootDataManager) {
+	static void registryCheck(ReloadableServerRegistries.Holder lootDataManager) {
 		ForgeRegistries.BLOCKS.forEach(block -> {
 			ResourceLocation id = getRegistryName(block);
 			Item blockItem = block.asItem();
@@ -144,7 +151,7 @@ public interface RegistryChecker {
 			Items.PUFFERFISH_BUCKET, Items.SALMON_BUCKET, Items.COD_BUCKET, Items.TROPICAL_FISH_BUCKET,
 			Items.AXOLOTL_BUCKET, Items.TADPOLE_BUCKET,
 			Items.EGG, Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION,
-			Items.DRAGON_EGG, Items.DRAGON_BREATH, Items.ENCHANTED_BOOK, Items.HONEYCOMB, Items.SCUTE, Items.NETHER_STAR,
+			Items.DRAGON_EGG, Items.DRAGON_BREATH, Items.ENCHANTED_BOOK, Items.HONEYCOMB, Items.TURTLE_SCUTE, Items.NETHER_STAR,
 			Items.CHIPPED_ANVIL, Items.DAMAGED_ANVIL,
 
 			Items.CREEPER_HEAD, Items.PIGLIN_HEAD, Items.PLAYER_HEAD, Items.ZOMBIE_HEAD, Items.SKELETON_SKULL,
@@ -175,15 +182,16 @@ public interface RegistryChecker {
 	}
 
 	@SuppressWarnings("ConstantValue")
-	static void recipeCheck(LootDataManager lootDataManager, RecipeManager recipeManager, RegistryAccess registryAccess) {
+	static void recipeCheck(ReloadableServerRegistries.Holder lootDataManager, RecipeManager recipeManager, RegistryAccess registryAccess) {
 		ItemGraph graph = new ItemGraph();
-		recipeManager.getRecipes().forEach(recipe ->  {
+		recipeManager.getRecipes().forEach(recipeHolder ->  {
+			Recipe<?> recipe = recipeHolder.value();
 			NonNullList<Ingredient> ingredients = recipe.getIngredients();
 			if(recipe instanceof SmithingTransformRecipe smithingTransformRecipe)  {
 				ingredients = NonNullList.create();
-				ingredients.add(smithingTransformRecipe.template);
-				ingredients.add(smithingTransformRecipe.base);
-				ingredients.add(smithingTransformRecipe.addition);
+				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "template"));
+				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "base"));
+				ingredients.add(getPrivate(SmithingTransformRecipe.class, smithingTransformRecipe, "addition"));
 			}
 			ItemStack result = recipe.getResultItem(registryAccess);
 			if(result != null) {
@@ -196,36 +204,33 @@ public interface RegistryChecker {
 			if (!entityType.getDefaultLootTable().equals(BuiltInLootTables.EMPTY)) {
 				LootTable table = lootDataManager.getLootTable(entityType.getDefaultLootTable());
 				if (!table.equals(LootTable.EMPTY)) {
-					table.pools.forEach(pool -> Arrays.stream(pool.entries).forEach(entry -> {
+					forEachEntry(table, entry -> {
 						if (entry instanceof LootItem lootItem) {
-							addEntranceItem(lootItem.item);
+							addEntranceItem(getLootItem(lootItem));
 						}
-					}));
+					});
 				}
 			}
 		});
-		lootDataManager.elements.forEach((id, o) -> {
-			if(id.type().equals(LootDataType.TABLE)) {
-				LootTable table = (LootTable)o;
-				LootContextParamSet type = table.getParamSet();
-				if(type.equals(LootContextParamSets.CHEST) ||
-						type.equals(LootContextParamSets.ARCHAEOLOGY) ||
-						type.equals(LootContextParamSets.FISHING)) {
-					if (!table.equals(LootTable.EMPTY)) {
-						table.pools.forEach(pool -> Arrays.stream(pool.entries).forEach(entry -> {
-							if (entry instanceof LootItem lootItem) {
-								addEntranceItem(lootItem.item);
-							}
-						}));
-					}
+		lootDataManager.get().registryOrThrow(Registries.LOOT_TABLE).forEach(table -> {
+			LootContextParamSet type = table.getParamSet();
+			if(type.equals(LootContextParamSets.CHEST) ||
+					type.equals(LootContextParamSets.ARCHAEOLOGY) ||
+					type.equals(LootContextParamSets.FISHING)) {
+				if (!table.equals(LootTable.EMPTY)) {
+					forEachEntry(table, entry -> {
+						if (entry instanceof LootItem lootItem) {
+							addEntranceItem(getLootItem(lootItem));
+						}
+					});
 				}
 			}
 		});
 		EXTRA_RELATIONS.forEach(pair -> graph.addEdge(pair.getLeft(), pair.getRight()));
-		Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.NATURAL_BLOCKS))
-				.displayItemsGenerator.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
-		Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.SPAWN_EGGS))
-				.displayItemsGenerator.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
+		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.NATURAL_BLOCKS)), "displayItemsGenerator")
+				.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
+		RegistryChecker.<CreativeModeTab.DisplayItemsGenerator>getPrivate(CreativeModeTab.class, Objects.requireNonNull(registryAccess.registry(Registries.CREATIVE_MODE_TAB).get().get(CreativeModeTabs.SPAWN_EGGS)), "displayItemsGenerator")
+				.accept(null, (itemStack, ignored) -> addEntranceItem(itemStack.getItem()));
 
 		ForgeRegistries.ITEMS.forEach(item -> {
 			addEdgesForLoot(item, graph, lootDataManager);
@@ -242,7 +247,7 @@ public interface RegistryChecker {
 					graph.addEdge(item, InfestedBlock.infestedStateByHost(block.defaultBlockState()).getBlock().asItem());
 				}
 				if(block instanceof ConcretePowderBlock concretePowderBlock) {
-					graph.addEdge(item, concretePowderBlock.concrete.getBlock().asItem());
+					graph.addEdge(item, RegistryChecker.<Block>getPrivate(ConcretePowderBlock.class, concretePowderBlock, "concrete").asItem());
 				}
 			}
 		});
@@ -255,7 +260,7 @@ public interface RegistryChecker {
 	}
 
 	Set<Item> ITEMS_ALREADY_ADDED_EDGES = Sets.newIdentityHashSet();
-	private static void addEdgesForLoot(Item item, ItemGraph graph, LootDataManager lootDataManager) {
+	private static void addEdgesForLoot(Item item, ItemGraph graph, ReloadableServerRegistries.Holder lootDataManager) {
 		if(ITEMS_ALREADY_ADDED_EDGES.contains(item)) {
 			return;
 		}
@@ -265,21 +270,40 @@ public interface RegistryChecker {
 			if (!block.getLootTable().equals(BuiltInLootTables.EMPTY)) {
 				LootTable table = lootDataManager.getLootTable(block.getLootTable());
 				if (!table.equals(LootTable.EMPTY)) {
-					table.pools.forEach(pool -> Arrays.stream(pool.entries).forEach(entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager)));
+					forEachEntry(table, entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager));
 				}
 			}
 		}
 	}
 
-	private static void addEdgeForLootTableEntry(Item item, LootPoolEntryContainer entryContainer, ItemGraph graph, LootDataManager lootDataManager) {
+	private static void addEdgeForLootTableEntry(Item item, LootPoolEntryContainer entryContainer, ItemGraph graph, ReloadableServerRegistries.Holder lootDataManager) {
 		if (entryContainer instanceof LootItem lootItem) {
-			graph.addEdge(item, lootItem.item);
+			graph.addEdge(item, getLootItem(lootItem));
 		} else if(entryContainer instanceof CompositeEntryBase compositeEntry) {
-			Arrays.stream(compositeEntry.children).forEach(entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager));
-		} else if(entryContainer instanceof LootTableReference lootTableReference) {
-			LootTable table = lootDataManager.getLootTable(lootTableReference.name);
-			table.pools.forEach(pool -> Arrays.stream(pool.entries).forEach(entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager)));
+			RegistryChecker.<List<LootPoolEntryContainer>>getPrivate(CompositeEntryBase.class, compositeEntry, "children")
+					.forEach(entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager));
+		} else if(entryContainer instanceof NestedLootTable nestedLootTable) {
+			Either<ResourceKey<LootTable>, LootTable> contents = getPrivate(NestedLootTable.class, nestedLootTable, "contents");
+			LootTable table = contents.map(lootDataManager::getLootTable, inline -> inline);
+			forEachEntry(table, entry -> addEdgeForLootTableEntry(item, entry, graph, lootDataManager));
 		}
+	}
+
+	// Private members of vanilla classes are read reflectively (Forge 1.21 uses official names at runtime), so this debug utility
+	// does not depend on access transformers.
+	@SuppressWarnings("unchecked")
+	private static <T> T getPrivate(Class<?> clazz, Object instance, String fieldName) {
+		return (T)Objects.requireNonNull(ObfuscationReflectionHelper.getPrivateValue((Class<Object>)clazz, instance, fieldName));
+	}
+
+	private static Item getLootItem(LootItem lootItem) {
+		return RegistryChecker.<Holder<Item>>getPrivate(LootItem.class, lootItem, "item").value();
+	}
+
+	private static void forEachEntry(LootTable table, Consumer<LootPoolEntryContainer> consumer) {
+		RegistryChecker.<List<LootPool>>getPrivate(LootTable.class, table, "pools").forEach(
+				pool -> RegistryChecker.<List<LootPoolEntryContainer>>getPrivate(LootPool.class, pool, "entries").forEach(consumer)
+		);
 	}
 
 	@OnlyIn(Dist.CLIENT)

@@ -213,7 +213,7 @@ public class PiglinCuteyMerchantMenu extends AbstractContainerMenu {
 		if (!itemStack.isEmpty()) {
 			for(int i = INV_SLOT_START; i < USE_ROW_SLOT_END; ++i) {
 				ItemStack itemstack = this.slots.get(i).getItem();
-				if (!itemstack.isEmpty() && ItemStack.isSameItemSameTags(itemStack, itemstack)) {
+				if (!itemstack.isEmpty() && ItemStack.isSameItemSameComponents(itemStack, itemstack)) {
 					ItemStack itemstack1 = this.tradeContainer.getItem(index);
 					int j = itemstack1.isEmpty() ? 0 : itemstack1.getCount();
 					int k = Math.min(itemStack.getMaxStackSize() - j, itemstack.getCount());

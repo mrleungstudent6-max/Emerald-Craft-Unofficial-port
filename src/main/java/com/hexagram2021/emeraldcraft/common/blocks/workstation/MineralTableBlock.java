@@ -2,6 +2,7 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MineralTableBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,8 +39,15 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.STONE);
 
+	public static final MapCodec<MineralTableBlock> CODEC = simpleCodec(MineralTableBlock::new);
+
 	public MineralTableBlock(BlockBehaviour.Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	protected MapCodec<MineralTableBlock> codec() {
+		return CODEC;
 	}
 
 	@Override @Nullable
@@ -48,8 +56,7 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player,
-								 InteractionHand interactionHand, BlockHitResult blockHitResult) {
+	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
 		if (level.isClientSide) {
 			return InteractionResult.SUCCESS;
 		}
@@ -66,7 +73,7 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos blockPos, PathComputationType type) {
+	protected boolean isPathfindable(BlockState state, PathComputationType type) {
 		return false;
 	}
 
@@ -74,16 +81,6 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
 		return new MineralTableBlockEntity(blockPos, blockState);
-	}
-
-	@Override
-	public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity, ItemStack itemStack) {
-		if (itemStack.hasCustomHoverName()) {
-			BlockEntity blockentity = level.getBlockEntity(blockPos);
-			if (blockentity instanceof MineralTableBlockEntity mineralTableBlockEntity) {
-				mineralTableBlockEntity.setCustomName(itemStack.getHoverName());
-			}
-		}
 	}
 
 	@Override

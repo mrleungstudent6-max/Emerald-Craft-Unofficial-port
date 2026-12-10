@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:reinforced_resin_block"
   },
-  "result": "emeraldcraft:reinforced_resin_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:reinforced_resin_slab",
+    "count": 2
+  }
 }

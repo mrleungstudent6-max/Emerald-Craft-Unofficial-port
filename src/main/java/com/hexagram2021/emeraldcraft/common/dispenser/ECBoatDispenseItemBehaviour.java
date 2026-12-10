@@ -5,7 +5,7 @@ import com.hexagram2021.emeraldcraft.common.entities.ECChestBoat;
 import com.hexagram2021.emeraldcraft.common.entities.IECBoat;
 import com.hexagram2021.emeraldcraft.common.register.ECEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.tags.FluidTags;
@@ -32,14 +32,14 @@ public class ECBoatDispenseItemBehaviour extends DefaultDispenseItemBehavior {
 
 	@Override
 	public ItemStack execute(BlockSource block, ItemStack itemStack) {
-		Direction direction = block.getBlockState().getValue(DispenserBlock.FACING);
-		Level level = block.getLevel();
-		Vec3 center = block.getPos().getCenter();
+		Direction direction = block.state().getValue(DispenserBlock.FACING);
+		Level level = block.level();
+		Vec3 center = block.pos().getCenter();
 		double multiplier = 0.5625D + (double) ECEntities.BOAT.getWidth() / 2.0D;
 		double x = center.x() + direction.getStepX() * multiplier;
 		double y = center.y() + direction.getStepY() * 1.125D;
 		double z = center.z() + direction.getStepZ() * multiplier;
-		BlockPos blockpos = block.getPos().relative(direction);
+		BlockPos blockpos = block.pos().relative(direction);
 
 		IECBoat boat = isChestBoat ? new ECChestBoat(level, x, y, z) : new ECBoat(level, x, y, z);
 		boat.setECBoatType(this.type);

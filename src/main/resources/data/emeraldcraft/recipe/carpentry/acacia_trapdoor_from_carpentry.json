@@ -6,6 +6,8 @@
       "tag": "minecraft:acacia_logs"
     }
   ],
-  "result": "minecraft:acacia_trapdoor",
-  "count": 2
+  "result": {
+    "id": "minecraft:acacia_trapdoor",
+    "count": 2
+  }
 }

@@ -8,8 +8,7 @@ import com.hexagram2021.emeraldcraft.common.crafting.serializer.CookstoveRecipeS
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 import java.util.List;
 
-public record CookstoveRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, FluidStack fluidStack,
+public record CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fluidStack,
 							  Ingredient container, ItemStack result, ICookstoveDisplay display,
 							  int cookTime, boolean isSimple) implements ICookstoveRecipe {
 	public static final CachedRecipeList<CookstoveRecipe> recipeList = new CachedRecipeList<>(
@@ -31,12 +30,13 @@ public record CookstoveRecipe(ResourceLocation id, NonNullList<Ingredient> ingre
 
 	public static final int COOK_TIME = 100;
 
-	public CookstoveRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime) {
-		this(id, ingredients, fluidStack, container, result, display, cookTime, ingredients.stream().allMatch(Ingredient::isSimple));
+	public CookstoveRecipe(NonNullList<Ingredient> ingredients, FluidStack fluidStack, Ingredient container, ItemStack result, ICookstoveDisplay display, int cookTime) {
+		this(ingredients, fluidStack, container, result, display, cookTime, ingredients.stream().allMatch(Ingredient::isSimple));
 	}
 
 	@Override
-	public boolean matches(CookstoveBlockEntity container, Level level) {
+	public boolean matches(ContainerRecipeInput input, Level level) {
+		CookstoveBlockEntity container = (CookstoveBlockEntity)input.container();
 		StackedContents stackedcontents = new StackedContents();
 		List<ItemStack> inputs = Lists.newArrayList();
 		int count = 0;
@@ -72,7 +72,7 @@ public record CookstoveRecipe(ResourceLocation id, NonNullList<Ingredient> ingre
 	}
 
 	@Override
-	public ItemStack assemble(CookstoveBlockEntity container, RegistryAccess registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
 		return this.result.copy();
 	}
 
@@ -82,18 +82,13 @@ public record CookstoveRecipe(ResourceLocation id, NonNullList<Ingredient> ingre
 	}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return this.result;
 	}
 
 	@Override
 	public NonNullList<Ingredient> getIngredients() {
 		return this.ingredients;
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
 	}
 
 	@Override

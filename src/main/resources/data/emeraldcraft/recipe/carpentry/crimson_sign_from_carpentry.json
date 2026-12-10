@@ -6,6 +6,8 @@
       "item": "minecraft:crimson_planks"
     }
   ],
-  "result": "minecraft:crimson_sign",
-  "count": 1
+  "result": {
+    "id": "minecraft:crimson_sign",
+    "count": 1
+  }
 }

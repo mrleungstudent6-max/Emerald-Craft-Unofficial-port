@@ -1,7 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.world.structures.entrenchment;
 
 import com.hexagram2021.emeraldcraft.common.register.ECStructureTypes;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class EntrenchmentFeature extends Structure {
-	public static final Codec<EntrenchmentFeature> CODEC = simpleCodec(EntrenchmentFeature::new);
+	public static final MapCodec<EntrenchmentFeature> CODEC = simpleCodec(EntrenchmentFeature::new);
 
 	public EntrenchmentFeature(Structure.StructureSettings settings) {
 		super(settings);

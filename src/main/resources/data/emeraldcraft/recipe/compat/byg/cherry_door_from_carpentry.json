@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "byg"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "byg"
+  },
   "type": "emeraldcraft:carpentry",
   "group": "wooden_door",
   "ingredients": [
@@ -12,6 +10,8 @@
       "tag": "byg:cherry_logs"
     }
   ],
-  "result": "byg:cherry_door",
-  "count": 2
+  "result": {
+    "id": "byg:cherry_door",
+    "count": 2
+  }
 }

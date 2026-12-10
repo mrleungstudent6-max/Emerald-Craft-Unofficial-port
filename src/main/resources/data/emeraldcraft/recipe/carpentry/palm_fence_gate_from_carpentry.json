@@ -6,6 +6,8 @@
       "item": "emeraldcraft:palm_planks"
     }
   ],
-  "result": "emeraldcraft:palm_fence_gate",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:palm_fence_gate",
+    "count": 1
+  }
 }

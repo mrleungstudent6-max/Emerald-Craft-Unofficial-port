@@ -34,8 +34,8 @@ public class PhantomEntityMixin implements Convertible {
 	private UUID emeraldcraft$conversionStarter;
 
 	@Inject(method = "defineSynchedData", at = @At(value = "TAIL"))
-	public void emeraldcraft$definePhantomCureData(CallbackInfo ci) {
-		((Phantom)(Object)this).getEntityData().define(Convertible.Ids.DATA_PHANTOM_CONVERTING_ID, false);
+	public void emeraldcraft$definePhantomCureData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+		builder.define(Convertible.Ids.DATA_PHANTOM_CONVERTING_ID, false);
 	}
 
 	@Override

@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:crimson_stone"
   },
-  "result": "emeraldcraft:crimson_stone_wall",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:crimson_stone_wall",
+    "count": 1
+  }
 }

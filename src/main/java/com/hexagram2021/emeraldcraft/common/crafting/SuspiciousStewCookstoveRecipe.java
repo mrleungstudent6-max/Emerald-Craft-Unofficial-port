@@ -6,20 +6,19 @@ import com.hexagram2021.emeraldcraft.common.crafting.serializer.SuspiciousStewCo
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SuspiciousStewItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.minecraftforge.fluids.FluidStack;
 
-public record SuspiciousStewCookstoveRecipe(ResourceLocation id, FluidStack fluidStack, Ingredient container, ItemStack result,
+public record SuspiciousStewCookstoveRecipe(FluidStack fluidStack, Ingredient container, ItemStack result,
 											ICookstoveDisplay display, int cookTime) implements ICookstoveRecipe {
 	public static final int COOK_TIME = 100;
 
@@ -29,7 +28,8 @@ public record SuspiciousStewCookstoveRecipe(ResourceLocation id, FluidStack flui
 	private static final NonNullList<Ingredient> INGREDIENTS = NonNullList.of(Ingredient.EMPTY, BROWN_MUSHROOM, RED_MUSHROOM, SMALL_FLOWERS);
 
 	@Override
-	public boolean matches(CookstoveBlockEntity container, Level level) {
+	public boolean matches(ContainerRecipeInput input, Level level) {
+		CookstoveBlockEntity container = (CookstoveBlockEntity)input.container();
 		FluidStack inputFluid = container.getFluidStack(CookstoveBlockEntity.TANK_INPUT);
 		if(!inputFluid.containsFluid(this.fluidStack)) {
 			return false;
@@ -100,7 +100,8 @@ public record SuspiciousStewCookstoveRecipe(ResourceLocation id, FluidStack flui
 	}
 
 	@Override
-	public ItemStack assemble(CookstoveBlockEntity container, RegistryAccess registryAccess) {
+	public ItemStack assemble(ContainerRecipeInput input, HolderLookup.Provider registryAccess) {
+		Container container = input.container();
 		ItemStack result = this.result.copy();
 
 		for(int i = 0; i < container.getContainerSize(); ++i) {
@@ -108,7 +109,7 @@ public record SuspiciousStewCookstoveRecipe(ResourceLocation id, FluidStack flui
 			if (!ingredient.isEmpty()) {
 				SuspiciousEffectHolder effect = SuspiciousEffectHolder.tryGet(ingredient.getItem());
 				if (effect != null) {
-					SuspiciousStewItem.saveMobEffect(result, effect.getSuspiciousEffect(), effect.getEffectDuration());
+					result.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, effect.getSuspiciousEffects());
 					break;
 				}
 			}
@@ -123,18 +124,13 @@ public record SuspiciousStewCookstoveRecipe(ResourceLocation id, FluidStack flui
 	}
 
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
 		return this.result;
 	}
 
 	@Override
 	public NonNullList<Ingredient> getIngredients() {
 		return INGREDIENTS;
-	}
-
-	@Override
-	public ResourceLocation getId() {
-		return this.id;
 	}
 
 	@Override

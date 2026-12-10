@@ -4,6 +4,8 @@
     "FluidName": "minecraft:water",
     "Amount": 1000
   },
-  "result": "minecraft:ice",
+  "result": {
+    "id": "minecraft:ice"
+  },
   "freezingtime": 100
 }

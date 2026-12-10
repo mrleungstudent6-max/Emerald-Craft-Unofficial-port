@@ -18,7 +18,7 @@
     "item": "minecraft:bowl"
   },
   "result": {
-    "item": "minecraft:rabbit_stew",
+    "id": "minecraft:rabbit_stew",
     "count": 2
   },
   "display": {

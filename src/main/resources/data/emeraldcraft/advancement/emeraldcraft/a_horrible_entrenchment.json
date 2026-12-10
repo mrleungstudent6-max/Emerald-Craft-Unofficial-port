@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:purple_nether_bricks"
+      "id": "emeraldcraft:purple_nether_bricks"
     },
     "title": {
       "translate": "advancements.emeraldcraft.a_horrible_entrenchment.title"
@@ -28,7 +28,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "emeraldcraft:entrenchment"
+                "structures": "emeraldcraft:entrenchment"
               }
             }
           }

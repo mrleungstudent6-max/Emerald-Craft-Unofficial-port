@@ -1,7 +1,8 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
-import net.minecraft.world.Container;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -9,17 +10,19 @@ import net.minecraft.world.level.Level;
 import java.util.Arrays;
 import java.util.Optional;
 
-public interface MultipleRecipeCachedCheck<C extends Container, T extends Recipe<C>> {
+public interface MultipleRecipeCachedCheck<I extends RecipeInput, T extends Recipe<I>> {
 	@SafeVarargs
-	static <C extends Container, T extends Recipe<C>> MultipleRecipeCachedCheck<C, T> createCheck(final RecipeType<? extends T>... recipeTypes) {
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	static <I extends RecipeInput, T extends Recipe<I>> MultipleRecipeCachedCheck<I, T> createCheck(final RecipeType<? extends T>... recipeTypes) {
 		return new MultipleRecipeCachedCheck<>() {
-			@SuppressWarnings("unchecked")
-			private final RecipeManager.CachedCheck<C, T>[] checks = Arrays.stream(recipeTypes).map(RecipeManager::createCheck).toArray(RecipeManager.CachedCheck[]::new);
+			private final RecipeManager.CachedCheck<I, T>[] checks = Arrays.stream(recipeTypes)
+					.map(recipeType -> (RecipeManager.CachedCheck<I, T>)RecipeManager.createCheck((RecipeType)recipeType))
+					.toArray(RecipeManager.CachedCheck[]::new);
 
 			@Override
-			public Optional<T> getRecipeFor(C container, Level level) {
-				for (RecipeManager.CachedCheck<C, T> check : checks) {
-					Optional<T> optional = check.getRecipeFor(container, level);
+			public Optional<RecipeHolder<T>> getRecipeFor(I input, Level level) {
+				for (RecipeManager.CachedCheck<I, T> check : this.checks) {
+					Optional<RecipeHolder<T>> optional = check.getRecipeFor(input, level);
 					if(optional.isPresent()) {
 						return optional;
 					}
@@ -29,5 +32,5 @@ public interface MultipleRecipeCachedCheck<C extends Container, T extends Recipe
 		};
 	}
 
-	Optional<T> getRecipeFor(C container, Level level);
+	Optional<RecipeHolder<T>> getRecipeFor(I input, Level level);
 }

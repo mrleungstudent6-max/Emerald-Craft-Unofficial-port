@@ -5,7 +5,7 @@ import com.google.common.collect.Maps;
 import com.hexagram2021.emeraldcraft.common.config.ECCommonConfig;
 import com.hexagram2021.emeraldcraft.common.crafting.TradeShadowRecipe;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.level.block.Block;
@@ -26,7 +26,7 @@ public class ClientboundTradeSyncPacket implements IECPacket {
 		this.recipes = recipes;
 	}
 
-	public ClientboundTradeSyncPacket(FriendlyByteBuf buf) {
+	public ClientboundTradeSyncPacket(RegistryFriendlyByteBuf buf) {
 		this.jobsites = Maps.newIdentityHashMap();
 		int professionSize = buf.readVarInt();
 		for(int i = 0; i < professionSize; ++i) {
@@ -37,23 +37,17 @@ public class ClientboundTradeSyncPacket implements IECPacket {
 			});
 			this.jobsites.put(profession, blocks);
 		}
-		this.recipes = buf.readCollection(Lists::newArrayListWithCapacity, friendlyByteBuf -> {
-			ResourceLocation id = friendlyByteBuf.readResourceLocation();
-			return ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get().fromNetwork(id, friendlyByteBuf);
-		});
+		this.recipes = buf.readCollection(Lists::newArrayListWithCapacity, friendlyByteBuf -> ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get().streamCodec().decode(buf));
 	}
 
 	@Override
-	public void write(FriendlyByteBuf buf) {
+	public void write(RegistryFriendlyByteBuf buf) {
 		buf.writeVarInt(this.jobsites.size());
 		this.jobsites.forEach((profession, blocks) -> {
 			buf.writeResourceLocation(getRegistryName(profession));
 			buf.writeCollection(blocks, (friendlyByteBuf, block) -> friendlyByteBuf.writeResourceLocation(getRegistryName(block)));
 		});
-		buf.writeCollection(this.recipes, (friendlyByteBuf, recipe) -> {
-			friendlyByteBuf.writeResourceLocation(recipe.getId());
-			ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get().toNetwork(friendlyByteBuf, recipe);
-		});
+		buf.writeCollection(this.recipes, (friendlyByteBuf, recipe) -> ECRecipeSerializer.TRADE_SHADOW_SERIALIZER.get().streamCodec().encode(buf, recipe));
 	}
 
 	@Override

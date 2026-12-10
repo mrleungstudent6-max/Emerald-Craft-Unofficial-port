@@ -7,7 +7,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -22,11 +22,11 @@ public class RabbleFurnaceRecipeBookComponent extends AbstractFurnaceRecipeBookC
 	private static final Component FILTER_NAME = Component.translatable("gui.recipebook.toggleRecipes.boilable");
 
 	@Override
-	public void setupGhostRecipe(Recipe<?> recipe, List<Slot> slots) {
-		ItemStack itemstack = recipe.getResultItem(Objects.requireNonNull(this.minecraft.level).registryAccess());
+	public void setupGhostRecipe(RecipeHolder<?> recipe, List<Slot> slots) {
+		ItemStack itemstack = recipe.value().getResultItem(Objects.requireNonNull(this.minecraft.level).registryAccess());
 		this.ghostRecipe.setRecipe(recipe);
 		this.ghostRecipe.addIngredient(Ingredient.of(itemstack), (slots.get(4)).x, (slots.get(4)).y);
-		NonNullList<Ingredient> ingredients = recipe.getIngredients();
+		NonNullList<Ingredient> ingredients = recipe.value().getIngredients();
 		Slot slot = slots.get(3);
 		if (slot.getItem().isEmpty()) {
 			if (this.fuels == null) {

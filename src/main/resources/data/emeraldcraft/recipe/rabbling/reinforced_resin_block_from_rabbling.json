@@ -7,7 +7,9 @@
   "mix1": {
     "item": "minecraft:phantom_membrane"
   },
-  "result": "emeraldcraft:reinforced_resin_block",
+  "result": {
+    "id": "emeraldcraft:reinforced_resin_block"
+  },
   "experience": 0.3,
   "cookingtime": 100
 }

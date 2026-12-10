@@ -4,7 +4,7 @@ import com.hexagram2021.emeraldcraft.api.camp.CampType;
 import com.hexagram2021.emeraldcraft.api.camp.CampTypes;
 import com.hexagram2021.emeraldcraft.api.codec.APIEnumCodec;
 import com.hexagram2021.emeraldcraft.common.register.ECStructureTypes;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Rotation;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import java.util.Optional;
 
 public class CampFeature extends Structure {
-	public static final Codec<CampFeature> CODEC = RecordCodecBuilder.create(
+	public static final MapCodec<CampFeature> CODEC = RecordCodecBuilder.mapCodec(
 			builder -> builder.group(
 				settingsCodec(builder), APIEnumCodec.instance(CampType::values, CampTypes.ALL_CAMP_IDS).fieldOf("camp_type").forGetter(structure -> structure.type)
 			).apply(builder, CampFeature::new));

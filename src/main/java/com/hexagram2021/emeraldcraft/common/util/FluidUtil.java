@@ -6,7 +6,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -20,6 +23,8 @@ import static net.minecraftforge.fluids.FluidType.BUCKET_VOLUME;
 
 public final class FluidUtil {
 	public static final int BOTTLE_VOLUME = 250;
+
+	public static final StreamCodec<RegistryFriendlyByteBuf, FluidStack> FLUID_STACK_STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(FluidStack.CODEC);
 
 	public static boolean drainFromItemToTank(Player player, IFluidHandler fluidHandler, ItemStack itemStack) {
 		if(!canDrain(itemStack)) {
@@ -155,7 +160,7 @@ public final class FluidUtil {
 			ItemStack fillBottle;
 			Fluid fluid = toFill.getFluid();
 			if (fluid.is(FluidTags.WATER)) {
-				fillBottle = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER);
+				fillBottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
 			} else {
 				fillBottle = fillBottle(itemStack, toFill);
 			}

@@ -6,6 +6,8 @@
       "tag": "emeraldcraft:purpuraceus_stems"
     }
   ],
-  "result": "emeraldcraft:purpuraceus_door",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:purpuraceus_door",
+    "count": 2
+  }
 }

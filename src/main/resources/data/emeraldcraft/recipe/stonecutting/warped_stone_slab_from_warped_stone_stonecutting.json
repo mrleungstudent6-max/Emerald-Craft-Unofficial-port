@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:warped_stone"
   },
-  "result": "emeraldcraft:warped_stone_slab",
-  "count": 2
+  "result": {
+    "id": "emeraldcraft:warped_stone_slab",
+    "count": 2
+  }
 }

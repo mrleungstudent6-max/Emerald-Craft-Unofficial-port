@@ -1,10 +1,8 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ],
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "immersiveengineering"
+  },
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "##",
@@ -16,7 +14,7 @@
     }
   },
   "result": {
-    "item": "emeraldcraft:nickel_concentrate",
+    "id": "emeraldcraft:nickel_concentrate",
     "count": 1
   }
 }

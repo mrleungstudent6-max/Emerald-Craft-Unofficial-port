@@ -41,11 +41,9 @@ public final class SuspiciousStewCookstoveRecipeMaker {
 					Ingredient flower = Ingredient.of(flowerItem);
 					NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, brownMushroom, redMushroom, flower);
 					ItemStack output = new ItemStack(Items.SUSPICIOUS_STEW, 1);
-					SuspiciousStewItem.saveMobEffect(output, flowerBlock.getSuspiciousEffect(), flowerBlock.getEffectDuration());
-					ResourceLocation flowerId = getRegistryName(flowerBlock);
+					output.set(net.minecraft.core.component.DataComponents.SUSPICIOUS_STEW_EFFECTS, flowerBlock.getSuspiciousEffects());
 					return new CookstoveRecipe(
-							ResourceLocation.fromNamespaceAndPath(MODID, "jei/cookstove/suspicious_stew/" + flowerId.getNamespace() + "_" + flowerId.getPath()),
-							inputs, FluidStack.EMPTY, bowl, output,
+					inputs, FluidStack.EMPTY, bowl, output,
 							new CookstoveItemsDisplay(
 									new CookstoveItemsDisplay.Background(0xCC9878, ResourceLocation.fromNamespaceAndPath(MODID, "soup")),
 									Ingredient.of(brownMushroomItem, redMushroomItem, flowerItem)

@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "emeraldcraft:emery_sandstone"
   },
-  "result": "emeraldcraft:cut_emery_sandstone",
-  "count": 1
+  "result": {
+    "id": "emeraldcraft:cut_emery_sandstone",
+    "count": 1
+  }
 }

@@ -6,6 +6,8 @@ import com.hexagram2021.emeraldcraft.common.register.ECEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -515,7 +517,7 @@ public class EntrenchmentPieces {
 			this.generateBox(level, bbox, 6, 4, 7, 6, 4, 9, PURPLE_NETHER_BRICK_SLAB, CAVE_AIR, false);
 			this.generateBox(level, bbox, 7, 4, 7, 7, 4, 9, RIGHT_STAIRS, CAVE_AIR, false);
 
-			this.createChest(level, bbox, random, 2, 1, 9, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/hall"));
+			this.createChest(level, bbox, random, 2, 1, 9, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/hall")));
 
 			this.generateBox(level, bbox, 5, 1, LENGTH - 1, 7, 3, LENGTH - 1, CAVE_AIR, CAVE_AIR, false);
 
@@ -596,7 +598,7 @@ public class EntrenchmentPieces {
 		public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator chunk, RandomSource random,
 								BoundingBox bbox, ChunkPos chunkPos, BlockPos blockPos) {
 			super.postProcess(level, manager, chunk, random, bbox, chunkPos, blockPos);
-			this.createChest(level, bbox, random, 4, 1, 1, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/start"));
+			this.createChest(level, bbox, random, 4, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/start")));
 		}
 	}
 
@@ -835,7 +837,7 @@ public class EntrenchmentPieces {
 			this.placeBlock(level, PURPLE_NETHER_SLAB, 3, 2, 2, bbox);
 			this.placeBlock(level, PURPLE_NETHER_SLAB, 3, 2, 4, bbox);
 			this.placeBlock(level, PURPLE_NETHER_SLAB.setValue(SlabBlock.TYPE, SlabType.TOP), 3, 3, 3, bbox);
-			this.createChest(level, bbox, random, 3, 2, 3, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/chest_hallway"));
+			this.createChest(level, bbox, random, 3, 2, 3, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/chest_hallway")));
 		}
 
 		@Nullable
@@ -1163,7 +1165,7 @@ public class EntrenchmentPieces {
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 2, 2, bbox);
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 1, 1, bbox);
 			this.placeBlock(level, EAST_PRISON_IRON_BARS, 8, 2, 1, bbox);
-			this.createChest(level, bbox, random, 9, 1, 1, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/prison"));
+			this.createChest(level, bbox, random, 9, 1, 1, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MODID, "chests/entrenchment/prison")));
 			this.generateBox(level, bbox, 8, 3, 1, 8, 3, 4, PURPLE_NETHER_BRICKS, CAVE_AIR, false);
 
 			this.spawnMobs(level, bbox);
@@ -1184,7 +1186,7 @@ public class EntrenchmentPieces {
 					ZombifiedPiglin mob = Objects.requireNonNull(EntityType.ZOMBIFIED_PIGLIN.create(level.getLevel()));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1200,7 +1202,7 @@ public class EntrenchmentPieces {
 					}
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null, null);
+					ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1211,7 +1213,7 @@ public class EntrenchmentPieces {
 					PiglinBrute mob = Objects.requireNonNull(EntityType.PIGLIN_BRUTE.create(level.getLevel()));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}
@@ -1222,7 +1224,7 @@ public class EntrenchmentPieces {
 					Pig mob = Objects.requireNonNull(EntityType.PIG.create(level.getLevel()));
 					mob.setPersistenceRequired();
 					mob.moveTo(blockpos.getX() + 0.5F, blockpos.getY(), blockpos.getZ() + 0.5F, 0.0F, 0.0F);
-					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null, null);
+					mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockpos), MobSpawnType.STRUCTURE, null);
 					level.addFreshEntityWithPassengers(mob);
 				}
 			}

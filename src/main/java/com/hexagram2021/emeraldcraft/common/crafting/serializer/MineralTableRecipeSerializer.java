@@ -1,76 +1,53 @@
 package com.hexagram2021.emeraldcraft.common.crafting.serializer;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.hexagram2021.emeraldcraft.common.crafting.MineralTableRecipe;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.item.Item;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraftforge.registries.ForgeRegistries;
-
-import javax.annotation.Nullable;
 
 public class MineralTableRecipeSerializer<T extends MineralTableRecipe> implements RecipeSerializer<T> {
 	private final int defaultCookingTime;
 	private final MineralTableRecipeSerializer.Creator<T> factory;
+	private final MapCodec<T> codec;
+	private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
 
 	public MineralTableRecipeSerializer(MineralTableRecipeSerializer.Creator<T> creator, int cookingTime) {
 		this.defaultCookingTime = cookingTime;
 		this.factory = creator;
+		this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Codec.STRING.optionalFieldOf("group", "").forGetter(T::getGroup),
+				Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(T::getIngredient),
+				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(T::getResult),
+				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(T::getExperience),
+				Codec.INT.optionalFieldOf("cookingtime", cookingTime).forGetter(T::getCookingTime)
+		).apply(instance, creator::create));
+		this.streamCodec = StreamCodec.composite(
+				ByteBufCodecs.STRING_UTF8, T::getGroup,
+				Ingredient.CONTENTS_STREAM_CODEC, T::getIngredient,
+				ItemStack.STREAM_CODEC, T::getResult,
+				ByteBufCodecs.FLOAT, T::getExperience,
+				ByteBufCodecs.VAR_INT, T::getCookingTime,
+				creator::create
+		);
 	}
 
 	@Override
-	public T fromJson(ResourceLocation id, JsonObject json) {
-		String group = GsonHelper.getAsString(json, "group", "");
-		JsonElement jsonelement =
-				GsonHelper.isArrayNode(json, "ingredient") ?
-						GsonHelper.getAsJsonArray(json, "ingredient") :
-						GsonHelper.getAsJsonObject(json, "ingredient");
-		Ingredient ingredient = Ingredient.fromJson(jsonelement);
-
-		if (!json.has("result")) throw new com.google.gson.JsonSyntaxException("Missing result, expected to find a string or object");
-		ItemStack itemstack;
-		if (json.get("result").isJsonObject()) {
-			itemstack = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-		} else {
-			String result = GsonHelper.getAsString(json, "result");
-			Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(result));
-			if(item == null) {
-				throw new IllegalStateException("Item: " + result + " does not exist");
-			}
-			itemstack = new ItemStack(item);
-		}
-		float f = GsonHelper.getAsFloat(json, "experience", 0.0F);
-		int i = GsonHelper.getAsInt(json, "cookingtime", this.defaultCookingTime);
-		return this.factory.create(id, group, ingredient, itemstack, f, i);
-	}
-
-	@Nullable
-	@Override
-	public T fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-		String group = buf.readUtf();
-		Ingredient ingredient = Ingredient.fromNetwork(buf);
-		ItemStack itemstack = buf.readItem();
-		float xp = buf.readFloat();
-		int time = buf.readVarInt();
-		return this.factory.create(id, group, ingredient, itemstack, xp, time);
+	public MapCodec<T> codec() {
+		return this.codec;
 	}
 
 	@Override
-	public void toNetwork(FriendlyByteBuf buf, T recipe) {
-		buf.writeUtf(recipe.getGroup());
-		recipe.getIngredient().toNetwork(buf);
-		buf.writeItem(recipe.getResult());
-		buf.writeFloat(recipe.getExperience());
-		buf.writeVarInt(recipe.getCookingTime());
+	public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+		return this.streamCodec;
 	}
 
 	public interface Creator<T extends MineralTableRecipe> {
-		T create(ResourceLocation id, String group, Ingredient ingredient, ItemStack result, float experience, int cookingtime);
+		T create(String group, Ingredient ingredient, ItemStack result, float experience, int cookingtime);
 	}
 }

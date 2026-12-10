@@ -4,33 +4,31 @@ import com.hexagram2021.emeraldcraft.common.items.capabilities.FarciFoodStorage;
 import com.hexagram2021.emeraldcraft.common.register.ECItemTags;
 import com.hexagram2021.emeraldcraft.common.register.ECItems;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipeSerializer;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
-import static com.hexagram2021.emeraldcraft.common.util.RegistryHelper.getRegistryName;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DumplingRecipe extends CustomRecipe {
 	private static final int MAX_VEGETABLE_FILLINGS = 3;
 
-	public DumplingRecipe(ResourceLocation id, CraftingBookCategory category) {
-		super(id, category);
+	public DumplingRecipe(CraftingBookCategory category) {
+		super(category);
 	}
 
 	@Override
-	public boolean matches(CraftingContainer craftingContainer, Level level) {
+	public boolean matches(CraftingInput craftingContainer, Level level) {
 		boolean dough = false;
 		boolean mince = false;
 		int count = 0;
-		for(int i = 0; i < craftingContainer.getContainerSize(); ++i) {
+		for(int i = 0; i < craftingContainer.size(); ++i) {
 			ItemStack itemstack = craftingContainer.getItem(i);
 			if(itemstack.isEmpty()) {
 				continue;
@@ -49,19 +47,17 @@ public class DumplingRecipe extends CustomRecipe {
 	}
 
 	@Override
-	public ItemStack assemble(CraftingContainer craftingContainer, RegistryAccess registryAccess) {
+	public ItemStack assemble(CraftingInput craftingContainer, HolderLookup.Provider registryAccess) {
 		ItemStack ret = new ItemStack(ECItems.RAW_DUMPLING.get(), 4);
 
-		ListTag listTag = new ListTag();
-		for(int i = 0; i < craftingContainer.getContainerSize(); ++i) {
+		List<Item> fillings = new ArrayList<>();
+		for(int i = 0; i < craftingContainer.size(); ++i) {
 			ItemStack itemstack = craftingContainer.getItem(i);
 			if(itemstack.is(ECItemTags.MINCE) || itemstack.is(ECItemTags.VEGETABLE_FILLINGS)) {
-				listTag.add(StringTag.valueOf(getRegistryName(itemstack.getItem()).toString()));
+				fillings.add(itemstack.getItem());
 			}
 		}
-		CompoundTag tag = ret.getOrCreateTag();
-		tag.put(FarciFoodStorage.TAG_FILLINGS, listTag);
-		ret.setTag(tag);
+		FarciFoodStorage.setFillings(ret, fillings);
 		return ret;
 	}
 

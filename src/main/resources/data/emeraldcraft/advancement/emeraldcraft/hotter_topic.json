@@ -2,7 +2,7 @@
   "parent": "emeraldcraft:emeraldcraft/root",
   "display": {
     "icon": {
-      "item": "emeraldcraft:melter"
+      "id": "emeraldcraft:melter"
     },
     "title": {
       "translate": "advancements.emeraldcraft.hotter_topic.title"
@@ -21,9 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "emeraldcraft:melter"
-            ]
+            "items": "emeraldcraft:melter"
           }
         ]
       }

@@ -8,13 +8,13 @@
       "entries": [
         {
           "data": {
-            "Name": "minecraft:purpuraceus_roots"
+            "Name": "emeraldcraft:purpuraceus_roots"
           },
           "weight": 80
         },
         {
           "data": {
-            "Name": "minecraft:purpuraceus_fungus"
+            "Name": "emeraldcraft:purpuraceus_fungus"
           },
           "weight": 16
         },

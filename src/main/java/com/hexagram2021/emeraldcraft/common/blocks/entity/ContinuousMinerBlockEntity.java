@@ -11,6 +11,9 @@ import com.hexagram2021.emeraldcraft.common.util.ECLogger;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
 import com.hexagram2021.emeraldcraft.network.ClientboundFluidSyncPacket;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -92,6 +95,16 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 	};
 
 	@Override
+	protected NonNullList<ItemStack> getItems() {
+		return this.items;
+	}
+
+	@Override
+	protected void setItems(NonNullList<ItemStack> items) {
+		this.items = items;
+	}
+
+	@Override
 	protected Component getDefaultName() {
 		return Component.translatable("container.continuous_miner");
 	}
@@ -133,20 +146,20 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 	}
 
 	@Override
-	public void load(CompoundTag nbt) {
-		super.load(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.loadAdditional(nbt, registries);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(nbt, this.items);
+		ContainerHelper.loadAllItems(nbt, this.items, registries);
 		this.setFluidLevel(nbt.getInt("Fluid"));
 		this.mineTime = nbt.getInt("MineTime");
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt) {
-		super.saveAdditional(nbt);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.saveAdditional(nbt, registries);
 		nbt.putInt("Fluid", this.tank.amount);
 		nbt.putInt("MineTime", this.mineTime);
-		ContainerHelper.saveAllItems(nbt, this.items);
+		ContainerHelper.saveAllItems(nbt, this.items, registries);
 	}
 
 	public static List<ItemStack> byState(BlockState blockState, ServerLevel level, RandomSource random) {
@@ -202,7 +215,7 @@ public class ContinuousMinerBlockEntity extends BaseContainerBlockEntity impleme
 		}
 		List<ItemStack> ret = Lists.newArrayList();
 		do {
-			LootTable lootTable = level.getServer().getLootData().getLootTable(rl);
+			LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, rl));
 			List<ItemStack> list = lootTable.getRandomItems(
 					new LootParams.Builder(level).create(LootContextParamSets.EMPTY)
 			);

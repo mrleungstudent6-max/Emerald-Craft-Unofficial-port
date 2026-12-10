@@ -6,6 +6,8 @@
       "tag": "minecraft:dark_oak_logs"
     }
   ],
-  "result": "minecraft:dark_oak_door",
-  "count": 2
+  "result": {
+    "id": "minecraft:dark_oak_door",
+    "count": 2
+  }
 }
