@@ -43,6 +43,7 @@ public final class ECSmokeTests {
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_entities"), ECSmokeTests::entities);
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_features"), ECSmokeTests::features);
 		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_trades"), ECSmokeTests::trades);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "smoke_data"), ECSmokeTests::data);
 	}
 
 	private static final BlockPos POS = new BlockPos(1, 1, 1);
@@ -198,6 +199,67 @@ public final class ECSmokeTests {
 			} catch(Throwable t) {
 				failures.add(type + ": " + t);
 			}
+		}
+		finish(helper, failures);
+	}
+
+	/**
+	 * Checks that the mod's data-driven content was parsed: recipes (including the brewing mixes, data-driven since
+	 * 26.3), advancements, loot tables, item data components and the axe block transformer override.
+	 */
+	@GameTest(maxTicks = 400)
+	public static void data(GameTestHelper helper) {
+		List<String> failures = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		net.minecraft.server.MinecraftServer server = level.getServer();
+		long recipes = server.getRecipeManager().getRecipes().stream().filter(holder -> holder.id().identifier().getNamespace().equals(MODID)).count();
+		long brewing = server.getRecipeManager().getRecipes().stream().filter(
+				holder -> holder.id().identifier().getNamespace().equals(MODID) && holder.id().identifier().getPath().startsWith("brewing/")
+		).count();
+		java.util.Set<Identifier> loaded = new java.util.HashSet<>();
+		server.getRecipeManager().getRecipes().forEach(holder -> loaded.add(holder.id().identifier()));
+		List<Identifier> missing = server.getResourceManager().listResources("recipe", id -> id.getNamespace().equals(MODID) && id.getPath().endsWith(".json"))
+				.keySet().stream()
+				.map(id -> Identifier.fromNamespaceAndPath(MODID, id.getPath().substring("recipe/".length(), id.getPath().length() - ".json".length())))
+				.filter(id -> !id.getPath().startsWith("compat/") && !loaded.contains(id))
+				.sorted().toList();
+		if(!missing.isEmpty()) {
+			failures.add(missing.size() + " of " + (recipes + missing.size()) + " recipes not loaded, e.g. " + missing.subList(0, Math.min(10, missing.size())));
+		}
+		if(brewing != 66) {
+			failures.add(brewing + " brewing recipes loaded, expected 66");
+		}
+		long advancements = server.getAdvancements().getAllAdvancements().stream().filter(holder -> holder.id().getNamespace().equals(MODID)).count();
+		if(advancements < 12) {
+			failures.add("only " + advancements + " advancements loaded");
+		}
+		for(String table: List.of("blocks/gold_slab", "blocks/raw_beryl_block", "chests/zombie_villager_room", "entities/herring", "strip/bark")) {
+			net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> key = net.minecraft.resources.ResourceKey.create(
+					Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, table)
+			);
+			if(server.reloadableRegistries().getLootTable(key) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
+				failures.add("loot table " + table + " missing");
+			}
+		}
+		if(!com.hexagram2021.emeraldcraft.common.register.ECItems.CHILI_SEED.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.COMPOSTABLE)) {
+			failures.add("chili seed is not compostable");
+		}
+		if(!com.hexagram2021.emeraldcraft.common.register.ECItems.BARK.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.COOKING_FUEL)) {
+			failures.add("bark is not a fuel");
+		}
+		try {
+			BlockPos pos = helper.absolutePos(POS);
+			level.setBlockAndUpdate(pos, com.hexagram2021.emeraldcraft.common.register.ECBlocks.Plant.GINKGO_LOG.defaultBlockState());
+			Holder<net.minecraft.core.component.BlockTransformer> axe = net.minecraft.world.item.Items.IRON_AXE.getDefaultInstance().get(
+					net.minecraft.core.component.DataComponents.BLOCK_TRANSFORMER
+			);
+			BlockState stripped = axe == null ? null : axe.value().transforms().getFirst().blockStateProvider().value().getOptionalState(level, level.getRandom(), pos);
+			if(stripped == null || !stripped.is(com.hexagram2021.emeraldcraft.common.register.ECBlocks.Plant.STRIPPED_GINKGO_LOG.get())) {
+				failures.add("axe does not strip ginkgo logs: " + stripped);
+			}
+			level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+		} catch(Throwable t) {
+			failures.add("axe stripping: " + t);
 		}
 		finish(helper, failures);
 	}
