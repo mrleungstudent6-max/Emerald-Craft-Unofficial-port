@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "emeraldcraft:emerald_chestplate",
+    "emeraldcraft:lapis_chestplate",
+    "emeraldcraft:wooden_chestplate"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "emeraldcraft:ice_maker",
+  "ingredient": {
+    "FluidName": "emeraldcraft:melted_emerald",
+    "Amount": 1000
+  },
+  "result": "minecraft:emerald_block",
+  "freezingtime": 50
+}

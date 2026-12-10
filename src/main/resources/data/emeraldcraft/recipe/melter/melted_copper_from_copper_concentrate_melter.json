@@ -1,0 +1,11 @@
+{
+  "type": "emeraldcraft:melter",
+  "ingredient": {
+    "item": "emeraldcraft:copper_concentrate"
+  },
+  "result": {
+    "FluidName": "emeraldcraft:melted_copper",
+    "Amount": 500
+  },
+  "meltingtime": 200
+}

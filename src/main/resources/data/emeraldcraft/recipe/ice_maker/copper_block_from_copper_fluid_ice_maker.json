@@ -1,0 +1,9 @@
+{
+  "type": "emeraldcraft:ice_maker",
+  "ingredient": {
+    "FluidName": "emeraldcraft:melted_copper",
+    "Amount": 1000
+  },
+  "result": "minecraft:copper_block",
+  "freezingtime": 50
+}

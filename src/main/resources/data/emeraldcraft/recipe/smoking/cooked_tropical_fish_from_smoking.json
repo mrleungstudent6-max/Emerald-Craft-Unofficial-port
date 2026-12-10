@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:tropical_fish"
+  },
+  "result": "emeraldcraft:cooked_tropical_fish",
+  "experience": 0.35,
+  "cookingtime": 100
+}

@@ -1,0 +1,9 @@
+{
+  "type": "emeraldcraft:ice_maker",
+  "ingredient": {
+    "FluidName": "minecraft:lava",
+    "Amount": 1000
+  },
+  "result": "minecraft:obsidian",
+  "freezingtime": 50
+}

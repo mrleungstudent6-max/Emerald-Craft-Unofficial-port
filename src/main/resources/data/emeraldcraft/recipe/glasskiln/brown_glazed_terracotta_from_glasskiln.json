@@ -1,0 +1,10 @@
+{
+  "type": "emeraldcraft:glass_kiln",
+  "category": "terracotta",
+  "ingredient": {
+    "item": "minecraft:brown_terracotta"
+  },
+  "result": "minecraft:brown_glazed_terracotta",
+  "experience": 0.1,
+  "cookingtime": 100
+}

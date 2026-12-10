@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "emeraldcraft:melter",
+  "ingredient": {
+    "item": "immersiveengineering:storage_nickel"
+  },
+  "result": {
+    "FluidName": "emeraldcraft:melted_nickel",
+    "Amount": 1000
+  },
+  "meltingtime": 200
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:soul_sand_valley"
+  ],
+  "features": [
+    "emeraldcraft:flower_higan_bana"
+  ],
+  "step": "vegetal_decoration"
+}

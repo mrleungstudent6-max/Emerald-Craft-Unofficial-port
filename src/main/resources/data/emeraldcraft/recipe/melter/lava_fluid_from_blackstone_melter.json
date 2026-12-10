@@ -1,0 +1,11 @@
+{
+  "type": "emeraldcraft:melter",
+  "ingredient": {
+    "item": "minecraft:blackstone"
+  },
+  "result": {
+    "FluidName": "minecraft:lava",
+    "Amount": 500
+  },
+  "meltingtime": 200
+}
