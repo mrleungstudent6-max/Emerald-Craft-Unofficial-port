@@ -5,23 +5,20 @@ import com.hexagram2021.emeraldcraft.common.world.features.RawBerylFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.VineGrowthFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.VolcanicCavesLavaPoolFeature;
 import com.hexagram2021.emeraldcraft.common.world.features.ZombieVillagerRoomFeature;
-import com.hexagram2021.emeraldcraft.common.world.features.configuration.VineGrowthConfiguration;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
+/**
+ * Feature types. Since 26.3 a feature type is the codec of a (configured) {@link Feature}.
+ */
 public class ECFeatures {
-	public static final Feature<NoneFeatureConfiguration> ZOMBIE_VILLAGER_ROOM = new ZombieVillagerRoomFeature(NoneFeatureConfiguration.CODEC);
-	public static final Feature<NoneFeatureConfiguration> VOLCANIC_CAVES_LAVA_POOL = new VolcanicCavesLavaPoolFeature(NoneFeatureConfiguration.CODEC);
-	public static final Feature<VineGrowthConfiguration> VINE_GROWTH = new VineGrowthFeature(VineGrowthConfiguration.CODEC);
-	public static final Feature<NoneFeatureConfiguration> RAW_BERYL = new RawBerylFeature(NoneFeatureConfiguration.CODEC);
-
-	public static void init(ECContent.RegisterConsumer<Feature<?>> register) {
-		register.accept(Identifier.fromNamespaceAndPath(MODID, "zombie_villager_room"), ZOMBIE_VILLAGER_ROOM);
-		register.accept(Identifier.fromNamespaceAndPath(MODID, "volcanic_caves_lava_pool"), VOLCANIC_CAVES_LAVA_POOL);
-		register.accept(Identifier.fromNamespaceAndPath(MODID, "vine_growth"), VINE_GROWTH);
-		register.accept(Identifier.fromNamespaceAndPath(MODID, "raw_beryl"), RAW_BERYL);
+	public static void init(ECContent.RegisterConsumer<MapCodec<? extends Feature>> register) {
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "zombie_villager_room"), ZombieVillagerRoomFeature.CODEC);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "volcanic_caves_lava_pool"), VolcanicCavesLavaPoolFeature.CODEC);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "vine_growth"), VineGrowthFeature.CODEC);
+		register.accept(Identifier.fromNamespaceAndPath(MODID, "raw_beryl"), RawBerylFeature.CODEC);
 	}
 }

@@ -136,7 +136,7 @@ public final class ECSmokeTests {
 		List<String> failures = new ArrayList<>();
 		ServerLevel level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(POS).offset(64, 0, 64);
-		level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).listElements().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> holder) -> {
+		level.registryAccess().lookupOrThrow(Registries.FEATURE).listElements().forEach((Holder.Reference<net.minecraft.world.level.levelgen.feature.Feature> holder) -> {
 			Identifier id = holder.key().identifier();
 			if(!id.getNamespace().equals(MODID)) {
 				return;

@@ -2,8 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.plant;
 
 import com.hexagram2021.emeraldcraft.common.register.ECProperties;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -28,9 +26,6 @@ import javax.annotation.Nullable;
 public class HiganBanaFlowerBlock extends FlowerBlock {
 	public static final BooleanProperty LEAF = ECProperties.LEAF;
 
-	public static final MapCodec<HiganBanaFlowerBlock> CODEC = RecordCodecBuilder.mapCodec(
-			instance -> instance.group(EFFECTS_FIELD.forGetter(FlowerBlock::getSuspiciousEffects), propertiesCodec()).apply(instance, HiganBanaFlowerBlock::new)
-	);
 
 	public HiganBanaFlowerBlock(Holder<MobEffect> effect, float duration, Properties props) {
 		super(effect, duration, props);
@@ -42,10 +37,6 @@ public class HiganBanaFlowerBlock extends FlowerBlock {
 		this.registerDefaultState(this.stateDefinition.any().setValue(LEAF, true));
 	}
 
-	@Override
-	public MapCodec<? extends HiganBanaFlowerBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public boolean isRandomlyTicking(BlockState state) {

@@ -2,7 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MelterBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,16 +35,11 @@ public class MelterBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
 
-	public static final MapCodec<MelterBlock> CODEC = simpleCodec(MelterBlock::new);
 
 	public MelterBlock(Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<MelterBlock> codec() {
-		return CODEC;
-	}
 
 	@Override @Nullable
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {

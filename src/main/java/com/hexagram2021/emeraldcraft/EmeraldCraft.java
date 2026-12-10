@@ -142,7 +142,6 @@ public class EmeraldCraft {
 
 	public void setup(FMLCommonSetupEvent event) {
 		ECTriggers.init();
-		ECBrewingRecipes.init();
 
 		event.enqueueWork(() -> {
 			com.hexagram2021.emeraldcraft.mixin.accessor.VillagerTypeAccess.emeraldcraft$getByBiome().putAll(ImmutableMap.of(

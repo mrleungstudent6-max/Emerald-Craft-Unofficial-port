@@ -2,7 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import net.minecraft.core.Direction;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.CarpentryTableMenu;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -37,16 +36,11 @@ public class CarpentryTableBlock extends Block {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
 			.sound(SoundType.WOOD).strength(2.5F);
 
-	public static final MapCodec<CarpentryTableBlock> CODEC = simpleCodec(CarpentryTableBlock::new);
 
 	public CarpentryTableBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<CarpentryTableBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {

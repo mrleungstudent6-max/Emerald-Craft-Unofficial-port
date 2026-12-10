@@ -285,7 +285,7 @@ public class LumineEntity extends PathfinderMob implements InventoryCarrier {
 				this.getBrain().getMemory(MemoryModuleType.LIKED_PLAYER).orElse(player.getUUID()).equals(player.getUUID())) {
 			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 			this.level().playSound(player, this, ECSounds.LUMINE_ITEM_TAKEN, SoundSource.NEUTRAL, 2.0F, 1.0F);
-			this.swing(InteractionHand.MAIN_HAND);
+			this.swing(InteractionHand.MAIN_HAND, lumineItem.getInteractAnimation());
 
 			for(ItemStack itemstack2 : this.getInventory().removeAllItems()) {
 				BehaviorUtils.throwItem(this, itemstack2, player.position());

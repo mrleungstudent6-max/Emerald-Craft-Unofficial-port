@@ -9,7 +9,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructurePieceAccessor;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
@@ -21,7 +21,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 public class HollowTreePieces {
 	private static final Identifier HOLLOW_TREE = Identifier.fromNamespaceAndPath(MODID, "hollow_tree/hollow_tree");
 
-	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePieceAccessor pieces) {
+	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePiecesBuilder pieces) {
 		pieces.addPiece(new HollowTreePieces.HollowTreePiece(structureManager, HOLLOW_TREE, pos, rotation));
 	}
 

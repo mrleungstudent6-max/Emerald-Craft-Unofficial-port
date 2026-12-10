@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import com.hexagram2021.emeraldcraft.common.util.FuelHelper;
 import net.minecraft.server.level.ServerLevel;
 import java.util.Optional;
 import com.hexagram2021.emeraldcraft.common.blocks.workstation.CookstoveBlock;
@@ -206,7 +207,7 @@ public class CookstoveBlockEntity extends BlockEntity implements Container, Stac
 	public boolean interact(Player player, ItemStack item, int index) {
 		//add fuel
 		if(index == ADD_FUEL_INDEX) {
-			int itemBurnTime = player.level().fuelValues().burnDuration(item, ECRecipes.COOKSTOVE_TYPE.get());
+			int itemBurnTime = FuelHelper.burnDuration(player.level(), this, item, ECRecipes.COOKSTOVE_TYPE.get());
 			if (itemBurnTime > 0 && this.fuel < MAX_FUEL) {
 				this.fuel += itemBurnTime;
 				item.shrink(1);

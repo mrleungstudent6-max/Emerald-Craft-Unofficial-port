@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
+import com.hexagram2021.emeraldcraft.common.util.FuelHelper;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.RabbleFurnaceBlockEntity;
 import com.hexagram2021.emeraldcraft.common.crafting.ContainerRecipeInput;
 import com.hexagram2021.emeraldcraft.common.crafting.RabbleFurnaceRecipe;
@@ -139,7 +140,7 @@ public class RabbleFurnaceMenu extends RecipeBookMenu {
 	}
 
 	public boolean isFuel(ItemStack itemStack) {
-		return this.level.fuelValues().isFuel(itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get());
+		return FuelHelper.isFuel(itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get());
 	}
 
 	@Override

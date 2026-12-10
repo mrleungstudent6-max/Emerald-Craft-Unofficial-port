@@ -1,22 +1,21 @@
 package com.hexagram2021.emeraldcraft.common.world.features;
 
 import com.hexagram2021.emeraldcraft.common.register.ECBlockTags;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Predicate;
 
-public class VolcanicCavesLavaPoolFeature extends Feature<NoneFeatureConfiguration> {
+public class VolcanicCavesLavaPoolFeature implements Feature {
 	private static final BlockState BLACKSTONE = Blocks.BLACKSTONE.defaultBlockState();
 	private static final BlockState CRYING_OBSIDIAN = Blocks.CRYING_OBSIDIAN.defaultBlockState();
 	private static final BlockState MAGMA_BLOCK = Blocks.MAGMA_BLOCK.defaultBlockState();
@@ -25,8 +24,14 @@ public class VolcanicCavesLavaPoolFeature extends Feature<NoneFeatureConfigurati
 
 	private static final BlockState LAVA = Blocks.LAVA.defaultBlockState();
 
-	public VolcanicCavesLavaPoolFeature(Codec<NoneFeatureConfiguration> codec) {
-		super(codec);
+	public static final MapCodec<VolcanicCavesLavaPoolFeature> CODEC = MapCodec.unit(VolcanicCavesLavaPoolFeature::new);
+
+	public VolcanicCavesLavaPoolFeature() {
+	}
+
+	@Override
+	public MapCodec<VolcanicCavesLavaPoolFeature> codec() {
+		return CODEC;
 	}
 
 	private static final int MAX_DEPTH = 7;
@@ -84,11 +89,11 @@ public class VolcanicCavesLavaPoolFeature extends Feature<NoneFeatureConfigurati
 		}
 	}
 
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-		Predicate<BlockState> predicate = Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE);
-		BlockPos blockpos = context.origin();
-		RandomSource random = context.random();
-		WorldGenLevel worldgenlevel = context.level();
+	public boolean place(WorldGenLevel contextLevel, ChunkGenerator chunkGenerator, RandomSource contextRandom, BlockPos contextOrigin) {
+		Predicate<BlockState> predicate = state -> !state.is(BlockTags.FEATURES_CANNOT_REPLACE);
+		BlockPos blockpos = contextOrigin;
+		RandomSource random = contextRandom;
+		WorldGenLevel worldgenlevel = contextLevel;
 
 		final Set<BlockPos> visited = new HashSet<>();
 		doPlace(worldgenlevel, visited, blockpos, random, predicate, 0);

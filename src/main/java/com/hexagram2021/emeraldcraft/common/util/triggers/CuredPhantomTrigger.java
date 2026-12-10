@@ -3,7 +3,8 @@ package com.hexagram2021.emeraldcraft.common.util.triggers;
 import com.hexagram2021.emeraldcraft.common.entities.mobs.MantaEntity;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.predicates.ContextAwarePredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
@@ -27,28 +28,28 @@ public class CuredPhantomTrigger extends SimpleCriterionTrigger<CuredPhantomTrig
 	}
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	public record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> phantom, Optional<ContextAwarePredicate> manta)
+	public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> phantom, Optional<Holder<LootItemCondition>> manta)
 			implements SimpleCriterionTrigger.SimpleInstance {
 		public static final Codec<CuredPhantomTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
 				instance -> instance.group(
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(CuredPhantomTrigger.TriggerInstance::player),
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("phantom").forGetter(CuredPhantomTrigger.TriggerInstance::phantom),
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("manta").forGetter(CuredPhantomTrigger.TriggerInstance::manta)
+						LootItemCondition.CODEC.optionalFieldOf("player").forGetter(CuredPhantomTrigger.TriggerInstance::player),
+						LootItemCondition.CODEC.optionalFieldOf("phantom").forGetter(CuredPhantomTrigger.TriggerInstance::phantom),
+						LootItemCondition.CODEC.optionalFieldOf("manta").forGetter(CuredPhantomTrigger.TriggerInstance::manta)
 				).apply(instance, CuredPhantomTrigger.TriggerInstance::new)
 		);
 
 		public boolean matches(LootContext phantomContext, LootContext mantaContext) {
-			if(this.phantom.isPresent() && !this.phantom.get().matches(phantomContext)) {
+			if(this.phantom.isPresent() && !this.phantom.get().value().test(phantomContext)) {
 				return false;
 			}
-			return this.manta.isEmpty() || this.manta.get().matches(mantaContext);
+			return this.manta.isEmpty() || this.manta.get().value().test(mantaContext);
 		}
 
 		@Override
 		public void validate(ValidationContextSource validator) {
 			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
-			Validatable.validate(validator.entityContext(), "phantom", this.phantom);
-			Validatable.validate(validator.entityContext(), "manta", this.manta);
+			Validatable.validateHolder(validator.entityContext(), "phantom", this.phantom);
+			Validatable.validateHolder(validator.entityContext(), "manta", this.manta);
 		}
 	}
 }

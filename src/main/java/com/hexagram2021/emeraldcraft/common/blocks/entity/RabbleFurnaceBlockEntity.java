@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import com.hexagram2021.emeraldcraft.common.util.FuelHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.Recipe;
@@ -279,10 +280,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 	}
 
 	protected int getBurnDuration(ItemStack itemStack) {
-		if (itemStack.isEmpty() || this.level == null) {
-			return 0;
-		}
-		return this.level.fuelValues().burnDuration(itemStack) / 2;
+		return FuelHelper.burnDuration(this.level, this, itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get()) / 2;
 	}
 
 	private static int getTotalCookTime(Level level, RabbleFurnaceBlockEntity blockEntity) {
@@ -376,7 +374,7 @@ public class RabbleFurnaceBlockEntity extends BaseContainerBlockEntity implement
 			return true;
 		}
 		ItemStack fuelItemStack = this.items.get(SLOT_FUEL);
-		return this.level != null && this.level.fuelValues().isFuel(itemStack) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
+		return FuelHelper.isFuel(itemStack, ECRecipes.RABBLE_FURNACE_TYPE.get()) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
 	}
 
 	@Override

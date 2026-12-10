@@ -61,7 +61,8 @@ public class FarciFoodItem extends Item {
 	}
 
 	private static boolean patchContains(ItemStack stack, net.minecraft.core.component.DataComponentType<?> type) {
-		return stack.getComponentsPatch().entrySet().stream().anyMatch(entry -> entry.getKey() == type);
+		net.minecraft.core.component.DataComponentPatch.SplitResult split = stack.getComponentsPatch().split();
+		return split.added().has(type) || split.removed().contains(type);
 	}
 
 	/**

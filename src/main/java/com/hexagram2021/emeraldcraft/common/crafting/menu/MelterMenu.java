@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
+import com.hexagram2021.emeraldcraft.common.util.FuelHelper;
 import com.hexagram2021.emeraldcraft.common.crafting.cache.SyncedRecipeData;
 import com.google.common.collect.Sets;
 import com.hexagram2021.emeraldcraft.EmeraldCraft;
@@ -212,7 +213,7 @@ public class MelterMenu extends AbstractContainerMenu implements IFluidSyncMenu 
 	}
 
 	public boolean isFuel(ItemStack itemStack) {
-		return this.level.fuelValues().isFuel(itemStack);
+		return FuelHelper.isFuel(itemStack, null);
 	}
 
 	static class IngredientSlot extends Slot {

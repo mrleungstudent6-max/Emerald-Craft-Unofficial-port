@@ -1,33 +1,68 @@
 package com.hexagram2021.emeraldcraft.common.world.features;
 
-import com.hexagram2021.emeraldcraft.common.world.features.configuration.VineGrowthConfiguration;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class VineGrowthFeature extends Feature<VineGrowthConfiguration> {
-	public VineGrowthFeature(Codec<VineGrowthConfiguration> codec) {
-		super(codec);
+/**
+ * Since 26.3 features are configured objects themselves (the former VineGrowthConfiguration is merged in here).
+ */
+public record VineGrowthFeature(Block placeBlock, int searchRange, HolderSet<Block> canBePlacedOn) implements Feature {
+	public static final MapCodec<VineGrowthFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BuiltInRegistries.BLOCK.byNameCodec().validate(VineGrowthFeature::validateBlock).optionalFieldOf("block", Blocks.VINE).forGetter(VineGrowthFeature::placeBlock),
+			Codec.intRange(1, 64).optionalFieldOf("search_range", 10).forGetter(VineGrowthFeature::searchRange),
+			RegistryCodecs.holderSet(Registries.BLOCK).fieldOf("can_be_placed_on").forGetter(VineGrowthFeature::canBePlacedOn)
+	).apply(instance, VineGrowthFeature::new));
+
+	private static DataResult<Block> validateBlock(Block block) {
+		BlockState blockState = block.defaultBlockState();
+		if (blockState.hasProperty(PipeBlock.NORTH) && blockState.hasProperty(PipeBlock.SOUTH) &&
+				blockState.hasProperty(PipeBlock.EAST) && blockState.hasProperty(PipeBlock.WEST)) {
+			return DataResult.success(block);
+		}
+		return DataResult.error(() -> "Growth block should have north, south, east and west properties.");
 	}
 
 	@Override
-	public boolean place(FeaturePlaceContext<VineGrowthConfiguration> context) {
-		WorldGenLevel level = context.level();
-		BlockPos origin = context.origin();
-		RandomSource random = context.random();
-		VineGrowthConfiguration config = context.config();
+	public MapCodec<VineGrowthFeature> codec() {
+		return CODEC;
+	}
+
+	private static List<Direction> horizontalDirections() {
+		return Direction.Plane.HORIZONTAL.stream().toList();
+	}
+
+	public List<Direction> getShuffledDirectionsExcept(RandomSource random, Direction except) {
+		return Util.toShuffledList(horizontalDirections().stream().filter(direction -> direction != except), random);
+	}
+
+	public List<Direction> getShuffledDirections(RandomSource random) {
+		return Util.toShuffledList(horizontalDirections().stream(), random);
+	}
+
+	@Override
+	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+		VineGrowthFeature config = this;
 		if (isNotAirOrWater(level.getBlockState(origin))) {
 			return false;
 		}
@@ -59,7 +94,7 @@ public class VineGrowthFeature extends Feature<VineGrowthConfiguration> {
 	}
 
 	public static boolean placeGrowthIfPossible(WorldGenLevel level, BlockPos pos, BlockState blockState,
-												VineGrowthConfiguration configuration, List<Direction> directions) {
+												VineGrowthFeature configuration, List<Direction> directions) {
 		BlockPos.MutableBlockPos mutable = pos.mutable();
 
 		for(Direction direction : directions) {

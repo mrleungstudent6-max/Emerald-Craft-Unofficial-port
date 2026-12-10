@@ -11,7 +11,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructurePieceAccessor;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
@@ -32,7 +32,7 @@ public class CampPieces {
 	private static final Identifier SWAMP_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/swamp_camp");
 	private static final Identifier TAIGA_CAMP = Identifier.fromNamespaceAndPath(MODID, "camp/taiga_camp");
 
-	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePieceAccessor pieces, CampType type) {
+	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePiecesBuilder pieces, CampType type) {
 		if (CampTypes.BADLANDS.equals(type)) {
 			pieces.addPiece(new CampPiece(structureManager, BADLANDS_CAMP, pos, rotation));
 		} else if (CampTypes.BIRCH.equals(type)) {

@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.world.features;
 
 import net.minecraft.world.entity.EntityTypes;
 import com.hexagram2021.emeraldcraft.common.util.ECLogger;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -19,9 +19,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 
 import java.util.function.Predicate;
@@ -29,22 +28,28 @@ import java.util.function.Predicate;
 import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 
 @SuppressWarnings("deprecation")
-public class ZombieVillagerRoomFeature extends Feature<NoneFeatureConfiguration> {
+public class ZombieVillagerRoomFeature implements Feature {
 	private static final ResourceKey<LootTable> ZOMBIE_VILLAGER_ROOM_CHEST = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "chests/zombie_villager_room"));
 
 	private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();
 	private static final BlockState MOSSY_COBBLESTONE = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
 	private static final BlockState COBBLESTONE = Blocks.COBBLESTONE.defaultBlockState();
 
-	public ZombieVillagerRoomFeature(Codec<NoneFeatureConfiguration> codec) {
-		super(codec);
+	public static final MapCodec<ZombieVillagerRoomFeature> CODEC = MapCodec.unit(ZombieVillagerRoomFeature::new);
+
+	public ZombieVillagerRoomFeature() {
 	}
 
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-		Predicate<BlockState> predicate = Feature.isReplaceable(BlockTags.FEATURES_CANNOT_REPLACE);
-		BlockPos origin = context.origin();
-		RandomSource random = context.random();
-		WorldGenLevel worldgenlevel = context.level();
+	@Override
+	public MapCodec<ZombieVillagerRoomFeature> codec() {
+		return CODEC;
+	}
+
+	public boolean place(WorldGenLevel contextLevel, ChunkGenerator chunkGenerator, RandomSource contextRandom, BlockPos contextOrigin) {
+		Predicate<BlockState> predicate = state -> !state.is(BlockTags.FEATURES_CANNOT_REPLACE);
+		BlockPos origin = contextOrigin;
+		RandomSource random = contextRandom;
+		WorldGenLevel worldgenlevel = contextLevel;
 		int halfX = random.nextInt(2) + 3;
 		int beginX = -halfX - 1;
 		int endX = halfX + 1;

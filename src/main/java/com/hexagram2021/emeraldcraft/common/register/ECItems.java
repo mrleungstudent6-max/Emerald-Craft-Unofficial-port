@@ -21,6 +21,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
@@ -51,12 +52,7 @@ public class ECItems {
 			"warped_wart", props -> new BlockItem(ECBlocks.Plant.WARPED_WART.get(), props.useItemDescriptionPrefix()), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> BARK = ItemEntry.register(
-			"bark", props -> new Item(props) {
-				@Override
-				public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-					return 50;
-				}
-			}, ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
+			"bark", props -> new Item(props.cookingFuel(ContextIntProviders.COOKING_TIME_BAMBOO)), ItemEntry.ItemGroupType.FUNCTIONAL_BLOCKS_AND_MATERIALS
 	);
 	public static final ItemEntry<Item> CHILI = ItemEntry.register(
 			"chili", props -> new Item(props.food(ECFoods.CHILI)) {
@@ -450,7 +446,7 @@ public class ECItems {
 		 * @return	Item properties with the id of the item set.
 		 */
 		public static Item.Properties props(String name) {
-			return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name)));
+			return ECItemDataProperties.apply(name, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name))));
 		}
 
 		private static ItemEntry<Item> simple(String name, ItemGroupType type) {

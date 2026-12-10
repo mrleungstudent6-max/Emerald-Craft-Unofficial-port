@@ -2,7 +2,7 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.register.ECProperties;
 import com.hexagram2021.emeraldcraft.common.util.ECSounds;
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -37,17 +37,12 @@ public class SqueezerBlock extends Block {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASS)
 			.mapColor(MapColor.SAND).sound(SoundType.WOOD).strength(0.6F);
 
-	public static final MapCodec<SqueezerBlock> CODEC = simpleCodec(SqueezerBlock::new);
 
 	public SqueezerBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(HONEY_COUNT, 0));
 	}
 
-	@Override
-	protected MapCodec<SqueezerBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected InteractionResult useItemOn(ItemStack itemstack, BlockState blockState, Level level, BlockPos blockPos, Player player,
@@ -82,7 +77,7 @@ public class SqueezerBlock extends Block {
 				if (itemstack.isEmpty()) {
 					player.setItemInHand(interactionHand, new ItemStack(Items.HONEY_BOTTLE));
 				} else if (!player.getInventory().add(new ItemStack(Items.HONEY_BOTTLE))) {
-					player.drop(new ItemStack(Items.HONEY_BOTTLE), false);
+					player.drop(new ItemStack(Items.HONEY_BOTTLE), false, Prediction.PREDICTED);
 				}
 				level.gameEvent(player, GameEvent.FLUID_PICKUP, blockPos);
 				this.resetHoneyCount(level, blockState, blockPos);

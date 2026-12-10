@@ -2,7 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MineralTableBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -39,16 +38,11 @@ public class MineralTableBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.STONE);
 
-	public static final MapCodec<MineralTableBlock> CODEC = simpleCodec(MineralTableBlock::new);
 
 	public MineralTableBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<MineralTableBlock> codec() {
-		return CODEC;
-	}
 
 	@Override @Nullable
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {

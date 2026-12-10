@@ -2,7 +2,8 @@ package com.hexagram2021.emeraldcraft.common.util.triggers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.predicates.ContextAwarePredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,10 +21,10 @@ public class PiglinCuteyTrigger extends SimpleCriterionTrigger<PiglinCuteyTrigge
 	}
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	public record TriggerInstance(Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance {
+	public record TriggerInstance(Optional<Holder<LootItemCondition>> player) implements SimpleCriterionTrigger.SimpleInstance {
 		public static final Codec<PiglinCuteyTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
 				instance -> instance.group(
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(PiglinCuteyTrigger.TriggerInstance::player)
+						LootItemCondition.CODEC.optionalFieldOf("player").forGetter(PiglinCuteyTrigger.TriggerInstance::player)
 				).apply(instance, PiglinCuteyTrigger.TriggerInstance::new)
 		);
 	}

@@ -1,5 +1,6 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
+import com.hexagram2021.emeraldcraft.common.util.FuelHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
@@ -377,14 +378,11 @@ public class MelterBlockEntity extends BaseContainerBlockEntity implements World
 			return true;
 		}
 		ItemStack fuelItemStack = this.items.get(MelterMenu.FUEL_SLOT);
-		return this.level != null && this.level.fuelValues().isFuel(itemStack) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
+		return FuelHelper.isFuel(itemStack, null) || itemStack.is(Items.BUCKET) && !fuelItemStack.is(Items.BUCKET);
 	}
 
 	protected int getBurnDuration(ItemStack itemStack) {
-		if (itemStack.isEmpty() || this.level == null) {
-			return 0;
-		}
-		return this.level.fuelValues().burnDuration(itemStack);
+		return FuelHelper.burnDuration(this.level, this, itemStack, null);
 	}
 
 	private static int getTotalMeltTime(Level level, MelterBlockEntity blockEntity) {

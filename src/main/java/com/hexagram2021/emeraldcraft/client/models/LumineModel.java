@@ -109,7 +109,7 @@ public class LumineModel extends EntityModel<LumineRenderState> implements Armed
 		this.root.translateAndRotate(transform);
 		this.body.translateAndRotate(transform);
 		transform.translate(0.0D, -0.09375D, 0.09375D);
-		transform.mulPose(Axis.XP.rotation(this.right_arm.xRot + DEFAULT_WING_X_ROT));
+		transform.rotate(Axis.XP.rotation(this.right_arm.xRot + DEFAULT_WING_X_ROT));
 		transform.scale(0.7F, 0.7F, 0.7F);
 		transform.translate(0.0625D, 0.0D, 0.0D);
 	}

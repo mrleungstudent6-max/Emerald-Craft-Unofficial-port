@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.levelgen.structure.StructurePieceAccessor;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -87,7 +87,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		private static EntrenchmentPiece findAndCreateEntrenchmentPieceFactory(Class<? extends EntrenchmentPiece> clazz, StructurePieceAccessor pieces,
+		private static EntrenchmentPiece findAndCreateEntrenchmentPieceFactory(Class<? extends EntrenchmentPiece> clazz, StructurePiecesBuilder pieces,
 																			   RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			EntrenchmentPiece ret = null;
 			if(clazz == HallPiece.class) {
@@ -146,7 +146,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings({"SameParameterValue", "UnusedReturnValue"})
 		@Nullable
-		protected StructurePiece generateChildForward(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildForward(StartPiece startPiece, StructurePiecesBuilder pieces,
 													  RandomSource random, int xOffset, int yOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -167,7 +167,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings("UnusedReturnValue")
 		@Nullable
-		protected StructurePiece generateChildLeft(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildLeft(StartPiece startPiece, StructurePiecesBuilder pieces,
 												   RandomSource random, int yOffset, int zOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -186,7 +186,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings("UnusedReturnValue")
 		@Nullable
-		protected StructurePiece generateChildRight(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildRight(StartPiece startPiece, StructurePiecesBuilder pieces,
 													RandomSource random, int yOffset, int zOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -205,7 +205,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings({"SameParameterValue", "UnusedReturnValue", "unused"})
 		@Nullable
-		protected StructurePiece generateChildForward(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildForward(StartPiece startPiece, StructurePiecesBuilder pieces,
 													  Class<? extends EntrenchmentPiece> newPieceClass, RandomSource random, int xOffset, int yOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -226,7 +226,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings({"SameParameterValue", "UnusedReturnValue", "unused"})
 		@Nullable
-		protected StructurePiece generateChildLeft(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildLeft(StartPiece startPiece, StructurePiecesBuilder pieces,
 												   Class<? extends EntrenchmentPiece> newPieceClass, RandomSource random, int yOffset, int zOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -245,7 +245,7 @@ public class EntrenchmentPieces {
 
 		@SuppressWarnings({"SameParameterValue", "UnusedReturnValue"})
 		@Nullable
-		protected StructurePiece generateChildRight(StartPiece startPiece, StructurePieceAccessor pieces,
+		protected StructurePiece generateChildRight(StartPiece startPiece, StructurePiecesBuilder pieces,
 													Class<? extends EntrenchmentPiece> newPieceClass, RandomSource random, int yOffset, int zOffset) {
 			Direction direction = this.getOrientation();
 			if (direction != null) {
@@ -263,10 +263,10 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public abstract void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random);
+		public abstract void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random);
 
 		@Nullable
-		private EntrenchmentPiece generatePiece(StartPiece startPiece, List<PieceWeight> weights, StructurePieceAccessor pieces, RandomSource random,
+		private EntrenchmentPiece generatePiece(StartPiece startPiece, List<PieceWeight> weights, StructurePiecesBuilder pieces, RandomSource random,
 												int x, int y, int z, Direction direction, int genDepth) {
 			int i = this.updatePieceWeight(weights);
 			boolean flag = i > 0 && genDepth <= 30;
@@ -321,7 +321,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		private StructurePiece generateAndAddPiece(StartPiece startPiece, StructurePieceAccessor pieces, RandomSource random, int x, int y, int z,
+		private StructurePiece generateAndAddPiece(StartPiece startPiece, StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z,
 												   Direction direction, int genDepth) {
 			if (Math.abs(x - startPiece.getBoundingBox().minX()) <= 112 && Math.abs(z - startPiece.getBoundingBox().minZ()) <= 112 && genDepth < 50) {
 				List<PieceWeight> list = this.AvailablePieces();
@@ -338,7 +338,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		private StructurePiece generateAndAddPiece(StartPiece startPiece, StructurePieceAccessor pieces, Class<? extends EntrenchmentPiece> pieceClass,
+		private StructurePiece generateAndAddPiece(StartPiece startPiece, StructurePiecesBuilder pieces, Class<? extends EntrenchmentPiece> pieceClass,
 												   RandomSource random, int x, int y, int z, Direction direction, int genDepth) {
 			if (Math.abs(x - startPiece.getBoundingBox().minX()) <= 112 && Math.abs(z - startPiece.getBoundingBox().minZ()) <= 112 && genDepth < 50) {
 				EntrenchmentPiece newPiece = findAndCreateEntrenchmentPieceFactory(pieceClass, pieces, random, x, y, z, direction, genDepth);
@@ -401,7 +401,7 @@ public class EntrenchmentPieces {
 				case PISTON_DOOR -> {
 					this.placeBlock(level, CAVE_AIR, x + 1, y, z, bbox);
 					this.placeBlock(level, CAVE_AIR, x + 1, y + 1, z, bbox);
-					this.placeBlock(level, Blocks.REDSTONE_WIRE.defaultBlockState().setValue(RedStoneWireBlock.POWER, 15), x - 1, y + 2, z, bbox);
+					this.placeBlock(level, Blocks.REDSTONE_WIRE.defaultBlockState().setValue(RedstoneWireBlock.POWER, 15), x - 1, y + 2, z, bbox);
 					this.placeBlock(level, PURPLE_NETHER_BRICKS, x, y, z, bbox);
 					this.placeBlock(level, PURPLE_NETHER_BRICKS, x, y + 1, z, bbox);
 					this.placeBlock(level, PURPLE_NETHER_BRICKS, x, y + 2, z, bbox);
@@ -542,13 +542,13 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static HallPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static HallPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new HallPiece(depth, random, boundingbox, direction) : null;
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildForward((StartPiece)structurePiece, pieces, random, 5, 1);
 			if (this.left_low) {
 				this.generateChildLeft((StartPiece)structurePiece, pieces, random, 1, 1);
@@ -631,7 +631,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildForward((StartPiece) structurePiece, pieces, random, 1, 1);
 			this.generateChildLeft((StartPiece) structurePiece, pieces, random, 1, 1);
 			this.generateChildRight((StartPiece) structurePiece, pieces, random, 1, 1);
@@ -651,7 +651,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static CrossingPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static CrossingPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new CrossingPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -685,7 +685,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildLeft((StartPiece) structurePiece, pieces, random, 1, 1);
 			this.generateChildRight((StartPiece) structurePiece, pieces, random, 1, 1);
 		}
@@ -707,7 +707,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static TBridgePiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static TBridgePiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new TBridgePiece(depth, random, boundingbox, direction) : null;
 		}
@@ -724,7 +724,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildForward((StartPiece) structurePiece, pieces, random, 1, 1);
 		}
 	}
@@ -758,7 +758,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static LongHallwayPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static LongHallwayPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new LongHallwayPiece(depth, boundingbox, direction) : null;
 		}
@@ -801,7 +801,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static ShortHallwayPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static ShortHallwayPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new ShortHallwayPiece(depth, boundingbox, direction) : null;
 		}
@@ -842,7 +842,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static ChestHallwayPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static ChestHallwayPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new ChestHallwayPiece(depth, boundingbox, direction) : null;
 		}
@@ -882,7 +882,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static ShortBridgeHallwayPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static ShortBridgeHallwayPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new ShortBridgeHallwayPiece(depth, boundingbox, direction) : null;
 		}
@@ -928,12 +928,12 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildLeft((StartPiece) structurePiece, pieces, random, 1, 1);
 		}
 
 		@Nullable
-		public static LeftTurnPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static LeftTurnPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new LeftTurnPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -967,12 +967,12 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildRight((StartPiece) structurePiece, pieces, random, 1, 1);
 		}
 
 		@Nullable
-		public static RightTurnPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static RightTurnPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new RightTurnPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -1007,7 +1007,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 		}
 
 		@Override
@@ -1073,7 +1073,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static MonsterRoomPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static MonsterRoomPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new MonsterRoomPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -1117,7 +1117,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 		}
 
 		@Override
@@ -1232,7 +1232,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static LaboratoryPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static LaboratoryPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new LaboratoryPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -1258,7 +1258,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 		}
 
 		@Override
@@ -1290,7 +1290,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static BalconyPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static BalconyPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new BalconyPiece(depth, boundingbox, direction) : null;
 		}
@@ -1316,7 +1316,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 		}
 
 		@Override
@@ -1362,7 +1362,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static PortalRoomPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static PortalRoomPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new PortalRoomPiece(depth, random, boundingbox, direction) : null;
 		}
@@ -1388,7 +1388,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 		}
 
 		@Override
@@ -1398,7 +1398,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static WallPiece createPiece(StructurePieceAccessor pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static WallPiece createPiece(StructurePiecesBuilder pieces, @SuppressWarnings("unused") RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new WallPiece(depth, boundingbox, direction) : null;
 		}
@@ -1438,7 +1438,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Override
-		public void addChildren(StructurePiece structurePiece, StructurePieceAccessor pieces, RandomSource random) {
+		public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder pieces, RandomSource random) {
 			this.generateChildForward((StartPiece) structurePiece, pieces, random, 1, 1);
 		}
 
@@ -1491,7 +1491,7 @@ public class EntrenchmentPieces {
 		}
 
 		@Nullable
-		public static KitchenPiece createPiece(StructurePieceAccessor pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
+		public static KitchenPiece createPiece(StructurePiecesBuilder pieces, RandomSource random, int x, int y, int z, Direction direction, int depth) {
 			BoundingBox boundingbox = BoundingBox.orientBox(x, y, z, -OFF_X, -OFF_Y, -OFF_Z, WIDTH, HEIGHT, LENGTH, direction);
 			return isOkBox(boundingbox) && pieces.findCollisionPiece(boundingbox) == null ? new KitchenPiece(depth, random, boundingbox, direction) : null;
 		}

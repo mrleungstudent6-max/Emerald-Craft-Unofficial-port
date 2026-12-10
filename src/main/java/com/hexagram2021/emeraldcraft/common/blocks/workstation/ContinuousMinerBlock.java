@@ -5,7 +5,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.ContinuousMinerBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +56,6 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of()
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.METAL);
 
-	public static final MapCodec<ContinuousMinerBlock> CODEC = simpleCodec(ContinuousMinerBlock::new);
 
 	public ContinuousMinerBlock(BlockBehaviour.Properties properties) {
 		super(properties);
@@ -65,10 +63,6 @@ public class ContinuousMinerBlock extends BaseEntityBlock {
 		this.registerDefaultState(this.stateDefinition.any().setValue(TRIGGERED, Boolean.FALSE));
 	}
 
-	@Override
-	protected MapCodec<ContinuousMinerBlock> codec() {
-		return CODEC;
-	}
 
 	@Override @Nullable
 	public ContinuousMinerBlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {

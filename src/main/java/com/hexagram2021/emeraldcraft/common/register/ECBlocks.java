@@ -58,7 +58,7 @@ public final class ECBlocks {
 
 	public static Item.Properties blockItemProps(Block block) {
 		Identifier id = Objects.requireNonNull(getRegistryName(block));
-		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix();
+		return ECItemDataProperties.apply(id.getPath(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix());
 	}
 
 	private static String changeNameTo(String name, String postfix) {
@@ -330,9 +330,9 @@ public final class ECBlocks {
 		for(Map.Entry<Identifier, Tuple<BlockEntry<StandingSignBlock>, BlockEntry<WallSignBlock>>> blockSign :
 				ECBlocks.TO_SIGN.entrySet()) {
 			ECItems.ItemEntry.register(blockSign.getValue().getA().getId().getPath(), () ->
-					new SignItem(blockSign.getValue().getA().get(),
-							blockSign.getValue().getB().get(),
-							blockItemProps(blockSign.getValue().getA().get())), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
+					new StandingAndWallBlockItem(blockSign.getValue().getA().get(),
+							blockSign.getValue().getB().get(), Direction.DOWN,
+							blockItemProps(blockSign.getValue().getA().get()).stacksTo(16).signText()), ECItems.ItemEntry.ItemGroupType.BUILDING_BLOCKS);
 		}
 		for(Map.Entry<Identifier, List<BlockEntry<?>>> colorBlock: ECBlocks.TO_COLORS.entrySet()) {
 			for(BlockEntry<?> blockEntry: colorBlock.getValue()) {
@@ -945,7 +945,7 @@ public final class ECBlocks {
 		public static final Supplier<BlockBehaviour.Properties> SAPLING_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS);
 		public static final Supplier<BlockBehaviour.Properties> POTTED_FLOWER_PROPERTIES = () ->
-				BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY);
+				BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.POPPED);
 		public static final Supplier<BlockBehaviour.Properties> GINKGO_LOG_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).mapColor((blockState) ->
 								blockState.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ?
@@ -997,9 +997,9 @@ public final class ECBlocks {
 				BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()
 						.isValidSpawn((blockState, level, pos, entityType) -> entityType == EntityTypes.OCELOT || entityType == EntityTypes.PARROT)
 						.isSuffocating((blockState, level, pos) -> false)
-						.isViewBlocking((blockState, level, pos) -> false)
+						.isViewBlocking((blockState, level, pos, nearPlaneBox) -> false)
 						.isRedstoneConductor((blockState, level, pos) -> false)
-						.ignitedByLava().pushReaction(PushReaction.DESTROY);
+						.ignitedByLava().pushReaction(PushReaction.POPPED);
 
 		public static final Supplier<BlockBehaviour.Properties> PURPURACEUS_WART_BLOCKS_PROPERTIES = () ->
 				BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WART_BLOCK);
@@ -1158,7 +1158,7 @@ public final class ECBlocks {
 
 		public static final BlockEntry<NetherFungusBlock> PURPURACEUS_FUNGUS = new BlockEntry<>(
 				"purpuraceus_fungus",
-				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY),
+				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().sound(SoundType.FUNGUS).pushReaction(PushReaction.POPPED),
 				(props) -> new NetherFungusBlock(ECConfiguredFeatureKeys.TreeConfiguredFeatures.PURPURACEUS_FUNGUS_PLANTED, PURPURACEUS_NYLIUM.get(), ECBlockTags.SUPPORTS_PURPURACEUS_FUNGUS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_FUNGUS = new BlockEntry<>(
@@ -1188,7 +1188,7 @@ public final class ECBlocks {
 		public static final BlockEntry<Block> PURPURACEUS_ROOTS = new BlockEntry<>(
 				"purpuraceus_roots",
 				() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().instabreak()
-						.noCollision().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY),
+						.noCollision().sound(SoundType.ROOTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED),
 				props -> new NetherRootsBlock(ECBlockTags.SUPPORTS_PURPURACEUS_ROOTS, props)
 		);
 		public static final BlockEntry<FlowerPotBlock> POTTED_PURPURACEUS_ROOTS = new BlockEntry<>(

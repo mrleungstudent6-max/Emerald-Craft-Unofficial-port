@@ -14,12 +14,12 @@ public class ECMapDecorationTypes {
 	private static final DeferredRegister<MapDecorationType> REGISTER = DeferredRegister.create(Registries.MAP_DECORATION_TYPE, MODID);
 
 	//Textures: assets/emeraldcraft/textures/map/decorations/<name>.png
-	public static final RegistryObject<MapDecorationType> SHELTER = register("shelter", true, 0xa81228, true, false);
-	public static final RegistryObject<MapDecorationType> ENTRENCHMENT = register("entrenchment", true, 0xd606d6, true, false);
+	public static final RegistryObject<MapDecorationType> SHELTER = register("shelter", true, false);
+	public static final RegistryObject<MapDecorationType> ENTRENCHMENT = register("entrenchment", true, false);
 
 	@SuppressWarnings("SameParameterValue")
-	private static RegistryObject<MapDecorationType> register(String name, boolean showOnItemFrame, int mapColor, boolean explorationMapElement, boolean trackCount) {
-		return REGISTER.register(name, () -> new MapDecorationType(Identifier.fromNamespaceAndPath(MODID, name), showOnItemFrame, mapColor, explorationMapElement, trackCount));
+	private static RegistryObject<MapDecorationType> register(String name, boolean showOnItemFrame, boolean trackCount) {
+		return REGISTER.register(name, () -> new MapDecorationType(Identifier.fromNamespaceAndPath(MODID, name), showOnItemFrame, trackCount));
 	}
 
 	public static Holder<MapDecorationType> holder(RegistryObject<MapDecorationType> type) {

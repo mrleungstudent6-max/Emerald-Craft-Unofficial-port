@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.util;
 
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.util.Prediction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -41,7 +42,7 @@ public final class FluidUtil {
 		ItemStack copyOfHeld = itemStack.copy();
 		emptyingResult = drainFromItem(copyOfHeld, false);
 		fluidHandler.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
-		player.getInventory().placeItemBackInInventory(emptyingResult.getSecond());
+		player.getInventory().placeItemBackInInventory(emptyingResult.getSecond(), Prediction.SERVER_ONLY);
 		return true;
 	}
 
@@ -70,7 +71,7 @@ public final class FluidUtil {
 			FluidStack copy = fluidStack.copy();
 			copy.setAmount(requiredFluidAmount);
 			fluidHandler.drain(copy, IFluidHandler.FluidAction.EXECUTE);
-			player.getInventory().placeItemBackInInventory(retItem);
+			player.getInventory().placeItemBackInInventory(retItem, Prediction.SERVER_ONLY);
 			return true;
 		}
 		return false;

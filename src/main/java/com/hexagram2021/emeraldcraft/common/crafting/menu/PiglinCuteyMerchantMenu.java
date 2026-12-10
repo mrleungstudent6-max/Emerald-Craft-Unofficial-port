@@ -1,6 +1,7 @@
 package com.hexagram2021.emeraldcraft.common.crafting.menu;
 
 import com.hexagram2021.emeraldcraft.common.register.ECContainerTypes;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -164,16 +165,16 @@ public class PiglinCuteyMerchantMenu extends AbstractContainerMenu {
 			if (!player.isAlive() || player instanceof ServerPlayer && ((ServerPlayer)player).hasDisconnected()) {
 				ItemStack itemstack = this.tradeContainer.removeItemNoUpdate(PAYMENT1_SLOT);
 				if (!itemstack.isEmpty()) {
-					player.drop(itemstack, false);
+					player.drop(itemstack, false, Prediction.SERVER_ONLY);
 				}
 
 				itemstack = this.tradeContainer.removeItemNoUpdate(PAYMENT2_SLOT);
 				if (!itemstack.isEmpty()) {
-					player.drop(itemstack, false);
+					player.drop(itemstack, false, Prediction.SERVER_ONLY);
 				}
 			} else if (player instanceof ServerPlayer) {
-				player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(PAYMENT1_SLOT));
-				player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(PAYMENT2_SLOT));
+				player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(PAYMENT1_SLOT), Prediction.SERVER_ONLY);
+				player.getInventory().placeItemBackInInventory(this.tradeContainer.removeItemNoUpdate(PAYMENT2_SLOT), Prediction.SERVER_ONLY);
 			}
 
 		}

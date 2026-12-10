@@ -19,12 +19,17 @@ public class ClientboundFluidSyncPacket implements IECPacket {
 	}
 
 	public ClientboundFluidSyncPacket(RegistryFriendlyByteBuf buf) {
-		this.fluidStacks = buf.readCollection(Lists::newArrayListWithCapacity, buf1 -> FLUID_STACK_STREAM_CODEC.decode(buf));
+		int size = buf.readVarInt();
+		this.fluidStacks = Lists.newArrayListWithCapacity(size);
+		for(int i = 0; i < size; ++i) {
+			this.fluidStacks.add(FLUID_STACK_STREAM_CODEC.decode(buf));
+		}
 	}
 
 	@Override
 	public void write(RegistryFriendlyByteBuf buf) {
-		buf.writeCollection(this.fluidStacks, (buf1, fluidStack) -> FLUID_STACK_STREAM_CODEC.encode(buf, fluidStack));
+		buf.writeVarInt(this.fluidStacks.size());
+		this.fluidStacks.forEach(fluidStack -> FLUID_STACK_STREAM_CODEC.encode(buf, fluidStack));
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package com.hexagram2021.emeraldcraft.common.blocks.sculpture;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -23,17 +22,12 @@ public class SculptureBlock extends Block {
 
 	protected static final VoxelShape AABB = Block.box(3.0D, 3.0D, 0.0D, 13.0D, 13.0D, 15.0D);
 
-	public static final MapCodec<SculptureBlock> CODEC = simpleCodec(SculptureBlock::new);
 
 	public SculptureBlock(Properties properties) {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
-	@Override
-	protected MapCodec<SculptureBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public VoxelShape getShape(BlockState blockState, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -186,7 +186,7 @@ public interface RegistryChecker {
 	@SuppressWarnings("ConstantValue")
 	static void recipeCheck(ReloadableServerRegistries.Holder lootDataManager, RecipeManager recipeManager, RegistryAccess registryAccess) {
 		ItemGraph graph = new ItemGraph();
-		ContextMap displayContext = new ContextMap.Builder().withParameter(SlotDisplayContext.REGISTRIES, registryAccess).create(SlotDisplayContext.CONTEXT);
+		ContextMap displayContext = ContextMap.builder().set(SlotDisplayContext.REGISTRIES, registryAccess).buildAndValidate(SlotDisplayContext.CONTEXT);
 		recipeManager.getRecipes().forEach(recipeHolder ->  {
 			Recipe<?> recipe = recipeHolder.value();
 			// Recipes are no longer synchronized to clients and expose their ingredients by placement info and their results by displays since 1.21.2.
@@ -240,13 +240,7 @@ public interface RegistryChecker {
 			addEdgesForLoot(item, graph, lootDataManager);
 			if(item instanceof BlockItem blockItem) {
 				Block block = blockItem.getBlock();
-				BlockState blockState;
-				if((blockState = AxeItem.getAxeStrippingState(block.defaultBlockState())) != null) {
-					graph.addEdge(item, blockState.getBlock().asItem());
-				}
-				if((blockState = ShovelItem.getShovelPathingState(block.defaultBlockState())) != null) {
-					graph.addEdge(item, blockState.getBlock().asItem());
-				}
+				// Axe stripping and shovel pathing are data-driven block transformers since 26.3.
 				if(InfestedBlock.isCompatibleHostBlock(block.defaultBlockState())) {
 					graph.addEdge(item, InfestedBlock.infestedStateByHost(block.defaultBlockState()).getBlock().asItem());
 				}

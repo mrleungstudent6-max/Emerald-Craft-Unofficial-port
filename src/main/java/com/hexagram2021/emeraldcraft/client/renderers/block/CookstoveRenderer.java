@@ -98,8 +98,8 @@ public class CookstoveRenderer implements BlockEntityRenderer<CookstoveBlockEnti
 				double deltaRot = deltaHeight > 0.0D ? Math.sin(4.0D * animateTick) * 10.0D : 0.0D;
 				transform.pushPose();
 				transform.translate(dx + 0.5D, 0.575F + deltaHeight, dz + 0.5D);
-				transform.mulPose(Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * (float) angle + 90.0F));
-				transform.mulPose(Axis.XP.rotationDegrees(90.0F + (float) deltaRot));
+				transform.rotate(Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * (float) angle + 90.0F));
+				transform.rotate(Axis.XP.rotationDegrees(90.0F + (float) deltaRot));
 				transform.scale(0.3F, 0.3F, 0.3F);
 				state.ingredients[i].submit(transform, collector, state.lightAbove, OverlayTexture.NO_OVERLAY, 0);
 				transform.popPose();

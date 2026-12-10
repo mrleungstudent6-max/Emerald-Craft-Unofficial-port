@@ -2,7 +2,8 @@ package com.hexagram2021.emeraldcraft.common.util.triggers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.advancements.predicates.ContextAwarePredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
@@ -27,28 +28,28 @@ public class CuredZombifiedPiglinTrigger extends SimpleCriterionTrigger<CuredZom
 	}
 
 	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	public record TriggerInstance(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> zombifiedPiglin, Optional<ContextAwarePredicate> piglin)
+	public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> zombifiedPiglin, Optional<Holder<LootItemCondition>> piglin)
 			implements SimpleCriterionTrigger.SimpleInstance {
 		public static final Codec<CuredZombifiedPiglinTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
 				instance -> instance.group(
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::player),
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("zombified_piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::zombifiedPiglin),
-						EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::piglin)
+						LootItemCondition.CODEC.optionalFieldOf("player").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::player),
+						LootItemCondition.CODEC.optionalFieldOf("zombified_piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::zombifiedPiglin),
+						LootItemCondition.CODEC.optionalFieldOf("piglin").forGetter(CuredZombifiedPiglinTrigger.TriggerInstance::piglin)
 				).apply(instance, CuredZombifiedPiglinTrigger.TriggerInstance::new)
 		);
 
 		public boolean matches(LootContext zombifiedPiglinContext, LootContext piglinContext) {
-			if(this.zombifiedPiglin.isPresent() && !this.zombifiedPiglin.get().matches(zombifiedPiglinContext)) {
+			if(this.zombifiedPiglin.isPresent() && !this.zombifiedPiglin.get().value().test(zombifiedPiglinContext)) {
 				return false;
 			}
-			return this.piglin.isEmpty() || this.piglin.get().matches(piglinContext);
+			return this.piglin.isEmpty() || this.piglin.get().value().test(piglinContext);
 		}
 
 		@Override
 		public void validate(ValidationContextSource validator) {
 			SimpleCriterionTrigger.SimpleInstance.super.validate(validator);
-			Validatable.validate(validator.entityContext(), "zombified_piglin", this.zombifiedPiglin);
-			Validatable.validate(validator.entityContext(), "piglin", this.piglin);
+			Validatable.validateHolder(validator.entityContext(), "zombified_piglin", this.zombifiedPiglin);
+			Validatable.validateHolder(validator.entityContext(), "piglin", this.piglin);
 		}
 	}
 }

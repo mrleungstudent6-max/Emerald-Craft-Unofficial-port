@@ -9,7 +9,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructurePieceAccessor;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
@@ -21,7 +21,7 @@ import static com.hexagram2021.emeraldcraft.EmeraldCraft.MODID;
 public class ShelterPieces {
 	private static final Identifier SHELTER = Identifier.fromNamespaceAndPath(MODID, "shelter/piglin_cutey_shelter");
 
-	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePieceAccessor pieces) {
+	public static void addPieces(StructureTemplateManager structureManager, BlockPos pos, Rotation rotation, StructurePiecesBuilder pieces) {
 		pieces.addPiece(new ShelterPieces.ShelterPiece(structureManager, SHELTER, pos, rotation));
 	}
 

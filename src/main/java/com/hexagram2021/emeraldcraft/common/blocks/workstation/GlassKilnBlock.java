@@ -2,7 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.GlassKilnBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,16 +40,11 @@ public class GlassKilnBlock extends AbstractFurnaceBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Block.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_RED)
 			.requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.STONE);
 
-	public static final MapCodec<GlassKilnBlock> CODEC = simpleCodec(GlassKilnBlock::new);
 
 	public GlassKilnBlock(BlockBehaviour.Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<GlassKilnBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {

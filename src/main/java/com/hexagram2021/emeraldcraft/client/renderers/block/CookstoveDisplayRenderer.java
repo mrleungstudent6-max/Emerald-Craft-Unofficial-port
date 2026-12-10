@@ -64,8 +64,8 @@ public final class CookstoveDisplayRenderer {
 			double dx = Math.sin(angle) * 0.25D;
 			transform.pushPose();
 			transform.translate(dx + 0.5D, 0.6F, dz + 0.5D);
-			transform.mulPose(Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * (float) angle));
-			transform.mulPose(Axis.XP.rotationDegrees(85.0F));
+			transform.rotate(Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * (float) angle));
+			transform.rotate(Axis.XP.rotationDegrees(85.0F));
 			transform.scale(0.25F, 0.25F, 0.25F);
 			state.displayItems.get(i % count).submit(transform, collector, state.lightAbove, OverlayTexture.NO_OVERLAY, 0);
 			transform.popPose();
@@ -81,7 +81,7 @@ public final class CookstoveDisplayRenderer {
 		CookstoveDisplayModel model = renderer.getDisplayModel();
 		collector.submitModel(
 				model, Unit.INSTANCE, transform, shape.renderType(RenderTypes::entityTranslucent), state.lightAbove, OverlayTexture.NO_OVERLAY,
-				ARGB.color(255, r, g, b), renderer.getMaterials().get(shape), 0, null
+				ARGB.color(255, r, g, b), renderer.getMaterials().get(shape), 0
 		);
 		transform.popPose();
 	}

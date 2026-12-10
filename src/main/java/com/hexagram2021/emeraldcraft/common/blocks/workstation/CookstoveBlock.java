@@ -2,7 +2,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 
 import com.hexagram2021.emeraldcraft.common.blocks.entity.CookstoveBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -49,7 +48,6 @@ public class CookstoveBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
 
-	public static final MapCodec<CookstoveBlock> CODEC = simpleCodec(CookstoveBlock::new);
 
 	public CookstoveBlock(Properties properties) {
 		super(properties);
@@ -57,10 +55,6 @@ public class CookstoveBlock extends BaseEntityBlock {
 		this.registerDefaultState(this.stateDefinition.any().setValue(LIT, Boolean.FALSE));
 	}
 
-	@Override
-	protected MapCodec<CookstoveBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {

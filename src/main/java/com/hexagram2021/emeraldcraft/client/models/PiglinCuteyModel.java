@@ -254,7 +254,7 @@ public class PiglinCuteyModel extends EntityModel<HumanoidRenderState> implement
 	}
 
 	private HumanoidArm getAttackArm(HumanoidRenderState state) {
-		return state.attackArm;
+		return state.currentSwing != null ? state.currentSwing.hand().asArm(state.mainArm) : state.mainArm;
 	}
 
 	@Override

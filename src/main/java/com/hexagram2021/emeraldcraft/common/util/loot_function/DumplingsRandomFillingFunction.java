@@ -39,8 +39,8 @@ public class DumplingsRandomFillingFunction extends LootItemConditionalFunction 
 			).apply(instance, DumplingsRandomFillingFunction::new)
 	);
 
-	protected DumplingsRandomFillingFunction(List<LootItemCondition> predicates, Optional<List<Item>> fillings) {
-		super(predicates);
+	protected DumplingsRandomFillingFunction(Optional<Holder<LootItemCondition>> condition, Optional<List<Item>> fillings) {
+		super(condition);
 		this.fillings = fillings;
 	}
 

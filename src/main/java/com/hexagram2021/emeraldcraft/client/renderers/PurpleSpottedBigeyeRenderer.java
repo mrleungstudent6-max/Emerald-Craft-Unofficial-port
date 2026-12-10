@@ -39,11 +39,11 @@ public class PurpleSpottedBigeyeRenderer extends MobRenderer<PurpleSpottedBigeye
 		}
 
 		float f2 = f * 4.3F * Mth.sin(f1 * 0.6F * bob);
-		transform.mulPose(Axis.YP.rotationDegrees(f2));
+		transform.rotate(Axis.YP.rotationDegrees(f2));
 		transform.translate(0.0D, 0.0D, -0.4D);
 		if (!state.isInWater) {
 			transform.translate(0.2D, 0.1D, 0.0D);
-			transform.mulPose(Axis.ZP.rotationDegrees(90.0F));
+			transform.rotate(Axis.ZP.rotationDegrees(90.0F));
 		}
 	}
 }

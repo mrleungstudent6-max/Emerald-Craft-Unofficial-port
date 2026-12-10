@@ -1,11 +1,11 @@
 package com.hexagram2021.emeraldcraft.common.blocks.entity;
 
-import net.minecraft.world.level.block.entity.FuelValues;
 import com.hexagram2021.emeraldcraft.common.crafting.menu.GlassKilnMenu;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -24,8 +24,8 @@ public class GlassKilnBlockEntity extends AbstractFurnaceBlockEntity {
 	}
 
 	@Override
-	protected int getBurnDuration(FuelValues fuelValues, ItemStack itemStack) {
-		return super.getBurnDuration(fuelValues, itemStack) / 2;
+	protected int getBurnDuration(ServerLevel level, ItemStack itemStack) {
+		return super.getBurnDuration(level, itemStack) / 2;
 	}
 
 	@Override

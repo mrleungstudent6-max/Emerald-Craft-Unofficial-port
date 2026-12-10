@@ -3,7 +3,6 @@ package com.hexagram2021.emeraldcraft.common.blocks.workstation;
 import net.minecraft.core.Direction;
 import com.hexagram2021.emeraldcraft.common.blocks.entity.MeatGrinderBlockEntity;
 import com.hexagram2021.emeraldcraft.common.register.ECBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -36,16 +35,11 @@ public class MeatGrinderBlock extends BaseEntityBlock {
 	public static final Supplier<Properties> PROPERTIES = () -> Properties.of()
 			.requiresCorrectToolForDrops().sound(SoundType.METAL).strength(5.0F, 6.0F);
 
-	public static final MapCodec<MeatGrinderBlock> CODEC = simpleCodec(MeatGrinderBlock::new);
 
 	public MeatGrinderBlock(Properties properties) {
 		super(properties);
 	}
 
-	@Override
-	protected MapCodec<MeatGrinderBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {

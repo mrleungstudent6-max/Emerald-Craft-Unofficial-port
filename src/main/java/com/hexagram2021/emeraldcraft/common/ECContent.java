@@ -66,7 +66,7 @@ public class ECContent {
 	public static void onRegister(RegisterEvent event) {
 		event.register(Registries.SOUND_EVENT, helper -> ECSounds.init(helper::register));
 		event.register(Registries.ENTITY_TYPE, helper -> ECEntities.init(helper::register));
-		event.register(Registries.FEATURE, helper -> ECFeatures.init(helper::register));
+		event.register(Registries.FEATURE_TYPE, helper -> ECFeatures.init(helper::register));
 		event.register(Registries.POTION, helper -> ECPotions.init(helper::register));
 		event.register(Registries.STRUCTURE_PIECE, helper -> ECStructurePieceTypes.init(helper::register));
 		event.register(Registries.LOOT_FUNCTION_TYPE, helper -> ECLootItemFunctions.init(helper::register));
