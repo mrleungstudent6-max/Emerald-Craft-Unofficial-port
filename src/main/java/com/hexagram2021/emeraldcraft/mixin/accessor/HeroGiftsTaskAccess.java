@@ -13,7 +13,7 @@ import java.util.Map;
 @Mixin(GiveGiftToHero.class)
 public interface HeroGiftsTaskAccess  {
 	@Accessor("GIFTS")
-	static Map<VillagerProfession, ResourceKey<LootTable>> emeraldcraft$getGifts() {
+	static Map<ResourceKey<VillagerProfession>, ResourceKey<LootTable>> emeraldcraft$getGifts() {
 		throw new UnsupportedOperationException("Replaced by Mixin");
 	}
 
@@ -21,7 +21,7 @@ public interface HeroGiftsTaskAccess  {
 	 * Since 1.21.2 the vanilla map is immutable, so it has to be replaced by a mutable copy before adding entries.
 	 */
 	@Accessor("GIFTS") @Mutable
-	static void emeraldcraft$setGifts(Map<VillagerProfession, ResourceKey<LootTable>> gifts) {
+	static void emeraldcraft$setGifts(Map<ResourceKey<VillagerProfession>, ResourceKey<LootTable>> gifts) {
 		throw new UnsupportedOperationException("Replaced by Mixin");
 	}
 }

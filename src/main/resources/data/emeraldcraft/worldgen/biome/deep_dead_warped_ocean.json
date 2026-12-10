@@ -6,17 +6,13 @@
   ],
   "has_precipitation": true,
   "downfall": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#60d2d8",
+    "minecraft:visual/sky_color": "#7ba4ff",
+    "minecraft:visual/water_fog_color": "#052d41"
+  },
   "effects": {
-    "fog_color": 6345432,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 8103167,
-    "water_color": 1744598,
-    "water_fog_color": 339265
+    "water_color": "#1a9ed6"
   },
   "features": [
     [],

@@ -6,34 +6,26 @@
   ],
   "has_precipitation": true,
   "downfall": 0.5,
-  "effects": {
-    "fog_color": 12638463,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "minecraft:music.overworld.dripstone_caves",
+        "min_delay": 12000,
+        "max_delay": 24000
+      }
     },
-    "music": [
+    "minecraft:visual/ambient_particles": [
       {
-        "data": {
-          "max_delay": 24000,
-          "min_delay": 12000,
-          "replace_current_music": false,
-          "sound": "minecraft:music.overworld.dripstone_caves"
+        "particle": {
+          "type": "minecraft:lava"
         },
-        "weight": 1
+        "probability": 0.00625
       }
     ],
-    "particle": {
-      "options": {
-        "type": "minecraft:lava"
-      },
-      "probability": 0.00625
-    },
-    "sky_color": 8103167,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "minecraft:visual/sky_color": "#7ba4ff"
+  },
+  "effects": {
+    "water_color": "#3f76e4"
   },
   "features": [
     [],

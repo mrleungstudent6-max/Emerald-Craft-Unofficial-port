@@ -63,18 +63,18 @@ public class Villages {
 		if(!(HeroGiftsTaskAccess.emeraldcraft$getGifts() instanceof HashMap)) {
 			HeroGiftsTaskAccess.emeraldcraft$setGifts(new HashMap<>(HeroGiftsTaskAccess.emeraldcraft$getGifts()));
 		}
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift")));
-		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.get(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CARPENTER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/carpenter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GLAZIER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/glazier_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_MINER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/miner_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ASTROLOGIST.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/astrologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GROWER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/grower_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_BEEKEEPER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/beekeeper_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_GEOLOGIST.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/geologist_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_ICER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/icer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEMICAL_ENGINEER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chemical_engineer_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_PAPERHANGER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/paperhanger_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_HUNTER.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/hunter_gift")));
+		HeroGiftsTaskAccess.emeraldcraft$getGifts().put(Registers.PROF_CHEF.getKey(), ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(MODID, "gameplay/hero_of_the_village/chef_gift")));
 	}
 
 	public static void addAllStructuresToPool(RegistryAccess registryAccess) {

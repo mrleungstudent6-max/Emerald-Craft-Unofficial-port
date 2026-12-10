@@ -6,28 +6,18 @@
   ],
   "has_precipitation": true,
   "downfall": 0.8,
-  "effects": {
-    "fog_color": 12638463,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": [
-      {
-        "data": {
-          "max_delay": 24000,
-          "min_delay": 12000,
-          "replace_current_music": false,
-          "sound": "minecraft:music.overworld.meadow"
-        },
-        "weight": 1
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "minecraft:music.overworld.meadow",
+        "min_delay": 12000,
+        "max_delay": 24000
       }
-    ],
-    "sky_color": 8103167,
-    "water_color": 2253025,
-    "water_fog_color": 329011
+    },
+    "minecraft:visual/sky_color": "#7ba4ff"
+  },
+  "effects": {
+    "water_color": "#2260e1"
   },
   "features": [
     [],
